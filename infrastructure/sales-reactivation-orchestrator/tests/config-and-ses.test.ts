@@ -43,10 +43,27 @@ describe("orchestrator configuration", () => {
 });
 
 describe("SES payload", () => {
-  it("requires production access before live delivery", async () => {
-    const client = { send: vi.fn().mockResolvedValue({ ProductionAccessEnabled: false }) };
+  it.each([
+    [{ SendingEnabled: true, EnforcementStatus: "HEALTHY" }, "production access"],
+    [{ ProductionAccessEnabled: true, EnforcementStatus: "HEALTHY" }, "sending is not enabled"],
+    [{ ProductionAccessEnabled: true, SendingEnabled: true }, "enforcement status"],
+    [{ ProductionAccessEnabled: true, SendingEnabled: true, EnforcementStatus: "SHUTDOWN" }, "enforcement status"],
+  ])("fails closed when the SES account is unhealthy: %j", async (account, message) => {
+    const client = { send: vi.fn().mockResolvedValue(account) };
     const sender = new SesEmailSender(undefined, client as never);
-    await expect(sender.assertProductionAccess()).rejects.toThrow("production access");
+    await expect(sender.assertProductionAccess()).rejects.toThrow(message);
+  });
+
+  it("accepts SES only when production access, sending and enforcement are healthy", async () => {
+    const client = {
+      send: vi.fn().mockResolvedValue({
+        ProductionAccessEnabled: true,
+        SendingEnabled: true,
+        EnforcementStatus: "HEALTHY",
+      }),
+    };
+    const sender = new SesEmailSender(undefined, client as never);
+    await expect(sender.assertProductionAccess()).resolves.toBeUndefined();
   });
 
   it("builds a safe MIME message with one-click unsubscribe", () => {

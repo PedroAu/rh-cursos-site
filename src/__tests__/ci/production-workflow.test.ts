@@ -120,14 +120,29 @@ describe("REC-401 production delivery graph", () => {
     expect(productionTriggers).toContain("  workflow_dispatch:");
   });
 
-  it("blocks deploys on CI failure and orders Functions before frontend", () => {
+  it("blocks deploys on CI failure and deploys the compatible frontend before changed functions", () => {
     expect(production).toMatch(/^  ci:\n    uses: \.\/\.github\/workflows\/ci\.yml$/m);
-    expect(production).toMatch(/^  deploy-functions:\n    needs: \[changes, ci, migrate-database\]$/m);
+    expect(production).toMatch(/^  deploy-functions:\n    needs: \[changes, ci, migrate-database, deploy-frontend\]$/m);
     expect(production).toContain("needs.ci.result == 'success'");
-    expect(production).toMatch(/^  deploy-frontend:\n    needs: \[changes, ci, migrate-database, deploy-functions\]$/m);
-    expect(production).toContain("needs.deploy-functions.result == 'success'");
-    expect(production).toContain("needs.deploy-functions.result == 'skipped'");
+    expect(production).toMatch(/^  deploy-frontend:\n    needs: \[changes, ci, migrate-database\]$/m);
+    expect(production).toContain("needs.deploy-frontend.result == 'success'");
+    expect(production).toContain("needs.deploy-frontend.result == 'skipped'");
     expect(production).not.toContain("continue-on-error");
+  });
+
+  it("allows a Functions-only dispatch after its skipped frontend dependency", () => {
+    const productionWorkflow = readWorkflowObject("production-pipeline.yml");
+    const functionsJob = readJob(productionWorkflow, "deploy-functions");
+    const condition = normalizeExpression(
+      requiredString(functionsJob.if, "jobs.deploy-functions.if"),
+    );
+
+    // GitHub skips jobs with a skipped dependency before evaluating normal
+    // conditions. `always()` is required so this Functions-only path can run.
+    expect(condition).toContain("always()");
+    expect(condition).toContain("needs.changes.outputs.frontend == 'false'");
+    expect(condition).toContain("needs.deploy-frontend.result == 'skipped'");
+    expect(condition).toContain("needs.changes.outputs.functions == 'true'");
   });
 
   it("keeps pushes to main validation-only until an explicit production dispatch", () => {
@@ -224,6 +239,7 @@ describe("REC-401 production delivery graph", () => {
       "NEXT_PUBLIC_SUPABASE_URL",
       "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
       "NEXT_PUBLIC_APP_URL",
+      "SUPABASE_SERVICE_ROLE_KEY",
     ]) {
       expect(frontendJob).toContain(`${secret}: \${{ secrets.${secret} }}`);
     }

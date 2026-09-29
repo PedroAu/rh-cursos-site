@@ -22,6 +22,10 @@ Parameters:
   CollectorSecretArn:
     Type: String
     Description: ARN do segredo JSON existente no AWS Secrets Manager.
+  AlarmNotificationTopicArn:
+    Type: String
+    AllowedPattern: '^arn:(aws|aws-us-gov|aws-cn):sns:[a-z0-9-]+:[0-9]{12}:[A-Za-z0-9_-]{1,256}$'
+    Description: ARN de tópico SNS existente com assinatura operacional confirmada.
   ScheduleExpression:
     Type: String
     Default: rate(1 minute)
@@ -231,6 +235,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Coletor IMAP apresentou erro.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
@@ -247,6 +255,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Coletor IMAP foi limitado por concorrência.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/Lambda
       MetricName: Throttles
       Dimensions:
@@ -263,6 +275,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: P99 do coletor IMAP excedeu 80 por cento do timeout.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/Lambda
       MetricName: Duration
       Dimensions:
@@ -279,6 +295,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Existem execuções do coletor IMAP na DLQ.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/SQS
       MetricName: ApproximateNumberOfMessagesVisible
       Dimensions:

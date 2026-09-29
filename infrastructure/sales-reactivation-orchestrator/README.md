@@ -112,6 +112,7 @@ Primeiro implante com schedule desligado e modo dry-run:
 ```bash
 sam deploy --guided --parameter-overrides \
   OrchestratorSecretArn=arn:aws:secretsmanager:sa-east-1:ACCOUNT:secret:SECRET \
+  AlarmNotificationTopicArn=arn:aws:sns:sa-east-1:ACCOUNT:TOPIC \
   SesIdentityArn=arn:aws:ses:sa-east-1:ACCOUNT:identity/rhcursos.com.br \
   SesConfigurationSetName=rh-cursos-transactional \
   AllowedTelegramChatId=0 \
@@ -120,6 +121,11 @@ sam deploy --guided --parameter-overrides \
   RunMode=DRY_RUN \
   ReservedConcurrency=0
 ```
+
+Antes do Change Set, confirme que o tópico possui assinatura `Confirmed`, que
+sua policy permite publicação do CloudWatch com origem restrita à conta e que
+um alarme sintético ALARM→OK chega ao canal responsável. A entrega dos alarmes
+é um gate separado da coorte comercial e não envia SES ou Telegram.
 
 `ReservedConcurrency=0` omite a reserva da função em contas cuja cota Lambda
 não deixa capacidade reservável depois do pool mínimo não reservado da AWS. O

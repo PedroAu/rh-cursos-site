@@ -74,4 +74,19 @@ describe("SAM production safety", () => {
     expect(template).toContain("MaximumRetryAttempts: 3");
     expect(template).toContain("SesEventsDlqAlarm:");
   });
+
+  it("routes every alarm and recovery to a deployment-provided SNS topic", () => {
+    expect(template).toMatch(
+      /AlarmNotificationTopicArn:\n\s+Type: String\n\s+AllowedPattern: '\^arn:\(aws\|aws-us-gov\|aws-cn\):sns:/,
+    );
+    const alarmBlocks = template.match(
+      /  (?:OrchestratorErrors|OrchestratorDuration|OrchestratorThrottles|OrchestratorDlq|SesEventsDlq)Alarm:\n[\s\S]*?(?=\n  [A-Za-z]|\nOutputs:)/g,
+    ) ?? [];
+    expect(alarmBlocks).toHaveLength(5);
+    for (const alarm of alarmBlocks) {
+      expect(alarm).toContain("AlarmActions:\n        - !Ref AlarmNotificationTopicArn");
+      expect(alarm).toContain("OKActions:\n        - !Ref AlarmNotificationTopicArn");
+    }
+    expect(template).not.toContain("AWS::SNS::Subscription");
+  });
 });

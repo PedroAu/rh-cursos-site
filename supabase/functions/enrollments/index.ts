@@ -4,7 +4,11 @@
 // (SECURITY DEFINER — valida turma, vagas e cria aluno + inscrição atomicamente).
 
 import { handleOptions, jsonResponse, isOriginAllowed } from "../_shared/cors.ts";
-import { getEnrollmentErrorMessage } from "../_shared/enrollment-errors.ts";
+import {
+  getEnrollmentErrorMessage,
+  getEnrollmentErrorStatus,
+} from "../_shared/enrollment-errors.ts";
+import { isAdminResourceError } from "../_shared/admin-resource-errors.ts";
 import { resolveEnrollmentClassIdOrThrow } from "../_shared/enrollment-class-resolution.ts";
 import { anonClient, adminClient } from "../_shared/supabase.ts";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "../_shared/rate-limit.ts";
@@ -102,16 +106,6 @@ Deno.serve(async (request) => {
     if (directClassError) throw directClassError;
 
     const directClass = directClassRows?.[0];
-    const { data: courseClasses, error: courseClassesError } = await supabase
-      .from("turma")
-      .select("id,status")
-      .eq("curso_id", data.courseId)
-      .in("status", ["Aberta", "PoucasVagas"])
-      .gt("vagas_restantes", 0)
-      .order("data_inicio")
-      .limit(10);
-    if (courseClassesError) throw courseClassesError;
-
     const resolvedClassId = resolveEnrollmentClassIdOrThrow({
       directClass:
         directClass && directClass.vagas_restantes > 0
@@ -119,7 +113,6 @@ Deno.serve(async (request) => {
           : directClass
             ? { id: directClass.id, status: "Encerrada" }
             : null,
-      courseClasses: courseClasses ?? [],
     });
 
     // REC-107: REC-101 revogou `execute` de `anon`/`authenticated` sobre esta
@@ -171,9 +164,15 @@ Deno.serve(async (request) => {
     });
   } catch (error) {
     console.error("enrollments.create error:", error instanceof Error ? error.message : error);
+    const status = isAdminResourceError(error)
+      ? error.status
+      : getEnrollmentErrorStatus(error) ?? 500;
+    const publicMessage = isAdminResourceError(error)
+      ? error.message
+      : getEnrollmentErrorMessage(error) ?? "Erro ao registrar inscrição.";
     return jsonResponse(
-      { ok: false, error: getEnrollmentErrorMessage(error) ?? "Erro ao registrar inscrição." },
-      500,
+      { ok: false, error: publicMessage },
+      status,
       request
     );
   }

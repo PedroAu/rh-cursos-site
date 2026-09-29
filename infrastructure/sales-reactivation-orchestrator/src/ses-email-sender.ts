@@ -57,6 +57,12 @@ export class SesEmailSender implements EmailSender {
     if (account.ProductionAccessEnabled !== true) {
       throw new Error("SES production access is not enabled in the configured region.");
     }
+    if (account.SendingEnabled !== true) {
+      throw new Error("SES sending is not enabled in the configured region.");
+    }
+    if (account.EnforcementStatus !== "HEALTHY") {
+      throw new Error("SES enforcement status is not healthy in the configured region.");
+    }
   }
 
   async send(input: Parameters<EmailSender["send"]>[0]): Promise<{ providerMessageId: string }> {

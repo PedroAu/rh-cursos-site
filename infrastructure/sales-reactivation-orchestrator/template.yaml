@@ -3,12 +3,31 @@ Description: >-
   Orquestrador seguro de reativação comercial via SES e Telegram. O agendamento
   nasce desabilitado e o runtime nasce em dry-run.
 
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@2
+  com.aws.cloudformation.Context:
+    arch: EventBridge Scheduler -> Lambda -> Supabase + SES + Telegram; SQS retém falhas e SNS recebe alarmes
+    must:
+      - schedule permanece DISABLED e runtime permanece DRY_RUN nesta release
+      - segredos vivem no Secrets Manager; nenhum valor secreto em parâmetro/env/template
+      - tentativas ambíguas não são reenviadas automaticamente
+      - DynamoDB, SQS, logs, decisões, outbox e supressões são preservados no rollback
+    ref:
+      - at: infrastructure/sales-reactivation-orchestrator/README.md
+        has: deploy, gates, operação e rollback
+        scope: package
+
 Transform: AWS::Serverless-2016-10-31
 
 Parameters:
   OrchestratorSecretArn:
     Type: String
     Description: ARN exato do segredo JSON existente no AWS Secrets Manager.
+  AlarmNotificationTopicArn:
+    Type: String
+    AllowedPattern: '^arn:(aws|aws-us-gov|aws-cn):sns:[a-z0-9-]+:[0-9]{12}:[A-Za-z0-9_-]{1,256}$'
+    Description: ARN de tópico SNS existente com assinatura operacional confirmada.
   SesIdentityArn:
     Type: String
     Description: ARN da identidade SES verificada usada por pedro@rhcursos.com.br.
@@ -330,6 +349,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Orquestrador de reativação apresentou erro.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
@@ -346,6 +369,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: P99 do orquestrador excedeu 80 por cento do timeout.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/Lambda
       MetricName: Duration
       Dimensions:
@@ -362,6 +389,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Orquestrador foi limitado por concorrência.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/Lambda
       MetricName: Throttles
       Dimensions:
@@ -378,6 +409,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Existem execuções do orquestrador na DLQ.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/SQS
       MetricName: ApproximateNumberOfMessagesVisible
       Dimensions:
@@ -394,6 +429,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Existem eventos SES que não chegaram ao CRM.
+      AlarmActions:
+        - !Ref AlarmNotificationTopicArn
+      OKActions:
+        - !Ref AlarmNotificationTopicArn
       Namespace: AWS/SQS
       MetricName: ApproximateNumberOfMessagesVisible
       Dimensions:

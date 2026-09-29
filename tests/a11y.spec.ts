@@ -1,5 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
+
+import {
+  assertA11yReportPasses,
+  collectA11yReport,
+} from "./helpers/a11y-report";
 
 /**
  * A11y Integration Tests with Axe-core (Story 8.1 — AC10)
@@ -32,7 +38,9 @@ test.describe("A11y — Axe-core CI Integration", () => {
   for (const route of publicRoutes) {
     test(`rota ${route} passa no Axe-core WCAG 2.1 A/AA`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto(route, { waitUntil: "domcontentloaded" });
+      const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+      expect(response, `Navigation must return a response for ${route}`).not.toBeNull();
+      expect(response?.ok(), `Navigation must succeed for ${route}`).toBe(true);
       // Aguarda body visível e dá folga para conteúdo carregar
       // (networkidle é instável em rotas com imagens remotas/polling)
       await page.locator("body").waitFor({ state: "visible" });
@@ -91,7 +99,7 @@ test.describe("A11y — Axe-core CI Integration", () => {
 });
 
 test.describe("A11y — Relatório consolidado", () => {
-  test("gera relatório consolidado de violações por rota", async ({}, testInfo) => {
+  test("gera relatório consolidado de violações por rota", async ({ browser }, testInfo) => {
     /**
      * Coleta violações de todas as rotas e anexa um relatório consolidado
      * para análise. Este teste roda APÓS os testes de gate (que falham se
@@ -99,22 +107,19 @@ test.describe("A11y — Relatório consolidado", () => {
      * mesmo em caso de sucesso (compliance proativo).
      */
 
-    const allViolations: Record<
-      string,
-      Array<{ id: string; impact: string; nodeCount: number }>
-    > = {};
-    let totalViolations = 0;
-
-    for (const route of publicRoutes) {
-      const { page } = await testInfo.context?.browser?.newPage() || {};
-      if (!page) {
-        console.warn("Skipping report generation: unable to create page");
-        continue;
-      }
+    const report = await collectA11yReport(publicRoutes, async (route) => {
+      const context = await browser.newContext();
 
       try {
+        const page = await context.newPage();
         await page.emulateMedia({ reducedMotion: "reduce" });
-        await page.goto(route, { waitUntil: "domcontentloaded" });
+        const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+        if (!response) {
+          throw new Error("navigation returned no response");
+        }
+        if (!response.ok()) {
+          throw new Error(`navigation returned HTTP ${response.status()}`);
+        }
         await page.locator("body").waitFor({ state: "visible" });
         await page.waitForTimeout(500);
 
@@ -122,34 +127,54 @@ test.describe("A11y — Relatório consolidado", () => {
           .withTags(wcagTags)
           .analyze();
 
-        allViolations[route] = results.violations.map((v) => ({
+        return results.violations.map((v) => ({
           id: v.id,
           impact: v.impact,
-          nodeCount: v.nodes.length
+          nodeCount: v.nodes.length,
+          help: v.help
         }));
-
-        totalViolations += results.violations.length;
-      } catch (error) {
-        console.error(`Error generating report for ${route}:`, error);
       } finally {
-        await page?.close();
+        await context.close();
       }
-    }
+    });
 
-    // Anexa relatório consolidado
+    const reportBody = JSON.stringify(report, null, 2);
+    const reportPath = testInfo.outputPath("a11y-violation-report.json");
+    await writeFile(reportPath, reportBody, "utf8");
+
+    // Anexa relatório consolidado antes das assertions para preservar
+    // diagnóstico mesmo quando uma rota ou o Axe falhar.
     await testInfo.attach("a11y-violation-report.json", {
-      body: JSON.stringify(
-        {
-          timestamp: new Date().toISOString(),
-          totalViolations,
-          routeBreakdown: allViolations,
-          wcagLevel: "WCAG 2.1 A/AA",
-          threshold: "ZERO violations"
-        },
-        null,
-        2
-      ),
+      path: reportPath,
       contentType: "application/json"
     });
+
+    expect(() => assertA11yReportPasses(report)).not.toThrow();
+  });
+
+  test("falha fechado quando uma rota não pode ser criada ou navegada", async () => {
+    const report = await collectA11yReport(
+      ["/ok", "/falha-controlada"],
+      async (route) => {
+        if (route === "/falha-controlada") {
+          throw new Error("forced page creation failure");
+        }
+
+        return [];
+      },
+      () => new Date("2026-09-29T00:00:00.000Z"),
+    );
+
+    expect(report.expectedRouteCount).toBe(2);
+    expect(report.analyzedRoutes).toEqual(["/ok"]);
+    expect(report.failedRoutes).toEqual([
+      {
+        route: "/falha-controlada",
+        error: "Error: forced page creation failure",
+      },
+    ]);
+    expect(() => assertA11yReportPasses(report)).toThrow(
+      /rotas não analisadas: \/falha-controlada/,
+    );
   });
 });

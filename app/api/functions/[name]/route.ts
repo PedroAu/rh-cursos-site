@@ -88,6 +88,45 @@ function getServerFunctionsBaseUrl(): string | null {
   return `${supabaseUrl.replace(/\/$/, "")}/functions/v1`;
 }
 
+function normalizeIpAddress(value: string | null): string | null {
+  const candidate = value?.trim() ?? "";
+  if (!candidate || candidate.length > 45 || /[\s,%]/.test(candidate)) {
+    return null;
+  }
+
+  const ipv4Parts = candidate.split(".");
+  if (
+    ipv4Parts.length === 4 &&
+    ipv4Parts.every(
+      (part) => /^\d{1,3}$/.test(part) && Number(part) >= 0 && Number(part) <= 255,
+    )
+  ) {
+    return candidate;
+  }
+
+  if (!candidate.includes(":") || !/^[0-9a-f:.]+$/i.test(candidate)) {
+    return null;
+  }
+
+  try {
+    new URL(`http://[${candidate}]/`);
+    return candidate;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Cloudflare sobrescreve `cf-connecting-ip` na borda de produção. Os demais
+ * headers de IP chegam do browser e nunca participam da identidade upstream.
+ */
+function trustedCloudflareClientIp(request: Request): string | null {
+  if (process.env.NODE_ENV !== "production") {
+    return null;
+  }
+  return normalizeIpAddress(request.headers.get("cf-connecting-ip"));
+}
+
 async function proxyRequest(request: Request, context: RouteContext) {
   const { name } = await context.params;
   if (!ALLOWED_FUNCTIONS.has(name)) {
@@ -134,42 +173,30 @@ async function proxyRequest(request: Request, context: RouteContext) {
   }
   const body = rawBody ?? undefined;
 
-  const clientIp =
-    request.headers.get("x-rh-client-ip") ??
-    request.headers.get("x-forwarded-for") ??
-    request.headers.get("x-real-ip") ??
-    "session-proxy";
+  const trustedClientIp = trustedCloudflareClientIp(request);
 
   const headers = new Headers();
   const contentType = request.headers.get("content-type");
   if (contentType) headers.set("content-type", contentType);
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serviceRoleKey) {
+    return new Response(JSON.stringify({ ok: false, error: "Canal interno indisponível." }), {
+      status: 503,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  headers.set("authorization", `Bearer ${serviceRoleKey}`);
+  headers.set("apikey", serviceRoleKey);
   if (adminAuthorization?.mode === "ssr") {
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!serviceRoleKey) {
-      return new Response(JSON.stringify({ ok: false, error: "Auth SSR indisponível." }), {
-        status: 503,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-    headers.set("authorization", `Bearer ${serviceRoleKey}`);
-    headers.set("apikey", serviceRoleKey);
     headers.set("x-rh-ssr-admin-id", adminAuthorization.userId);
     headers.set("x-rh-ssr-admin-email", adminAuthorization.email);
-  } else {
-    const authorization = request.headers.get("authorization");
-    if (authorization) headers.set("authorization", authorization);
-    const apikey = request.headers.get("apikey");
-    if (apikey) headers.set("apikey", apikey);
   }
   const origin = request.headers.get("origin") ?? new URL(request.url).origin;
   if (origin) headers.set("origin", origin);
 
-  headers.set("x-forwarded-for", clientIp);
-  headers.set("x-real-ip", clientIp);
-  // Preserve the BFF-resolved client bucket across the Supabase gateway. The
-  // gateway may replace forwarded IP headers with its own edge IP, which would
-  // otherwise collapse every authenticated admin into one rate-limit bucket.
-  headers.set("x-rh-client-ip", clientIp);
+  if (trustedClientIp) {
+    headers.set("x-rh-client-ip", trustedClientIp);
+  }
 
   const upstream = await fetch(upstreamUrl, {
     method: request.method,

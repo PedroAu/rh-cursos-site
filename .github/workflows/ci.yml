@@ -21,6 +21,16 @@ on:
         required: false
       AUTH_SESSION_SECRET:
         required: false
+      E2E_SUPABASE_URL:
+        required: false
+      E2E_SUPABASE_FUNCTIONS_URL:
+        required: false
+      E2E_SUPABASE_PUBLISHABLE_KEY:
+        required: false
+      E2E_SUPABASE_SERVICE_ROLE_KEY:
+        required: false
+      E2E_AUTH_SESSION_SECRET:
+        required: false
 
 # Least-privilege default token: jobs only read repo contents.
 permissions:
@@ -65,6 +75,64 @@ jobs:
       - run: npm ci
       - run: npm run test:coverage
 
+  # Lane 2b — Package verification is intentionally independent from the root
+  # test suite so a package failure cannot be hidden by frontend coverage.
+  aws-imap-collector:
+    name: AWS — IMAP Collector
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: infrastructure/email-imap-collector/package-lock.json
+      - name: Install IMAP collector dependencies
+        run: npm ci --prefix infrastructure/email-imap-collector
+      - name: Verify IMAP collector (typecheck, tests, build and load smoke)
+        run: npm run verify:imap-collector
+
+  aws-sales-reactivation:
+    name: AWS — Sales Reactivation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            infrastructure/sales-reactivation-orchestrator/package-lock.json
+      - name: Install shared application dependencies
+        run: npm ci
+      - name: Install sales reactivation dependencies
+        run: npm ci --prefix infrastructure/sales-reactivation-orchestrator
+      - name: Verify sales reactivation (typecheck, tests, build and load smoke)
+        run: npm run verify:sales-reactivation
+
+  aws-template-validation:
+    name: AWS — SAM/CloudFormation Templates
+    runs-on: ubuntu-latest
+    env:
+      SAM_CLI_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: aws-actions/setup-sam@f84ec7d548307efafe33230528756de3c5841a17 # v2
+        with:
+          version: 1.166.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned CloudFormation linter
+        run: python -m pip install --disable-pip-version-check cfn-lint==1.57.1
+      - name: Validate both SAM templates offline
+        run: |
+          sam validate --lint --template-file infrastructure/email-imap-collector/template.yaml
+          sam validate --lint --template-file infrastructure/sales-reactivation-orchestrator/template.yaml
+          cfn-lint infrastructure/email-imap-collector/template.yaml
+          cfn-lint infrastructure/sales-reactivation-orchestrator/template.yaml
+
   # Lane 3 — Public build and read-only browser checks. No production or
   # integration credentials are available to ordinary PR validation.
   e2e-public:
@@ -90,6 +158,14 @@ jobs:
         run: node scripts/build-playwright-app.mjs
       - name: Accessibility gate (Axe-core WCAG 2.1 A/AA)
         run: npm run test:a11y:baseline
+      - name: Preserve consolidated accessibility report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: a11y-report-${{ github.job }}-${{ github.run_attempt }}
+          path: test-results/**/a11y-violation-report.json
+          if-no-files-found: error
+          retention-days: 14
 
   # Lane 3b — Full E2E (including the public crawl) against the dedicated
   # Supabase test project. This job
@@ -149,6 +225,14 @@ jobs:
       - run: npm run build
       - name: Accessibility gate (Axe-core WCAG 2.1 A/AA)
         run: npm run test:a11y
+      - name: Preserve consolidated accessibility report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: a11y-report-${{ github.job }}-${{ github.run_attempt }}
+          path: test-results/**/a11y-violation-report.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Public E2E smoke (read-only)
         run: npm run test:e2e:public
 

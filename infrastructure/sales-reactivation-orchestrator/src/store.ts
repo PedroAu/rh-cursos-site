@@ -275,12 +275,19 @@ export class SupabaseSalesStore implements SalesStore {
     if (!dataOrThrow(result as QueryResult<boolean>, "complete notification")) throw new Error("complete notification was rejected");
   }
 
-  async failNotification(notificationId: string, claimToken: string, errorCode: string, retryable: boolean): Promise<void> {
+  async failNotification(
+    notificationId: string,
+    claimToken: string,
+    errorCode: string,
+    retryable: boolean,
+    retryAt?: Date,
+  ): Promise<void> {
     const result = await this.client.rpc("sales_mark_notification_failure", {
       p_notification_id: notificationId,
       p_claim_token: claimToken,
       p_error_code: errorCode,
       p_retryable: retryable,
+      p_retry_at: retryAt && Number.isFinite(retryAt.getTime()) ? retryAt.toISOString() : null,
     });
     if (!dataOrThrow(result as QueryResult<boolean>, "fail notification")) throw new Error("fail notification was rejected");
   }

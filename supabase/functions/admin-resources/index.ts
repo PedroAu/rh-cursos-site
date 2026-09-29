@@ -7,7 +7,10 @@
 
 import { handleOptions, jsonResponse, isOriginAllowed } from "../_shared/cors.ts";
 import { adminClient } from "../_shared/supabase.ts";
-import { requireTrustedSsrAdmin } from "../_shared/auth.ts";
+import {
+  buildTrustedAdminRateLimitKey,
+  requireTrustedSsrAdmin,
+} from "../_shared/auth.ts";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "../_shared/rate-limit.ts";
 import { isLockdownActive, LOCKDOWN_RESPONSE_BODY } from "../_shared/lockdown.ts";
 import { AdminResourceError, isAdminResourceError } from "../_shared/admin-resource-errors.ts";
@@ -611,8 +614,10 @@ Deno.serve(async (request) => {
     return jsonResponse({ ok: false, error: "Não autorizado." }, 401, request);
   }
 
-  const ip = request.headers.get("x-rh-client-ip") ?? clientIp(request);
-  const rate = await checkRateLimit(`admin:${session.email}:${ip}`, rateLimitConfigs.admin);
+  const rate = await checkRateLimit(
+    buildTrustedAdminRateLimitKey(session, "admin-resources", clientIp(request)),
+    rateLimitConfigs.admin,
+  );
   if (!rate.allowed) {
     return jsonResponse(
       { ok: false, error: "Muitas requisições. Aguarde um momento." },
