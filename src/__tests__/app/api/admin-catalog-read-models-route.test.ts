@@ -10,6 +10,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getUser: vi.fn(),
+  getAuthenticatorAssuranceLevel: vi.fn(),
   from: vi.fn(),
   isLockdownActive: vi.fn(() => false),
 }));
@@ -28,7 +29,12 @@ vi.mock("@/lib/lockdown", () => ({
 
 vi.mock("@/lib/supabase/session", () => ({
   isSupabaseSsrConfigured: true,
-  createSupabaseSSRClient: () => ({ auth: { getUser: mocks.getUser } }),
+  createSupabaseSSRClient: () => ({
+    auth: {
+      getUser: mocks.getUser,
+      mfa: { getAuthenticatorAssuranceLevel: mocks.getAuthenticatorAssuranceLevel },
+    },
+  }),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({
@@ -100,6 +106,10 @@ async function importRoutes() {
 describe("app/api/admin catalog read model routes — fail-closed", () => {
   beforeEach(() => {
     mocks.getUser.mockReset();
+    mocks.getAuthenticatorAssuranceLevel.mockReset().mockResolvedValue({
+      data: { currentLevel: "aal1", nextLevel: "aal1" },
+      error: null,
+    });
     mocks.from.mockReset();
     mocks.isLockdownActive.mockReturnValue(false);
   });

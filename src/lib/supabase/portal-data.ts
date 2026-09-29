@@ -246,18 +246,13 @@ export async function fetchInstructorPortalData(client: PortalClient): Promise<I
     throw new Error("Sessão do instrutor indisponível.");
   }
 
-  const profileResult = await client
-    .from("instrutor")
-    .select("id,nome,email,telefone,especialidade,bio")
-    .eq("user_id", user.id)
-    .is("deleted_at", null)
-    .maybeSingle();
+  const profileResult = await client.rpc("meu_perfil_instrutor");
 
   if (profileResult.error) {
     throw profileResult.error;
   }
 
-  const profile = profileResult.data as InstructorProfileRow | null;
+  const profile = (profileResult.data?.[0] ?? null) as InstructorProfileRow | null;
 
   if (!profile) {
     throw new Error("Perfil do instrutor não vinculado à conta autenticada.");

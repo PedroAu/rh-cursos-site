@@ -26,6 +26,7 @@ import {
   getDisplayableEnrollmentClasses,
   isEnrollmentClassOpen,
   isTrainingClassSoldOut,
+  resolveDisplayPrice,
 } from "@/lib/enrollment-class-resolution";
 import { Link, useNavigate, useParams, useSearchParams } from "@/lib/router-compat";
 import { cn, currency, parseDate } from "@/lib/utils";
@@ -274,6 +275,7 @@ export function CourseDetailPage() {
   const resolvedSelectedClassId = selectedClass?.id ?? "";
   const nextClass = firstOpenClass ?? courseClasses[0];
   const openClassesCount = courseClasses.filter(isEnrollmentClassOpen).length;
+  const displayPrice = course ? resolveDisplayPrice(selectedClass?.price, course.price) : null;
   const highlightCards = course ? buildHighlightCards(course, courseContent).slice(0, 6) : [];
   const faqItems = course ? buildFaqItems(course, selectedClass, courseContent) : [];
   const testimonial = course ? buildTestimonial(course, testimonials, courseContent) : null;
@@ -694,7 +696,7 @@ export function CourseDetailPage() {
                     <div className="text-caption text-tk-ink-muted">{sidebarCopy.investmentLabel}</div>
                     <div className="mt-1 flex items-baseline gap-3">
                       <span className="font-tk-display text-[2.1rem] font-bold tracking-[-0.01em] text-tk-brand">
-                        {currency(selectedClass?.price ?? course.price)}
+                        {displayPrice === null ? "Sob consulta" : currency(displayPrice)}
                       </span>
                     </div>
                     <div className="mt-1 text-caption text-tk-ink-muted">{sidebarCopy.installmentText}</div>

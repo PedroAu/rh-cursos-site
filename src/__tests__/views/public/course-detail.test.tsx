@@ -51,8 +51,8 @@ const mockStore = {
     {
       id: "class-1",
       courseId: "course-1",
-      startDate: "2026-08-12",
-      endDate: "2026-08-13",
+      startDate: "2099-08-12",
+      endDate: "2099-08-13",
       time: "19:00 às 22:00",
       location: "Online ao vivo",
       modality: "Ao vivo online",
@@ -138,8 +138,8 @@ describe("CourseDetailPage", () => {
       {
         id: "class-1",
         courseId: "course-1",
-        startDate: "2026-08-12",
-        endDate: "2026-08-13",
+        startDate: "2099-08-12",
+        endDate: "2099-08-13",
         time: "19:00 às 22:00",
         location: "Online ao vivo",
         modality: "Ao vivo online",
@@ -210,13 +210,23 @@ describe("CourseDetailPage", () => {
     expect(screen.getByText("120 alunos")).toBeInTheDocument();
   });
 
+  it("uses the course price when the selected class price is zero", () => {
+    mockStore.classes[0]!.price = 0;
+    mocks.params = new URLSearchParams("");
+
+    render(<CourseDetailPage />);
+
+    expect(screen.getByText(/R\$\s*1\.290,00/)).toBeInTheDocument();
+    expect(screen.queryByText(/R\$\s*0,00/)).not.toBeInTheDocument();
+  });
+
   it("mantém a data civil da turma sem recuar um dia por causa do fuso", () => {
     vi.stubEnv("TZ", "America/Sao_Paulo");
     mocks.params = new URLSearchParams("");
 
     render(<CourseDetailPage />);
 
-    expect(screen.getByText("12–13 Ago 2026")).toBeInTheDocument();
+    expect(screen.getByText("12–13 Ago 2099")).toBeInTheDocument();
   });
 
   it("mostra CTA de interesse quando não há turma aberta", async () => {

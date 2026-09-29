@@ -5,6 +5,9 @@ import {
   getDisplayableEnrollmentClasses,
   isEnrollmentClassDisplayable,
   isEnrollmentClassOpen,
+  isEnrollmentClassOpenAt,
+  isEnrollmentClassWithinPeriodAt,
+  isUpcomingEnrollmentClassAt,
   isTrainingClassSoldOut,
   resolveDisplayPrice,
   resolveOpenEnrollmentClassId,
@@ -29,8 +32,8 @@ const buildClass = (id: string, status: TrainingClass["status"], startDate: stri
 });
 
 describe("checkout class resolution", () => {
-  const closedClass = buildClass("class-closed", "Encerrada", "2026-07-01T09:00:00.000Z");
-  const openClass = buildClass("class-open", "Inscrições abertas", "2026-08-01T09:00:00.000Z");
+  const closedClass = buildClass("class-closed", "Encerrada", "2099-07-01");
+  const openClass = buildClass("class-open", "Inscrições abertas", "2099-08-01");
 
   it("ignores closed classes when preparing the checkout options", () => {
     expect(getOpenEnrollmentClasses([closedClass, openClass], "course-1")).toEqual([openClass]);
@@ -59,11 +62,20 @@ describe("checkout class resolution", () => {
     expect(isEnrollmentClassOpen(comingSoonClass)).toBe(false);
   });
 
-  it("replaces a requested closed class with the first open class", () => {
+  it("rejects a requested closed class instead of replacing it", () => {
     expect(
       resolveOpenEnrollmentClassId({
         classes: [closedClass, openClass],
         requestedClassId: closedClass.id,
+      }),
+    ).toBe("");
+  });
+
+  it("uses the preferred open class only when no class was explicitly requested", () => {
+    expect(
+      resolveOpenEnrollmentClassId({
+        classes: [closedClass, openClass],
+        preferredClassId: openClass.id,
       }),
     ).toBe(openClass.id);
   });
@@ -75,6 +87,36 @@ describe("checkout class resolution", () => {
         requestedClassId: openClass.id,
       }),
     ).toBe(openClass.id);
+  });
+
+  it("uses the civil date in Brasília and keeps the end date inclusive", () => {
+    const now = new Date("2026-09-29T12:00:00-03:00");
+    const endingToday = { ...openClass, startDate: "2026-09-20", endDate: "2026-09-29" };
+    const endedYesterday = { ...endingToday, id: "ended", endDate: "2026-09-28" };
+
+    expect(isEnrollmentClassOpenAt(endingToday, now)).toBe(true);
+    expect(isEnrollmentClassWithinPeriodAt(endedYesterday, now)).toBe(false);
+  });
+
+  it("allows an in-progress class without labeling it as upcoming", () => {
+    const now = new Date("2026-09-29T12:00:00-03:00");
+    const inProgress = { ...openClass, startDate: "2026-09-28", endDate: "2026-09-30" };
+    const tomorrow = { ...openClass, id: "tomorrow", startDate: "2026-09-30", endDate: "2026-10-01" };
+
+    expect(isEnrollmentClassOpenAt(inProgress, now)).toBe(true);
+    expect(isUpcomingEnrollmentClassAt(inProgress, now)).toBe(false);
+    expect(isUpcomingEnrollmentClassAt(tomorrow, now)).toBe(true);
+  });
+
+  it("keeps a recorded class without an end date continuously eligible", () => {
+    const recorded = {
+      ...openClass,
+      modality: "Gravado" as const,
+      startDate: "2020-01-01",
+      endDate: "",
+    };
+
+    expect(isEnrollmentClassWithinPeriodAt(recorded, new Date("2026-09-29T12:00:00-03:00"))).toBe(true);
   });
 });
 

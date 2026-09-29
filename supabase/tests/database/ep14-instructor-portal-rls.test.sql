@@ -1,5 +1,5 @@
 begin;
-select plan(5);
+select plan(10);
 
 insert into auth.users (
   id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -39,8 +39,15 @@ update public.profiles
 set role = 'admin'
 where id = '00000000-0000-0000-0000-000000000442';
 
-insert into public.instrutor (id, nome, status, user_id)
-values ('ep14-instrutor', 'Instrutor EP14', 'Ativo', '00000000-0000-0000-0000-000000000441');
+insert into public.instrutor (id, nome, email, telefone, status, user_id)
+values (
+  'ep14-instrutor',
+  'Instrutor EP14',
+  'privado-instrutor-ep14@rhcursos.test',
+  '61999990000',
+  'Ativo',
+  '00000000-0000-0000-0000-000000000441'
+);
 
 insert into public.aluno (id, nome_completo, email, tipo_aluno)
 values ('ep14-aluno', 'Aluno EP14', 'aluno-ep14@rhcursos.test', 'PF');
@@ -76,6 +83,22 @@ values (
   'PF'
 );
 
+select is(
+  has_function_privilege('anon', 'public.meu_perfil_instrutor()', 'execute'),
+  false,
+  'anon nao executa a RPC de perfil privado do instrutor'
+);
+select is(
+  has_function_privilege('authenticated', 'public.meu_perfil_instrutor()', 'execute'),
+  true,
+  'authenticated pode executar a RPC vinculada a auth.uid()'
+);
+select is(
+  has_function_privilege('service_role', 'public.meu_perfil_instrutor()', 'execute'),
+  true,
+  'service_role preserva o canal operacional da RPC'
+);
+
 set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
 select is(
@@ -89,9 +112,14 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000441', true);
 
 select is(
-  (select count(*)::int from public.instrutor where id = 'ep14-instrutor'),
+  (select count(id)::int from public.instrutor where id = 'ep14-instrutor'),
   1,
   'instrutor autenticado le o proprio perfil'
+);
+select is(
+  (select email::text from public.meu_perfil_instrutor()),
+  'privado-instrutor-ep14@rhcursos.test',
+  'instrutor obtem apenas o proprio perfil pela RPC sem identidade fornecida pelo cliente'
 );
 
 select is(
@@ -107,6 +135,11 @@ select is(
 );
 
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000442', true);
+select is(
+  (select count(*)::int from public.meu_perfil_instrutor()),
+  0,
+  'outro usuario nao obtem o perfil privado do instrutor pela RPC'
+);
 select is(
   (select count(*)::int from public.aluno where id = 'ep14-aluno'),
   1,

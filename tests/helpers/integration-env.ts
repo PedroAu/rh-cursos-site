@@ -201,7 +201,7 @@ export async function ensureAuthUser(options: {
     });
 
     if (error) throw error;
-    return { email: options.email, password };
+    return { email: options.email, password, userId: existing.id };
   }
 
   const { data, error } = await supabase.auth.admin.createUser({
@@ -215,7 +215,111 @@ export async function ensureAuthUser(options: {
   if (error) throw error;
   if (!data.user) throw new Error(`Não foi possível criar o usuário ${options.email}.`);
 
-  return { email: options.email, password };
+  return { email: options.email, password, userId: data.user.id };
+}
+
+const PORTAL_FIXTURE = {
+  studentA: { id: "e2e-portal-student-a", email: "portal-student-a@rhcursos.test", name: "Aluno Portal A" },
+  studentB: { id: "e2e-portal-student-b", email: "portal-student-b@rhcursos.test", name: "Aluno Portal B" },
+  instructorA: { id: "e2e-portal-instructor-a", email: "portal-instructor-a@rhcursos.test", name: "Instrutor Portal A" },
+  instructorB: { id: "e2e-portal-instructor-b", email: "portal-instructor-b@rhcursos.test", name: "Instrutor Portal B" },
+  courseA: { id: "e2e-portal-course-a", title: "Curso Isolado Portal A", slug: "e2e-portal-course-a" },
+  courseB: { id: "e2e-portal-course-b", title: "Curso Isolado Portal B", slug: "e2e-portal-course-b" },
+  classA: "e2e-portal-class-a",
+  classB: "e2e-portal-class-b",
+  enrollmentA: "e2e-portal-enrollment-a",
+  enrollmentB: "e2e-portal-enrollment-b",
+} as const;
+
+export async function cleanupPortalFixtures() {
+  assertSafeWritableIntegrationEnv();
+  const supabase = createServiceRoleClient();
+
+  for (const [table, ids] of [
+    ["inscricao", [PORTAL_FIXTURE.enrollmentA, PORTAL_FIXTURE.enrollmentB]],
+    ["turma", [PORTAL_FIXTURE.classA, PORTAL_FIXTURE.classB]],
+    ["curso", [PORTAL_FIXTURE.courseA.id, PORTAL_FIXTURE.courseB.id]],
+    ["aluno", [PORTAL_FIXTURE.studentA.id, PORTAL_FIXTURE.studentB.id]],
+    ["instrutor", [PORTAL_FIXTURE.instructorA.id, PORTAL_FIXTURE.instructorB.id]],
+  ] as const) {
+    const { error } = await supabase.from(table).delete().in("id", ids);
+    if (error) throw error;
+  }
+
+  for (const email of [
+    PORTAL_FIXTURE.studentA.email,
+    PORTAL_FIXTURE.studentB.email,
+    PORTAL_FIXTURE.instructorA.email,
+    PORTAL_FIXTURE.instructorB.email,
+  ]) {
+    const user = await findUserByEmail(email);
+    if (!user) continue;
+    const { error } = await supabase.auth.admin.deleteUser(user.id);
+    if (error) throw error;
+  }
+}
+
+export async function ensurePortalFixtures() {
+  assertSafeWritableIntegrationEnv();
+  await cleanupPortalFixtures();
+  const supabase = createServiceRoleClient();
+
+  const studentA = await ensureAuthUser({
+    email: PORTAL_FIXTURE.studentA.email,
+    name: PORTAL_FIXTURE.studentA.name,
+    role: "student",
+  });
+  const studentB = await ensureAuthUser({
+    email: PORTAL_FIXTURE.studentB.email,
+    name: PORTAL_FIXTURE.studentB.name,
+    role: "student",
+  });
+  const instructorA = await ensureAuthUser({
+    email: PORTAL_FIXTURE.instructorA.email,
+    name: PORTAL_FIXTURE.instructorA.name,
+    role: "instructor",
+  });
+  const instructorB = await ensureAuthUser({
+    email: PORTAL_FIXTURE.instructorB.email,
+    name: PORTAL_FIXTURE.instructorB.name,
+    role: "instructor",
+  });
+
+  const writes = [
+    supabase.from("aluno").insert([
+      { id: PORTAL_FIXTURE.studentA.id, nome_completo: PORTAL_FIXTURE.studentA.name, email: PORTAL_FIXTURE.studentA.email, user_id: studentA.userId },
+      { id: PORTAL_FIXTURE.studentB.id, nome_completo: PORTAL_FIXTURE.studentB.name, email: PORTAL_FIXTURE.studentB.email, user_id: studentB.userId },
+    ]),
+    supabase.from("instrutor").insert([
+      { id: PORTAL_FIXTURE.instructorA.id, nome: PORTAL_FIXTURE.instructorA.name, email: PORTAL_FIXTURE.instructorA.email, user_id: instructorA.userId, especialidade: "Isolamento A" },
+      { id: PORTAL_FIXTURE.instructorB.id, nome: PORTAL_FIXTURE.instructorB.name, email: PORTAL_FIXTURE.instructorB.email, user_id: instructorB.userId, especialidade: "Isolamento B" },
+    ]),
+    supabase.from("curso").insert([
+      { id: PORTAL_FIXTURE.courseA.id, titulo: PORTAL_FIXTURE.courseA.title, slug: PORTAL_FIXTURE.courseA.slug, carga_horaria: 8, preco_base: 100, status: "Ativo" },
+      { id: PORTAL_FIXTURE.courseB.id, titulo: PORTAL_FIXTURE.courseB.title, slug: PORTAL_FIXTURE.courseB.slug, carga_horaria: 8, preco_base: 100, status: "Ativo" },
+    ]),
+  ];
+  for (const write of writes) {
+    const { error } = await write;
+    if (error) throw error;
+  }
+
+  const { error: classesError } = await supabase.from("turma").insert([
+    { id: PORTAL_FIXTURE.classA, curso_id: PORTAL_FIXTURE.courseA.id, instrutor_id: PORTAL_FIXTURE.instructorA.id, data_inicio: "2099-10-01", data_fim: "2099-10-02", vagas_total: 10, vagas_preenchidas: 1, preco_turma: 100, modalidade: "Online", status: "Aberta", local: "Sala A" },
+    { id: PORTAL_FIXTURE.classB, curso_id: PORTAL_FIXTURE.courseB.id, instrutor_id: PORTAL_FIXTURE.instructorB.id, data_inicio: "2099-11-01", data_fim: "2099-11-02", vagas_total: 10, vagas_preenchidas: 1, preco_turma: 100, modalidade: "Online", status: "Aberta", local: "Sala B" },
+  ]);
+  if (classesError) throw classesError;
+
+  const { error: enrollmentsError } = await supabase.from("inscricao").insert([
+    { id: PORTAL_FIXTURE.enrollmentA, aluno_id: PORTAL_FIXTURE.studentA.id, turma_id: PORTAL_FIXTURE.classA, status_inscricao: "Confirmada", status_pagamento: "Pendente", valor_pago: 0 },
+    { id: PORTAL_FIXTURE.enrollmentB, aluno_id: PORTAL_FIXTURE.studentB.id, turma_id: PORTAL_FIXTURE.classB, status_inscricao: "Confirmada", status_pagamento: "Pendente", valor_pago: 0 },
+  ]);
+  if (enrollmentsError) throw enrollmentsError;
+
+  return {
+    fixture: PORTAL_FIXTURE,
+    credentials: { studentA, studentB, instructorA, instructorB },
+  };
 }
 
 /**

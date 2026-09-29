@@ -79,8 +79,8 @@ insert into public.turma (
 values (
   'rec106-class',
   'rec106-course',
-  '2026-09-01',
-  '2026-09-01',
+  ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7),
+  ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7),
   '09:00 às 17:00',
   'Online ao vivo',
   10,
@@ -116,8 +116,8 @@ insert into public.turma (
 values (
   'rec106-class-2',
   'rec106-course',
-  '2026-10-01',
-  '2026-10-01',
+  ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 14),
+  ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 14),
   '09:00 às 17:00',
   'Online ao vivo',
   10,

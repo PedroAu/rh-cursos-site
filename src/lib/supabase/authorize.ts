@@ -15,13 +15,9 @@ import { type DashboardRole, normalizeDashboardRole } from "@/lib/auth";
  * da sessão SSR do Supabase. Nenhuma fonte nova de papel é introduzida (Article IV
  * — No Invention).
  *
- * IMPORTANTE (D5 / anti-lockout): este módulo é INFRAESTRUTURA. Ele NÃO está
- * ligado a nenhuma rota administrativa real nesta story. A autoridade de
- * autorização em produção continua sendo o HMAC (`supabase/functions/_shared/auth.ts`
- * via `requireAdmin`, e `src/lib/auth.ts`). Trocar uma rota real de HMAC para esta
- * checagem é ATIVAÇÃO — escopo de uma story futura (parte de REC-204 ou um passo
- * dedicado), fora do escopo de REC-203. Aqui apenas construímos e testamos o
- * mecanismo; nada em produção muda de comportamento.
+ * Desde o cutover REC-204, este guard protege as rotas administrativas e BFFs
+ * que usam a sessão SSR. Por isso, papel e garantia MFA são resolvidos de forma
+ * fresca em cada operação protegida.
  */
 
 /**
@@ -67,22 +63,44 @@ export function roleSatisfies(actual: DashboardRole | null, minimum: DashboardRo
 export type ServerAuthorization =
   | { authorized: true; role: DashboardRole }
   | { authorized: false; reason: "unauthenticated"; role: null }
-  | { authorized: false; reason: "insufficient_role"; role: DashboardRole };
+  | { authorized: false; reason: "insufficient_role"; role: DashboardRole }
+  | { authorized: false; reason: "mfa_required"; role: "admin" };
 
 /**
- * Helper de autorização pensado para uma rota real usar no futuro: dado o
- * cliente da sessão SSR e um papel mínimo exigido, resolve o papel na FONTE
- * (via `resolveServerRole`, sempre fresco) e decide autorizado/negado.
+ * Valida o nível de garantia apenas para operações administrativas. A API do
+ * Supabase informa `nextLevel=aal2` quando a conta possui fator verificado;
+ * nesse caso uma sessão ainda em AAL1 deve fazer step-up antes de prosseguir.
+ * Respostas ausentes, inválidas e erros falham fechado.
+ */
+async function hasRequiredAdminAssurance(client: SupabaseClient): Promise<boolean> {
+  try {
+    const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error || !data) {
+      return false;
+    }
+
+    const { currentLevel, nextLevel } = data;
+    return (
+      (currentLevel === "aal1" && nextLevel === "aal1") ||
+      (currentLevel === "aal2" && nextLevel === "aal2")
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Dado o cliente da sessão SSR e um papel mínimo exigido, resolve o papel na
+ * FONTE (via `resolveServerRole`, sempre fresco) e decide autorizado/negado.
  *
  * Contrato (fail-closed):
  * - Sem sessão/usuário → `{ authorized: false, reason: "unauthenticated" }`.
  * - Papel abaixo do mínimo → `{ authorized: false, reason: "insufficient_role" }`.
+ * - Operação admin sem garantia compatível → `{ authorized: false, reason: "mfa_required" }`.
  * - Papel suficiente → `{ authorized: true, role }`.
  *
  * Como a resolução é fresca a cada chamada, um rebaixamento entre duas
  * requisições BLOQUEIA a requisição seguinte (entrega mensurável de REC-203).
- *
- * NÃO ligado a nenhuma rota real nesta story — ver nota de escopo no topo.
  */
 export async function requireServerRole(
   client: SupabaseClient,
@@ -94,6 +112,9 @@ export async function requireServerRole(
   }
   if (!roleSatisfies(role, minimumRole)) {
     return { authorized: false, reason: "insufficient_role", role };
+  }
+  if (minimumRole === "admin" && !(await hasRequiredAdminAssurance(client))) {
+    return { authorized: false, reason: "mfa_required", role: "admin" };
   }
   return { authorized: true, role };
 }

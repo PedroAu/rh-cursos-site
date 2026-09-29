@@ -58,8 +58,8 @@ insert into public.turma (
 values (
   'rec301-class',
   'rec301-course',
-  '2026-09-01',
-  '2026-09-01',
+  ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7),
+  ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7),
   '09:00 às 17:00',
   'Online ao vivo',
   10,

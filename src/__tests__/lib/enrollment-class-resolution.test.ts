@@ -10,27 +10,24 @@ describe("resolveEnrollmentClassIdOrThrow", () => {
     expect(
       resolveEnrollmentClassIdOrThrow({
         directClass: { id: "class-direct", status: "Aberta" },
-        courseClasses: [{ id: "class-course", status: "Aberta" }],
       })
     ).toBe("class-direct");
   });
 
-  it("falls back to an open course class when the direct class is closed", () => {
-    expect(
+  it("rejects a closed direct class instead of substituting an open course class", () => {
+    expect(() =>
       resolveEnrollmentClassIdOrThrow({
         directClass: { id: "class-direct", status: "Encerrada" },
-        courseClasses: [{ id: "class-course", status: "Aberta" }],
       })
-    ).toBe("class-course");
+    ).toThrow("A turma selecionada não está mais disponível. Escolha outra turma.");
   });
 
   it("throws when no open class exists for the course", () => {
     expect(() =>
       resolveEnrollmentClassIdOrThrow({
         directClass: { id: "class-direct", status: "Encerrada" },
-        courseClasses: [],
       })
-    ).toThrow("Nenhuma turma aberta para este curso.");
+    ).toThrow("A turma selecionada não está mais disponível. Escolha outra turma.");
   });
 
   it("does not treat a class that is not open as an enrollment target", () => {

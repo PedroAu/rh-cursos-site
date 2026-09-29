@@ -1,72 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { AlertCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-import { fetchInstructorPortalData, type InstructorPortalData } from "@/lib/supabase/portal-data";
-import { supabase } from "@/lib/supabase/client";
+import type { InstructorPortalData } from "@/lib/supabase/portal-data";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" }).format(new Date(value));
 }
 
-export function InstructorPortal() {
-  const [data, setData] = useState<InstructorPortalData | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+type InstructorPortalProps = {
+  initialData?: InstructorPortalData;
+  initialError?: string;
+};
 
-  useEffect(() => {
-    let active = true;
-
-    if (!supabase) {
-      setError("Supabase não configurado para carregar o portal do instrutor.");
-      setLoading(false);
-      return;
-    }
-
-    void fetchInstructorPortalData(supabase)
-      .then((result) => {
-        if (!active) return;
-        setData(result);
-      })
-      .catch((reason) => {
-        if (!active) return;
-        setError(reason instanceof Error ? reason.message : "Não foi possível carregar o portal do instrutor.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (loading) {
-    return <p className="text-sm text-tk-ink-muted">Carregando contexto do instrutor...</p>;
-  }
-
-  if (error) {
+export function InstructorPortal({ initialData, initialError }: InstructorPortalProps) {
+  if (initialError || !initialData) {
+    const message = initialError ?? "Não foi possível carregar o portal do instrutor.";
     return (
       <div role="alert" className="rounded-lg border border-warning/25 bg-warning/10 px-4 py-3 text-sm text-warning">
         <div className="flex items-start gap-3">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
             <p className="font-semibold">Portal do instrutor indisponível</p>
-            <p className="mt-1">{error}</p>
+            <p className="mt-1">{message}</p>
           </div>
         </div>
       </div>
     );
   }
 
-  if (!data) {
-    return null;
-  }
+  const data = initialData;
 
   return (
     <div className="flex flex-col gap-8">

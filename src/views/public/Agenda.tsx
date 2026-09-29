@@ -33,7 +33,11 @@ import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useHotkey } from "@/hooks/use-hotkey";
 import { useAppStore } from "@/lib/app-store";
 import { getPublicCourseName } from "@/lib/seo";
-import { isTrainingClassSoldOut, resolveDisplayPrice } from "@/lib/enrollment-class-resolution";
+import {
+  isEnrollmentClassWithinPeriod,
+  isTrainingClassSoldOut,
+  resolveDisplayPrice,
+} from "@/lib/enrollment-class-resolution";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { cn, currency, parseDate } from "@/lib/utils";
 import type { Course, Instructor, TrainingClass } from "@/types";
@@ -135,7 +139,10 @@ function buildAgendaEntries(courses: Course[], classes: TrainingClass[], instruc
   const instructorsById = new Map(instructors.map((instructor) => [instructor.id, instructor]));
 
   return classes
-    .filter((trainingClass) => trainingClass.status !== "Encerrada")
+    .filter(
+      (trainingClass) =>
+        trainingClass.status !== "Encerrada" && isEnrollmentClassWithinPeriod(trainingClass),
+    )
     .map((trainingClass) => {
       const course = coursesById.get(trainingClass.courseId);
 

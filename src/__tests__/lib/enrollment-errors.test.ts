@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { getEnrollmentErrorMessage } from "../../../supabase/functions/_shared/enrollment-errors";
+import {
+  getEnrollmentErrorMessage,
+  getEnrollmentErrorStatus,
+} from "../../../supabase/functions/_shared/enrollment-errors";
 
 describe("getEnrollmentErrorMessage", () => {
   it("classifica a turma não encontrada", () => {
@@ -34,5 +37,17 @@ describe("getEnrollmentErrorMessage", () => {
 
   it("retorna null para erros desconhecidos", () => {
     expect(getEnrollmentErrorMessage({ code: "XX001", message: "falha inesperada" })).toBeNull();
+    expect(getEnrollmentErrorStatus({ code: "XX001", message: "falha inesperada" })).toBeNull();
+  });
+
+  it("mapeia conflitos de disponibilidade sem transformá-los em erro interno", () => {
+    expect(getEnrollmentErrorStatus({ code: "P0001" })).toBe(404);
+    expect(getEnrollmentErrorStatus({ code: "P0002" })).toBe(409);
+    expect(getEnrollmentErrorStatus({ code: "P0003" })).toBe(409);
+    expect(getEnrollmentErrorStatus({ code: "P0004" })).toBe(409);
+    expect(getEnrollmentErrorStatus({
+      code: "23505",
+      message: 'duplicate key value violates unique constraint "inscricao_aluno_turma_active_idx"',
+    })).toBe(409);
   });
 });

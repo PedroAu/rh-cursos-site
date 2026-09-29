@@ -702,6 +702,17 @@ export type Database = {
       };
     };
     Functions: {
+      meu_perfil_instrutor: {
+        Args: Record<string, never>;
+        Returns: Array<{
+          id: string;
+          nome: string;
+          email: string | null;
+          telefone: string | null;
+          especialidade: string | null;
+          bio: string | null;
+        }>;
+      };
       sales_campaign_failed_attempts: {
         Args: { p_campaign_key: string };
         Returns: number;

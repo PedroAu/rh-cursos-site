@@ -77,8 +77,8 @@ values
   (
     'ep12-class-open',
     'ep12-course-open',
-    '2026-08-01',
-    '2026-08-01',
+    ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7),
+    ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7),
     '09:00 às 17:00',
     'Online ao vivo',
     30,
@@ -91,8 +91,8 @@ values
   (
     'ep12-class-delete',
     'ep12-course-delete',
-    '2026-08-02',
-    '2026-08-02',
+    ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 8),
+    ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 8),
     '09:00 às 17:00',
     'Online ao vivo',
     30,

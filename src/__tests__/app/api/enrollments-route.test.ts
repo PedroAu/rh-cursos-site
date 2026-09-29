@@ -137,10 +137,57 @@ describe("app/api/enrollments POST", () => {
       })
     );
 
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(409);
     await expect(response.json()).resolves.toEqual({
       ok: false,
       error: "Turma sem vagas disponíveis.",
+    });
+  });
+
+  it("returns conflict when the RPC observes that the class closed concurrently", async () => {
+    mocks.adminRpc.mockResolvedValue({
+      data: null,
+      error: { code: "P0002", message: "Turma não está disponível para inscrição." },
+    });
+
+    const { POST } = await import("../../../../app/api/enrollments/route");
+    const response = await POST(
+      new Request("http://localhost/api/enrollments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(validPayload()),
+      }),
+    );
+
+    expect(response.status).toBe(409);
+    await expect(response.json()).resolves.toEqual({
+      ok: false,
+      error: "Turma não está disponível para inscrição.",
+    });
+  });
+
+  it("returns conflict without persistence when the selected class became unavailable", async () => {
+    mocks.publicFrom
+      .mockImplementationOnce(() =>
+        mockQueryChain([
+          { id: "class-1", curso_id: "course-1", status: "Encerrada", vagas_restantes: 0 },
+        ]),
+      );
+
+    const { POST } = await import("../../../../app/api/enrollments/route");
+    const response = await POST(
+      new Request("http://localhost/api/enrollments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(validPayload()),
+      }),
+    );
+
+    expect(response.status).toBe(409);
+    expect(mocks.adminRpc).not.toHaveBeenCalled();
+    await expect(response.json()).resolves.toEqual({
+      ok: false,
+      error: "A turma selecionada não está mais disponível. Escolha outra turma.",
     });
   });
 
@@ -163,7 +210,7 @@ describe("app/api/enrollments POST", () => {
       })
     );
 
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(409);
     await expect(response.json()).resolves.toEqual({
       ok: false,
       error: "Aluno já possui inscrição ativa nesta turma.",

@@ -11,19 +11,15 @@ export function isEnrollmentClassOpen(classRef: Pick<EnrollmentClassRef, "status
 
 export function resolveEnrollmentClassIdOrThrow({
   directClass,
-  courseClasses,
 }: {
   directClass: EnrollmentClassRef | null;
-  courseClasses: EnrollmentClassRef[];
 }): string {
   if (directClass?.id && isEnrollmentClassOpen(directClass)) {
     return directClass.id;
   }
 
-  const existingClassId = courseClasses[0]?.id;
-  if (existingClassId) {
-    return existingClassId;
-  }
-
-  throw new AdminResourceError("Nenhuma turma aberta para este curso.", 422);
+  throw new AdminResourceError(
+    "A turma selecionada não está mais disponível. Escolha outra turma.",
+    409
+  );
 }

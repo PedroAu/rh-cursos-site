@@ -21,7 +21,20 @@ import {
  * usuário de `users`. Isso permite simular o `app_metadata.role` MUDANDO entre
  * chamadas consecutivas (rebaixamento) e provar que a resolução é sempre fresca.
  */
-function makeSequencedClient(users: Array<Record<string, unknown> | null>) {
+type AalResult = {
+  data: { currentLevel: string | null; nextLevel: string | null } | null;
+  error: { message: string } | null;
+};
+
+const aal1WithoutFactor: AalResult = {
+  data: { currentLevel: 'aal1', nextLevel: 'aal1' },
+  error: null,
+};
+
+function makeSequencedClient(
+  users: Array<Record<string, unknown> | null>,
+  aalResults: AalResult[] = [aal1WithoutFactor],
+) {
   const getUser = vi.fn();
   for (const user of users) {
     getUser.mockResolvedValueOnce({ data: { user }, error: null });
@@ -30,8 +43,20 @@ function makeSequencedClient(users: Array<Record<string, unknown> | null>) {
   const last = users.length > 0 ? users[users.length - 1] : null;
   getUser.mockResolvedValue({ data: { user: last }, error: null });
 
-  const client = { auth: { getUser } };
-  return { client: client as unknown as SupabaseClient, getUser };
+  const getAuthenticatorAssuranceLevel = vi.fn();
+  for (const result of aalResults) {
+    getAuthenticatorAssuranceLevel.mockResolvedValueOnce(result);
+  }
+  getAuthenticatorAssuranceLevel.mockResolvedValue(
+    aalResults.length > 0 ? aalResults[aalResults.length - 1] : aal1WithoutFactor,
+  );
+
+  const client = { auth: { getUser, mfa: { getAuthenticatorAssuranceLevel } } };
+  return {
+    client: client as unknown as SupabaseClient,
+    getUser,
+    getAuthenticatorAssuranceLevel,
+  };
 }
 
 function makeErrorClient() {
@@ -106,9 +131,10 @@ describe('requireServerRole — decisão de autorização (fail-closed)', () => 
   });
 
   it('papel suficiente → autorizado', async () => {
-    const { client } = makeSequencedClient([adminUser]);
+    const { client, getAuthenticatorAssuranceLevel } = makeSequencedClient([adminUser]);
     const result = await requireServerRole(client, 'admin');
     expect(result).toEqual({ authorized: true, role: 'admin' });
+    expect(getAuthenticatorAssuranceLevel).toHaveBeenCalledTimes(1);
   });
 
   it('rebaixamento bloqueia a requisição SEGUINTE: 1ª chamada autorizada (admin), 2ª negada após virar student', async () => {
@@ -123,5 +149,88 @@ describe('requireServerRole — decisão de autorização (fail-closed)', () => 
       reason: 'insufficient_role',
       role: 'student',
     });
+  });
+
+  it('nega admin AAL1 quando há fator verificado capaz de elevar para AAL2', async () => {
+    const { client } = makeSequencedClient([adminUser], [
+      { data: { currentLevel: 'aal1', nextLevel: 'aal2' }, error: null },
+    ]);
+
+    await expect(requireServerRole(client, 'admin')).resolves.toEqual({
+      authorized: false,
+      reason: 'mfa_required',
+      role: 'admin',
+    });
+  });
+
+  it('aceita admin com sessão AAL2', async () => {
+    const { client } = makeSequencedClient([adminUser], [
+      { data: { currentLevel: 'aal2', nextLevel: 'aal2' }, error: null },
+    ]);
+
+    await expect(requireServerRole(client, 'admin')).resolves.toEqual({
+      authorized: true,
+      role: 'admin',
+    });
+  });
+
+  it('preserva admin sem fator quando AAL1 também é o nível seguinte', async () => {
+    const { client } = makeSequencedClient([adminUser], [aal1WithoutFactor]);
+
+    await expect(requireServerRole(client, 'admin')).resolves.toEqual({
+      authorized: true,
+      role: 'admin',
+    });
+  });
+
+  it.each([
+    ['resposta ausente', { data: null, error: null }],
+    ['nível atual ausente', { data: { currentLevel: null, nextLevel: 'aal2' }, error: null }],
+    ['nível seguinte ausente', { data: { currentLevel: 'aal1', nextLevel: null }, error: null }],
+    ['nível inválido', { data: { currentLevel: 'aal3', nextLevel: 'aal3' }, error: null }],
+    ['erro do provedor', { data: null, error: { message: 'unavailable' } }],
+  ])('nega admin quando a consulta de AAL retorna %s', async (_label, aalResult) => {
+    const { client } = makeSequencedClient([adminUser], [aalResult]);
+
+    await expect(requireServerRole(client, 'admin')).resolves.toEqual({
+      authorized: false,
+      reason: 'mfa_required',
+      role: 'admin',
+    });
+  });
+
+  it('nega admin quando a consulta de AAL rejeita', async () => {
+    const { client, getAuthenticatorAssuranceLevel } = makeSequencedClient([adminUser]);
+    getAuthenticatorAssuranceLevel.mockReset().mockRejectedValueOnce(new Error('network'));
+
+    await expect(requireServerRole(client, 'admin')).resolves.toEqual({
+      authorized: false,
+      reason: 'mfa_required',
+      role: 'admin',
+    });
+  });
+
+  it('não exige AAL administrativo para os contratos de aluno e instrutor', async () => {
+    const instructorUser = {
+      email: 'instrutor@rhcursos.demo',
+      app_metadata: { role: 'instructor' },
+    };
+    const student = makeSequencedClient([studentUser], [
+      { data: null, error: { message: 'should not be called' } },
+    ]);
+    const instructor = makeSequencedClient([instructorUser], [
+      { data: null, error: { message: 'should not be called' } },
+    ]);
+
+    await expect(requireServerRole(student.client, 'student')).resolves.toEqual({
+      authorized: true,
+      role: 'student',
+    });
+    await expect(requireServerRole(instructor.client, 'instructor')).resolves.toEqual({
+      authorized: true,
+      role: 'instructor',
+    });
+    expect(student.getAuthenticatorAssuranceLevel).not.toHaveBeenCalled();
+    expect(instructor.getAuthenticatorAssuranceLevel).not.toHaveBeenCalled();
   });
 });

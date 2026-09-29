@@ -8,21 +8,25 @@ const enrollmentErrorMatchers = [
     code: "P0001",
     needle: "turma não encontrada",
     message: "Turma não encontrada.",
+    status: 404,
   },
   {
     code: "P0002",
     needle: "turma não está disponível para inscrição",
     message: "Turma não está disponível para inscrição.",
+    status: 409,
   },
   {
     code: "P0003",
     needle: "turma sem vagas disponíveis",
     message: "Turma sem vagas disponíveis.",
+    status: 409,
   },
   {
     code: "P0004",
     needle: "aluno já possui inscrição ativa nesta turma",
     message: "Aluno já possui inscrição ativa nesta turma.",
+    status: 409,
   },
   // REC-107: sob concorrência real, duas chamadas simultâneas para o mesmo
   // aluno/turma podem passar da checagem `if exists` (P0004) da RPC antes de
@@ -36,6 +40,7 @@ const enrollmentErrorMatchers = [
     code: undefined,
     needle: "inscricao_aluno_turma_active_idx",
     message: "Aluno já possui inscrição ativa nesta turma.",
+    status: 409,
   },
 ] as const;
 
@@ -54,3 +59,17 @@ export function getEnrollmentErrorMessage(error: unknown): string | null {
   return null;
 }
 
+export function getEnrollmentErrorStatus(error: unknown): number | null {
+  if (!error || typeof error !== "object") return null;
+
+  const typedError = error as EnrollmentRpcErrorLike;
+  const code = typeof typedError.code === "string" ? typedError.code : null;
+  const rawMessage = typeof typedError.message === "string" ? typedError.message.toLowerCase() : "";
+
+  for (const matcher of enrollmentErrorMatchers) {
+    if (code === matcher.code) return matcher.status;
+    if (rawMessage.includes(matcher.needle)) return matcher.status;
+  }
+
+  return null;
+}
