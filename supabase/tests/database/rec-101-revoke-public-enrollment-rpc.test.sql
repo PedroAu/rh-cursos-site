@@ -103,12 +103,12 @@ select is(
   'anon mantém select em public.curso (catálogo público não afetado)'
 );
 
--- 8) Sem regressão de leitura pública: `authenticated` continua com `select`
---    sobre turmas.
+-- 8) Sem regressão de leitura pública: `authenticated` mantém as colunas
+--    públicas da turma, sem recuperar o grant amplo removido por ECC F05.
 select is(
-  has_table_privilege('authenticated', 'public.turma', 'select'),
+  has_column_privilege('authenticated', 'public.turma', 'id', 'select'),
   true,
-  'authenticated mantém select em public.turma (catálogo público não afetado)'
+  'authenticated mantém select da coluna pública id em public.turma'
 );
 
 -- Nota: uma asserção originalmente prevista aqui checava que `anon` mantém
