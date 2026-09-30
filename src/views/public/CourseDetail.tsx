@@ -34,8 +34,13 @@ import type { Course, Instructor, Testimonial, TrainingClass } from "@/types";
 
 const MONTH_SHORT_LABELS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"] as const;
 
+function isValidDate(value: Date) {
+  return !Number.isNaN(value.getTime());
+}
+
 function formatDateShort(value: string) {
   const date = parseDate(value);
+  if (!isValidDate(date)) return "Data a confirmar";
   const day = new Intl.DateTimeFormat("pt-BR", { day: "2-digit" }).format(date);
 
   return `${day} ${MONTH_SHORT_LABELS[date.getMonth()]} ${date.getFullYear()}`;
@@ -43,12 +48,20 @@ function formatDateShort(value: string) {
 
 function formatMonthYearShort(value: string) {
   const date = parseDate(value);
+  if (!isValidDate(date)) return "";
   return `${MONTH_SHORT_LABELS[date.getMonth()]} ${date.getFullYear()}`;
 }
 
 function formatDateRange(trainingClass: TrainingClass) {
   const start = parseDate(trainingClass.startDate);
+  if (!isValidDate(start)) return "Data a confirmar";
+
   const end = parseDate(trainingClass.endDate);
+  // `data_fim` é opcional no catálogo. Uma turma de um único dia continua
+  // sendo útil ao visitante e deve mostrar sua data de início sem derrubar a
+  // página ao formatar uma data ausente.
+  if (!isValidDate(end)) return formatDateShort(trainingClass.startDate);
+
   const sameMonth = start.getMonth() === end.getMonth();
   const sameYear = start.getFullYear() === end.getFullYear();
 
