@@ -31,7 +31,7 @@ test.describe.serial("portais SSR com dados reais e isolamento RLS", () => {
 
     await page.goto("/aluno");
     await expect(page.getByRole("heading", { name: "Portal do aluno" })).toBeVisible();
-    await expect(page.getByText(fixtures.fixture.studentA.name)).toBeVisible();
+    await expect(page.getByRole("heading", { name: fixtures.fixture.studentA.name })).toBeVisible();
     await expect(page.getByText(fixtures.fixture.courseA.title)).toBeVisible();
     await expect(page.getByText(fixtures.fixture.courseB.title)).toHaveCount(0);
 
@@ -62,7 +62,7 @@ test.describe.serial("portais SSR com dados reais e isolamento RLS", () => {
 
     await page.goto("/instrutor");
     await expect(page.getByRole("heading", { name: "Portal do instrutor" })).toBeVisible();
-    await expect(page.getByText(fixtures.fixture.instructorA.name)).toBeVisible();
+    await expect(page.getByRole("heading", { name: fixtures.fixture.instructorA.name })).toBeVisible();
     await expect(page.getByText(fixtures.fixture.courseA.title)).toBeVisible();
     await expect(page.getByText(fixtures.fixture.studentA.name)).toBeVisible();
     await expect(page.getByText(fixtures.fixture.courseB.title)).toHaveCount(0);
