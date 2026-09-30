@@ -128,7 +128,13 @@ export interface SalesStore {
   failSend(attemptId: string, claimToken: string, status: "RETRYABLE_FAILED" | "PERMANENT_FAILED" | "AMBIGUOUS", errorCode: string): Promise<void>;
   claimNotifications(claimToken: string, now: Date, leaseSeconds: number, limit: number): Promise<ClaimedNotification[]>;
   completeNotification(notificationId: string, claimToken: string): Promise<void>;
-  failNotification(notificationId: string, claimToken: string, errorCode: string, retryable: boolean): Promise<void>;
+  failNotification(
+    notificationId: string,
+    claimToken: string,
+    errorCode: string,
+    retryable: boolean,
+    retryAt?: Date,
+  ): Promise<void>;
   pause(actorId: string): Promise<void>;
   resume(actorId: string, approvalReference: string): Promise<void>;
 }

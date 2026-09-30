@@ -34,7 +34,9 @@ test.describe("recuperação de senha — jornada real", () => {
       // cenário do bucket de rate limit de autenticação evita que tentativas de
       // outros fluxos de UI afetem a confirmação da nova senha.
       await page.setExtraHTTPHeaders({
+        "cf-connecting-ip": createUniqueIp("password-recovery-login-cf"),
         "x-forwarded-for": createUniqueIp("password-recovery-login"),
+        "x-real-ip": createUniqueIp("password-recovery-login-real"),
       });
 
       const generated = await serviceClient.auth.admin.generateLink({
@@ -46,10 +48,18 @@ test.describe("recuperação de senha — jornada real", () => {
         throw new Error(`Não foi possível gerar o link: ${generated.error?.message ?? "erro desconhecido"}`);
       }
 
-      await page.goto(generated.data.properties.action_link, { waitUntil: "domcontentloaded" });
-      const hash = new URL(page.url()).hash;
-      expect(hash).toContain("access_token=");
-      await page.goto(`${appUrl}/auth/confirm${hash}`, { waitUntil: "domcontentloaded" });
+      const actionLink = new URL(generated.data.properties.action_link);
+      // O link enviado pelo Supabase contém o hash de OTP. Em CI, o domínio
+      // temporário do Playwright não fica na allow-list de redirects do projeto
+      // Supabase; levamos esse mesmo token ao callback da aplicação para validar
+      // a jornada sem depender da configuração externa de URL de redirecionamento.
+      expect(actionLink.pathname).toContain("/auth/v1/verify");
+      expect(actionLink.searchParams.get("token")).toBe(generated.data.properties.hashed_token);
+      expect(generated.data.properties.verification_type).toBe("recovery");
+
+      const confirmationUrl = new URL("/auth/confirm", appUrl);
+      confirmationUrl.searchParams.set("token_hash", generated.data.properties.hashed_token);
+      await page.goto(confirmationUrl.toString(), { waitUntil: "domcontentloaded" });
       await page.waitForURL("**/recuperar-senha?mode=update");
 
       await page.getByLabel(/Nova senha/).fill(updatedPassword);

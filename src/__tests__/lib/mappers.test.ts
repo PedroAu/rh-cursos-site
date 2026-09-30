@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   mapAssessmentToTestimonial,
   mapBlogPost,
+  mapClass,
   mapCourse,
   mapCoursePublicContent,
   type AssessmentWithCourseRow,
@@ -13,6 +14,7 @@ import {
   type CourseRow
 } from "@/lib/supabase/mappers";
 import { COURSE_STATUSES, statusLabelToDb } from "@/lib/domain/course-enums";
+import { isEnrollmentClassWithinPeriodAt } from "@/lib/enrollment-class-resolution";
 
 const courseRow: CourseRow = {
   id: "course-1",
@@ -109,6 +111,21 @@ const coursePublicContentRow: CoursePublicContentRow = {
 };
 
 describe("Supabase mappers", () => {
+  it("preserves a missing end date so recorded classes remain continuously available", () => {
+    const mapped = mapClass({
+      ...classRow,
+      modalidade: "Gravado",
+      data_inicio: "2020-01-01",
+      data_fim: null,
+    });
+
+    expect(mapped.endDate).toBe("");
+    expect(isEnrollmentClassWithinPeriodAt(
+      mapped,
+      new Date("2026-09-29T12:00:00-03:00"),
+    )).toBe(true);
+  });
+
   it("maps courses without depending on mock data fallbacks", () => {
     const course = mapCourse(courseRow, [courseInstructorRow], [classRow]);
 

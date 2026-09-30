@@ -24,7 +24,11 @@ import {
   type EnrollmentInput,
 } from "@/lib/validation";
 import { resolveEnrollmentClassIdOrThrow } from "../../../supabase/functions/_shared/enrollment-class-resolution";
-import { getEnrollmentErrorMessage } from "../../../supabase/functions/_shared/enrollment-errors";
+import { isAdminResourceError } from "../../../supabase/functions/_shared/admin-resource-errors";
+import {
+  getEnrollmentErrorMessage,
+  getEnrollmentErrorStatus,
+} from "../../../supabase/functions/_shared/enrollment-errors";
 
 // REC-107: corpo máximo aceito antes de qualquer parse, defesa contra payload
 // excessivo. O maior payload legítimo (todos os campos no limite de
@@ -184,16 +188,6 @@ export async function POST(request: Request) {
     if (directClassError) throw directClassError;
 
     const directClass = directClassRows?.[0];
-    const { data: courseClasses, error: courseClassesError } = await publicSupabase
-      .from("turma")
-      .select("id,status")
-      .eq("curso_id", data.courseId)
-      .in("status", ["Aberta", "PoucasVagas"])
-      .gt("vagas_restantes", 0)
-      .order("data_inicio")
-      .limit(10);
-    if (courseClassesError) throw courseClassesError;
-
     const resolvedClassId = resolveEnrollmentClassIdOrThrow({
       directClass:
         directClass && directClass.vagas_restantes > 0
@@ -201,7 +195,6 @@ export async function POST(request: Request) {
           : directClass
             ? { id: directClass.id, status: "Encerrada" }
             : null,
-      courseClasses: courseClasses ?? [],
     });
 
     const { data: enrollmentId, error } = await adminSupabase.rpc("registrar_inscricao_publica", {
@@ -242,9 +235,15 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     logger.error("api/enrollments.create error", { err: error, route: "api/enrollments" });
+    const status = isAdminResourceError(error)
+      ? error.status
+      : getEnrollmentErrorStatus(error) ?? 500;
+    const publicMessage = isAdminResourceError(error)
+      ? error.message
+      : getEnrollmentErrorMessage(error) ?? "Erro ao registrar inscrição.";
     return NextResponse.json(
-      { ok: false, error: getEnrollmentErrorMessage(error) ?? "Erro ao registrar inscrição." },
-      { status: 500 }
+      { ok: false, error: publicMessage },
+      { status }
     );
   }
 }

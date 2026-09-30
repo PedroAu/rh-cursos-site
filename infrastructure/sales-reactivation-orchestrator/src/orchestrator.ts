@@ -16,6 +16,7 @@ import {
 import { createUnsubscribeToken } from "@/lib/email/unsubscribe-token-core";
 
 import { errorFields, log } from "./logging.js";
+import { TelegramDeliveryError } from "./telegram-sender.js";
 import type {
   CampaignRecord,
   CandidateRecord,
@@ -209,9 +210,20 @@ async function deliverNotifications(
       await store.completeNotification(notification.notificationId, claimToken);
       sent += 1;
     } catch (error) {
-      const retryable = !/HTTP 4\d\d/.test(error instanceof Error ? error.message : "");
-      await store.failNotification(notification.notificationId, claimToken, error instanceof Error ? error.name : "UNKNOWN", retryable);
-      log.warn("telegram notification failed", { notificationId: notification.notificationId, retryable, ...errorFields(error) });
+      const typedError = error instanceof TelegramDeliveryError ? error : null;
+      const retryable = typedError?.disposition === "RETRYABLE";
+      const retryAt = retryable && typedError?.retryAfterSeconds
+        ? new Date(Date.now() + typedError.retryAfterSeconds * 1000)
+        : undefined;
+      const errorCode = typedError?.code ?? "TELEGRAM_UNKNOWN_FAILURE";
+      await store.failNotification(notification.notificationId, claimToken, errorCode, retryable, retryAt);
+      log.warn("telegram notification failed", {
+        notificationId: notification.notificationId,
+        retryable,
+        disposition: typedError?.disposition ?? "PERMANENT",
+        retryAfterSeconds: typedError?.retryAfterSeconds ?? undefined,
+        ...errorFields(error),
+      });
     }
   }
   return sent;

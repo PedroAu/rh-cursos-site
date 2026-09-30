@@ -2,6 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { buildSsrCookieOptions } from "@/lib/supabase/session";
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -39,7 +41,9 @@ export async function updateSupabaseSession(request: NextRequest): Promise<NextR
   if (!isSupabaseMiddlewareConfigured) return response;
 
   try {
+    const canonicalCookieOptions = buildSsrCookieOptions();
     const supabase = createServerClient(supabaseUrl!, supabaseKey!, {
+      cookieOptions: canonicalCookieOptions,
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (cookiesToSet) => {
@@ -48,7 +52,10 @@ export async function updateSupabaseSession(request: NextRequest): Promise<NextR
           }
           response = NextResponse.next({ request });
           for (const { name, value, options } of cookiesToSet) {
-            response.cookies.set(name, value, options);
+            response.cookies.set(name, value, {
+              ...options,
+              ...canonicalCookieOptions,
+            });
           }
         },
       },

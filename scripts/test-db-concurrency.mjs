@@ -75,7 +75,7 @@ async function scalar(sql) {
   return result.stdout;
 }
 
-async function cleanup(originalSlots) {
+async function cleanup(originalSlots, originalDates) {
   await runPsql(
     `
       delete from public.inscricao
@@ -87,7 +87,9 @@ async function cleanup(originalSlots) {
       where lower(email) = lower('${email}');
 
       update public.turma
-      set vagas_preenchidas = ${originalSlots}
+      set vagas_preenchidas = ${originalSlots},
+          data_inicio = '${originalDates.start}'::date,
+          data_fim = ${originalDates.end ? `'${originalDates.end}'::date` : "null"}
       where id = '${turmaId}';
     `,
     { allowFailure: true }
@@ -97,10 +99,16 @@ async function cleanup(originalSlots) {
 async function main() {
   const beforeSlots = Number(await scalar(`select vagas_preenchidas from public.turma where id = '${turmaId}';`));
   assert(Number.isFinite(beforeSlots), `Turma ${turmaId} não encontrada para o teste concorrente.`);
+  const originalDates = JSON.parse(await scalar(`select json_build_object('start', data_inicio, 'end', data_fim) from public.turma where id = '${turmaId}';`));
 
-  await cleanup(beforeSlots);
+  await cleanup(beforeSlots, originalDates);
 
   try {
+    // Esta corrida testa duplicidade, não expiração da fixture histórica.
+    await runPsql(`update public.turma
+      set data_inicio = (statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7,
+          data_fim = (statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7
+      where id = '${turmaId}';`);
     const [first, second] = await Promise.all([
       runPsql(enrollmentSql(email), { allowFailure: true }),
       runPsql(enrollmentSql(email), { allowFailure: true }),
@@ -149,7 +157,7 @@ async function main() {
 
     console.log("✅ Concurrency DB test passou.");
   } finally {
-    await cleanup(beforeSlots);
+    await cleanup(beforeSlots, originalDates);
   }
 }
 

@@ -9,7 +9,6 @@
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const CLIENT_IP_STORAGE_KEY = "rh_cursos_function_client_ip";
 
 /**
  * Base das Edge Functions. Permite override explícito via
@@ -56,10 +55,6 @@ export async function invokeFunction(
     apikey: anonKey,
   };
 
-  if (useProxy) {
-    headers["x-rh-client-ip"] = getStableClientIp();
-  }
-
   // No proxy same-origin (`/api/functions/*`), a sessão admin SSR (cookie
   // httpOnly) é enviada automaticamente pelo browser (credentials same-origin
   // por padrão) e resolvida no servidor. Na chamada direta cross-origin ao
@@ -72,14 +67,4 @@ export async function invokeFunction(
     keepalive,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-}
-
-export function getStableClientIp(): string {
-  const storage = window.localStorage;
-  const existing = storage.getItem(CLIENT_IP_STORAGE_KEY);
-  if (existing) return existing;
-
-  const value = `session-${crypto.randomUUID()}`;
-  storage.setItem(CLIENT_IP_STORAGE_KEY, value);
-  return value;
 }

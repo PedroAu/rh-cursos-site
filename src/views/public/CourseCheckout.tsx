@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { useAppStore } from "@/lib/app-store";
 import {
   getOpenEnrollmentClasses,
+  resolveDisplayPrice,
   resolveOpenEnrollmentClassId,
 } from "@/lib/enrollment-class-resolution";
 import { formatCPF, formatPhone } from "@/lib/format";
@@ -195,6 +196,15 @@ export function CourseCheckoutPage() {
       preferredClassId: course?.nextClassId,
     });
 
+    if (!defaultClassId && queryClassId) {
+      setForm((current) => (current.classId ? { ...current, classId: "" } : current));
+      setFieldErrors((current) => ({
+        ...current,
+        classId: "A turma selecionada não está mais disponível. Escolha outra turma.",
+      }));
+      return;
+    }
+
     setForm((current) =>
       current.classId === defaultClassId ? current : { ...current, classId: defaultClassId },
     );
@@ -206,12 +216,19 @@ export function CourseCheckoutPage() {
     }
   }, [course?.nextClassId, courseClasses, paramsString, queryClassId, setParams]);
 
-  const effectiveClassId = resolveOpenEnrollmentClassId({
-    classes: courseClasses,
-    requestedClassId: form.classId,
-    preferredClassId: course?.nextClassId,
-  });
+  const explicitQueryClassIsUnavailable = Boolean(queryClassId)
+    && !courseClasses.some((item) => item.id === queryClassId);
+  const effectiveClassId = !form.classId && explicitQueryClassIsUnavailable
+    ? ""
+    : resolveOpenEnrollmentClassId({
+        classes: courseClasses,
+        requestedClassId: form.classId,
+        preferredClassId: course?.nextClassId,
+      });
   const selectedClass = courseClasses.find((item) => item.id === effectiveClassId) ?? null;
+  const displayPrice = course
+    ? resolveDisplayPrice(selectedClass?.price, course.price)
+    : null;
 
   const updateField = <K extends keyof PreEnrollmentFormState>(
     key: K,
@@ -285,7 +302,7 @@ export function CourseCheckoutPage() {
       });
 
       if (!enrollmentClassId) {
-        throw new Error("Nenhuma turma aberta para este curso.");
+        throw new Error("A turma selecionada não está mais disponível. Escolha outra turma.");
       }
 
       const receipt = await createEnrollment({
@@ -587,7 +604,7 @@ export function CourseCheckoutPage() {
                       valor de referência
                     </p>
                     <p className="mt-1 font-display text-2xl font-bold text-tk-brand">
-                      {formatCurrency(selectedClass?.price ?? course.price)}
+                      {displayPrice === null ? "Sob consulta" : formatCurrency(displayPrice)}
                     </p>
                     <p className="mt-2 text-caption leading-5 text-tk-ink-muted">
                       Condições comerciais e disponibilidade serão confirmadas pela equipe após a análise.

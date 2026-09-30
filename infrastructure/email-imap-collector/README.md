@@ -53,8 +53,14 @@ npm run verify
 sam validate --lint --template-file template.yaml
 sam deploy --guided --parameter-overrides \
   CollectorSecretArn=arn:aws:secretsmanager:sa-east-1:ACCOUNT:secret:SECRET \
+  AlarmNotificationTopicArn=arn:aws:sns:sa-east-1:ACCOUNT:TOPIC \
   ScheduleState=DISABLED
 ```
+
+Antes do Change Set, confirme que o tópico possui assinatura `Confirmed`, que
+sua policy permite publicação do CloudWatch com origem restrita à conta e que
+um alarme sintético chega ao canal responsável. Não use assinatura pendente
+como evidência de entrega.
 
 Na primeira execução, o coletor pesquisa os últimos 15 dias. Ao terminar esse
 bootstrap, ele avança para leitura incremental por UID. O DynamoDB preserva UID

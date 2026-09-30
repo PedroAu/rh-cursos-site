@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { runDryRun, runLiveBatch } from "../src/orchestrator.js";
+import { TelegramDeliveryError } from "../src/telegram-sender.js";
 import type {
   CampaignRecord,
   CandidateRecord,
@@ -291,5 +292,66 @@ describe("sales orchestrator", () => {
     const telegram: TelegramSender = { send: vi.fn() };
     await expect(runLiveBatch({ store, email, telegram }, config, secret, new Date("2026-09-18T13:00:00.000Z"))).rejects.toThrow("database unavailable");
     expect(store.failSend).toHaveBeenCalledWith(step.attemptId, expect.any(String), "AMBIGUOUS", "PERSIST_AFTER_SES_FAILED");
+  });
+
+  it("reschedules a rate-limited Telegram notification from retry_after", async () => {
+    const now = new Date("2026-09-18T13:00:00.000Z");
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+    const store = fakeStore({ claimSteps: vi.fn().mockResolvedValue([]) });
+    const email: EmailSender = { assertProductionAccess: vi.fn().mockResolvedValue(undefined), send: vi.fn() };
+    const telegram: TelegramSender = {
+      send: vi.fn().mockRejectedValue(new TelegramDeliveryError(
+        "rate limited",
+        "TELEGRAM_RATE_LIMITED",
+        "RETRYABLE",
+        429,
+        120,
+      )),
+    };
+
+    try {
+      await runLiveBatch({ store, email, telegram }, config, secret, now);
+
+      expect(store.completeNotification).not.toHaveBeenCalled();
+      expect(store.failNotification).toHaveBeenCalledWith(
+        notification.notificationId,
+        expect.any(String),
+        "TELEGRAM_RATE_LIMITED",
+        true,
+        new Date("2026-09-18T13:02:00.000Z"),
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not retry a Telegram transport failure with an ambiguous outcome", async () => {
+    const store = fakeStore({ claimSteps: vi.fn().mockResolvedValue([]) });
+    const email: EmailSender = { assertProductionAccess: vi.fn().mockResolvedValue(undefined), send: vi.fn() };
+    const telegram: TelegramSender = {
+      send: vi.fn().mockRejectedValue(new TelegramDeliveryError(
+        "unknown outcome",
+        "TELEGRAM_TRANSPORT_AMBIGUOUS",
+        "AMBIGUOUS",
+        null,
+      )),
+    };
+
+    await runLiveBatch(
+      { store, email, telegram },
+      config,
+      secret,
+      new Date("2026-09-18T13:00:00.000Z"),
+    );
+
+    expect(store.completeNotification).not.toHaveBeenCalled();
+    expect(store.failNotification).toHaveBeenCalledWith(
+      notification.notificationId,
+      expect.any(String),
+      "TELEGRAM_TRANSPORT_AMBIGUOUS",
+      false,
+      undefined,
+    );
   });
 });

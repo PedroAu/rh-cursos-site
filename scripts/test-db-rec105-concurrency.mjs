@@ -105,11 +105,13 @@ async function setup() {
       id, curso_id, data_inicio, data_fim, horario, local,
       vagas_total, vagas_preenchidas, preco_turma, modalidade, status, observacoes
     ) values (
-      '${turmaId}', '${cursoId}', '2026-09-01', '2026-09-01', '09:00 as 17:00',
+      '${turmaId}', '${cursoId}', ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7), ((statement_timestamp() at time zone 'America/Sao_Paulo')::date + 7), '09:00 as 17:00',
       'Online ao vivo', 5, 4, 100, 'Online', 'PoucasVagas',
       'Turma sintetica REC-105 com 1 vaga restante para teste de concorrencia real.'
     )
     on conflict (id) do update set
+      data_inicio = excluded.data_inicio,
+      data_fim = excluded.data_fim,
       vagas_total = 5,
       vagas_preenchidas = 4,
       status = 'PoucasVagas',

@@ -30,6 +30,19 @@ function timingSafeEqual(a: string, b: string): boolean {
   return mismatch === 0;
 }
 
+export function hasTrustedServiceRoleChannel(request: Request): boolean {
+  const serviceRoleKey =
+    Deno.env.get("EDGE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const authorization = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
+  const apiKey = request.headers.get("apikey") ?? "";
+
+  return Boolean(
+    serviceRoleKey &&
+    timingSafeEqual(authorization, serviceRoleKey) &&
+    timingSafeEqual(apiKey, serviceRoleKey),
+  );
+}
+
 /**
  * Identidade SSR encaminhada pelo BFF same-origin — autoridade única após o
  * cutover REC-204 Fase B.
@@ -39,26 +52,30 @@ function timingSafeEqual(a: string, b: string): boolean {
  * exclusivamente no servidor. Nenhum segredo adicional e introduzido.
  */
 export function requireTrustedSsrAdmin(request: Request): AdminSession | null {
-  // Supabase reserves the `SUPABASE_*` namespace for runtime-managed values.
-  // `EDGE_SERVICE_ROLE_KEY` is an explicit deployment secret used when the
-  // runtime-managed value is stale or unavailable (for example in an isolated
-  // test project); production keeps the automatic fallback.
-  const serviceRoleKey =
-    Deno.env.get("EDGE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const authorization = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
-  const apiKey = request.headers.get("apikey") ?? "";
   const userId = request.headers.get("x-rh-ssr-admin-id")?.trim() ?? "";
   const email = request.headers.get("x-rh-ssr-admin-email")?.trim() ?? "";
 
   if (
-    !serviceRoleKey ||
     !userId ||
     !email ||
-    !timingSafeEqual(authorization, serviceRoleKey) ||
-    !timingSafeEqual(apiKey, serviceRoleKey)
+    !hasTrustedServiceRoleChannel(request)
   ) {
     return null;
   }
 
   return { role: "admin", userId, email, name: email.split("@")[0] || "admin" };
+}
+
+/**
+ * Compõe o bucket administrativo somente com identidade obtida do canal SSR
+ * autenticado por service-role, operação fixa do servidor e origem resolvida
+ * pela borda. A ausência de IP converge para `unknown` sem criar novo bucket.
+ */
+export function buildTrustedAdminRateLimitKey(
+  session: AdminSession,
+  operation: string,
+  clientIdentifier: string,
+): string {
+  const identity = session.userId?.trim() || session.email.trim().toLowerCase();
+  return `${operation}:${identity}:${clientIdentifier || "unknown"}`;
 }

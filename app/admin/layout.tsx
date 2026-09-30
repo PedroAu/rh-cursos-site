@@ -15,7 +15,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
-  const session = await getServerSession();
+  const session = await getServerSession("admin");
 
   if (!session || session.role !== "admin") {
     redirect("/login?status=required&next=/admin");

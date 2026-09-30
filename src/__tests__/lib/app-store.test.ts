@@ -207,7 +207,6 @@ vi.mock("@/lib/supabase/functions-client", () => ({
     return mocks.functionsConfigured;
   },
   invokeFunction: mocks.invokeFunction,
-  getStableClientIp: () => "2001:db8::test",
 }));
 
 vi.mock("@/lib/supabase/rh-cursos-api", () => ({
@@ -475,6 +474,13 @@ describe("AppStoreProvider and hooks", () => {
         body: JSON.stringify({ accessToken: undefined }),
       }),
     ]);
+    const logoutHeaders = new Headers(
+      (findDeleteSessionCall()?.[1] as RequestInit | undefined)?.headers,
+    );
+    expect(logoutHeaders.has("cf-connecting-ip")).toBe(false);
+    expect(logoutHeaders.has("x-forwarded-for")).toBe(false);
+    expect(logoutHeaders.has("x-real-ip")).toBe(false);
+    expect(logoutHeaders.has("x-rh-client-ip")).toBe(false);
     expect(screen.getByTestId("session-email")).toHaveTextContent("none");
     await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith("Sessão local encerrada."));
   });

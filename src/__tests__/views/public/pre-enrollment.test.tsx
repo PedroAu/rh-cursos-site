@@ -23,8 +23,8 @@ const course = {
 const trainingClass = {
   id: "class-1",
   courseId: "course-1",
-  startDate: "2026-09-01T09:00:00.000Z",
-  endDate: "2026-09-01T17:00:00.000Z",
+  startDate: "2099-09-01",
+  endDate: "2099-09-01",
   time: "09:00 às 17:00",
   modality: "Ao vivo online",
   location: "Online",
@@ -95,6 +95,35 @@ describe("CourseCheckoutPage as pre-enrollment", () => {
     expect(screen.queryByLabelText(/cvv/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/forma de pagamento/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/finalizar compra/i)).not.toBeInTheDocument();
+  });
+
+  it("uses the course price when the selected class price is zero", async () => {
+    const originalClassPrice = trainingClass.price;
+    trainingClass.price = 0;
+
+    try {
+      render(<CourseCheckoutPage />);
+      expect(await screen.findByText(/R\$\s*1\.290,00/)).toBeInTheDocument();
+      expect(screen.queryByText(/R\$\s*0,00/)).not.toBeInTheDocument();
+    } finally {
+      trainingClass.price = originalClassPrice;
+    }
+  });
+
+  it("shows Sob consulta when neither class nor course has a positive price", async () => {
+    const originalClassPrice = trainingClass.price;
+    const originalCoursePrice = course.price;
+    trainingClass.price = 0;
+    course.price = 0;
+
+    try {
+      render(<CourseCheckoutPage />);
+      expect(await screen.findByText("Sob consulta")).toBeInTheDocument();
+      expect(screen.queryByText(/R\$\s*0,00/)).not.toBeInTheDocument();
+    } finally {
+      trainingClass.price = originalClassPrice;
+      course.price = originalCoursePrice;
+    }
   });
 
   it("submits a minimal payload and navigates with only the canonical receipt", async () => {
@@ -215,6 +244,60 @@ describe("CourseCheckoutPage as pre-enrollment", () => {
     expect(screen.getByLabelText(/e-mail/i)).toHaveValue("maria@example.com");
     expect(mocks.navigate).not.toHaveBeenCalled();
     expect(mocks.toastError).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the form and refuses to substitute another class when the selected class closes", async () => {
+    const alternateClass = { ...trainingClass, id: "class-2" };
+    mocks.fetchClasses
+      .mockReset()
+      .mockResolvedValueOnce([trainingClass, alternateClass])
+      .mockResolvedValueOnce([
+        { ...trainingClass, status: "Encerrada", availableSeats: 0 },
+        alternateClass,
+      ]);
+
+    render(<CourseCheckoutPage />);
+    fillValidPersonForm();
+    fireEvent.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "A turma selecionada não está mais disponível. Escolha outra turma.",
+    );
+    expect(mocks.createEnrollment).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    expect(screen.getByLabelText(/nome completo/i)).toHaveValue("Maria Oliveira");
+  });
+
+  it("requires a new explicit choice when the URL class is stale and another class remains open", async () => {
+    const alternateClass = {
+      ...trainingClass,
+      id: "class-2",
+      startDate: "2099-10-01",
+      endDate: "2099-10-01",
+    };
+    mocks.fetchClasses.mockReset().mockResolvedValue([
+      { ...trainingClass, status: "Encerrada", availableSeats: 0 },
+      alternateClass,
+    ]);
+    mocks.createEnrollment.mockResolvedValue({
+      enrollmentId: "receipt-class-2",
+      classId: "class-2",
+    });
+
+    render(<CourseCheckoutPage />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "A turma selecionada não está mais disponível. Escolha outra turma.",
+    );
+
+    fillValidPersonForm();
+    fireEvent.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
+    expect(mocks.createEnrollment).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("radio", { name: /out\. de 2099/i }));
+    fireEvent.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
+
+    await waitFor(() => expect(mocks.createEnrollment).toHaveBeenCalledOnce());
+    expect(mocks.createEnrollment.mock.calls[0]?.[0]).toMatchObject({ classId: "class-2" });
   });
 
   it("navigates with the canonical receipt when session storage is blocked", async () => {

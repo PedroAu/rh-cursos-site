@@ -187,3 +187,41 @@ describe("SupabaseSalesStore.loadStatus", () => {
     )).rejects.toThrow(message);
   });
 });
+
+describe("SupabaseSalesStore.failNotification", () => {
+  it("passes retry_after to the guarded atomic failure RPC", async () => {
+    const retryAt = new Date("2026-09-21T12:02:00.000Z");
+    const client = {
+      rpc: vi.fn().mockResolvedValue({ data: true, error: null }),
+    };
+    const store = new SupabaseSalesStore(secret, client as never);
+
+    await store.failNotification("notification-1", "claim-1", "TELEGRAM_RATE_LIMITED", true, retryAt);
+
+    expect(client.rpc).toHaveBeenCalledWith("sales_mark_notification_failure", {
+      p_notification_id: "notification-1",
+      p_claim_token: "claim-1",
+      p_error_code: "TELEGRAM_RATE_LIMITED",
+      p_retryable: true,
+      p_retry_at: retryAt.toISOString(),
+    });
+  });
+
+  it("does not reschedule permanent or ambiguous failures", async () => {
+    const client = {
+      rpc: vi.fn().mockResolvedValue({ data: true, error: null }),
+      from: vi.fn(),
+    };
+    const store = new SupabaseSalesStore(secret, client as never);
+
+    await store.failNotification("notification-1", "claim-1", "TELEGRAM_TRANSPORT_AMBIGUOUS", false);
+
+    expect(client.rpc).toHaveBeenCalledWith("sales_mark_notification_failure", {
+      p_notification_id: "notification-1",
+      p_claim_token: "claim-1",
+      p_error_code: "TELEGRAM_TRANSPORT_AMBIGUOUS",
+      p_retryable: false,
+      p_retry_at: null,
+    });
+  });
+});

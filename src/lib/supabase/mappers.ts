@@ -369,7 +369,7 @@ export function mapClass(row: ClassRow): TrainingClass {
     id: row.id,
     courseId: row.curso_id,
     startDate: row.data_inicio,
-    endDate: row.data_fim ?? row.data_inicio,
+    endDate: row.data_fim ?? "",
     time: row.horario ?? "",
     modality: fromDbModality(row.modalidade),
     location: row.local ?? "",

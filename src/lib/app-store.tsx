@@ -18,7 +18,7 @@ import { getInitials } from "@/lib/get-initials";
 import { slugify } from "@/lib/utils";
 import { company } from "@/lib/company";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
-import { invokeFunction, isFunctionsConfigured, getStableClientIp } from "@/lib/supabase/functions-client";
+import { invokeFunction, isFunctionsConfigured } from "@/lib/supabase/functions-client";
 import { SESSION_REFRESH_THRESHOLD_MS } from "@/lib/auth-session";
 import * as rhCursosApi from "@/lib/supabase/rh-cursos-api";
 import { mapBlogPost, mapLead, type BlogPostRow, type LeadRow } from "@/lib/supabase/mappers";
@@ -1037,14 +1037,10 @@ export function AppStoreProvider({
 
     void (async () => {
       try {
-        const clientIp = getStableClientIp();
         const response = await fetch("/api/auth/session", {
           method: "DELETE",
           headers: {
-            "Content-Type": "application/json",
-            "cf-connecting-ip": clientIp,
-            "x-forwarded-for": clientIp,
-            "x-real-ip": clientIp
+            "Content-Type": "application/json"
           },
           body: JSON.stringify({})
         });

@@ -8,6 +8,9 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.106.2";
 
+import { resolveRateLimitClientIp } from "./rate-limit-identity.ts";
+import { hasTrustedServiceRoleChannel } from "./auth.ts";
+
 interface Entry {
   count: number;
   resetTime: number;
@@ -131,10 +134,5 @@ export async function checkRateLimit(
 }
 
 export function clientIp(request: Request): string {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("cf-connecting-ip") ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
-  );
+  return resolveRateLimitClientIp(request, hasTrustedServiceRoleChannel(request));
 }

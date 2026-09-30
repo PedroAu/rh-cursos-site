@@ -1,72 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { AlertCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-import { fetchStudentPortalData, type StudentPortalData } from "@/lib/supabase/portal-data";
-import { supabase } from "@/lib/supabase/client";
+import type { StudentPortalData } from "@/lib/supabase/portal-data";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" }).format(new Date(value));
 }
 
-export function StudentPortal() {
-  const [data, setData] = useState<StudentPortalData | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+type StudentPortalProps = {
+  initialData?: StudentPortalData;
+  initialError?: string;
+};
 
-  useEffect(() => {
-    let active = true;
-
-    if (!supabase) {
-      setError("Supabase não configurado para carregar o portal do aluno.");
-      setLoading(false);
-      return;
-    }
-
-    void fetchStudentPortalData(supabase)
-      .then((result) => {
-        if (!active) return;
-        setData(result);
-      })
-      .catch((reason) => {
-        if (!active) return;
-        setError(reason instanceof Error ? reason.message : "Não foi possível carregar o portal do aluno.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (loading) {
-    return <p className="text-sm text-tk-ink-muted">Carregando contexto do aluno...</p>;
-  }
-
-  if (error) {
+export function StudentPortal({ initialData, initialError }: StudentPortalProps) {
+  if (initialError || !initialData) {
+    const message = initialError ?? "Não foi possível carregar o portal do aluno.";
     return (
       <div role="alert" className="rounded-lg border border-warning/25 bg-warning/10 px-4 py-3 text-sm text-warning">
         <div className="flex items-start gap-3">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
             <p className="font-semibold">Portal do aluno indisponível</p>
-            <p className="mt-1">{error}</p>
+            <p className="mt-1">{message}</p>
           </div>
         </div>
       </div>
     );
   }
 
-  if (!data) {
-    return null;
-  }
+  const data = initialData;
 
   return (
     <div className="flex flex-col gap-8">

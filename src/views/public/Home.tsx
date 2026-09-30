@@ -16,7 +16,7 @@ import { Chip } from "@/components/ui/chip";
 import { useAppStore } from "@/lib/app-store";
 import { company, getCompanyYears } from "@/lib/company";
 import { getPublicCourseName } from "@/lib/seo";
-import { isEnrollmentClassOpen } from "@/lib/enrollment-class-resolution";
+import { isUpcomingEnrollmentClass } from "@/lib/enrollment-class-resolution";
 import { Link } from "@/lib/router-compat";
 import { cn, parseDate } from "@/lib/utils";
 
@@ -162,7 +162,7 @@ export function HomePage() {
   const shouldAnimateTestimonials = motionReady && reduceMotion === false;
 
   const upcomingClasses = classes
-    .filter(isEnrollmentClassOpen)
+    .filter(isUpcomingEnrollmentClass)
     .slice()
     .sort((left, right) => parseDate(left.startDate).getTime() - parseDate(right.startDate).getTime())
     .slice(0, 3)

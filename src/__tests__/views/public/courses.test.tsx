@@ -60,8 +60,8 @@ const mockStore = {
     {
       id: "class-open",
       courseId: "course-open",
-      startDate: "2026-08-20T00:00:00.000Z",
-      endDate: "2026-08-21T00:00:00.000Z",
+      startDate: "2099-08-20",
+      endDate: "2099-08-21",
       time: "19:00 às 22:00",
       location: "Online ao vivo",
       modality: "Ao vivo online",
