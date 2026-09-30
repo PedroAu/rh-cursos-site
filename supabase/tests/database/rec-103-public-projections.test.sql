@@ -127,19 +127,18 @@ select is(
   'anon mantém select em turma.local (coluna pública, sem regressão)'
 );
 
--- Regressão: `authenticated` NÃO é atingido pela revogação de coluna — o
--- portal do instrutor (20260701090000_instructor_portal_rls.sql) e a área
--- administrativa continuam lendo o próprio contato/observações internas.
+-- ECC F05: authenticated usa projeções públicas e canais server-side/owner
+-- explícitos; o grant amplo legado não pode revelar contato ou observações.
 select is(
   has_column_privilege('authenticated', 'public.instrutor', 'email', 'select'),
-  true,
-  'authenticated mantém select em instrutor.email (portal/admin não afetados)'
+  false,
+  'authenticated não seleciona instrutor.email diretamente'
 );
 
 select is(
   has_column_privilege('authenticated', 'public.turma', 'observacoes', 'select'),
-  true,
-  'authenticated mantém select em turma.observacoes (portal/admin não afetados)'
+  false,
+  'authenticated não seleciona turma.observacoes diretamente'
 );
 
 -- ── Idempotência: reaplicar o revoke de tabela + grant de coluna não gera erro ──
