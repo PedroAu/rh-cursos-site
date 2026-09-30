@@ -78,7 +78,7 @@ describe("SAM production safety", () => {
   it("routes every alarm and recovery to the dedicated Telegram SNS bridge", () => {
     expect(template).toContain("AlarmActionsEnabled:\n    Type: String\n    Default: 'false'");
     expect(template).toContain("OperationsAlarmTopic:");
-    expect(template).toContain("KmsMasterKeyId: alias/aws/sns");
+    expect(template).not.toContain("KmsMasterKeyId: alias/aws/sns");
     expect(template).toContain("OperationsAlarmSubscription:");
     expect(template).toContain("Protocol: lambda");
     expect(template).toContain("AlarmForwarderFunction:");
