@@ -34,7 +34,9 @@ test.describe("recuperação de senha — jornada real", () => {
       // cenário do bucket de rate limit de autenticação evita que tentativas de
       // outros fluxos de UI afetem a confirmação da nova senha.
       await page.setExtraHTTPHeaders({
+        "cf-connecting-ip": createUniqueIp("password-recovery-login-cf"),
         "x-forwarded-for": createUniqueIp("password-recovery-login"),
+        "x-real-ip": createUniqueIp("password-recovery-login-real"),
       });
 
       const generated = await serviceClient.auth.admin.generateLink({
