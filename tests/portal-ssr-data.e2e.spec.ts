@@ -75,11 +75,11 @@ test.describe.serial("portais SSR com dados reais e isolamento RLS", () => {
     const client = createClient(supabaseUrl, publishableKey, { auth: { persistSession: false } });
     const { error: signInError } = await client.auth.signInWithPassword(fixtures.credentials.instructorA);
     expect(signInError).toBeNull();
-    const { data: classes, error: classesError } = await client.from("turma").select("id");
+    const { data: enrollments, error: enrollmentsError } = await client.from("inscricao").select("id");
     const { data: students, error: studentsError } = await client.from("aluno").select("id");
-    expect(classesError).toBeNull();
+    expect(enrollmentsError).toBeNull();
     expect(studentsError).toBeNull();
-    expect(classes?.map(({ id }) => id)).toEqual([fixtures.fixture.classA]);
+    expect(enrollments?.map(({ id }) => id)).toEqual([fixtures.fixture.enrollmentA]);
     expect(students?.map(({ id }) => id)).toEqual([fixtures.fixture.studentA.id]);
   });
 
