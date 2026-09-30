@@ -92,7 +92,9 @@ describe("sales reactivation core", () => {
       courseTitle: "Gestão de Pessoas",
       unsubscribeUrl: "https://rhcursos.com.br/api/email/unsubscribe?token=abc",
     });
-    expect(rendered.subject).toBe("Ana, três capacitações para sua equipe em 2026");
+    expect(rendered.templateVersion).toBe("prospecting-v2-approved-1");
+    expect(rendered.subject).toBe("Ana, capacitação só conta quando muda a rotina");
+    expect(rendered.body).toContain("A RH Cursos atua há 19 anos na capacitação do setor público");
     expect(rendered.body).toContain("dados fornecidos à RH Cursos ou disponíveis em fonte pública profissional");
     expect(rendered.body).toContain("https://rhcursos.com.br/api/email/unsubscribe?token=abc");
     expect(() => renderSalesCampaignTemplate(PROSPECTING_TEMPLATE_VERSION, 1, {

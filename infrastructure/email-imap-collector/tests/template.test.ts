@@ -9,6 +9,7 @@ describe("SAM alarm delivery", () => {
   });
 
   it("routes every alarm and recovery to a deployment-provided SNS topic", () => {
+    expect(template).toContain("AlarmActionsEnabled:\n    Type: String\n    Default: 'false'");
     expect(template).toMatch(
       /AlarmNotificationTopicArn:\n\s+Type: String\n\s+AllowedPattern: '\^arn:\(aws\|aws-us-gov\|aws-cn\):sns:/,
     );
@@ -17,6 +18,7 @@ describe("SAM alarm delivery", () => {
     ) ?? [];
     expect(alarmBlocks).toHaveLength(4);
     for (const alarm of alarmBlocks) {
+      expect(alarm).toContain("ActionsEnabled: !If [EnableAlarmActions, true, false]");
       expect(alarm).toContain("AlarmActions:\n        - !Ref AlarmNotificationTopicArn");
       expect(alarm).toContain("OKActions:\n        - !Ref AlarmNotificationTopicArn");
     }

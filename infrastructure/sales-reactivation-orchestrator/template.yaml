@@ -28,6 +28,11 @@ Parameters:
     Type: String
     AllowedPattern: '^arn:(aws|aws-us-gov|aws-cn):sns:[a-z0-9-]+:[0-9]{12}:[A-Za-z0-9_-]{1,256}$'
     Description: ARN de tópico SNS existente com assinatura operacional confirmada.
+  AlarmActionsEnabled:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Só habilite após confirmar a entrega do tópico no canal operacional responsável.
   SesIdentityArn:
     Type: String
     Description: ARN da identidade SES verificada usada por pedro@rhcursos.com.br.
@@ -84,6 +89,7 @@ Parameters:
 
 Conditions:
   UseReservedConcurrency: !Not [!Equals [!Ref ReservedConcurrency, 0]]
+  EnableAlarmActions: !Equals [!Ref AlarmActionsEnabled, 'true']
 
 Globals:
   Function:
@@ -349,6 +355,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Orquestrador de reativação apresentou erro.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
@@ -369,6 +376,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: P99 do orquestrador excedeu 80 por cento do timeout.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
@@ -389,6 +397,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Orquestrador foi limitado por concorrência.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
@@ -409,6 +418,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Existem execuções do orquestrador na DLQ.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
@@ -429,6 +439,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Existem eventos SES que não chegaram ao CRM.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:

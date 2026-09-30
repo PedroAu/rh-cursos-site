@@ -26,6 +26,12 @@ Parameters:
     Type: String
     AllowedPattern: '^arn:(aws|aws-us-gov|aws-cn):sns:[a-z0-9-]+:[0-9]{12}:[A-Za-z0-9_-]{1,256}$'
     Description: ARN de tópico SNS existente com assinatura operacional confirmada.
+  AlarmActionsEnabled:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Só habilite após confirmar a entrega do tópico no canal operacional responsável.
+
   ScheduleExpression:
     Type: String
     Default: rate(1 minute)
@@ -49,6 +55,9 @@ Parameters:
     Default: 50
     MinValue: 1
     MaxValue: 200
+
+Conditions:
+  EnableAlarmActions: !Equals [!Ref AlarmActionsEnabled, 'true']
 
 Transform: AWS::Serverless-2016-10-31
 
@@ -235,6 +244,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Coletor IMAP apresentou erro.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
@@ -255,6 +265,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Coletor IMAP foi limitado por concorrência.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
@@ -275,6 +286,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: P99 do coletor IMAP excedeu 80 por cento do timeout.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
@@ -295,6 +307,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Existem execuções do coletor IMAP na DLQ.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
         - !Ref AlarmNotificationTopicArn
       OKActions:
