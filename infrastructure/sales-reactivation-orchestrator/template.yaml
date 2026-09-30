@@ -104,7 +104,6 @@ Resources:
     Type: AWS::SNS::Topic
     Properties:
       TopicName: !Sub ${AWS::StackName}-operations-alarms
-      KmsMasterKeyId: alias/aws/sns
 
   OperationsAlarmTopicPolicy:
     Type: AWS::SNS::TopicPolicy
