@@ -2,7 +2,7 @@
 
 ## Status
 
-In Progress — F13 permanece NO-GO até haver destino operacional confirmado
+Done — gates operacionais validados e publicados em produção
 
 ## Executor Assignment
 
@@ -536,12 +536,16 @@ _A preencher pelos executores._
   divergência anterior falhava fechado antes de qualquer envio.
 - As duas agendas permanecem `DISABLED` e o orquestrador comercial permanece
   em `DRY_RUN`. Nenhuma fila, log ou mensagem de DLQ foi removida.
-- O tópico SNS encontrado aponta para um endpoint legado de eventos SES e não
-  foi aceito como canal responsável. As ações dos nove alarmes permanecem
-  desabilitadas no CloudFormation.
-- F13 permanece parcialmente implantado em modo fail-closed. Ainda faltam o
-  destino operacional autorizado, a assinatura confirmada e o recibo
-  sanitizado do teste ALARM→OK.
+- O endpoint legado de eventos SES não foi reutilizado. Um tópico operacional
+  dedicado encaminha alarmes para uma Lambda que entrega apenas nome, estado,
+  horário e motivo ao chat Telegram autorizado; nenhum token, identificador do
+  chat, conteúdo SNS bruto ou dado pessoal é registrado.
+- As ações dos alarmes das duas rotinas estão ativas no destino operacional
+  dedicado. As duas agendas permanecem `DISABLED` e o orquestrador comercial
+  permanece em `DRY_RUN`.
+- F13 foi concluído: o teste sintético controlado registrou entrega de ALARM e
+  de OK, sem acionar a coorte comercial, e o responsável confirmou o
+  recebimento no Telegram.
 
 ### File List
 
@@ -550,13 +554,17 @@ _A preencher pelos executores._
 
 ### Release Evidence
 
-- Pipeline de produção `36764074607` aprovado em 30/09/2026.
+- Pipelines de produção `36764074607` e `36771590776` aprovados em 30/09/2026.
 - Os gates de testes unitários, banco, acessibilidade, performance, segurança,
   SAM/CloudFormation e dos dois pacotes AWS foram aprovados.
+- A migration de privacidade do catálogo foi aplicada pela pipeline canônica e
+  a confirmação manual dos portais de aluno e instrutor foi registrada.
 - O smoke público de produção aprovou 13 rotas.
+- O teste sintético F13 registrou ações CloudWatch bem-sucedidas e receipts
+  sanitizados da Lambda para ALARM e OK; o recebimento no Telegram foi
+  confirmado pelo responsável.
 - Estado pós-deploy: ambas as agendas `DISABLED`, orquestrador `DRY_RUN` e
-  nove alarmes com ações desabilitadas. O teste sintético de F13 está pendente
-  do destino operacional confirmado.
+  ações de alarme ativas somente no canal operacional dedicado.
 
 ## QA Results
 
