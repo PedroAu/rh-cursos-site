@@ -10,7 +10,7 @@
     "build": "node ./scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --no-file-parallelism --maxWorkers=1",
-    "smoke:load": "node --input-type=module -e \"const module = await import('./dist/handler.mjs'); if (typeof module.handler !== 'function') process.exit(1)\"",
+    "smoke:load": "node --input-type=module -e \"const [orchestrator, forwarder] = await Promise.all([import('./dist/handler.mjs'), import('./dist/alarm-forwarder.mjs')]); if (typeof orchestrator.handler !== 'function' || typeof forwarder.handler !== 'function') process.exit(1)\"",
     "verify": "npm run typecheck && npm run test && npm run build && npm run smoke:load",
     "cli": "node ./dist/cli.mjs"
   },
