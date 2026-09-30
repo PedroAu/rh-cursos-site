@@ -37,6 +37,9 @@ Crie um segredo JSON no AWS Secrets Manager, sem registrar valores no repositór
 ```
 
 O `telegramChatId` deve ser o identificador numérico do chat privado autorizado;
+o mesmo chat recebe alarmes operacionais. O bridge SNS → Lambda → Telegram envia
+somente nome, estado, horário e motivo do alarme; nunca encaminha o conteúdo bruto
+da mensagem SNS nem registra token ou identificador do chat.
 o nome `@rhcursos_bot` não substitui esse ID. Não use token, chave de serviço ou
 e-mail completo em logs. `unsubscribeSecret` e `sesEventsWebhookSecret` devem
 ser diferentes. O segundo valor também deve ser cadastrado no Cloudflare como
@@ -112,7 +115,6 @@ Primeiro implante com schedule desligado e modo dry-run:
 ```bash
 sam deploy --guided --parameter-overrides \
   OrchestratorSecretArn=arn:aws:secretsmanager:sa-east-1:ACCOUNT:secret:SECRET \
-  AlarmNotificationTopicArn=arn:aws:sns:sa-east-1:ACCOUNT:TOPIC \
   SesIdentityArn=arn:aws:ses:sa-east-1:ACCOUNT:identity/rhcursos.com.br \
   SesConfigurationSetName=rh-cursos-transactional \
   AllowedTelegramChatId=0 \

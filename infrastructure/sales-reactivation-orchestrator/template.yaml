@@ -24,15 +24,11 @@ Parameters:
   OrchestratorSecretArn:
     Type: String
     Description: ARN exato do segredo JSON existente no AWS Secrets Manager.
-  AlarmNotificationTopicArn:
-    Type: String
-    AllowedPattern: '^arn:(aws|aws-us-gov|aws-cn):sns:[a-z0-9-]+:[0-9]{12}:[A-Za-z0-9_-]{1,256}$'
-    Description: ARN de tópico SNS existente com assinatura operacional confirmada.
   AlarmActionsEnabled:
     Type: String
     Default: 'false'
     AllowedValues: ['true', 'false']
-    Description: Só habilite após confirmar a entrega do tópico no canal operacional responsável.
+    Description: Só habilite após confirmar a entrega no Telegram operacional responsável.
   SesIdentityArn:
     Type: String
     Description: ARN da identidade SES verificada usada por pedro@rhcursos.com.br.
@@ -104,6 +100,30 @@ Globals:
       SystemLogLevel: WARN
 
 Resources:
+  OperationsAlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub ${AWS::StackName}-operations-alarms
+      KmsMasterKeyId: alias/aws/sns
+
+  OperationsAlarmTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref OperationsAlarmTopic
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudWatchAlarms
+            Effect: Allow
+            Principal:
+              Service: cloudwatch.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref OperationsAlarmTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
   SesConfigurationSet:
     Type: AWS::SES::ConfigurationSet
     Properties:
@@ -285,6 +305,11 @@ Resources:
               - Effect: Allow
                 Action: secretsmanager:GetSecretValue
                 Resource: !Ref OrchestratorSecretArn
+              - Effect: Allow
+                Action:
+                  - xray:PutTelemetryRecords
+                  - xray:PutTraceSegments
+                Resource: '*'
               # SES v2 authorizes the requested sending identity and Configuration Set.
               - Effect: Allow
                 Action:
@@ -351,15 +376,76 @@ Resources:
       LogGroupName: !Sub /aws/lambda/${AWS::StackName}-sales-reactivation
       RetentionInDays: 30
 
+  AlarmForwarderExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: AlarmForwarderRuntimeAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${AWS::StackName}-alarm-forwarder:*
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref OrchestratorSecretArn
+
+  AlarmForwarderFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-alarm-forwarder
+      CodeUri: dist/
+      Handler: alarm-forwarder.handler
+      Role: !GetAtt AlarmForwarderExecutionRole.Arn
+      Timeout: 15
+      Environment:
+        Variables:
+          ORCHESTRATOR_SECRET_ARN: !Ref OrchestratorSecretArn
+          TELEGRAM_ALLOWED_CHAT_ID: !Ref AllowedTelegramChatId
+
+  AlarmForwarderLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-alarm-forwarder
+      RetentionInDays: 30
+
+  OperationsAlarmSubscription:
+    Type: AWS::SNS::Subscription
+    DependsOn: AllowOperationsAlarmTopicToInvokeForwarder
+    Properties:
+      Protocol: lambda
+      TopicArn: !Ref OperationsAlarmTopic
+      Endpoint: !GetAtt AlarmForwarderFunction.Arn
+
+  AllowOperationsAlarmTopicToInvokeForwarder:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref AlarmForwarderFunction
+      Principal: sns.amazonaws.com
+      SourceArn: !Ref OperationsAlarmTopic
+
   OrchestratorErrorsAlarm:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: Orquestrador de reativação apresentou erro.
       ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       OKActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
@@ -378,9 +464,9 @@ Resources:
       AlarmDescription: P99 do orquestrador excedeu 80 por cento do timeout.
       ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       OKActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       Namespace: AWS/Lambda
       MetricName: Duration
       Dimensions:
@@ -399,9 +485,9 @@ Resources:
       AlarmDescription: Orquestrador foi limitado por concorrência.
       ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       OKActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       Namespace: AWS/Lambda
       MetricName: Throttles
       Dimensions:
@@ -420,9 +506,9 @@ Resources:
       AlarmDescription: Existem execuções do orquestrador na DLQ.
       ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       OKActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       Namespace: AWS/SQS
       MetricName: ApproximateNumberOfMessagesVisible
       Dimensions:
@@ -441,9 +527,9 @@ Resources:
       AlarmDescription: Existem eventos SES que não chegaram ao CRM.
       ActionsEnabled: !If [EnableAlarmActions, true, false]
       AlarmActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       OKActions:
-        - !Ref AlarmNotificationTopicArn
+        - !Ref OperationsAlarmTopic
       Namespace: AWS/SQS
       MetricName: ApproximateNumberOfMessagesVisible
       Dimensions:
@@ -451,6 +537,24 @@ Resources:
           Value: !GetAtt SesEventsDlq.QueueName
       Statistic: Maximum
       Period: 300
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  OperationsAlarmDeliveryCanary:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Verificação sintética da entrega de alarmes operacionais no Telegram.
+      ActionsEnabled: !If [EnableAlarmActions, true, false]
+      AlarmActions:
+        - !Ref OperationsAlarmTopic
+      OKActions:
+        - !Ref OperationsAlarmTopic
+      Namespace: RH Cursos/Operations
+      MetricName: AlarmDeliveryCanary
+      Statistic: Maximum
+      Period: 60
       EvaluationPeriods: 1
       Threshold: 0
       ComparisonOperator: GreaterThanThreshold
@@ -467,6 +571,10 @@ Outputs:
     Value: !GetAtt SesEventsApiDestination.Arn
   SesConfigurationSet:
     Value: !Ref SesConfigurationSet
+  OperationsAlarmTopicArn:
+    Value: !Ref OperationsAlarmTopic
+  AlarmForwarderFunctionName:
+    Value: !Ref AlarmForwarderFunction
   EffectiveScheduleState:
     Value: !Ref ScheduleState
   EffectiveRunMode:

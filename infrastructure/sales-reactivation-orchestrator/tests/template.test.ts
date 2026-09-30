@@ -75,20 +75,24 @@ describe("SAM production safety", () => {
     expect(template).toContain("SesEventsDlqAlarm:");
   });
 
-  it("routes every alarm and recovery to a deployment-provided SNS topic", () => {
+  it("routes every alarm and recovery to the dedicated Telegram SNS bridge", () => {
     expect(template).toContain("AlarmActionsEnabled:\n    Type: String\n    Default: 'false'");
-    expect(template).toMatch(
-      /AlarmNotificationTopicArn:\n\s+Type: String\n\s+AllowedPattern: '\^arn:\(aws\|aws-us-gov\|aws-cn\):sns:/,
-    );
+    expect(template).toContain("OperationsAlarmTopic:");
+    expect(template).toContain("KmsMasterKeyId: alias/aws/sns");
+    expect(template).toContain("OperationsAlarmSubscription:");
+    expect(template).toContain("Protocol: lambda");
+    expect(template).toContain("AlarmForwarderFunction:");
+    expect(template).toContain("Action: secretsmanager:GetSecretValue");
+    expect(template).toContain("- xray:PutTraceSegments");
     const alarmBlocks = template.match(
       /  (?:OrchestratorErrors|OrchestratorDuration|OrchestratorThrottles|OrchestratorDlq|SesEventsDlq)Alarm:\n[\s\S]*?(?=\n  [A-Za-z]|\nOutputs:)/g,
     ) ?? [];
     expect(alarmBlocks).toHaveLength(5);
     for (const alarm of alarmBlocks) {
       expect(alarm).toContain("ActionsEnabled: !If [EnableAlarmActions, true, false]");
-      expect(alarm).toContain("AlarmActions:\n        - !Ref AlarmNotificationTopicArn");
-      expect(alarm).toContain("OKActions:\n        - !Ref AlarmNotificationTopicArn");
+      expect(alarm).toContain("AlarmActions:\n        - !Ref OperationsAlarmTopic");
+      expect(alarm).toContain("OKActions:\n        - !Ref OperationsAlarmTopic");
     }
-    expect(template).not.toContain("AWS::SNS::Subscription");
+    expect(template).toContain("OperationsAlarmDeliveryCanary:");
   });
 });

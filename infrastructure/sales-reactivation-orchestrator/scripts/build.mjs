@@ -8,6 +8,8 @@ await build({
   entryPoints: {
     handler: "src/handler.ts",
     cli: "src/cli.ts",
+    "alarm-forwarder": "src/alarm-forwarder.ts",
+    "alarm-forwarder": "src/alarm-forwarder.ts",
   },
   bundle: true,
   format: "esm",
