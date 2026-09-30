@@ -10,7 +10,11 @@ type ReactivationTemplate = {
 };
 
 export const REACTIVATION_TEMPLATE_VERSION = "reactivation-v1-draft-1";
-export const PROSPECTING_TEMPLATE_VERSION = "prospecting-v1-approved-1";
+// This value is the approved production record created by
+// 20260923120000_sales_automatic_rounds_copy_v2.sql. Keeping the worker's
+// registry aligned with that immutable campaign version makes a stale bundle
+// fail closed instead of rendering a different commercial message.
+export const PROSPECTING_TEMPLATE_VERSION = "prospecting-v2-approved-1";
 
 export const REACTIVATION_TEMPLATES: readonly ReactivationTemplate[] = [
   {
@@ -37,8 +41,8 @@ export const PROSPECTING_TEMPLATES: readonly ReactivationTemplate[] = [
   {
     stepIndex: 0,
     delayDays: 0,
-    subject: "{{firstName}}, três capacitações para sua equipe em 2026",
-    body: "Olá, {{firstName}}. Sou Pedro, da RH Cursos. Estamos divulgando três capacitações nacionais: Curso Prático de Atualização do eSocial — Novo Leiaute 1.3 para Órgãos Públicos; Auditoria da Folha de Pagamento; e Inteligência Artificial na Execução Orçamentária. Caso algum tema seja relevante para sua equipe, responda a este e-mail e eu envio datas, programa e investimento. Este contato utiliza dados fornecidos à RH Cursos ou disponíveis em fonte pública profissional. Para consultar, corrigir ou excluir seus dados, responda a este e-mail. Para não receber novos contatos, use {{unsubscribeUrl}}.",
+    subject: "{{firstName}}, capacitação só conta quando muda a rotina",
+    body: "Olá, {{firstName}}.\n\nUm plano de capacitação pode prever dezenas de cursos e ainda produzir pouco impacto. O resultado aparece quando o aprendizado muda decisões, processos e a atuação das equipes.\n\nA RH Cursos atua há 19 anos na capacitação do setor público. Neste momento, temos três programas nacionais: Curso Prático de Atualização do eSocial: Novo Leiaute 1.3 para Órgãos Públicos; Auditoria da Folha de Pagamento; e Inteligência Artificial na Execução Orçamentária.\n\nSe um desses temas estiver entre as prioridades da sua equipe, responda a este e-mail. Eu envio datas, programa e investimento para avaliação.\n\nEste contato utiliza dados fornecidos à RH Cursos ou disponíveis em fonte pública profissional. Para consultar, corrigir ou excluir seus dados, responda a este e-mail. Para não receber novos contatos, use {{unsubscribeUrl}}.",
   },
 ] as const;
 
