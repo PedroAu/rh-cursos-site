@@ -49,9 +49,15 @@ test.describe("recuperação de senha — jornada real", () => {
       }
 
       await page.goto(generated.data.properties.action_link, { waitUntil: "domcontentloaded" });
-      const hash = new URL(page.url()).hash;
-      expect(hash).toContain("access_token=");
-      await page.goto(`${appUrl}/auth/confirm${hash}`, { waitUntil: "domcontentloaded" });
+      const returnedUrl = new URL(page.url());
+      const hash = returnedUrl.hash;
+      const code = returnedUrl.searchParams.get("code");
+      expect(hash.includes("access_token=") || Boolean(code)).toBe(true);
+
+      const confirmationUrl = new URL("/auth/confirm", appUrl);
+      if (code) confirmationUrl.searchParams.set("code", code);
+      else confirmationUrl.hash = hash;
+      await page.goto(confirmationUrl.toString(), { waitUntil: "domcontentloaded" });
       await page.waitForURL("**/recuperar-senha?mode=update");
 
       await page.getByLabel(/Nova senha/).fill(updatedPassword);
