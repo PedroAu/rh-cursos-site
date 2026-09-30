@@ -48,15 +48,17 @@ test.describe("recuperação de senha — jornada real", () => {
         throw new Error(`Não foi possível gerar o link: ${generated.error?.message ?? "erro desconhecido"}`);
       }
 
-      await page.goto(generated.data.properties.action_link, { waitUntil: "domcontentloaded" });
-      const returnedUrl = new URL(page.url());
-      const hash = returnedUrl.hash;
-      const code = returnedUrl.searchParams.get("code");
-      expect(hash.includes("access_token=") || Boolean(code)).toBe(true);
+      const actionLink = new URL(generated.data.properties.action_link);
+      // O link enviado pelo Supabase contém o hash de OTP. Em CI, o domínio
+      // temporário do Playwright não fica na allow-list de redirects do projeto
+      // Supabase; levamos esse mesmo token ao callback da aplicação para validar
+      // a jornada sem depender da configuração externa de URL de redirecionamento.
+      expect(actionLink.pathname).toContain("/auth/v1/verify");
+      expect(actionLink.searchParams.get("token")).toBe(generated.data.properties.hashed_token);
+      expect(generated.data.properties.verification_type).toBe("recovery");
 
       const confirmationUrl = new URL("/auth/confirm", appUrl);
-      if (code) confirmationUrl.searchParams.set("code", code);
-      else confirmationUrl.hash = hash;
+      confirmationUrl.searchParams.set("token_hash", generated.data.properties.hashed_token);
       await page.goto(confirmationUrl.toString(), { waitUntil: "domcontentloaded" });
       await page.waitForURL("**/recuperar-senha?mode=update");
 
