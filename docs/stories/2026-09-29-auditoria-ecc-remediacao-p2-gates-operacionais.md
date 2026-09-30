@@ -2,7 +2,7 @@
 
 ## Status
 
-Approved
+In Progress — F13 permanece NO-GO até haver destino operacional confirmado
 
 ## Executor Assignment
 
@@ -521,11 +521,27 @@ _A preencher pelos executores._
 
 ### Debug Log References
 
-_A preencher pelos executores._
+- PR #48 e merge commit `299f0dd`.
+- CI completo da PR: run `36763310082`.
+- Pipeline de produção: run `36764074607`.
+- Change Sets dos stacks comercial e IMAP revisados sem remoção ou substituição
+  de recursos; ambos aplicados com status `UPDATE_COMPLETE`.
 
 ### Completion Notes List
 
-_A preencher pelos executores._
+- Os dois templates SAM receberam `AlarmActionsEnabled`, iniciado como `false`.
+  Os alarmes mantêm `AlarmActions` e `OKActions` declarados, mas não podem
+  notificar até uma confirmação operacional explícita.
+- O worker comercial foi alinhado à versão aprovada `prospecting-v2`. A
+  divergência anterior falhava fechado antes de qualquer envio.
+- As duas agendas permanecem `DISABLED` e o orquestrador comercial permanece
+  em `DRY_RUN`. Nenhuma fila, log ou mensagem de DLQ foi removida.
+- O tópico SNS encontrado aponta para um endpoint legado de eventos SES e não
+  foi aceito como canal responsável. As ações dos nove alarmes permanecem
+  desabilitadas no CloudFormation.
+- F13 permanece parcialmente implantado em modo fail-closed. Ainda faltam o
+  destino operacional autorizado, a assinatura confirmada e o recibo
+  sanitizado do teste ALARM→OK.
 
 ### File List
 
@@ -534,9 +550,13 @@ _A preencher pelos executores._
 
 ### Release Evidence
 
-_A preencher por `@devops` com PR/SHA, runs, Change Sets, stacks, versões,
-subscription/alarm receipts sanitizados, smoke, rollback/roll-forward e estado
-DRY_RUN/DISABLED._
+- Pipeline de produção `36764074607` aprovado em 30/09/2026.
+- Os gates de testes unitários, banco, acessibilidade, performance, segurança,
+  SAM/CloudFormation e dos dois pacotes AWS foram aprovados.
+- O smoke público de produção aprovou 13 rotas.
+- Estado pós-deploy: ambas as agendas `DISABLED`, orquestrador `DRY_RUN` e
+  nove alarmes com ações desabilitadas. O teste sintético de F13 está pendente
+  do destino operacional confirmado.
 
 ## QA Results
 
