@@ -23,10 +23,11 @@ import { useHotkey } from "@/hooks/use-hotkey";
 import type { ValidationError } from "@/lib/admin-form-validation";
 import { buildResourceConfig, type FieldConfig, type ResourceKey } from "@/lib/admin-resource-configs";
 import { useAppStore } from "@/lib/app-store";
+import { getTrainingClassOperationalStatus } from "@/lib/enrollment-class-resolution";
 import { formatCPF, formatPhone } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { neutralizeCsvFormula } from "@/lib/utils/csv-export";
-import type { Instructor, Lead, LeadOrigin } from "@/types";
+import type { Enrollment, Instructor, Lead, LeadOrigin, TrainingClass } from "@/types";
 
 type CsvColumn = {
   label: string;
@@ -271,11 +272,16 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
     }
   }
 
-  function handleDelete(row: { id: string }) {
+  async function handleDelete(row: { id: string }) {
     const label = `${pageTitle.toLocaleLowerCase("pt-BR")} ${row.id}`;
     if (!window.confirm(`Excluir ${label}? Esta ação não pode ser desfeita.`)) return;
-    config.onDelete?.(row);
-    if (detailId === row.id) setDetailId(null);
+    try {
+      await config.onDelete?.(row);
+      if (detailId === row.id) setDetailId(null);
+    } catch {
+      // The store already presents the server-provided reason. Swallowing this
+      // rejection prevents an unhandled promise while keeping the row visible.
+    }
   }
 
   function getFieldSpan(field: FieldConfig) {
@@ -391,7 +397,11 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
           row={detailRow}
           onBack={() => setDetailId(null)}
           onEdit={() => config.onEdit(detailRow)}
-          footer={resource === "leads" ? <LeadTimeline leadId={detailRow.id} /> : undefined}
+          footer={resource === "leads"
+            ? <LeadTimeline leadId={detailRow.id} />
+            : resource === "classes"
+              ? <ClassEnrollments key={(detailRow as TrainingClass).id} classId={(detailRow as TrainingClass).id} />
+              : undefined}
         />
       ) : null}
 
@@ -449,7 +459,8 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
             {(pagedRows as Instructor[]).map((instructor) => {
               const courseCount = store.courses.filter((course) => instructor.courseIds.includes(course.id)).length;
               const activeClassCount = store.classes.filter(
-                (trainingClass) => trainingClass.instructorId === instructor.id && trainingClass.status !== "Encerrada"
+                (trainingClass) => trainingClass.instructorId === instructor.id &&
+                  getTrainingClassOperationalStatus(trainingClass) !== "Encerrada"
               ).length;
 
               return (
@@ -480,7 +491,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
                       <Pencil className="h-4 w-4" /> Editar
                     </Button>
                     {config.onDelete ? (
-                      <IconButton label={`Excluir instrutor ${instructor.name}`} tone="danger" onClick={() => handleDelete(instructor)}>
+                      <IconButton label={`Excluir instrutor ${instructor.name}`} tone="danger" onClick={() => void handleDelete(instructor)}>
                         <Trash2 className="h-4 w-4" />
                       </IconButton>
                     ) : null}
@@ -536,7 +547,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
                         <IconButton
                           label={`Excluir item ${row.id}`}
                           tone="danger"
-                          onClick={() => handleDelete(row)}
+                          onClick={() => void handleDelete(row)}
                         >
                           <Trash2 className="h-4 w-4" />
                         </IconButton>
@@ -717,6 +728,117 @@ function ResourceDetail({
       </dl>
       {footer}
     </Panel>
+  );
+}
+
+type EnrollmentListResponse = {
+  ok?: boolean;
+  data?: Enrollment[];
+  total?: number;
+};
+
+function formatEnrollmentDate(value: string) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "Data indisponível"
+    : new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeStyle: "short" }).format(date);
+}
+
+function ClassEnrollments({ classId }: { classId: string }) {
+  const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+
+    async function load() {
+      setState("loading");
+      try {
+        const params = new URLSearchParams({ classId, page: String(page), pageSize: "20" });
+        const response = await fetch(`/api/admin/enrollments?${params.toString()}`, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        const payload = (await response.json().catch(() => null)) as EnrollmentListResponse | null;
+
+        if (!response.ok || payload?.ok !== true || !Array.isArray(payload.data)) {
+          throw new Error("Não foi possível carregar as inscrições desta turma.");
+        }
+        if (!active) return;
+        setEnrollments(payload.data);
+        setTotal(typeof payload.total === "number" ? payload.total : payload.data.length);
+        setState("ready");
+      } catch (error) {
+        if (!active || (error instanceof DOMException && error.name === "AbortError")) return;
+        setState("error");
+      }
+    }
+
+    void load();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [classId, page]);
+
+  const pageCount = Math.max(1, Math.ceil(total / 20));
+  const from = total === 0 ? 0 : (page - 1) * 20 + 1;
+  const to = Math.min(page * 20, total);
+
+  return (
+    <section className="border-t border-tk-line p-6" aria-labelledby="class-enrollments-title">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 id="class-enrollments-title" className="text-lg font-bold text-tk-ink">Inscrições desta turma</h3>
+        {state === "ready" ? <span className="text-sm text-tk-ink-muted">{total} registro{total === 1 ? "" : "s"}</span> : null}
+      </div>
+      {state === "loading" ? <p className="mt-4 text-sm text-tk-ink-muted">Carregando inscrições…</p> : null}
+      {state === "error" ? <p className="mt-4 text-sm text-tk-danger">Não foi possível carregar as inscrições desta turma.</p> : null}
+      {state === "ready" && enrollments.length === 0 ? <p className="mt-4 text-sm text-tk-ink-muted">Nenhuma inscrição nesta turma.</p> : null}
+      {state === "ready" && enrollments.length > 0 ? (
+        <div className="mt-4 overflow-x-auto">
+          <Table aria-label="Inscrições desta turma" className="min-w-[680px]">
+            <TableHeader className="bg-tk-surface-2">
+              <TableRow className="hover:bg-tk-surface-2">
+                <TableHead>Aluno</TableHead>
+                <TableHead>Inscrição</TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead>Pagamento</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {enrollments.map((enrollment) => (
+                <TableRow key={enrollment.id}>
+                  <TableCell><UserCell name={enrollment.studentName} email={enrollment.email} /></TableCell>
+                  <TableCell>{formatEnrollmentDate(enrollment.createdAt)}</TableCell>
+                  <TableCell>{enrollment.enrollmentType}</TableCell>
+                  <TableCell>{enrollment.paymentMethod ?? "Não informado"}</TableCell>
+                  <TableCell><Badge variant="muted">{enrollment.status}</Badge></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          {total > 20 ? (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-tk-ink-muted">
+              <span>Mostrando {from}–{to} de {total}</span>
+              <div className="flex items-center gap-2" role="navigation" aria-label="Paginação das inscrições">
+                <Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>
+                  Anterior
+                </Button>
+                <span>Página {page} de {pageCount}</span>
+                <Button variant="outline" size="sm" disabled={page >= pageCount} onClick={() => setPage(page + 1)}>
+                  Próxima
+                </Button>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
   );
 }
 

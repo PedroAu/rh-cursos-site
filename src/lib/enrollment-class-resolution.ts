@@ -61,6 +61,32 @@ export function isEnrollmentClassWithinPeriod(trainingClass: EnrollmentPeriodCla
   return isEnrollmentClassWithinPeriodAt(trainingClass, new Date());
 }
 
+/**
+ * The persisted status is the source of truth for manual closures. An open
+ * status can never outlive the final civil day of its enrollment period,
+ * however: the scheduled database reconciliation may run a few minutes after
+ * midnight, while the admin page must be correct as soon as it is rendered.
+ */
+export function getTrainingClassOperationalStatusAt(
+  trainingClass: Pick<TrainingClass, "endDate" | "modality" | "startDate" | "status">,
+  now: Date,
+): TrainingClass["status"] {
+  if (
+    trainingClass.status !== "Encerrada" &&
+    !isEnrollmentClassWithinPeriodAt(trainingClass, now)
+  ) {
+    return "Encerrada";
+  }
+
+  return trainingClass.status;
+}
+
+export function getTrainingClassOperationalStatus(
+  trainingClass: Pick<TrainingClass, "endDate" | "modality" | "startDate" | "status">,
+) {
+  return getTrainingClassOperationalStatusAt(trainingClass, new Date());
+}
+
 export function isTrainingClassSoldOut(trainingClass: Pick<TrainingClass, "availableSeats">) {
   return trainingClass.availableSeats <= 0;
 }

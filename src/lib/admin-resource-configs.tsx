@@ -19,6 +19,7 @@ import { SeatProgress } from "@/components/admin/seat-progress";
 import { UserCell } from "@/components/admin/user-cell";
 import { useAppStore } from "@/lib/app-store";
 import { parseDate } from "@/lib/utils";
+import { getTrainingClassOperationalStatus } from "@/lib/enrollment-class-resolution";
 import { toOccupancyPercent } from "@/lib/occupancy";
 import {
   COURSE_LEVEL_OPTIONS,
@@ -401,7 +402,8 @@ export function buildResourceConfig(
             label: "Turmas ativas",
             render: (row: Course) => store.classes.filter(
               (trainingClass) => trainingClass.courseId === row.id &&
-                (trainingClass.status === "Inscrições abertas" || trainingClass.status === "Poucas vagas")
+                (getTrainingClassOperationalStatus(trainingClass) === "Inscrições abertas" ||
+                  getTrainingClassOperationalStatus(trainingClass) === "Poucas vagas")
             ).length,
           },
           { key: "status", label: "Status", render: (row: Course) => renderStatusBadge(row.status) },
@@ -640,7 +642,10 @@ export function buildResourceConfig(
       ];
       const instructorOptions = store.instructors.map((i) => ({ value: i.id, label: i.name }));
       const activeClasses = store.classes.filter(
-        (item) => item.status === "Inscrições abertas" || item.status === "Poucas vagas"
+        (item) => {
+          const status = getTrainingClassOperationalStatus(item);
+          return status === "Inscrições abertas" || status === "Poucas vagas";
+        }
       ).length;
       const todayStart = new Date();
       todayStart.setHours(0, 0, 0, 0);
@@ -719,7 +724,7 @@ export function buildResourceConfig(
             render: (row: TrainingClass) =>
               store.instructors.find((instructor) => instructor.id === row.instructorId)?.name ?? "—",
           },
-          { key: "status", label: "Status", render: (row: TrainingClass) => renderStatusBadge(row.status) },
+          { key: "status", label: "Status", render: (row: TrainingClass) => renderStatusBadge(getTrainingClassOperationalStatus(row)) },
         ],
         onEdit: (row: TrainingClass) => {
           const rowConfirmedEnrollments = store.enrollments.filter(
@@ -1120,7 +1125,7 @@ export function buildResourceConfig(
         status === "Aberta" ||
         status === "PoucasVagas";
       const eligibleClasses = store.classes.filter(
-        (item) => isEligibleEnrollmentClass(String(item.status))
+        (item) => isEligibleEnrollmentClass(String(getTrainingClassOperationalStatus(item)))
       );
       const courseIdsWithClasses = new Set(eligibleClasses.map((item) => item.courseId));
       const courseOptions = store.courses
@@ -1138,7 +1143,7 @@ export function buildResourceConfig(
           (item) =>
             Boolean(selectedCourse?.id) &&
             item.courseId === selectedCourse?.id &&
-            isEligibleEnrollmentClass(String(item.status))
+            isEligibleEnrollmentClass(String(getTrainingClassOperationalStatus(item)))
         )
         .map((item) => ({
           value: item.id,

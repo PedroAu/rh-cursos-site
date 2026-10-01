@@ -441,8 +441,18 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
     }
 
     if (mutation.resource === "enrollments") {
-      const { error: deleteError } = await supabase.from("inscricao").delete().eq("id", mutation.id);
-      if (deleteError) throw deleteError;
+      const { error: deleteError } = await supabase.rpc("excluir_pre_inscricao", {
+        p_inscricao_id: mutation.id,
+      });
+      if (deleteError) {
+        if (deleteError.code === "RH404") {
+          throw new AdminResourceError("Pré-inscrição não encontrada.", 404);
+        }
+        if (deleteError.code === "RH409") {
+          throw new AdminResourceError(deleteError.message, 409);
+        }
+        throw deleteError;
+      }
       return { skipped: false };
     }
 

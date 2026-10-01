@@ -400,6 +400,7 @@ describe("AppStoreProvider and hooks", () => {
     vi.unstubAllEnvs();
     vi.useRealTimers();
     window.localStorage.clear();
+    window.history.replaceState({}, "", "/");
   });
 
   it("throws when useAppStore is rendered without AppStoreProvider", () => {
@@ -595,6 +596,7 @@ describe("AppStoreProvider and hooks", () => {
   });
 
   it("hydrates admin enrollments from the authenticated read model across pages", async () => {
+    window.history.pushState({}, "", "/admin/inscricoes");
     const firstEnrollment = {
       ...mocks.data.mockEnrollments[0],
       id: "enrollment-hydrated-1",
