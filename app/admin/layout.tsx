@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { DashboardPageShell } from "@/components/next-page-shell";
 import { getServerSession } from "@/lib/server-session";
 import {
-  fetchAdminBlogPostsFromSupabaseServer,
   fetchAdminCatalogFromSupabaseServer,
   fetchPublicCatalogFromSupabaseServer,
 } from "@/lib/supabase/rh-cursos-api";
@@ -21,10 +20,11 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     redirect("/login?status=required&next=/admin");
   }
 
-  const [adminCatalog, blogPosts] = await Promise.all([
-    fetchAdminCatalogFromSupabaseServer().catch(() => null),
-    fetchAdminBlogPostsFromSupabaseServer().catch(() => null),
-  ]);
+  // This layout is shared by every administrative route, including lightweight
+  // operational pages such as `/admin/paginas`. Blog content can be large, so
+  // it is fetched only by the blog module after hydration instead of making
+  // every admin request deserialize every post body in the Worker.
+  const adminCatalog = await fetchAdminCatalogFromSupabaseServer().catch(() => null);
   // The admin read model includes optional/private projections. If one of
   // those projections is unavailable, keep the real public catalog available
   // to the course/class forms instead of rendering an empty catalog.
@@ -37,7 +37,6 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         trainingPaths: catalog.trainingPaths,
         coursePublicContents: catalog.coursePublicContents,
         courseCategories: catalog.courseCategories,
-        blogPosts: blogPosts ?? [],
       }
     : undefined;
 

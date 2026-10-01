@@ -686,6 +686,10 @@ export function AppStoreProvider({
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (state.currentSession?.role !== "admin") return;
+    // The enrollment screen owns its paginated read model. Avoid downloading
+    // every enrollment on unrelated administrative pages; this was especially
+    // costly on lightweight routes such as `/admin/paginas`.
+    if (!window.location.pathname.startsWith("/admin/inscricoes")) return;
 
     let active = true;
     let inFlight = false;
@@ -822,6 +826,7 @@ export function AppStoreProvider({
     const scheduleEnrollmentRefetch = debounce(() => {
       if (!active) return;
       if (stateRef.current.currentSession?.role !== "admin") return;
+      if (!window.location.pathname.startsWith("/admin/inscricoes")) return;
       fetchAdminEnrollments()
         .then((updated) => {
           if (!active) return;

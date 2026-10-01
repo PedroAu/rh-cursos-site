@@ -33,6 +33,8 @@ describe("AdminResourcePage — instrutores e leads", () => {
   });
 
   test("exibe instrutores em cards responsivos com contagens reais e ação de edição", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-07-10T12:00:00.000Z"));
     const store = createStore();
     mocks.useAppStore.mockReturnValue(store);
 

@@ -381,7 +381,15 @@ test("AdminResourcePage configs cover all 7 resource field contracts", () => {
 
 test("course config matches the canonical catalog presentation and searches categories", () => {
   const store = createAdminStoreFixture();
-  const config = buildResourceConfig("courses", store as never, createDeps() as never);
+  const activeStore = {
+    ...store,
+    classes: store.classes.map((trainingClass) => ({
+      ...trainingClass,
+      startDate: "2099-07-10T09:00:00.000Z",
+      endDate: "2099-07-11T18:00:00.000Z",
+    })),
+  };
+  const config = buildResourceConfig("courses", activeStore as never, createDeps() as never);
 
   expect(config.title).toBe("Cursos");
   expect(config.description).toBe("1 curso no catálogo · 1 publicado no site");
@@ -394,7 +402,7 @@ test("course config matches the canonical catalog presentation and searches cate
     "Turmas ativas",
     "Status",
   ]);
-  expect(config.columns.find((column) => column.key === "activeClasses")?.render(store.courses[0] as never)).toBe(1);
+  expect(config.columns.find((column) => column.key === "activeClasses")?.render(activeStore.courses[0] as never)).toBe(1);
 
   const categorySearchConfig = buildResourceConfig(
     "courses",
