@@ -10,6 +10,7 @@ import {
   useState,
   type PropsWithChildren
 } from "react";
+import { usePathname } from "next/navigation";
 import { toast } from "sonner";
 
 import { courseCoverByPath, defaultCourseCover } from "@/lib/course-covers";
@@ -561,6 +562,7 @@ export function AppStoreProvider({
   initialData?: AppStoreInitialData;
   bootstrapPublicData?: boolean;
 }>) {
+  const pathname = usePathname();
   const [state, setState] = useState<AppState>(() => readInitialState(initialSession, initialData));
 
   // Ref espelhando o state para callbacks estáveis lerem o valor atual sem
@@ -689,7 +691,7 @@ export function AppStoreProvider({
     // The enrollment screen owns its paginated read model. Avoid downloading
     // every enrollment on unrelated administrative pages; this was especially
     // costly on lightweight routes such as `/admin/paginas`.
-    if (!window.location.pathname.startsWith("/admin/inscricoes")) return;
+    if (!pathname.startsWith("/admin/inscricoes")) return;
 
     let active = true;
     let inFlight = false;
@@ -723,7 +725,7 @@ export function AppStoreProvider({
       window.removeEventListener("focus", hydrateAdminEnrollments);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [state.currentSession?.role]);
+  }, [pathname, state.currentSession?.role]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

@@ -121,6 +121,7 @@ const mocks = vi.hoisted(() => {
   ];
 
   return {
+    pathname: "/",
     supabaseConfigured: false,
     supabaseClient: {
       // REC-204 Fase B: com sessão admin (SSR), a store abre canais realtime
@@ -181,6 +182,10 @@ const mocks = vi.hoisted(() => {
     },
   };
 });
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => mocks.pathname,
+}));
 
 vi.mock("@/lib/course-covers", () => ({
   courseCoverByPath: mocks.data.courseCoverByPath,
@@ -277,7 +282,7 @@ function renderStore(
     latestStore = store;
   });
 
-  render(
+  const view = render(
     h(AppStoreProvider, { initialSession, initialData, bootstrapPublicData }, h(StoreProbe, { onStore }))
   );
 
@@ -288,6 +293,11 @@ function renderStore(
         throw new Error("Store was not captured by StoreProbe");
       }
       return latestStore;
+    },
+    rerender() {
+      view.rerender(
+        h(AppStoreProvider, { initialSession, initialData, bootstrapPublicData }, h(StoreProbe, { onStore }))
+      );
     },
   };
 }
@@ -389,6 +399,7 @@ describe("AppStoreProvider and hooks", () => {
     mocks.invokeFunction.mockClear();
     mocks.functionsConfigured = false;
     mocks.supabaseConfigured = false;
+    mocks.pathname = "/";
     mocks.fetchPublicCatalog.mockReset();
     mocks.fetchPublicBlogPosts.mockReset();
     mocks.supabaseClient.channel.mockClear();
@@ -596,7 +607,7 @@ describe("AppStoreProvider and hooks", () => {
   });
 
   it("hydrates admin enrollments from the authenticated read model across pages", async () => {
-    window.history.pushState({}, "", "/admin/inscricoes");
+    mocks.pathname = "/admin/inscricoes";
     const firstEnrollment = {
       ...mocks.data.mockEnrollments[0],
       id: "enrollment-hydrated-1",
@@ -648,6 +659,44 @@ describe("AppStoreProvider and hooks", () => {
     );
     expect(mocks.fetchMock).toHaveBeenCalledWith(
       "/api/admin/enrollments?page=2&pageSize=100",
+      expect.objectContaining({ method: "GET", cache: "no-store" })
+    );
+  });
+
+  it("hydrates enrollments after client-side navigation to the enrollment screen", async () => {
+    const enrollment = {
+      ...mocks.data.mockEnrollments[0],
+      id: "enrollment-after-navigation",
+      studentName: "Pré-inscrição após navegação",
+      status: "Pendente" as const,
+    };
+    mocks.fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url === "/api/admin/enrollments?page=1&pageSize=100") {
+        return Promise.resolve(
+          new Response(JSON.stringify({ ok: true, data: [enrollment], page: 1, pageSize: 100, total: 1 }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      return Promise.resolve(new Response(null, { status: 204 }));
+    });
+
+    const harness = renderStore(
+      { role: "admin", email: "admin@example.com", name: "Admin" },
+      undefined,
+      false
+    );
+
+    await waitFor(() => expect(harness.store.enrollments).toHaveLength(0));
+
+    mocks.pathname = "/admin/inscricoes";
+    harness.rerender();
+
+    await waitFor(() => expect(harness.store.enrollments).toEqual([enrollment]));
+    expect(mocks.fetchMock).toHaveBeenCalledWith(
+      "/api/admin/enrollments?page=1&pageSize=100",
       expect.objectContaining({ method: "GET", cache: "no-store" })
     );
   });
