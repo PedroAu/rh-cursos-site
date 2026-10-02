@@ -163,7 +163,7 @@ describe("CourseDetailPage", () => {
   });
 
   it("redireciona o deeplink legado ?checkout=1 para a rota dedicada de checkout", async () => {
-    render(<CourseDetailPage />);
+    render(<CourseDetailPage initialCheckout />);
 
     await waitFor(() => {
       expect(mocks.navigate).toHaveBeenCalledWith("/cursos/curso-teste/checkout?classId=class-1", {
@@ -196,7 +196,7 @@ describe("CourseDetailPage", () => {
       course: "curso-teste",
       origin: "program_pdf_request"
     });
-    expect(mocks.trackEvent).not.toHaveBeenCalledWith("lead_enviado", expect.anything());
+    expect(mocks.trackEvent.mock.calls.filter(([event]) => event === "generate_lead")).toHaveLength(0);
     expect(assignSpy).toHaveBeenCalledWith("/falar-com-especialista");
 
     assignSpy.mockRestore();

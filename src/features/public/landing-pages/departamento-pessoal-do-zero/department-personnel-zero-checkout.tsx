@@ -11,6 +11,8 @@ import { trackEvent } from "@/lib/analytics";
 
 type CheckoutField = "name" | "email" | "cpf" | "phone";
 type CheckoutFieldErrors = Partial<Record<CheckoutField, string>>;
+const DP_ZERO_PRODUCT_NAME = "Departamento Pessoal do Zero";
+const DP_ZERO_PRICE = 297;
 
 function validateCheckoutFields(values: Record<CheckoutField, string>): CheckoutFieldErrors {
   const errors: CheckoutFieldErrors = {};
@@ -123,9 +125,12 @@ export function DepartmentPersonnelZeroCheckout({
           throw new Error(body?.error || "Não foi possível abrir o pagamento. Confira os dados e tente novamente.");
       }
 
-      trackEvent("checkout_iniciado", {
+      trackEvent("begin_checkout", {
         course: DP_ZERO_SLUG,
         provider: "asaas",
+        currency: "BRL",
+        value: DP_ZERO_PRICE,
+        items: [{ item_id: DP_ZERO_SLUG, item_name: DP_ZERO_PRODUCT_NAME, price: DP_ZERO_PRICE, quantity: 1 }]
       });
       window.location.assign(body.checkoutUrl);
     } catch (caught) {
@@ -237,7 +242,7 @@ export function DepartmentPersonnelZeroCheckout({
         <Card className="order-1 lg:order-2" variant="filled">
           <p className="text-sm font-semibold text-tk-ink-muted">Seu pedido</p>
           <h2 className="mt-3 font-tk-display text-section-heading font-bold text-tk-ink">
-            Departamento Pessoal do Zero
+            {DP_ZERO_PRODUCT_NAME}
           </h2>
           <p className="mt-2 text-sm leading-6 text-tk-ink-muted">
             Formação gravada e online · 40 horas · acesso ao kit de materiais
@@ -245,7 +250,7 @@ export function DepartmentPersonnelZeroCheckout({
           <div className="my-6 border-t border-tk-line" />
           <div className="flex items-end justify-between gap-4">
             <span className="font-semibold text-tk-ink">Total</span>
-            <span className="font-tk-display text-3xl font-bold text-tk-ink">R$ 297</span>
+            <span className="font-tk-display text-3xl font-bold text-tk-ink">R$ {DP_ZERO_PRICE}</span>
           </div>
           <div className="mt-6 grid gap-3 text-sm text-tk-ink-muted">
             <div className="flex items-center gap-3">

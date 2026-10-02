@@ -19,9 +19,7 @@ export function PublicPageShell({
 }) {
   return (
     <AppStoreProvider initialData={initialData} bootstrapPublicData={bootstrapPublicData}>
-      <Suspense fallback={null}>
-        <PublicLayout>{children}</PublicLayout>
-      </Suspense>
+      <PublicLayout>{children}</PublicLayout>
     </AppStoreProvider>
   );
 }

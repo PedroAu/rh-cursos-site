@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CalendarDays,
   CheckCircle2,
@@ -28,7 +28,7 @@ import {
   isTrainingClassSoldOut,
   resolveDisplayPrice,
 } from "@/lib/enrollment-class-resolution";
-import { Link, useNavigate, useParams, useSearchParams } from "@/lib/router-compat";
+import { Link, useNavigate, useParams } from "@/lib/router-compat";
 import { cn, currency, parseDate } from "@/lib/utils";
 import type { Course, Instructor, Testimonial, TrainingClass } from "@/types";
 
@@ -256,16 +256,23 @@ function buildTestimonial(course: Course, testimonials: Testimonial[], content?:
   return testimonials.find((item) => item.course === course.title) ?? null;
 }
 
-export function CourseDetailPage() {
+export function CourseDetailPage({
+  initialClassId = "",
+  initialCheckout = false,
+  initialQuerySlug = ""
+}: {
+  initialClassId?: string;
+  initialCheckout?: boolean;
+  initialQuerySlug?: string;
+}) {
+  const redirectedInitialCheckout = useRef(false);
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
   const { courses, classes, instructors, coursePublicContents, testimonials } = useAppStore();
-  const [selectedClassId, setSelectedClassId] = useState("");
+  const [selectedClassId, setSelectedClassId] = useState(initialClassId);
 
   const slugParam = Array.isArray(slug) ? slug[0] : slug;
-  const querySlug = params.get("slug") ?? "";
-  const course = courses.find((item) => item.slug === (slugParam || querySlug));
+  const course = courses.find((item) => item.slug === (slugParam || initialQuerySlug));
   const publicCourseName = course ? getPublicCourseName(course.title) : "";
 
   const courseClasses = useMemo(() => {
@@ -338,9 +345,11 @@ export function CourseDetailPage() {
   };
 
   useEffect(() => {
-    if (params.get("checkout") !== "1" || !course) {
+    if (!initialCheckout || !course || redirectedInitialCheckout.current) {
       return;
     }
+
+    redirectedInitialCheckout.current = true;
 
     const nextParams = new URLSearchParams();
     if (selectedClass?.id) {
@@ -349,7 +358,7 @@ export function CourseDetailPage() {
     navigate(`/cursos/${course.slug}/checkout${nextParams.toString() ? `?${nextParams.toString()}` : ""}`, {
       replace: true,
     });
-  }, [course, navigate, params, selectedClass?.id]);
+  }, [course, initialCheckout, navigate, selectedClass?.id]);
 
   if (!course) {
     return (

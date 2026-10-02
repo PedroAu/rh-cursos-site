@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { PublicPageShell } from "@/components/next-page-shell";
 import { CoursesPage } from "@/features/public/courses/courses-page";
@@ -42,7 +43,9 @@ export default async function Page() {
         courseCategories: catalogState.catalog.courseCategories,
       }}
     >
-      <CoursesPage />
+      <Suspense fallback={null}>
+        <CoursesPage />
+      </Suspense>
     </PublicPageShell>
   );
 }

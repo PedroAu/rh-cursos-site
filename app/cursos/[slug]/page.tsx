@@ -7,7 +7,7 @@ import {
   fetchPublicTestimonialsFromSupabaseServer,
 } from "@/lib/supabase/rh-cursos-api";
 import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-server";
-import { buildCourseJsonLd, getCourseMetaDescription, getPublicCourseName, SITE_URL } from "@/lib/seo";
+import { buildCourseBreadcrumbJsonLd, buildCourseJsonLd, getCourseMetaDescription, getCourseMetaTitle, SITE_URL } from "@/lib/seo";
 
 // Catálogo e turmas são revalidados a cada cinco minutos. Isso preserva a
 // atualização operacional sem impor renderização SSR completa a cada visita.
@@ -15,7 +15,12 @@ export const revalidate = 300;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ classId?: string | string[]; checkout?: string | string[]; slug?: string | string[] }>;
 };
+
+function firstSearchValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 // Pré-renderiza os cursos publicados no build e os mantém em ISR. Novos
 // slugs ainda podem ser atendidos pelo fallback padrão até a revalidação.
@@ -54,11 +59,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${getPublicCourseName(course.title)} | RH Cursos`,
+    title: getCourseMetaTitle(course),
     description: getCourseMetaDescription(course),
     alternates: { canonical: `/cursos/${course.slug}` },
     openGraph: {
-      title: `${getPublicCourseName(course.title)} | RH Cursos`,
+      title: getCourseMetaTitle(course),
       description: getCourseMetaDescription(course),
       url: `${SITE_URL}/cursos/${course.slug}/`,
       type: "website"
@@ -66,8 +71,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({ params, searchParams: searchParamsPromise }: PageProps) {
   const { slug } = await params;
+  const searchParams = await searchParamsPromise;
   const usePublicTestBaseline = await getPublicTestBaselineEnabled();
   const [catalogState, testimonials] = await Promise.all([
     fetchPublicCatalogServerState(usePublicTestBaseline),
@@ -92,6 +98,7 @@ export default async function Page({ params }: PageProps) {
   const courseJsonLd = course
     ? buildCourseJsonLd(course, catalogState.catalog.classes, courseContent)
     : null;
+  const breadcrumbJsonLd = course ? buildCourseBreadcrumbJsonLd(course) : null;
 
   // Sem fallback para mockCatalog: se o curso não existir no catálogo real,
   // `courses` chega vazio e `CourseDetailPage` já renderiza o estado
@@ -106,6 +113,12 @@ export default async function Page({ params }: PageProps) {
           }}
         />
       ) : null}
+      {breadcrumbJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
+        />
+      ) : null}
       <CourseDetailClient
         initialData={{
           courses: catalogState.catalog.courses,
@@ -114,6 +127,9 @@ export default async function Page({ params }: PageProps) {
           coursePublicContents: catalogState.catalog.coursePublicContents,
           testimonials: testimonials ?? []
         }}
+        initialClassId={firstSearchValue(searchParams.classId)}
+        initialCheckout={firstSearchValue(searchParams.checkout) === "1"}
+        initialQuerySlug={firstSearchValue(searchParams.slug)}
       />
     </>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { PublicPageShell } from "@/components/next-page-shell";
 import { EnrollmentSuccessPage } from "@/features/public/enrollment-success/enrollment-success-page";
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PublicPageShell>
-      <EnrollmentSuccessPage />
+      <Suspense fallback={null}>
+        <EnrollmentSuccessPage />
+      </Suspense>
     </PublicPageShell>
   );
 }

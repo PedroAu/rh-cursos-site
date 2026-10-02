@@ -31,9 +31,18 @@ export function hasAnalyticsConsent(): boolean {
 /** Eventos de funil instrumentados nesta fase. */
 export type FunnelEvent =
   | "inscricao_cta"
-  | "lead_enviado"
-  | "checkout_iniciado"
+  | "generate_lead"
+  | "begin_checkout"
   | "canal_contato";
+
+type AnalyticsItem = {
+  item_id: string;
+  item_name: string;
+  price: number;
+  quantity: number;
+};
+
+type AnalyticsEventParams = Record<string, string | number | boolean | AnalyticsItem[]>;
 
 /**
  * Envia um evento de funil ao GA4. No-op quando o GA está inativo.
@@ -41,7 +50,7 @@ export type FunnelEvent =
  */
 export function trackEvent(
   event: FunnelEvent,
-  params?: Record<string, string | number | boolean>
+  params?: AnalyticsEventParams
 ): void {
   if (!isAnalyticsEnabled) return;
   if (typeof window === "undefined") return;

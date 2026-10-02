@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { PublicPageShell } from "@/components/next-page-shell";
 import { AgendaPage } from "@/features/public/agenda/agenda-page";
@@ -52,7 +53,9 @@ export default async function Page() {
           courseCategories: catalogState.catalog.courseCategories
         }}
       >
-        <AgendaPage />
+        <Suspense fallback={null}>
+          <AgendaPage />
+        </Suspense>
       </PublicPageShell>
     </>
   );
