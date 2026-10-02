@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { PublicPageShell } from "@/components/next-page-shell";
 import { BlogPage } from "@/features/public/blog/blog-page";
@@ -28,7 +29,9 @@ export default async function Page() {
 
   return (
     <PublicPageShell initialData={{ blogPosts: blogPosts ?? undefined }}>
-      <BlogPage />
+      <Suspense fallback={null}>
+        <BlogPage />
+      </Suspense>
     </PublicPageShell>
   );
 }
