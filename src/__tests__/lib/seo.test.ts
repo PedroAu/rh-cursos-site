@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildAgendaEventJsonLd, getCourseMetaDescription, getPublicCourseName, organizationJsonLd } from "@/lib/seo";
+import { buildAgendaEventJsonLd, buildCourseBreadcrumbJsonLd, getCourseMetaDescription, getCourseMetaTitle, getPublicCourseName, organizationJsonLd } from "@/lib/seo";
 import type { Course, TrainingClass } from "@/types";
 
 const course: Course = {
@@ -113,6 +113,40 @@ describe("SEO de cursos", () => {
     );
     expect(getCourseMetaDescription(payrollAuditCourse)).toBe(
       "Curso de auditoria da folha de pagamento: jornada, rubricas, encargos e riscos trabalhistas. Revisão prática com método. Turmas abertas."
+    );
+  });
+
+  it("usa metadados editoriais estáveis e breadcrumb canônico para cursos publicados", () => {
+    const publishedEsocialCourse = {
+      ...course,
+      slug: "curso-de-esocial-pratico-para-orgaos-publicos-atualizado-com-o-novo-leiaute-1-3"
+    };
+
+    expect(getCourseMetaTitle(publishedEsocialCourse)).toBe("Curso de eSocial para Órgãos Públicos: S-1.3 | RH Cursos");
+    expect(getCourseMetaDescription(publishedEsocialCourse)).toBe(
+      "Aprenda a parametrizar tabelas, validar eventos e corrigir rejeições no eSocial S-1.3 para órgãos públicos. Consulte o programa."
+    );
+    expect(buildCourseBreadcrumbJsonLd(publishedEsocialCourse)).toMatchObject({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { position: 1, name: "Home", item: "https://www.rhcursos.com.br/" },
+        { position: 2, item: "https://www.rhcursos.com.br/cursos/" },
+        { position: 3, name: "Departamento Pessoal", item: "https://www.rhcursos.com.br/cursos/curso-de-esocial-pratico-para-orgaos-publicos-atualizado-com-o-novo-leiaute-1-3/" }
+      ]
+    });
+  });
+
+  it("mantém o fallback para cursos ainda não mapeados", () => {
+    const unmappedCourse = {
+      ...course,
+      slug: "curso-novo",
+      title: "Folha de Pagamento Aplicada",
+      shortDescription: "Estudo prático de folha de pagamento."
+    };
+
+    expect(getCourseMetaTitle(unmappedCourse)).toBe("Curso de Folha de Pagamento Aplicada | RH Cursos");
+    expect(getCourseMetaDescription(unmappedCourse)).toBe(
+      "Curso de Folha de Pagamento Aplicada: Estudo prático de folha de pagamento. Turmas abertas — conheça o conteúdo e garanta sua vaga."
     );
   });
 

@@ -45,7 +45,7 @@ export function WhatsAppSupport() {
         origin: "WhatsApp",
         message: message || "Solicitação enviada pelo atendimento rápido"
       });
-      trackEvent("lead_enviado", { origin: "atendimento_rapido" });
+      trackEvent("generate_lead", { origin: "atendimento_rapido" });
       toast.success("A equipe vai retornar pelo canal institucional.");
       close();
       setMessage("");

@@ -115,7 +115,7 @@ describe("consumidores de createLead em diálogo", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(mocks.trackEvent).toHaveBeenCalledTimes(1);
-    expect(mocks.trackEvent).toHaveBeenCalledWith("lead_enviado", { origin: "atendimento_rapido" });
+    expect(mocks.trackEvent).toHaveBeenCalledWith("generate_lead", { origin: "atendimento_rapido" });
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);
     expect(mocks.toastError).toHaveBeenCalledTimes(1);
   });

@@ -20,11 +20,11 @@ describe('analytics', () => {
   });
 
   it('is a no-op when analytics is disabled', () => {
-    trackEvent('lead_enviado', { plan: 'pro' });
+    trackEvent('generate_lead', { plan: 'pro' });
     expect(sendGAEvent).not.toHaveBeenCalled();
   });
 
   it('does not throw when called without params', () => {
-    expect(() => trackEvent('checkout_iniciado')).not.toThrow();
+    expect(() => trackEvent('begin_checkout')).not.toThrow();
   });
 });

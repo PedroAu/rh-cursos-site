@@ -5,6 +5,10 @@ import { middleware } from "../../middleware";
 
 const redirectCases = [
   ["/agenda-cursos", "/agenda/"],
+  [
+    "/curso-departamento-pessoal",
+    "/cursos/curso-de-departamento-pessoal-na-pratica-formacao-completa-em-rotinas-trabalhistas-clt/",
+  ],
   ["/cursos-in-company", "/in-company/"],
   ["/especialista", "/falar-com-especialista/"],
   [
@@ -13,6 +17,10 @@ const redirectCases = [
   ],
   [
     "/informa-es-do-evento-e-registro/curso-intensivo-e-pratico-de-esocial-para-orgaos-publicos-2024-01-24-08-30",
+    "/cursos/curso-de-esocial-pratico-para-orgaos-publicos-atualizado-com-o-novo-leiaute-1-3/",
+  ],
+  [
+    "/informa-es-do-evento-e-registro/curso-esocial-1-3-na-pratica-validacao-envio-para-orgao-publico",
     "/cursos/curso-de-esocial-pratico-para-orgaos-publicos-atualizado-com-o-novo-leiaute-1-3/",
   ],
 ] as const;

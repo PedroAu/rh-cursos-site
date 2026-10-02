@@ -58,7 +58,77 @@ export function expandDepartmentPersonal(value: string) {
   return value.replace(/\bDP\b/gi, "Departamento Pessoal");
 }
 
+const courseSeoBySlug: Readonly<Record<string, { title: string; description: string }>> = {
+  "curso-de-auditoria-da-folha-de-pagamento": {
+    title: "Curso de Auditoria da Folha de Pagamento | RH Cursos",
+    description: "Aprenda a auditar jornada, rubricas, encargos e riscos trabalhistas na folha de pagamento. Consulte o programa e as próximas turmas."
+  },
+  "curso-de-como-elaborar-e-julgar-planilha-de-preco-de-acordo-com-a-in-n-05-2017": {
+    title: "Curso de Planilha de Custos IN 05/2017 | RH Cursos",
+    description: "Aprenda a elaborar e julgar planilhas de custos conforme a IN 05/2017. Veja o conteúdo do curso e consulte as próximas turmas."
+  },
+  "curso-de-departamento-pessoal-completo-para-administracao-publica": {
+    title: "Departamento Pessoal na Administração Pública | RH Cursos",
+    description: "Capacite-se em Departamento Pessoal para a administração pública. Conheça o programa, a carga horária e as próximas turmas."
+  },
+  "curso-de-departamento-pessoal-na-pratica-formacao-completa-em-rotinas-trabalhistas-clt": {
+    title: "Curso de Departamento Pessoal na Prática: CLT | RH Cursos",
+    description: "Aprenda rotinas de Departamento Pessoal na prática, com foco na CLT. Confira conteúdo, carga horária e próximas turmas."
+  },
+  "curso-de-esocial-pratico-para-orgaos-publicos-atualizado-com-o-novo-leiaute-1-3": {
+    title: "Curso de eSocial para Órgãos Públicos: S-1.3 | RH Cursos",
+    description: "Aprenda a parametrizar tabelas, validar eventos e corrigir rejeições no eSocial S-1.3 para órgãos públicos. Consulte o programa."
+  },
+  "curso-de-esocial-formacao-de-especialista-para-atuar-nos-orgaos-publicos-nos-regimes-rgps-rpps": {
+    title: "Formação em eSocial: RGPS e RPPS | RH Cursos",
+    description: "Conheça a formação em eSocial para atuação em órgãos públicos nos regimes RGPS e RPPS. Confira conteúdo, carga horária e turmas."
+  },
+  "curso-de-formacao-de-especialista-em-folha-de-pagamento": {
+    title: "Formação de Especialista em Folha de Pagamento | RH Cursos",
+    description: "Aprofunde sua atuação em folha de pagamento. Conheça o programa, os instrutores e as próximas turmas da RH Cursos."
+  },
+  "curso-de-formacao-de-especialista-em-rotinas-e-administracao-de-pessoal": {
+    title: "Formação em Rotinas e Administração de Pessoal | RH Cursos",
+    description: "Conheça a formação em rotinas e administração de pessoal. Confira conteúdo, carga horária e turmas para desenvolver sua atuação."
+  },
+  "curso-de-interpretacao-dos-requisitos-da-norma-iso-iec-20000-1": {
+    title: "Curso de ISO/IEC 20000-1: Requisitos | RH Cursos",
+    description: "Conheça o curso de interpretação dos requisitos da ISO/IEC 20000-1. Consulte o programa, a carga horária e as próximas turmas."
+  },
+  "curso-de-planejamento-da-contratacao-etp-tr-matriz-de-riscos-e-plano-de-fiscalizacao": {
+    title: "Curso de ETP, TR e Planejamento da Contratação | RH Cursos",
+    description: "Aprenda sobre ETP, Termo de Referência, matriz de riscos e plano de fiscalização. Consulte o conteúdo e as turmas do curso."
+  },
+  "curso-de-redacao-oficial-e-elaboracao-de-documentos-tecnicos-com-foco-nas-mais-recentes-alteracoes": {
+    title: "Curso de Redação Oficial e Documentos Técnicos | RH Cursos",
+    description: "Desenvolva redação oficial e documentos técnicos. Veja o conteúdo, a carga horária e as próximas turmas da RH Cursos."
+  },
+  "curso-de-relacoes-interpessoais-feedback-e-mediacao-de-conflitos": {
+    title: "Curso de Feedback e Mediação de Conflitos | RH Cursos",
+    description: "Desenvolva relações interpessoais, feedback e mediação de conflitos no trabalho. Conheça o programa e consulte as próximas turmas."
+  },
+  "curso-de-retencao-tributaria-na-fonte-e-contribuicoes-sociais-com-a-reforma-tributaria": {
+    title: "Curso de Retenção Tributária na Fonte | RH Cursos",
+    description: "Estude retenções na fonte e contribuições sociais com foco na reforma tributária. Confira o programa e as próximas turmas."
+  },
+  "curso-de-tesouro-gerencial-avancado-dashboards-relatorios-e-gestao-orcamentaria": {
+    title: "Curso de Tesouro Gerencial Avançado | RH Cursos",
+    description: "Aprofunde dashboards, relatórios e gestão orçamentária no Tesouro Gerencial. Confira conteúdo, carga horária e turmas."
+  },
+  "departamento-pessoal-do-zero": {
+    title: "Curso de Departamento Pessoal do Zero | RH Cursos",
+    description: "Inicie sua formação em Departamento Pessoal. Conheça conteúdo, atividades, carga horária e condições do curso."
+  }
+};
+
+export function getCourseMetaTitle(course: Course) {
+  return courseSeoBySlug[course.slug]?.title ?? `${getPublicCourseName(course.title)} | RH Cursos`;
+}
+
 export function getCourseMetaDescription(course: Course) {
+  const mappedDescription = courseSeoBySlug[course.slug]?.description;
+  if (mappedDescription) return mappedDescription;
+
   const sourceTitle = course.title.toLowerCase();
   const title = getPublicCourseName(course.title);
 
@@ -87,6 +157,18 @@ export function getCourseMetaDescription(course: Course) {
   }
 
   return `${title}: ${expandDepartmentPersonal(course.shortDescription)} Turmas abertas — conheça o conteúdo e garanta sua vaga.`;
+}
+
+export function buildCourseBreadcrumbJsonLd(course: Course) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Cursos", item: `${SITE_URL}/cursos/` },
+      { "@type": "ListItem", position: 3, name: course.pathName, item: `${SITE_URL}/cursos/${course.slug}/` }
+    ]
+  };
 }
 
 function courseMode(modality: TrainingClass["modality"]) {

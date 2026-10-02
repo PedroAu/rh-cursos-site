@@ -109,7 +109,7 @@ export function ContactPage() {
         origin: "Contato",
         message: values.message
       });
-      trackEvent("lead_enviado", { origin: "formulario_contato" });
+      trackEvent("generate_lead", { origin: "formulario_contato" });
 
       const successMessage = "Mensagem registrada. Nossa equipe retorna com orientação inicial e próximos passos.";
       toast.success("Mensagem registrada para atendimento.");

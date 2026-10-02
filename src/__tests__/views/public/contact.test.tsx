@@ -90,7 +90,7 @@ describe("ContactPage", () => {
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);
     expect(mocks.toastSuccess).toHaveBeenCalledWith("Mensagem registrada para atendimento.");
     expect(mocks.toastError).not.toHaveBeenCalled();
-    expect(mocks.trackEvent).toHaveBeenCalledWith("lead_enviado", { origin: "formulario_contato" });
+    expect(mocks.trackEvent).toHaveBeenCalledWith("generate_lead", { origin: "formulario_contato" });
     expect(screen.getByLabelText(/nome completo/i)).toHaveValue("");
     expect(screen.getByLabelText(/e-mail/i)).toHaveValue("");
   });
