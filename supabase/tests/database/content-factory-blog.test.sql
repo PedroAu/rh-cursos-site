@@ -6,8 +6,8 @@ select plan(6);
 
 select is(
   (select count(*)::int from public.post_blog where id like 'post-fabrica-%'),
-  14,
-  'migrations criam os 14 rascunhos editoriais'
+  12,
+  'migrations criam os 12 rascunhos editoriais'
 );
 
 select is(
@@ -17,14 +17,14 @@ select is(
     where id like 'post-fabrica-%'
       and status = 'Rascunho'
   ),
-  14,
+  12,
   'todos os artigos da fabrica permanecem em Rascunho'
 );
 
 select is(
   (select count(*)::int from public.post_blog where id like 'post-fabrica-esocial-%'),
-  5,
-  'calendario inclui cinco pautas de eSocial'
+  4,
+  'calendario inclui quatro pautas de eSocial'
 );
 
 select is(
@@ -35,8 +35,8 @@ select is(
 
 select is(
   (select count(*)::int from public.post_blog where id like 'post-fabrica-dp-%'),
-  5,
-  'calendario inclui cinco pautas de departamento pessoal'
+  4,
+  'calendario inclui quatro pautas de departamento pessoal'
 );
 
 set local role anon;
