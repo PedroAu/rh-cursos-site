@@ -149,7 +149,7 @@ describe("CourseCheckoutPage — acessibilidade dos campos (REC-308)", () => {
     const user = userEvent.setup();
     mockStore.classes = [
       baseClass,
-      { ...baseClass, id: "class-2", startDate: "2026-09-12T00:00:00.000Z", endDate: "2026-09-13T00:00:00.000Z" }
+      { ...baseClass, id: "class-2", startDate: "2099-09-12T00:00:00.000Z", endDate: "2099-09-13T00:00:00.000Z" }
     ];
     render(<CourseCheckoutPage />);
 

@@ -745,43 +745,6 @@ export function AgendaPage() {
                     </div>
                   ))}
                 </div>
-                <div className="grid grid-cols-7 gap-2">
-                  {calendarDays.map((day) => {
-                    const key = format(day, "yyyy-MM-dd");
-                    const entry = firstEntryByDate.get(key);
-                    const count = entryCountByDate.get(key) ?? 0;
-                    const inMonth = isSameMonth(day, calendarDate);
-
-                    return (
-                      <div
-                        key={key}
-                        className={cn(
-                          "flex min-h-[104px] flex-col gap-1 rounded-xl border p-[10px]",
-                          !inMonth && "border-dashed border-tk-line bg-tk-surface-2",
-                          inMonth && !entry && "border-tk-line bg-tk-surface",
-                          inMonth && entry && "border-tk-accent bg-tk-surface ring-1 ring-inset ring-tk-accent-soft"
-                        )}
-                      >
-                        <span className={cn("text-sm font-semibold", entry ? "text-tk-accent-strong" : "text-tk-ink-muted")}>
-                          {format(day, "d")}
-                        </span>
-                        {entry ? (
-                          <>
-                            <span className={cn("inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold", entry.modeClassName)}>
-                              {entry.modeLabel}
-                            </span>
-                            <span className="line-clamp-2 text-[11.5px] font-semibold leading-[1.25] text-tk-ink">
-                              {getPublicCourseName(entry.course.title)}
-                            </span>
-                            {count > 1 ? (
-                              <span className="mt-auto text-[11px] text-tk-ink-muted">+{count - 1} turma{count - 1 === 1 ? "" : "s"}</span>
-                            ) : null}
-                          </>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
               </section>
             ) : (
               <div className="space-y-11">

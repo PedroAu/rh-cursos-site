@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
   CalendarDays,
   CheckCircle2,
   Clock3,
   MessageCircle,
+  Play,
   ShieldCheck,
   Star,
   TriangleAlert,
@@ -331,7 +332,7 @@ export function CourseDetailPage({
       course: course?.slug ?? "",
       origin: "program_pdf_request"
     });
-    toast.message("Solicitação encaminhada ao atendimento para informar o programa disponível.");
+    toast.message("Programa completo disponível sob solicitação pelo atendimento especializado.");
     window.location.assign("/falar-com-especialista");
   };
 
@@ -378,7 +379,7 @@ export function CourseDetailPage({
     supportTitle: courseContent?.sidebar?.supportTitle ?? "Dúvidas sobre a inscrição?",
     supportText: courseContent?.sidebar?.supportText ?? "Fale com nossa equipe comercial para validar turma, proposta e formato ideal.",
     supportCtaLabel: courseContent?.sidebar?.supportCtaLabel ?? "Chamar no WhatsApp",
-    programPdfLabel: courseContent?.sidebar?.programPdfLabel ?? "Solicitar programa →",
+    programPdfLabel: courseContent?.sidebar?.programPdfLabel ?? "Programa PDF →",
     preEnrollmentLabel: courseContent?.sidebar?.preEnrollmentLabel ?? "Pré-inscrição pronta"
   };
   const corporateCta = {

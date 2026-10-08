@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { useAppStore } from "@/lib/app-store";
-import { company } from "@/lib/company";
+import { company, getCompanyYears } from "@/lib/company";
 import { getPublicCourseName } from "@/lib/seo";
 import { isUpcomingEnrollmentClass } from "@/lib/enrollment-class-resolution";
 import { Link } from "@/lib/router-compat";
@@ -125,6 +125,11 @@ function formatCatalogSummary(courseCount: number, pathCount: number) {
 
 export function HomePage() {
   const { classes, courses, trainingPaths } = useAppStore();
+  const reportedMetrics = [
+    `${getCompanyYears()} anos de atuação`,
+    `${company.reportedMetrics.completedClasses} turmas realizadas`,
+    `${company.reportedMetrics.averageRecommendation} de recomendação média`
+  ];
   const sectionContainerClass = "mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]";
 
   const upcomingClasses = classes
@@ -182,6 +187,7 @@ export function HomePage() {
             <div className="mt-7 flex flex-wrap gap-[10px] text-sm text-white/80">
               {[
                 courses.length > 0 ? formatCatalogSummary(courses.length, trainingPaths.length) : null,
+                ...(courses.length > 0 ? reportedMetrics : []),
                 "Presencial, online e in company"
               ].filter((item): item is string => Boolean(item)).map((item) => (
                 <span key={item} className="rounded-tk-pill border border-white/25 px-4 py-2">{item}</span>

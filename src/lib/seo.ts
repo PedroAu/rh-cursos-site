@@ -164,9 +164,9 @@ export function buildCourseBreadcrumbJsonLd(course: Course) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "Cursos", item: `${SITE_URL}/cursos/` },
-      { "@type": "ListItem", position: 3, name: getPublicCourseName(course.title), item: `${SITE_URL}/cursos/${course.slug}/` }
+      { "@type": "ListItem", position: 3, name: course.pathName, item: `${SITE_URL}/cursos/${course.slug}/` }
     ]
   };
 }

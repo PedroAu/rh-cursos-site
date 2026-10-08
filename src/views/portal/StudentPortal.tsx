@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 import type { StudentPortalData } from "@/lib/supabase/portal-data";
+import type { PortalServerState } from "@/lib/supabase/portal-server";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value));
@@ -16,10 +17,23 @@ function formatDate(value: string) {
 type StudentPortalProps = {
   initialData?: StudentPortalData;
   initialError?: string;
+  state?: PortalServerState<StudentPortalData>;
 };
 
-export function StudentPortal({ initialData, initialError }: StudentPortalProps) {
-  if (initialError || !initialData) {
+export function StudentPortal({ initialData, initialError, state }: StudentPortalProps) {
+  const resolvedState = state ?? (initialData ? { status: "ready" as const, data: initialData } : { status: "unavailable" as const });
+
+  if (resolvedState.status === "session-expired") {
+    return (
+      <div role="alert" className="rounded-tk-card border border-[color:var(--rh-v3-warning)] bg-tk-surface px-5 py-4 text-sm text-tk-ink">
+        <p className="font-semibold">Sua sessão expirou</p>
+        <p className="mt-1 text-tk-ink-muted">Entre novamente para consultar suas inscrições.</p>
+        <Button asChild className="mt-4"><a href="/login?status=required&next=/aluno">Entrar novamente</a></Button>
+      </div>
+    );
+  }
+
+  if (resolvedState.status === "unavailable") {
     const message = initialError ?? "Não foi possível carregar o portal do aluno.";
     return (
       <div role="alert" className="rounded-tk-card border border-[color:var(--rh-v3-warning)] bg-tk-surface px-5 py-4 text-sm text-tk-ink">
@@ -40,7 +54,7 @@ export function StudentPortal({ initialData, initialError }: StudentPortalProps)
     );
   }
 
-  const data = initialData;
+  const data = resolvedState.data;
 
   return (
     <div className="flex flex-col gap-8">

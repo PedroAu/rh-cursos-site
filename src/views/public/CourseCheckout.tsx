@@ -1,7 +1,7 @@
 "use client";
 
 import { cloneElement, isValidElement, useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
-import { CheckCircle2, ClipboardCheck, LockKeyhole } from "lucide-react";
+import { Check, CheckCircle2, ClipboardCheck, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/common/empty-state";
@@ -19,6 +19,8 @@ import { Link, useNavigate, useParams, useSearchParams } from "@/lib/router-comp
 import { fetchPublicClassesFromSupabase } from "@/lib/supabase/rh-cursos-api";
 import { cn, parseDate } from "@/lib/utils";
 import type { TrainingClass } from "@/types";
+
+const PRE_ENROLLMENT_RECEIPT_STORAGE_KEY = "__latest_pre_enrollment_receipt__";
 
 type ApplicantType = "person" | "company" | "public-organization";
 
@@ -353,6 +355,15 @@ export function CourseCheckoutPage() {
         courseId: course.id,
         classId: receipt.classId,
       };
+
+      try {
+        window.sessionStorage.setItem(
+          PRE_ENROLLMENT_RECEIPT_STORAGE_KEY,
+          JSON.stringify(receiptState),
+        );
+      } catch {
+        // Navigation state still transports the canonical receipt.
+      }
 
       navigate("/inscricao-confirmada", { state: receiptState });
     } catch (error) {

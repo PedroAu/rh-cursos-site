@@ -127,7 +127,7 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
       setErrors({});
       setSubmitError(null);
       setSubmitSuccess(
-        "Solicitação registrada. A equipe usará os canais informados para continuar o atendimento."
+        "Solicitação registrada. Um especialista retorna com diagnóstico e próximos passos."
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Não foi possível enviar sua solicitação.";

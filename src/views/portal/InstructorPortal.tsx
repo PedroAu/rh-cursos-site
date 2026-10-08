@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 import type { InstructorPortalData } from "@/lib/supabase/portal-data";
+import type { PortalServerState } from "@/lib/supabase/portal-server";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value));
@@ -16,10 +17,23 @@ function formatDate(value: string) {
 type InstructorPortalProps = {
   initialData?: InstructorPortalData;
   initialError?: string;
+  state?: PortalServerState<InstructorPortalData>;
 };
 
-export function InstructorPortal({ initialData, initialError }: InstructorPortalProps) {
-  if (initialError || !initialData) {
+export function InstructorPortal({ initialData, initialError, state }: InstructorPortalProps) {
+  const resolvedState = state ?? (initialData ? { status: "ready" as const, data: initialData } : { status: "unavailable" as const });
+
+  if (resolvedState.status === "session-expired") {
+    return (
+      <div role="alert" className="rounded-tk-card border border-[color:var(--rh-v3-warning)] bg-tk-surface px-5 py-4 text-sm text-tk-ink">
+        <p className="font-semibold">Sua sessão expirou</p>
+        <p className="mt-1 text-tk-ink-muted">Entre novamente para consultar suas turmas.</p>
+        <Button asChild className="mt-4"><a href="/login?status=required&next=/instrutor">Entrar novamente</a></Button>
+      </div>
+    );
+  }
+
+  if (resolvedState.status === "unavailable") {
     const message = initialError ?? "Não foi possível carregar o portal do instrutor.";
     return (
       <div role="alert" className="rounded-tk-card border border-[color:var(--rh-v3-warning)] bg-tk-surface px-5 py-4 text-sm text-tk-ink">
@@ -40,7 +54,7 @@ export function InstructorPortal({ initialData, initialError }: InstructorPortal
     );
   }
 
-  const data = initialData;
+  const data = resolvedState.data;
 
   return (
     <div className="flex flex-col gap-8">

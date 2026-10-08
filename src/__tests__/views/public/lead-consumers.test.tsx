@@ -108,7 +108,8 @@ describe("consumidores públicos de createLead", () => {
     fireEvent.change(screen.getByLabelText("Seu melhor e-mail"), {
       target: { value: "maria@example.com" },
     });
-    await user.click(screen.getByRole("button", { name: /quero receber/i }));
+    await user.click(screen.getByRole("checkbox", { name: /autorizar contato por e-mail/i }));
+    await user.click(screen.getByRole("button", { name: /solicitar recebimento/i }));
 
     expect(screen.getByLabelText("Seu nome")).toHaveValue("Maria Newsletter");
     expect(screen.getByLabelText("Seu melhor e-mail")).toHaveValue("maria@example.com");
@@ -133,7 +134,8 @@ describe("consumidores públicos de createLead", () => {
     fireEvent.change(screen.getByLabelText("Seu melhor e-mail"), {
       target: { value: "maria@example.com" },
     });
-    await user.click(screen.getByRole("button", { name: /quero receber/i }));
+    await user.click(screen.getByRole("checkbox", { name: /autorizar contato por e-mail/i }));
+    await user.click(screen.getByRole("button", { name: /solicitar recebimento/i }));
 
     await waitFor(() => expect(mocks.toastError).toHaveBeenCalledWith("Newsletter indisponível."));
     expect(screen.getByLabelText("Seu nome")).toHaveValue("Maria Newsletter");
@@ -162,7 +164,7 @@ describe("consumidores públicos de createLead", () => {
     });
     const inCompanySelects = screen.getAllByRole("combobox");
     await user.selectOptions(inCompanySelects[0], "Gestão pública");
-    await user.selectOptions(inCompanySelects[1], "16 a 40 pessoas");
+    await user.type(screen.getByLabelText(/Número estimado de participantes/i), "24");
     fireEvent.change(screen.getByPlaceholderText("Ex.: atualizar a equipe para nova legislação."), {
       target: { value: "Atualizar a equipe para a nova legislação." },
     });
@@ -186,7 +188,7 @@ describe("consumidores públicos de createLead", () => {
     expect(screen.getByPlaceholderText("Nome da organização")).toHaveValue("Secretaria de Gestão");
     expect(screen.getByPlaceholderText("(00) 00000-0000")).toHaveValue("(61) 99999-8888");
     expect(inCompanySelects[0]).toHaveValue("Gestão pública");
-    expect(inCompanySelects[1]).toHaveValue("16 a 40 pessoas");
+    expect(screen.getByLabelText(/Número estimado de participantes/i)).toHaveValue(24);
     expect(screen.getByPlaceholderText("Ex.: atualizar a equipe para nova legislação.")).toHaveValue(
       "Atualizar a equipe para a nova legislação."
     );
