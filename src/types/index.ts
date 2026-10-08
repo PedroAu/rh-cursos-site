@@ -16,6 +16,7 @@ export type EnrollmentStatus =
   | "Confirmada"
   | "Cancelada"
   | "Concluída";
+export type PaymentStatus = "Pendente" | "Pago" | "Estornado" | "Isento" | "Cancelado";
 export type LeadStatus = "Novo" | "Em atendimento" | "Proposta enviada" | "Convertido" | "Perdido";
 export type BlogStatus = "Rascunho" | "Em revisão" | "Agendado" | "Publicado" | "Arquivado";
 export type LeadType = "Curso" | "InCompany" | "Consultoria" | "Newsletter" | "Orçamento" | "Contato";
@@ -256,6 +257,8 @@ export type Enrollment = {
   jobTitle: string;
   enrollmentType: "Pessoa física" | "Empresa" | "Órgão público";
   paymentMethod: "Pix" | "Cartão" | "Boleto" | "Empenho" | null;
+  paymentStatus: PaymentStatus;
+  amountPaid: number;
   courseId: string;
   classId: string;
   status: EnrollmentStatus;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { AlertCircle } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
-import { useNavigate } from "@/lib/router-compat";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { useAppStore } from "@/lib/app-store";
 import { getDefaultDashboardPath, isRolePathAllowed } from "@/lib/session-routing";
 import type { DashboardRole } from "@/lib/auth";
@@ -30,36 +30,40 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-const portalCopy: Record<string, { badge: string; subtitle: string }> = {
-  "/login/aluno": {
+const portalCopy: Record<DashboardRole, { badge: string; subtitle: string }> = {
+  student: {
     badge: "Portal do aluno",
-    subtitle: "Acesse seus cursos, certificados e materiais."
+    subtitle: "Entre com suas credenciais para acessar a área do aluno."
   },
-  "/login/instrutor": {
+  instructor: {
     badge: "Portal do instrutor",
-    subtitle: "Acesse suas turmas, agendas e avaliações."
+    subtitle: "Entre com suas credenciais para acessar a área do instrutor."
+  },
+  admin: {
+    badge: "Portal RH Cursos",
+    subtitle: "Entre com suas credenciais para acessar o portal."
   }
 };
 
-const defaultPortalCopy = {
-  badge: "Portal RH Cursos",
-  subtitle: "Entre com suas credenciais para acessar o portal."
-};
-
-function getPortalCopy(pathname: string | null) {
-  if (!pathname) return defaultPortalCopy;
-  return portalCopy[pathname] ?? defaultPortalCopy;
-}
-
-function resolveLoginRole(pathname: string | null): DashboardRole {
+export function resolveLoginRole(pathname: string | null, nextPath?: string | null, roleParam?: string | null): DashboardRole {
   if (pathname === "/login/aluno") return "student";
   if (pathname === "/login/instrutor") return "instructor";
+  if (roleParam === "student" || roleParam === "instructor" || roleParam === "admin") return roleParam;
+  if (nextPath === "/aluno" || nextPath?.startsWith("/aluno/")) return "student";
+  if (nextPath === "/instrutor" || nextPath?.startsWith("/instrutor/")) return "instructor";
   return "admin";
+}
+
+function getLoginErrorMessage(status: number) {
+  if (status === 429) return "Muitas tentativas em sequência. Aguarde alguns minutos antes de tentar novamente.";
+  if (status === 403) return "Este acesso não corresponde ao portal selecionado ou está indisponível.";
+  if (status >= 500) return "O serviço de acesso está indisponível agora. Tente novamente mais tarde.";
+  return "E-mail ou senha incorretos. Verifique seus dados e tente novamente.";
 }
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
   const pathname = usePathname();
   const { setSession } = useAppStore();
   const [error, setError] = useState<string | null>(null);
@@ -68,8 +72,8 @@ export function LoginPage() {
   const [mfaCode, setMfaCode] = useState("");
   const status = searchParams.get("status");
   const nextPath = searchParams.get("next");
-  const loginRole = resolveLoginRole(pathname);
-  const { badge: badgeLabel, subtitle } = getPortalCopy(pathname);
+  const loginRole = resolveLoginRole(pathname, nextPath, searchParams.get("role"));
+  const { badge: badgeLabel, subtitle } = portalCopy[loginRole];
   const {
     control,
     formState: { errors },
@@ -103,6 +107,7 @@ export function LoginPage() {
       const data = (await response.json().catch(() => null)) as {
         session?: { role: DashboardRole; email: string; name: string };
         mfaRequired?: boolean;
+        error?: string;
       } | null;
 
       if (!response.ok) {
@@ -110,7 +115,7 @@ export function LoginPage() {
           setMfaRequired(true);
           setError("Informe o código do aplicativo autenticador para continuar.");
         } else {
-          setError("E-mail ou senha incorretos. Verifique seus dados e tente novamente.");
+          setError(getLoginErrorMessage(response.status));
         }
         return;
       }
@@ -152,10 +157,10 @@ export function LoginPage() {
       </div>
 
       <Card
-        className="w-[400px] max-w-full rounded-tk-card border-tk-line bg-tk-surface shadow-tk-card"
+        className="w-[400px] max-w-full p-0 rounded-tk-card border-tk-line bg-tk-surface shadow-tk-card"
         data-testid="ui-login-card"
       >
-        <CardContent className="p-9 pb-8">
+        <CardContent className="mt-0 p-6 sm:p-9 sm:pb-8">
           <h1 className="mb-1.5 text-center font-tk-display text-[25px] font-bold leading-[1.15] tracking-[var(--tk-tracking-display)] text-tk-ink">
             Bem-vindo de volta
           </h1>
@@ -223,7 +228,7 @@ export function LoginPage() {
             <button
               type="button"
               className="-mt-2 justify-self-end text-body-small font-semibold text-tk-accent-strong hover:text-tk-accent"
-              onClick={() => navigate("/recuperar-senha")}
+              onClick={() => navigate(`/recuperar-senha?role=${loginRole}`)}
             >
               Esqueci minha senha
             </button>

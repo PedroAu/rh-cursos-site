@@ -4,6 +4,7 @@ import { render, screen } from "@/__tests__/utils";
 import { EnrollmentSuccessPage } from "@/views/public/EnrollmentSuccess";
 
 const mocks = vi.hoisted(() => ({
+  clearNavigationState: vi.fn(),
   locationState: null as unknown,
   navigate: vi.fn(),
 }));
@@ -14,6 +15,7 @@ const store = {
 };
 
 vi.mock("@/lib/router-compat", () => ({
+  clearNavigationState: mocks.clearNavigationState,
   Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
     <a href={to}>{children}</a>
   ),
@@ -28,6 +30,7 @@ vi.mock("@/lib/app-store", () => ({
 describe("EnrollmentSuccessPage pre-enrollment receipt", () => {
   beforeEach(() => {
     mocks.locationState = null;
+    mocks.clearNavigationState.mockReset();
     mocks.navigate.mockReset();
     window.sessionStorage.clear();
   });
@@ -48,19 +51,6 @@ describe("EnrollmentSuccessPage pre-enrollment receipt", () => {
     render(<EnrollmentSuccessPage />);
 
     expect(screen.getByText("Nenhuma pré-inscrição recente")).toBeInTheDocument();
-  });
-
-  it("fails closed when the browser blocks session storage", () => {
-    const getItem = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new DOMException("Storage blocked", "SecurityError");
-    });
-
-    try {
-      render(<EnrollmentSuccessPage />);
-      expect(screen.getByText("Nenhuma pré-inscrição recente")).toBeInTheDocument();
-    } finally {
-      getItem.mockRestore();
-    }
   });
 
   it("rejects a receipt that smuggles personal fields beside valid ids", () => {
@@ -93,10 +83,13 @@ describe("EnrollmentSuccessPage pre-enrollment receipt", () => {
     expect(screen.getByText("Sua solicitação está pendente de análise.")).toBeInTheDocument();
     expect(screen.getByText("receipt-opaque-123")).toBeInTheDocument();
     expect(screen.getByText("Curso de Teste")).toBeInTheDocument();
+    expect(screen.getByText(/não confirma vaga nem pagamento/i)).toBeInTheDocument();
+    expect(screen.queryByText(/comprova que a solicitação foi persistida/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/forma de pagamento/i)).not.toBeInTheDocument();
+    expect(mocks.clearNavigationState).toHaveBeenCalledTimes(1);
   });
 
-  it("restores a valid minimal receipt after refresh", () => {
+  it("ignores a valid-looking receipt written directly to legacy storage", () => {
     window.sessionStorage.setItem(
       "__latest_pre_enrollment_receipt__",
       JSON.stringify({
@@ -108,7 +101,7 @@ describe("EnrollmentSuccessPage pre-enrollment receipt", () => {
 
     render(<EnrollmentSuccessPage />);
 
-    expect(screen.getByText("receipt-refresh-456")).toBeInTheDocument();
-    expect(screen.getByText("Pré-inscrição recebida")).toBeInTheDocument();
+    expect(screen.queryByText("receipt-refresh-456")).not.toBeInTheDocument();
+    expect(screen.getByText("Nenhuma pré-inscrição recente")).toBeInTheDocument();
   });
 });

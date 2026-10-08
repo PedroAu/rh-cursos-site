@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { CourseDetailClient } from "@/components/page-clients/course-detail-client";
 import {
@@ -9,9 +10,9 @@ import {
 import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-server";
 import { buildCourseBreadcrumbJsonLd, buildCourseJsonLd, getCourseMetaDescription, getCourseMetaTitle, SITE_URL } from "@/lib/seo";
 
-// Catálogo e turmas são revalidados a cada cinco minutos. Isso preserva a
-// atualização operacional sem impor renderização SSR completa a cada visita.
-export const revalidate = 300;
+// Uma hora mantém o catálogo suficientemente recente sem ultrapassar o
+// orçamento diário de gravações do KV no plano gratuito da Cloudflare.
+export const revalidate = 3600;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -119,18 +120,20 @@ export default async function Page({ params, searchParams: searchParamsPromise }
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
         />
       ) : null}
-      <CourseDetailClient
-        initialData={{
-          courses: catalogState.catalog.courses,
-          classes: catalogState.catalog.classes,
-          instructors: catalogState.catalog.instructors,
-          coursePublicContents: catalogState.catalog.coursePublicContents,
-          testimonials: testimonials ?? []
-        }}
-        initialClassId={firstSearchValue(searchParams.classId)}
-        initialCheckout={firstSearchValue(searchParams.checkout) === "1"}
-        initialQuerySlug={firstSearchValue(searchParams.slug)}
-      />
+      <Suspense fallback={null}>
+        <CourseDetailClient
+          initialData={{
+            courses: catalogState.catalog.courses,
+            classes: catalogState.catalog.classes,
+            instructors: catalogState.catalog.instructors,
+            coursePublicContents: catalogState.catalog.coursePublicContents,
+            testimonials: testimonials ?? []
+          }}
+          initialClassId={firstSearchValue(searchParams.classId)}
+          initialCheckout={firstSearchValue(searchParams.checkout) === "1"}
+          initialQuerySlug={firstSearchValue(searchParams.slug)}
+        />
+      </Suspense>
     </>
   );
 }

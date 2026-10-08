@@ -9,5 +9,6 @@ export interface DesignTokens {
   lineHeight: Record<string, string>;
 }
 
+export const rhV3ThemeSelector: string;
 export const tokens: DesignTokens;
 export default tokens;

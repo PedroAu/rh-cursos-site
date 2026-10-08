@@ -9,7 +9,7 @@ import {
 } from "@/lib/supabase/rh-cursos-api";
 import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-server";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Agenda de Cursos e Treinamentos Presenciais e Online | RH Cursos",

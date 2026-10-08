@@ -1,20 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, BriefcaseBusiness, CheckCircle2, Star } from "lucide-react";
 
 import { FeatureListItem } from "@/components/patterns/feature-list-item";
 import { SectionHeading } from "@/components/patterns/section-heading";
-import { StatBlock } from "@/components/patterns/stat-block";
-import { Testimonial } from "@/components/patterns/testimonial";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
-import { Chip } from "@/components/ui/chip";
 import { useAppStore } from "@/lib/app-store";
-import { company, getCompanyYears } from "@/lib/company";
+import { company } from "@/lib/company";
 import { getPublicCourseName } from "@/lib/seo";
 import { isUpcomingEnrollmentClass } from "@/lib/enrollment-class-resolution";
 import { Link } from "@/lib/router-compat";
@@ -95,27 +90,6 @@ const consultingBullets = [
   "Acompanhamento por especialistas com experiência de campo"
 ] as const;
 
-const testimonials = [
-  {
-    company: "CIAMA",
-    initials: "CI",
-    quote:
-      "A RH Cursos transformou conteúdo técnico em entendimento claro e aplicação prática. Saí do curso com mais segurança para revisar procedimentos e atuar no dia a dia."
-  },
-  {
-    company: "TRF1",
-    initials: "TR",
-    quote:
-      "A forma prática como os conteúdos foram apresentados facilitou a compreensão, a visualização dos procedimentos e a resolução de dúvidas reais da rotina profissional."
-  },
-  {
-    company: "CBTU",
-    initials: "CB",
-    quote:
-      "Didática clara, abordagem objetiva e conhecimento aplicável. O curso trouxe mais segurança para entender o tema e colocar o aprendizado em prática."
-  }
-] as const;
-
 function getClassDateParts(value: string) {
   const date = parseDate(value);
 
@@ -126,9 +100,11 @@ function getClassDateParts(value: string) {
 }
 
 function formatHeroMode(modality: string, location: string) {
-  if (modality === "Ao vivo online" || modality === "Gravado") {
+  if (modality === "Ao vivo online") {
     return "Online ao vivo";
   }
+
+  if (modality === "Gravado") return "Gravado";
 
   if (/Bras[ií]lia/i.test(location)) {
     return "Presencial · Brasília";
@@ -141,60 +117,53 @@ function formatHeroMode(modality: string, location: string) {
   return modality;
 }
 
+function formatCatalogSummary(courseCount: number, pathCount: number) {
+  const coursesLabel = `${courseCount} ${courseCount === 1 ? "curso" : "cursos"}`;
+  if (pathCount === 0) return `${coursesLabel} ${courseCount === 1 ? "disponível" : "disponíveis"}`;
+  return `${coursesLabel} em ${pathCount} ${pathCount === 1 ? "trilha" : "trilhas"}`;
+}
+
 export function HomePage() {
   const { classes, courses, trainingPaths } = useAppStore();
-  const stats = [
-    {
-      label: "formando equipes de organizações públicas e privadas com foco em aplicação prática",
-      value: `+${getCompanyYears()} anos`
-    },
-    { label: "turmas realizadas entre cursos abertos e programas in company", value: company.reportedMetrics.completedClasses },
-    { label: "de recomendação média nas avaliações de turmas concluídas", value: company.reportedMetrics.averageRecommendation }
-  ] as const;
-  const reduceMotion = useReducedMotion();
-  const [motionReady, setMotionReady] = useState(false);
   const sectionContainerClass = "mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]";
-
-  useEffect(() => {
-    setMotionReady(true);
-  }, []);
-
-  const shouldAnimateTestimonials = motionReady && reduceMotion === false;
 
   const upcomingClasses = classes
     .filter(isUpcomingEnrollmentClass)
     .slice()
     .sort((left, right) => parseDate(left.startDate).getTime() - parseDate(right.startDate).getTime())
     .slice(0, 3)
-    .map((trainingClass) => {
+    .flatMap((trainingClass) => {
       const course = courses.find((item) => item.id === trainingClass.courseId);
 
-      return {
+      if (!course) return [];
+
+      return [{
         ...trainingClass,
-        courseTitle: course ? getPublicCourseName(course.title) : "Próxima turma",
+        courseTitle: getPublicCourseName(course.title),
         modeLabel: formatHeroMode(trainingClass.modality, trainingClass.location)
-      };
+      }];
     });
 
   return (
     <div className="bg-tk-surface-2 pb-16 md:pb-24">
-      <section data-testid="ui-hero-home" className="bg-tk-cream py-10 sm:py-12 lg:py-[72px]">
+      <section data-testid="ui-hero-home" className="relative overflow-hidden bg-[var(--rh-v3-petroleum)] py-10 sm:py-12 lg:py-[72px]">
+        <div aria-hidden="true" className="absolute bottom-8 left-0 h-px w-20 bg-[color:var(--rh-v3-cyan)]/35" />
         <div className={`${sectionContainerClass} grid gap-10 lg:grid-cols-[1.05fr_0.95fr]`}>
-          <div>
-            <Badge tone="accent" dot className="w-fit">
-              Educação corporativa desde 2007
+          <div className="relative z-10 self-center">
+            <Badge tone="accent" dot className="w-fit border border-[color:var(--rh-v3-cyan)]/35 bg-transparent text-[color:var(--rh-v3-cyan)]">
+              Educação corporativa desde {company.foundedYear}
             </Badge>
-            <h1 className="mt-5 max-w-[16ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[-0.02em] text-tk-ink sm:max-w-[18ch] sm:text-[2.75rem] lg:max-w-[16ch] lg:text-display-hero">
-              Cursos e treinamentos para o setor público e privado
+            <h1 className="mt-5 max-w-[15ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-[2.75rem] lg:text-display-hero">
+              Conhecimento que conecta. <span className="text-[color:var(--rh-v3-cyan)]">Prática que transforma.</span>
             </h1>
-            <p className="mt-5 max-w-[56ch] font-tk-serif text-base font-normal leading-[1.55] text-tk-ink-muted sm:text-subheading lg:text-subheading-lg">
+            <p className="mt-5 max-w-[56ch] font-tk-serif text-base font-normal leading-[1.55] text-white/85 sm:text-subheading lg:text-subheading-lg">
               A RH Cursos &amp; Soluções oferece cursos presenciais e online, treinamentos in company e consultoria em eSocial,
               Departamento Pessoal, licitações e contratos, contabilidade pública e gestão — para órgãos públicos e empresas
               de todo o Brasil, desde 2007.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="bg-white text-[color:var(--rh-v3-petroleum)] hover:bg-white/90 [--tk-focus:var(--rh-v3-cyan)]">
                 <Link to="/agenda">
                   Ver agenda de cursos
                   <ArrowRight className="h-4 w-4" />
@@ -204,41 +173,37 @@ export function HomePage() {
                 asChild
                 size="lg"
                 variant="secondary"
-                className="border border-tk-line bg-tk-surface text-tk-cta-hover hover:bg-tk-surface-2"
+                className="border border-white/55 bg-transparent text-white hover:bg-white/10 [--tk-focus:var(--rh-v3-cyan)]"
               >
                 <Link to="/in-company">Solicitar proposta in company</Link>
               </Button>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-[10px]">
+            <div className="mt-7 flex flex-wrap gap-[10px] text-sm text-white/80">
               {[
-                `${courses.length} cursos em ${trainingPaths.length} trilhas`,
+                courses.length > 0 ? formatCatalogSummary(courses.length, trainingPaths.length) : null,
                 "Presencial, online e in company"
-              ].map((item) => (
-                <Chip key={item} variant="info" className="cursor-default disabled:opacity-100" disabled>
-                  {item}
-                </Chip>
+              ].filter((item): item is string => Boolean(item)).map((item) => (
+                <span key={item} className="rounded-tk-pill border border-white/25 px-4 py-2">{item}</span>
               ))}
             </div>
           </div>
 
-          <Card
-            variant="base"
-            className="self-start border-[color:var(--rh-paper-line)] bg-[linear-gradient(158deg,var(--tk-surface),var(--tk-line))] px-5 py-6 sm:px-8 sm:py-[38px]"
-          >
-            <div className="flex flex-col items-center gap-[22px]">
+          <div className="relative z-10 self-start">
+            <div className="relative overflow-hidden rounded-tk-card border border-white/20 bg-tk-surface-2">
               <Image
-                src={company.logo.src}
-                alt={company.logo.alt}
-                width={320}
-                height={110}
+                src="/images/in-company-hero-ai.webp"
+                alt="Ilustração de uma formação corporativa conduzida em equipe"
+                width={1672}
+                height={941}
                 priority
-                className="h-auto w-full max-w-[320px]"
+                sizes="(max-width: 1023px) calc(100vw - 24px), 46vw"
+                className="aspect-[16/9] h-auto w-full object-cover"
               />
-              <div className="h-px w-full bg-[color:var(--rh-paper-line)]" />
+              <span aria-hidden="true" className="absolute right-5 top-5 h-16 w-16 border-r-4 border-t-4 border-[color:var(--rh-v3-cyan)]" />
             </div>
 
-            <div className="mt-5">
+            <Card variant="base" className="relative mx-3 -mt-6 border-tk-line bg-tk-surface px-4 py-5 shadow-tk-pop sm:mx-6 sm:px-5">
               <p className="mb-3 font-tk-display text-[15px] font-bold text-tk-ink">Próximas turmas</p>
               <div className="grid gap-[10px]">
                 {upcomingClasses.length ? (
@@ -272,8 +237,8 @@ export function HomePage() {
                   </Card>
                 )}
               </div>
-            </div>
-          </Card>
+            </Card>
+          </div>
         </div>
       </section>
 
@@ -385,53 +350,6 @@ export function HomePage() {
               ))}
             </div>
           </Card>
-        </div>
-      </section>
-
-      <section className="bg-tk-surface py-16 lg:py-20">
-        <div className={sectionContainerClass}>
-          <h2 className="mb-11 text-center font-tk-display text-section-heading font-bold tracking-[var(--tk-tracking-display)] text-tk-ink md:text-section">
-            Conhecimento aplicado
-          </h2>
-          <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
-            {stats.map((stat) => (
-              <StatBlock key={stat.value} value={stat.value} label={stat.label} className="text-center" />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-tk-surface pb-16 lg:pb-[88px]">
-        <div className={sectionContainerClass}>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {testimonials.map((testimonial, index) => {
-              const content = (
-                <Testimonial
-                  quote={testimonial.quote}
-                  name="Participante"
-                  role="Avaliação anônima"
-                  company={testimonial.company}
-                  initials={testimonial.initials}
-                />
-              );
-
-              if (!shouldAnimateTestimonials) {
-                return <div key={testimonial.company}>{content}</div>;
-              }
-
-              return (
-                <motion.div
-                  key={testimonial.company}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.45 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: index * 0.08 }}
-                >
-                  {content}
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </section>
 

@@ -3,12 +3,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
-  BookOpen,
   CalendarDays,
   Check,
   ClipboardCheck,
   Send,
-  ShieldCheck,
   Target,
   Users
 } from "lucide-react";
@@ -44,7 +42,8 @@ const inCompanySchema = z.object({
   groupSize: z
     .string()
     .trim()
-    .min(1, "Selecione o tamanho da equipe."),
+    .regex(/^\d+$/, "Informe o número estimado de participantes.")
+    .refine((value) => Number(value) >= 1 && Number(value) <= 10000, "Informe um valor entre 1 e 10.000."),
   modality: z.string().trim().min(1, "Selecione a área de interesse."),
   trainingObjective: z.string().trim(),
   trainingTheme: z.string().trim(),
@@ -75,13 +74,6 @@ const interestAreaOptions = [
   "Outro tema"
 ] as const;
 
-const teamSizeOptions = [
-  "Até 15 pessoas",
-  "16 a 40 pessoas",
-  "41 a 100 pessoas",
-  "Mais de 100 pessoas"
-] as const;
-
 const heroPoints = [
   {
     description: "Exercícios e exemplos partem dos processos e normas da sua organização.",
@@ -102,19 +94,19 @@ const heroPoints = [
 
 const benefits = [
   {
-    description: "Mapeamos o nível da equipe e os pontos críticos antes de montar o conteúdo.",
+    description: "O briefing registra o nível da equipe e os pontos críticos antes da definição do conteúdo.",
     icon: Target,
-    title: "Diagnóstico prévio"
+    title: "Briefing inicial"
   },
   {
-    description: "Apostilas, modelos e checklists prontos para usar na rotina depois do curso.",
-    icon: BookOpen,
-    title: "Material personalizado"
+    description: "Escopo, formato e materiais são descritos na proposta para validação da organização.",
+    icon: ClipboardCheck,
+    title: "Escopo documentado"
   },
   {
-    description: "Certificado para cada participante e um relatório de evolução para a gestão.",
-    icon: ShieldCheck,
-    title: "Certificação e relatório"
+    description: "Datas, modalidade e condições comerciais são alinhadas antes da contratação.",
+    icon: CalendarDays,
+    title: "Condições alinhadas"
   }
 ];
 
@@ -135,9 +127,9 @@ const steps = [
     title: "Realização"
   },
   {
-    description: "Relatório de resultados e suporte para aplicar o aprendizado.",
+    description: "A organização valida a entrega prevista e os próximos passos descritos na proposta.",
     number: "4",
-    title: "Acompanhamento"
+    title: "Encerramento"
   }
 ];
 
@@ -152,28 +144,7 @@ const themes = [
   "Prevenção à fraude e corrupção"
 ];
 
-const stats = [
-  {
-    label: "organizações públicas e privadas capacitadas in-company",
-    value: "+80"
-  },
-  {
-    label: "turmas realizadas dentro das organizações",
-    value: "+320"
-  },
-  {
-    label: "de recomendação média das equipes formadas",
-    value: "96%"
-  },
-  {
-    label: "prazo médio para montar e iniciar um programa",
-    value: "15 dias"
-  }
-];
-
-const clientWordmarks = ["Prefeitura Municipal", "Tribunal de Contas", "Secretaria de Saúde", "Grupo Andrade"] as const;
-
-const checklistItems = ["Sem compromisso", "Proposta em até 2 dias úteis", "Atendimento por especialista"] as const;
+const checklistItems = ["Dados usados para preparar o atendimento", "Escopo sujeito a validação", "Retorno pelos canais informados"] as const;
 
 function formatPhone(value: string) {
   const digits = value.replace(/\D/g, "").slice(0, 11);
@@ -252,14 +223,14 @@ export function InCompanyPage() {
         origin: "Site",
         phone: values.phone,
         preferredModality: "In company",
-        teamSize: teamSizeOptions.indexOf(values.groupSize as (typeof teamSizeOptions)[number]) + 1,
+        teamSize: Number(values.groupSize),
         trainingTheme: values.modality,
         type: "InCompany"
       });
 
       reset(defaultValues);
       toast.success("Proposta registrada para atendimento consultivo.");
-      setSubmitSuccess("Recebemos os seus dados. Um especialista da RH Cursos entrará em contato em breve.");
+      setSubmitSuccess("Recebemos os seus dados. A equipe usará os canais informados para continuar o atendimento.");
     } catch (error) {
       const message = error instanceof Error ? error.message : "Não foi possível enviar a proposta.";
       setSubmitError(message);
@@ -282,7 +253,7 @@ export function InCompanyPage() {
                 curso pontual à trilha de formação contínua para o time inteiro.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
                 <Button
                   type="button"
                   size="lg"
@@ -295,7 +266,7 @@ export function InCompanyPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Button>
                 <Button asChild variant="outline" size="lg" className="min-w-[220px]">
-                  <a href="#temas-in-company">Baixar catálogo de temas</a>
+                  <a href="#temas-in-company">Ver temas disponíveis</a>
                 </Button>
                 <Button type="button" variant="secondary" size="lg" className="min-w-[220px]" onClick={() => openQuote()}>
                   Solicitar orçamento
@@ -303,7 +274,7 @@ export function InCompanyPage() {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                {["Conteúdo aplicado à sua realidade", "Presencial ou online ao vivo", "Certificação para toda a turma"].map((item) => (
+                {["Conteúdo definido em proposta", "Presencial ou online ao vivo", "Calendário alinhado com a equipe"].map((item) => (
                   <div
                     key={item}
                     className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-white px-4 py-2 text-sm font-medium text-tk-ink-muted"
@@ -339,19 +310,6 @@ export function InCompanyPage() {
                 </div>
               </CardContent>
             </Card>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-outline-variant bg-white">
-        <div className="mx-auto flex w-[min(var(--tk-container),calc(100%-24px))] flex-wrap items-center justify-between gap-5 py-9 text-sm text-rh-gray md:w-[min(var(--tk-container),calc(100%-40px))]">
-          <p>Organizações que já treinaram com a RH Cursos</p>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            {clientWordmarks.map((wordmark) => (
-              <span key={wordmark} className="font-tk-display text-[1.18rem] font-bold tracking-[var(--tk-tracking-display)] text-rh-gray">
-                {wordmark}
-              </span>
-            ))}
           </div>
         </div>
       </section>
@@ -417,9 +375,9 @@ export function InCompanyPage() {
       <section id="temas-in-company" className="border-y border-rh-paper-line bg-rh-paper-a py-20">
         <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] gap-14 md:w-[min(var(--tk-container),calc(100%-40px))] lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <SectionEyebrow tone="brand">Temas mais pedidos</SectionEyebrow>
+            <SectionEyebrow tone="brand">Temas disponíveis</SectionEyebrow>
             <h2 className="mt-5 max-w-[12ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[var(--tk-tracking-display)] text-tk-ink md:text-[3rem]">
-              Qualquer tema, levado para dentro da sua organização
+              Temas que podem compor o programa da sua organização
             </h2>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {themes.map((theme) => (
@@ -442,34 +400,17 @@ export function InCompanyPage() {
 
           <Card variant="elevated" className="border-outline-variant bg-tk-surface">
             <CardContent className="flex h-full flex-col justify-between p-8">
-              <blockquote className="font-tk-display text-[2rem] font-bold leading-[1.06] tracking-[var(--tk-tracking-display)] text-tk-ink">
-                “Treinaram nossa equipe de compras no nosso próprio fluxo de licitação. Saímos com processos prontos,
-                não só teoria.”
-              </blockquote>
-              <div className="mt-8">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-tk-accent-soft text-sm font-semibold text-tk-brand">
-                    RM
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-tk-ink">Ricardo Menezes</p>
-                    <p className="text-xs text-rh-gray">Diretor Administrativo, Secretaria de Saúde</p>
-                  </div>
-                </div>
-              </div>
+              <h3 className="font-tk-display text-[2rem] font-bold leading-[1.06] tracking-[var(--tk-tracking-display)] text-tk-ink">
+                Precisa de outro recorte?
+              </h3>
+              <p className="mt-5 text-sm leading-7 text-tk-ink-muted">
+                Descreva o tema, o público e o objetivo. A equipe avalia a demanda antes de formalizar escopo, materiais e calendário.
+              </p>
+              <Button asChild className="mt-8 w-fit">
+                <Link to="/falar-com-especialista">Falar com a equipe</Link>
+              </Button>
             </CardContent>
           </Card>
-        </div>
-      </section>
-
-      <section className="py-16">
-        <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] gap-8 md:w-[min(var(--tk-container),calc(100%-40px))] md:grid-cols-2 xl:grid-cols-4">
-          {stats.map((item) => (
-            <div key={item.value} className="text-center">
-              <p className="font-tk-display text-[3rem] font-bold leading-none tracking-[var(--tk-tracking-display)] text-tk-brand">{item.value}</p>
-              <p className="mx-auto mt-3 max-w-[22ch] text-sm leading-6 text-tk-ink-muted">{item.label}</p>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -487,7 +428,7 @@ export function InCompanyPage() {
                   Vamos montar o programa da sua equipe
                 </h2>
                 <p className="mt-4 max-w-[26ch] font-tk-serif text-[1.08rem] font-normal leading-[1.55] text-white/86">
-                  Conte um pouco sobre a sua organização. Um especialista retorna com uma proposta em até 2 dias úteis.
+                  Conte um pouco sobre a sua organização para que a equipe prepare o atendimento.
                 </p>
                 <div className="mt-8 space-y-4">
                   {checklistItems.map((item) => (
@@ -619,39 +560,21 @@ export function InCompanyPage() {
                         )}
                       />
 
-                      <Controller
-                        control={control}
-                        name="groupSize"
-                        render={({ field }) => (
-                          <FormField error={errors.groupSize?.message} label="Tamanho da equipe" required>
-                            {({ ariaDescribedBy, ariaInvalid, fieldId, labelId }) => (
-                              <Select
-                                value={field.value}
-                                onValueChange={(value) => {
-                                  clearFeedback();
-                                  field.onChange(value);
-                                }}
-                              >
-                                <SelectTrigger
-                                  id={fieldId}
-                                  aria-describedby={ariaDescribedBy}
-                                  aria-invalid={ariaInvalid}
-                                  aria-labelledby={labelId}
-                                >
-                                  <SelectValue placeholder="Selecione o tamanho da equipe" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  {teamSizeOptions.map((option) => (
-                                    <SelectItem key={option} value={option}>
-                                      {option}
-                                    </SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
-                            )}
-                          </FormField>
+                      <FormField error={errors.groupSize?.message} label="Número estimado de participantes" required>
+                        {({ ariaDescribedBy, ariaInvalid, fieldId }) => (
+                          <Input
+                            id={fieldId}
+                            type="number"
+                            inputMode="numeric"
+                            min={1}
+                            max={10000}
+                            placeholder="Ex.: 24"
+                            aria-describedby={ariaDescribedBy}
+                            aria-invalid={ariaInvalid}
+                            {...register("groupSize", { onChange: clearFeedback })}
+                          />
                         )}
-                      />
+                      </FormField>
                     </div>
 
                     <FormField error={errors.message?.message} label="Mensagem">
@@ -720,7 +643,6 @@ export function InCompanyPage() {
                     <p className="text-caption text-tk-ink-muted">
                       Ao enviar, você concorda em ser contatado pela equipe da RH Cursos.
                     </p>
-                    <p className="text-center text-xs text-rh-gray">Responderemos em até 24 horas úteis.</p>
                   </form>
                 )}
               </div>

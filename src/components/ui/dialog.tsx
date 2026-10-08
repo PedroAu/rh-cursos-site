@@ -1,8 +1,11 @@
+"use client";
+
 import React from "react";
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
+import { RhUiPortal } from "@/components/providers/rh-ui-scope";
 import { cn } from "@/lib/utils";
 
 export const Dialog = DialogPrimitive.Root;
@@ -34,6 +37,7 @@ export function DialogContent({
   children,
   initialFocusRef,
   onOpenAutoFocus,
+  onCloseAutoFocus,
   triggerRef,
   ...props
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
@@ -41,40 +45,45 @@ export function DialogContent({
   triggerRef?: React.RefObject<HTMLElement | null>;
 }) {
   return (
-    <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-tk-brand-hover/45" />
-      <DialogPrimitive.Content
-        className={cn(
-          "fixed left-1/2 top-1/2 z-50 max-h-[calc(100vh-2rem)] w-[min(92vw,760px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border bg-white p-6 shadow-card focus:outline-none",
-          className
-        )}
-        onOpenAutoFocus={(event) => {
-          onOpenAutoFocus?.(event);
-          if (event.defaultPrevented) return;
-          if (initialFocusRef?.current) {
-            event.preventDefault();
-            initialFocusRef.current.focus();
-          }
-        }}
-        onCloseAutoFocus={(event) => {
-          // Only prevent default if we have a trigger to restore focus to
-          if (triggerRef?.current) {
-            event.preventDefault();
-            triggerRef.current.focus();
-          }
-          // Otherwise let Radix handle default focus restoration
-        }}
-        {...props}
-      >
-        {children}
-        <DialogPrimitive.Close
-          aria-label="Fechar"
-          className="absolute right-5 top-5 rounded-full p-2 text-muted-foreground hover:bg-muted"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </DialogPrimitive.Close>
-      </DialogPrimitive.Content>
-    </DialogPrimitive.Portal>
+    <RhUiPortal>
+      {(container) => (
+        <DialogPrimitive.Portal container={container}>
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-tk-brand-hover/45" />
+          <DialogPrimitive.Content
+            className={cn(
+              "fixed left-1/2 top-1/2 z-50 max-h-[calc(100vh-2rem)] w-[min(92vw,760px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border bg-white p-6 shadow-card focus:outline-none",
+              className
+            )}
+            onOpenAutoFocus={(event) => {
+              onOpenAutoFocus?.(event);
+              if (event.defaultPrevented) return;
+              if (initialFocusRef?.current) {
+                event.preventDefault();
+                initialFocusRef.current.focus();
+              }
+            }}
+            onCloseAutoFocus={(event) => {
+              onCloseAutoFocus?.(event);
+              if (event.defaultPrevented) return;
+              if (triggerRef?.current) {
+                event.preventDefault();
+                triggerRef.current.focus();
+              }
+            }}
+            {...props}
+          >
+            {children}
+            <DialogPrimitive.Close
+              aria-label="Fechar"
+              data-rh-component="dialog-close"
+              className="absolute right-5 top-5 rounded-full p-2 text-muted-foreground hover:bg-muted"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </DialogPrimitive.Close>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      )}
+    </RhUiPortal>
   );
 }
 

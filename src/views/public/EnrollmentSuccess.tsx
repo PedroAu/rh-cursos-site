@@ -1,39 +1,30 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { EmptyState } from "@/components/common/empty-state";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAppStore } from "@/lib/app-store";
-import { Link, useLocation, useNavigate } from "@/lib/router-compat";
+import { clearNavigationState, Link, useLocation, useNavigate } from "@/lib/router-compat";
 import { formatDate } from "@/lib/utils";
 import {
   preEnrollmentReceiptStateSchema,
   type PreEnrollmentReceiptState,
 } from "@/lib/validation";
 
-const PRE_ENROLLMENT_RECEIPT_STORAGE_KEY = "__latest_pre_enrollment_receipt__";
-
-function readStoredReceipt(): PreEnrollmentReceiptState | undefined {
-  if (typeof window === "undefined") return undefined;
-
-  try {
-    const stored = window.sessionStorage.getItem(PRE_ENROLLMENT_RECEIPT_STORAGE_KEY);
-    if (!stored) return undefined;
-    const parsed: unknown = JSON.parse(stored);
-    const receipt = preEnrollmentReceiptStateSchema.safeParse(parsed);
-    return receipt.success ? receipt.data : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 export function EnrollmentSuccessPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const { courses, classes } = useAppStore();
-  const parsedNavigationState = preEnrollmentReceiptStateSchema.safeParse(location.state);
-  const navigationState = parsedNavigationState.success ? parsedNavigationState.data : undefined;
-  const receipt = navigationState ?? readStoredReceipt();
+  const [receipt] = useState<PreEnrollmentReceiptState | undefined>(() => {
+    const parsedNavigationState = preEnrollmentReceiptStateSchema.safeParse(location.state);
+    return parsedNavigationState.success ? parsedNavigationState.data : undefined;
+  });
+
+  useEffect(() => {
+    clearNavigationState();
+  }, []);
 
   if (!receipt) {
     return (
@@ -56,17 +47,17 @@ export function EnrollmentSuccessPage() {
   return (
     <section className="page-section">
       <div className="container flex justify-center">
-        <Card className="w-full max-w-4xl border-outline-variant">
-          <CardContent className="space-y-8 p-8 text-center md:p-10">
+        <Card className="w-full max-w-4xl border-outline-variant p-0">
+          <CardContent className="mt-0 space-y-6 p-6 text-center sm:space-y-8 sm:p-8 md:p-10">
             <span className="eyebrow">Pré-inscrição recebida</span>
-            <h1 className="text-4xl font-extrabold text-tk-brand">
+            <h1 className="text-3xl font-extrabold sm:text-4xl text-tk-brand">
               Sua solicitação está pendente de análise.
             </h1>
             <p className="text-base leading-7 text-tk-ink-muted">
               Registramos seu interesse. A equipe confirmará disponibilidade e próximos passos pelos canais informados.
             </p>
 
-            <div className="grid gap-4 rounded-lg bg-tk-accent-soft/60 p-6 text-left md:grid-cols-2">
+            <div className="grid gap-4 rounded-lg bg-tk-accent-soft/60 p-4 text-left sm:p-6 md:grid-cols-2">
               <div>
                 <div className="text-xs uppercase tracking-[0.16em] text-tk-brand/70">Curso</div>
                 <div className="mt-2 font-semibold text-foreground">
@@ -84,31 +75,10 @@ export function EnrollmentSuccessPage() {
                 <div className="mt-2 break-all font-mono text-sm font-semibold text-foreground">
                   {receipt.enrollmentId}
                 </div>
+                <p className="mt-2 text-xs leading-5 text-tk-ink-muted">
+                  Referência retornada pelo serviço após o envio. Ela não confirma vaga nem pagamento.
+                </p>
               </div>
-            </div>
-
-            <div className="grid gap-4 text-left md:grid-cols-3">
-              {[
-                {
-                  label: "1. Recebimento",
-                  description: "A referência acima comprova que a solicitação foi persistida.",
-                },
-                {
-                  label: "2. Análise",
-                  description: "A equipe valida turma, disponibilidade e dados necessários.",
-                },
-                {
-                  label: "3. Retorno",
-                  description: "Você recebe orientação antes de qualquer confirmação ou condição comercial.",
-                },
-              ].map((item) => (
-                <div key={item.label} className="surface-card p-5">
-                  <p className="text-label font-bold uppercase tracking-[0.08em] text-label-secondary">
-                    {item.label}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-tk-ink-muted">{item.description}</p>
-                </div>
-              ))}
             </div>
 
             <div className="flex flex-col justify-center gap-3 sm:flex-row">

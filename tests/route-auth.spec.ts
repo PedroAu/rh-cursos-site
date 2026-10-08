@@ -27,7 +27,7 @@ const dynamicPaths = process.env.PLAYWRIGHT_TEST_BUILD === "1"
       "/cursos/introducao-as-licitacoes-e-contratos-administrativos-nocoes-essenciais-para-o-setor-publico",
       "/blog/3-alertas-para-revisar-antes-de-enviar-eventos-do-esocial"
     ]
-  : ["/cursos/auditoria-da-folha-de-pagamento"];
+  : ["/cursos/introducao-as-licitacoes-e-contratos-administrativos-nocoes-essenciais-para-o-setor-publico"];
 
 test.describe("rotas publicas", () => {
   for (const path of [...publicPaths, ...dynamicPaths]) {

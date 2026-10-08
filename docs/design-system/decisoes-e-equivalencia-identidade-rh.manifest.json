@@ -1,0 +1,89 @@
+{
+  "version": "rh-identidade-g0-2026-10-08-v1",
+  "date": "2026-10-08",
+  "status": "approved-g0",
+  "scope": {
+    "authorizedEntryPoints": 31,
+    "publicAndAuth": 16,
+    "admin": 13,
+    "adminModules": 11,
+    "portals": 2,
+    "protectedEntryPoints": 5
+  },
+  "documents": [
+    {
+      "path": "docs/design-system/decisoes-e-equivalencia-identidade-rh.md",
+      "sha256": "fd4f704d70170742519247c65c8288f302c7534fa5b1fa526092db71499c29cc"
+    },
+    {
+      "path": "docs/design-system/reference/identidade-rh-2026-10-08/manifest.json",
+      "sha256": "30ec0ea8324c19b400414accb9359d3d0da51c03a08c0f33e88af06158a8a5f8"
+    },
+    {
+      "path": "outputs/implementacao-identidade-rh-2026-10-08/ux-fundacao.md",
+      "sha256": "fb2c33c2bd21978c01332e5f15229f582b52e6d2d84b0f9a2a05095102e8d96c"
+    },
+    {
+      "path": "outputs/implementacao-identidade-rh-2026-10-08/arquitetura-fundacao.md",
+      "sha256": "30b4267bd604168403758ef0dd45642ad27dbbf3cfa864df1412ec11fc0ffd89"
+    }
+  ],
+  "assets": [
+    {
+      "role": "primary-positive-lockup",
+      "source": "outputs/prototipo-identidade-rh-2026-10-08/assets/logo.png",
+      "runtimeEquivalent": "public/images/brand/logo-horizontal.png",
+      "sha256": "71ee070a9cfe21dd956082ffd46910aa17a53e23550dd5b83a38bbc6e1fe97c6"
+    },
+    {
+      "role": "auxiliary-negative-mark",
+      "source": "outputs/prototipo-identidade-rh-2026-10-08/assets/logo-white.png",
+      "sha256": "a0d055c79c61c19a16d0d989bb0eedc3f50cc608d63c3a7abddfce7cff6be971"
+    },
+    {
+      "role": "open-sans-400",
+      "source": "outputs/prototipo-identidade-rh-2026-10-08/assets/open-sans-regular.ttf",
+      "sha256": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+    },
+    {
+      "role": "open-sans-600",
+      "source": "outputs/prototipo-identidade-rh-2026-10-08/assets/open-sans-semibold.ttf",
+      "sha256": "aa3b0ef53db12e3d45094030cac0e69d384e44cc5978643dd4390041cad546e2"
+    },
+    {
+      "role": "open-sans-700",
+      "source": "outputs/prototipo-identidade-rh-2026-10-08/assets/open-sans-bold.ttf",
+      "sha256": "5894a3649b213cf5b2d673b6e7a871815fd1d120fa68a463592f27db14eae323"
+    },
+    {
+      "role": "font-license-apache-2.0",
+      "source": "outputs/prototipo-identidade-rh-2026-10-08/assets/FONT-LICENSE.txt",
+      "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    },
+    {
+      "role": "identified-ai-illustration",
+      "source": "outputs/prototipo-identidade-rh-2026-10-08/assets/formacao-equipe.png",
+      "runtimeEquivalent": "public/images/in-company-hero-ai.webp",
+      "runtimeSha256": "08c1cb6e79e7b07f94095766100de0d5eb958d8641fe99feeb65ea87fc45541a",
+      "sha256": "384255fb5904a94a1f8c7f904f748cf1eafafa0ae8afd8c329875158c9abf30a"
+    }
+  ],
+  "protectedPrefixes": [
+    "src/features/public/landing-pages/departamento-pessoal-do-zero/",
+    "app/lp/departamento-pessoal-do-zero/"
+  ],
+  "approvals": [
+    {
+      "role": "product-po",
+      "evidence": "User approved the prototype and explicitly authorized implementation of the complete plan on 2026-10-08."
+    },
+    {
+      "role": "ux",
+      "evidencePath": "outputs/implementacao-identidade-rh-2026-10-08/ux-fundacao.md"
+    },
+    {
+      "role": "architecture",
+      "evidencePath": "outputs/implementacao-identidade-rh-2026-10-08/arquitetura-fundacao.md"
+    }
+  ]
+}

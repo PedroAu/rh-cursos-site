@@ -4,7 +4,6 @@ import { Send, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
@@ -31,20 +30,20 @@ function getPhoneDigits(value: string) {
 const guarantees = [
   {
     icon: ShieldCheck,
-    title: "Diagnóstico personalizado",
-    description: "Analisamos as dores específicas do seu departamento antes de propor qualquer solução."
+    title: "Contexto registrado",
+    description: "O formulário reúne o desafio, o público e o objetivo para orientar o atendimento."
   },
   {
     icon: Users,
-    title: "Expertise em setor público",
-    description: "Especialistas com anos de experiência em licitações e RH governamental."
+    title: "Escopo para equipes",
+    description: "A proposta pode considerar o tamanho da equipe, a modalidade e o tema informado."
   }
 ];
 
 const consultoriaHighlights = [
   "Diagnóstico do impacto das normas no seu processo atual",
   "Plano de adequação aplicável à realidade do seu órgão ou empresa",
-  "Acompanhamento especializado para transformar requisito em execução"
+  "Definição de próximos passos após a análise da solicitação"
 ] as const;
 
 type SpecialistContactPageProps = {
@@ -101,6 +100,9 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
     }
 
     setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+    }
     return Object.keys(nextErrors).length === 0;
   };
 
@@ -125,7 +127,7 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
       setErrors({});
       setSubmitError(null);
       setSubmitSuccess(
-        "Solicitação registrada. Um especialista retorna com diagnóstico e próximos passos."
+        "Solicitação registrada. A equipe usará os canais informados para continuar o atendimento."
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Não foi possível enviar sua solicitação.";
@@ -207,28 +209,27 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
             </div>
 
             <Card className="overflow-hidden border-outline-variant bg-tk-brand-hover text-white">
-              <CardContent className="space-y-4 p-6">
-                <div className="flex items-center gap-4">
-                  <Avatar className="h-14 w-14 border border-white/15 bg-tk-brand">
-                    <AvatarFallback className="bg-tk-brand font-tk-display text-xl text-white">
-                      MS
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="text-label font-bold uppercase tracking-[0.08em] text-white/70">Atendimento</p>
-                    <p className="text-lg font-semibold leading-7">Mariana Silva</p>
-                    <p className="text-sm text-white/70">Coordenadora de Consultoria</p>
-                  </div>
-                </div>
+              <CardContent className="space-y-3 p-6">
+                <p className="text-label font-bold uppercase tracking-[0.08em] text-white/70">Atendimento</p>
+                <p className="font-tk-display text-xl font-bold text-white">A solicitação começa pelo contexto.</p>
                 <p className="text-sm leading-6 text-white/80">
-                  &ldquo;Nossa meta é simplificar a burocracia através da educação continuada de alta performance.&rdquo;
+                  Informe o cenário atual e o resultado esperado para que a equipe avalie o próximo passo.
                 </p>
               </CardContent>
             </Card>
           </div>
 
           <Card className="border-outline-variant bg-surface-container-lowest shadow-card" data-testid="ui-specialist-form">
-            <CardContent className="grid gap-6 p-8 md:p-10">
+            <CardContent className="p-8 md:p-10">
+              <form
+                noValidate
+                aria-label="Solicitação de contato especializado"
+                className="grid gap-6"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void submit();
+                }}
+              >
               <div className="space-y-2">
                 <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">Formulário</p>
                 <h2 className="font-tk-display text-h2-compact font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">
@@ -328,14 +329,15 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
                 )}
               </FormField>
               <Button
+                type="submit"
                 size="lg"
                 loading={isSubmitting}
-                onClick={submit}
                 className="justify-center bg-tk-brand-hover hover:bg-tk-accent-soft hover:text-tk-accent-strong"
               >
                 <Send className="h-4 w-4" />
                 Solicitar contato
               </Button>
+              </form>
             </CardContent>
           </Card>
         </div>

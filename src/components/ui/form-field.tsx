@@ -6,6 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input, type InputProps } from "@/components/ui/input";
+import { RhUiPortal } from "@/components/providers/rh-ui-scope";
 import {
   Select,
   SelectContent,
@@ -23,6 +24,7 @@ type FormFieldRenderProps = {
   errorId: string | undefined;
   ariaDescribedBy: string | undefined;
   ariaInvalid: boolean;
+  ariaRequired: boolean;
 };
 
 const formFieldVariants = cva("flex flex-col gap-2", {
@@ -83,6 +85,7 @@ export function FormField({
         errorId,
         ariaDescribedBy,
         ariaInvalid: Boolean(error),
+        ariaRequired: required,
       })}
       {hint ? (
         <p className="text-caption text-tk-ink-muted" id={descriptionId}>
@@ -116,6 +119,8 @@ export const FormFieldText = React.forwardRef<
         ref={ref}
         id={fieldId}
         className={className}
+        required={required}
+        aria-required={required || undefined}
         aria-describedby={ariaDescribedBy}
         aria-invalid={ariaInvalid || undefined}
         {...props}
@@ -177,6 +182,7 @@ export function FormFieldSelect({
             id={fieldId}
             name={name}
             className={className}
+            aria-required={required || undefined}
             aria-describedby={ariaDescribedBy}
             aria-labelledby={labelId}
             aria-invalid={ariaInvalid || undefined}
@@ -208,6 +214,8 @@ export const FormFieldTextarea = React.forwardRef<
         ref={ref}
         id={fieldId}
         className={className}
+        required={required}
+        aria-required={required || undefined}
         aria-describedby={ariaDescribedBy}
         aria-invalid={ariaInvalid || undefined}
         {...props}
@@ -274,14 +282,21 @@ export const FormFieldMultiSelect = React.forwardRef<HTMLButtonElement, FormFiel
 
     return (
       <FormField label={label} error={error} hint={hint} required={required} size={size} id={id}>
-        {({ fieldId, ariaDescribedBy, ariaInvalid }) => (
+        {({ fieldId, labelId, ariaDescribedBy, ariaInvalid }) => (
           <Popover.Root open={open} onOpenChange={setOpen}>
             <Popover.Trigger asChild>
               <button
                 ref={ref}
                 id={fieldId}
                 type="button"
+                role="combobox"
                 disabled={disabled}
+                aria-required={required || undefined}
+                aria-invalid={ariaInvalid || undefined}
+                aria-labelledby={labelId}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-controls={`${fieldId}-options`}
                 aria-describedby={ariaDescribedBy}
                 className={cn(
                   "group flex min-h-11 w-full items-start justify-between gap-3 rounded-tk-input border border-tk-line bg-tk-surface px-4 py-3 text-left text-sm text-tk-ink outline-none transition duration-200 ease-[var(--tk-ease)] hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
@@ -319,56 +334,63 @@ export const FormFieldMultiSelect = React.forwardRef<HTMLButtonElement, FormFiel
                 />
               </button>
             </Popover.Trigger>
-            <Popover.Portal>
-              <Popover.Content
-                align="start"
-                sideOffset={8}
-                className={cn(
-                  "z-50 w-[var(--radix-popover-trigger-width)] rounded-tk-glass border border-tk-line bg-tk-surface p-2 shadow-tk-card",
-                  contentClassName
-                )}
-              >
-                <div className="max-h-72 space-y-1 overflow-y-auto">
-                  {options.length > 0 ? (
-                    options.map((option) => {
-                      const checked = selectedValues.includes(option.value);
-                      return (
-                        <label
-                          key={option.value}
-                          className={cn(
-                            "flex cursor-pointer items-start gap-3 rounded-tk-md px-3 py-2 text-sm text-tk-ink transition-colors duration-200 ease-[var(--tk-ease)] hover:bg-tk-accent-soft",
-                            option.disabled && "cursor-not-allowed opacity-50"
-                          )}
-                        >
-                          <Checkbox
-                            checked={checked}
-                            disabled={disabled || option.disabled}
-                            onCheckedChange={(nextChecked) => {
-                              if (!nextChecked) {
-                                handleValueChange(selectedValues.filter((item) => item !== option.value));
-                                return;
-                              }
-                              handleValueChange([...selectedValues, option.value]);
-                            }}
-                          />
-                          <span className="flex-1">{option.label}</span>
-                          {checked ? <Check className="mt-0.5 h-4 w-4 text-tk-accent-strong" /> : null}
-                        </label>
-                      );
-                    })
-                  ) : (
-                    <p className="px-3 py-2 text-sm text-tk-ink-muted">{emptyMessage}</p>
-                  )}
-                </div>
-                {name ? (
-                  <div className="hidden">
-                    {selectedValues.map((selectedValue) => (
-                      <input key={selectedValue} type="hidden" name={name} value={selectedValue} />
-                    ))}
-                  </div>
-                ) : null}
-              </Popover.Content>
-            </Popover.Portal>
+            <RhUiPortal>
+              {(container) => (
+                <Popover.Portal container={container}>
+                  <Popover.Content
+                    id={`${fieldId}-options`}
+                    align="start"
+                    sideOffset={8}
+                    role="dialog"
+                    aria-labelledby={labelId}
+                    className={cn(
+                      "z-50 w-[var(--radix-popover-trigger-width)] rounded-tk-glass border border-tk-line bg-tk-surface p-2 shadow-tk-card",
+                      contentClassName
+                    )}
+                  >
+                    <div className="max-h-72 space-y-1 overflow-y-auto">
+                      {options.length > 0 ? (
+                        options.map((option) => {
+                          const checked = selectedValues.includes(option.value);
+                          return (
+                            <label
+                              key={option.value}
+                              className={cn(
+                                "flex cursor-pointer items-start gap-3 rounded-tk-md px-3 py-2 text-sm text-tk-ink transition-colors duration-200 ease-[var(--tk-ease)] hover:bg-tk-accent-soft",
+                                option.disabled && "cursor-not-allowed opacity-50"
+                              )}
+                            >
+                              <Checkbox
+                                checked={checked}
+                                disabled={disabled || option.disabled}
+                                onCheckedChange={(nextChecked) => {
+                                  if (!nextChecked) {
+                                    handleValueChange(selectedValues.filter((item) => item !== option.value));
+                                    return;
+                                  }
+                                  handleValueChange([...selectedValues, option.value]);
+                                }}
+                              />
+                              <span className="flex-1">{option.label}</span>
+                              {checked ? <Check className="mt-0.5 h-4 w-4 text-tk-accent-strong" /> : null}
+                            </label>
+                          );
+                        })
+                      ) : (
+                        <p className="px-3 py-2 text-sm text-tk-ink-muted">{emptyMessage}</p>
+                      )}
+                    </div>
+                    {name ? (
+                      <div className="hidden">
+                        {selectedValues.map((selectedValue) => (
+                          <input key={selectedValue} type="hidden" name={name} value={selectedValue} />
+                        ))}
+                      </div>
+                    ) : null}
+                  </Popover.Content>
+                </Popover.Portal>
+              )}
+            </RhUiPortal>
           </Popover.Root>
         )}
       </FormField>

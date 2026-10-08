@@ -28,8 +28,8 @@ export const WithFallback: Story = {
 export const WithImage: Story = {
   render: () => (
     <Avatar className="h-14 w-14">
-      <AvatarImage src="https://i.pravatar.cc/96?img=47" alt="Ana Lima" />
-      <AvatarFallback>AL</AvatarFallback>
+      <AvatarImage src="/icon.png" alt="Marca de exemplo" />
+      <AvatarFallback>PE</AvatarFallback>
     </Avatar>
   ),
 };

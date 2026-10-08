@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { buildPerformanceStats } from "@/features/admin/dashboard/model/dashboard-activity";
 import {
   ALL_ORIGINS_CHIP,
   buildLeadOriginChips,
@@ -65,11 +64,6 @@ export function AdminDashboardPage() {
 
   const leadsByOrigin = useMemo(() => buildLeadsByOrigin(rtData.leads), [rtData.leads]);
 
-  const performanceStats = useMemo(
-    () => buildPerformanceStats({ enrollments: rtData.enrollments, leads: rtData.leads }),
-    [rtData.enrollments, rtData.leads]
-  );
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
@@ -78,6 +72,9 @@ export function AdminDashboardPage() {
           <p className="mt-1 text-sm text-tk-ink-muted">{subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          <Button asChild variant="outline" size="sm">
+            <Link to="/admin/processo">Processo da RH</Link>
+          </Button>
           <Link to="/" className="text-sm font-semibold text-tk-brand hover:text-tk-brand-hover">
             Ver site →
           </Link>
@@ -140,7 +137,7 @@ export function AdminDashboardPage() {
                   aria-pressed={isActive}
                   onClick={() => setActiveOrigin(chip.name)}
                   className={cn(
-                    "rounded-tk-pill border px-3 py-1.5 text-sm font-semibold transition",
+                    "min-h-11 rounded-tk-pill border px-3 py-1.5 text-sm font-semibold transition",
                     isActive ? "border-tk-brand bg-tk-brand text-white" : "border-tk-line text-tk-ink-muted hover:border-tk-brand"
                   )}
                 >
@@ -151,7 +148,7 @@ export function AdminDashboardPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <Table className="min-w-[720px]">
+            <Table className="min-w-[720px]" containerClassName="relative" scrollLabel="Leads recentes">
               <TableHeader className="bg-tk-surface-2">
                 <TableRow className="hover:bg-tk-surface-2">
                   <TableHead>Lead</TableHead>
@@ -186,7 +183,7 @@ export function AdminDashboardPage() {
                     </TableCell>
                     <TableCell className="text-right">
                       <Button asChild variant="ghost" size="sm" className="text-tk-brand hover:text-tk-brand-hover">
-                        <Link to="/admin/leads">Abrir →</Link>
+                        <Link to={`/admin/leads?leadId=${encodeURIComponent(lead.id)}`}>Abrir →</Link>
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -263,38 +260,6 @@ export function AdminDashboardPage() {
         </div>
       </div>
 
-      <Card className="border-[#0b4668] bg-[#0b4668] p-8 text-white">
-        <div className="grid gap-8 xl:grid-cols-2 xl:items-start">
-          <div className="space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold">Relatório de Performance</h2>
-              <p className="mt-4 max-w-[760px] text-lg leading-8 text-white/82">
-                Analise o engajamento dos alunos por departamento e identifique as turmas com melhor aproveitamento do conteúdo.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button type="button" className="bg-[#f6be39] text-[#5f4700] hover:bg-[#ffcb5b]">Gerar Relatório PDF</Button>
-              <Button type="button" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                Configurar Alertas
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {performanceStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-[20px] border border-white/15 bg-white/10 p-5"
-              >
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/74">{stat.label}</p>
-                <p className="mt-3 text-[2rem] font-extrabold">{stat.value}</p>
-                <div className="my-4 h-px bg-white/10" />
-                <p className="text-sm text-white/74">{stat.helper}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Card>
     </div>
   );
 }

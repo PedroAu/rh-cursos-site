@@ -31,6 +31,7 @@ export const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
       ref={ref}
       type={type}
       aria-pressed={variant === "filter" ? active : undefined}
+      data-rh-component="chip"
       className={cn(chipVariants({ variant }), className)}
       {...props}
     />

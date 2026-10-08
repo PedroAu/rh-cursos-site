@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ContactRound,
   GraduationCap,
+  GitBranch,
   LayoutDashboard,
   PanelsTopLeft,
   Newspaper,
@@ -36,6 +37,7 @@ const adminNavItems: DashboardNavItem[] = [
     group: "Gestão",
   },
   { to: "/admin/instrutores", label: "Instrutores", mobileLabel: "Equipe", icon: ShieldUser, group: "Gestão" },
+  { to: "/admin/processo", label: "Processo da RH", mobileLabel: "Processo", icon: GitBranch, group: "Gestão" },
   { to: "/admin/blog", label: "Blog", mobileLabel: "Blog", icon: Newspaper, group: "Conteúdo" },
   { to: "/admin/paginas", label: "Páginas", mobileLabel: "Páginas", icon: PanelsTopLeft, group: "Conteúdo" },
   { to: "/admin/configuracoes", label: "Configurações", mobileLabel: "Config.", icon: Settings, group: "Sistema" }
@@ -63,4 +65,36 @@ export function getDashboardNavItems(role: DashboardRole): DashboardNavItem[] {
     default:
       return adminNavItems;
   }
+}
+
+export function getDashboardNavigationLabel(role: DashboardRole) {
+  if (role === "student") return "Navegação principal do portal do aluno";
+  if (role === "instructor") return "Navegação principal do portal do instrutor";
+  return "Navegação administrativa";
+}
+
+export function getDashboardContextLabel(role: DashboardRole) {
+  if (role === "student") return "Portal do aluno";
+  if (role === "instructor") return "Portal do instrutor";
+  return "Administração";
+}
+
+export function isDashboardNavItemActive(
+  itemTo: string,
+  pathname: string,
+  hash: string,
+  homePath: string
+) {
+  const [itemPath, itemHash = ""] = itemTo.split("#");
+  const normalizedItemHash = itemHash ? `#${itemHash}` : "";
+
+  if (normalizedItemHash) {
+    return pathname === itemPath && hash === normalizedItemHash;
+  }
+
+  if (itemTo === homePath) {
+    return pathname === itemPath && !hash;
+  }
+
+  return pathname === itemPath || pathname.startsWith(`${itemPath}/`);
 }

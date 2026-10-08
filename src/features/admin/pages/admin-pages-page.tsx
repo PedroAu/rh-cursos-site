@@ -24,7 +24,7 @@ export function AdminPagesPage() {
             </span>
           </div>
           <p className="mt-10 text-[2.2rem] font-extrabold text-tk-ink">{SITE_PAGES.length}</p>
-          <p className="mt-1.5 font-semibold text-tk-success">Rotas reais disponíveis no site.</p>
+          <p className="mt-1.5 font-semibold text-tk-success">Rotas catalogadas no código do site.</p>
         </section>
 
         <section className="rounded-3xl border border-tk-line bg-tk-surface p-8 shadow-tk-card">
@@ -63,7 +63,7 @@ export function AdminPagesPage() {
                 <TableCell className="font-semibold text-tk-ink">{page.title}</TableCell>
                 <TableCell className="font-mono text-xs text-tk-ink-muted">{page.path}</TableCell>
                 <TableCell>{page.purpose}</TableCell>
-                <TableCell><Badge variant="success">Publicada</Badge></TableCell>
+                <TableCell><Badge variant="muted">Rota catalogada</Badge></TableCell>
                 <TableCell className="text-right">
                   <Button asChild variant="outline" size="sm">
                     <a href={page.path} target="_blank" rel="noreferrer">
@@ -84,7 +84,7 @@ export function AdminPagesPage() {
                   <h3 className="font-semibold text-tk-ink">{page.title}</h3>
                   <p className="mt-1 break-all font-mono text-xs text-tk-ink-muted">{page.path}</p>
                 </div>
-                <Badge variant="success">Publicada</Badge>
+                <Badge variant="muted">Rota catalogada</Badge>
               </div>
               <p className="mt-3 text-sm leading-6 text-tk-ink-muted">{page.purpose}</p>
               <Button asChild variant="outline" size="sm" className="mt-4 w-full">

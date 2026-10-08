@@ -1,40 +1,56 @@
 "use client";
 
-"use client";
-
 import NextLink from "next/link";
-import { useParams as useNextParams, usePathname, useRouter, useSearchParams as useNextSearchParams } from "next/navigation";
+import { useParams as useNextParams, usePathname, useRouter } from "next/navigation";
 import { createElement, useCallback, useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
 
 const NAVIGATION_STATE_STORAGE_KEY = "__router_compat_navigation_state__";
+
+export function clearNavigationState() {
+  if (typeof window !== "undefined") {
+    window.sessionStorage.removeItem(NAVIGATION_STATE_STORAGE_KEY);
+  }
+}
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className"> & {
   to: string;
   href?: string;
   children?: ReactNode;
   end?: boolean;
+  prefetch?: boolean;
   className?: string | ((props: { isActive: boolean }) => string);
   state?: unknown;
 };
 
-export function Link({ to, href, className, children, ...props }: LinkProps) {
+const AUTHENTICATED_SURFACE_PREFIXES = ["/admin", "/aluno", "/instrutor"] as const;
+
+function isAuthenticatedSurface(pathname: string) {
+  return AUTHENTICATED_SURFACE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+}
+
+export function Link({ to, href, className, children, prefetch, ...props }: LinkProps) {
+  const pathname = usePathname();
   const resolvedClassName = typeof className === "function" ? undefined : className;
+  const resolvedPrefetch = prefetch ?? !isAuthenticatedSurface(pathname);
 
   return (
-    <NextLink href={href ?? to} className={resolvedClassName} {...props}>
+    <NextLink href={href ?? to} prefetch={resolvedPrefetch} className={resolvedClassName} {...props}>
       {children}
     </NextLink>
   );
 }
 
-export function NavLink({ to, href, className, children, end, ...props }: LinkProps) {
+export function NavLink({ to, href, className, children, end, prefetch, ...props }: LinkProps) {
   const pathname = usePathname();
   const target = href ?? to;
   const isActive = end ? pathname === target : pathname === target || pathname.startsWith(`${target}/`);
   const resolvedClassName = typeof className === "function" ? className({ isActive }) : className;
+  const resolvedPrefetch = prefetch ?? !isAuthenticatedSurface(pathname);
 
   return (
-    <NextLink href={target} className={resolvedClassName} {...props}>
+    <NextLink href={target} prefetch={resolvedPrefetch} className={resolvedClassName} {...props}>
       {children}
     </NextLink>
   );
@@ -84,7 +100,15 @@ export function useLocation() {
   const pathname = usePathname();
   const [params] = useSearchParams();
   const search = params.toString() ? `?${params.toString()}` : "";
+  const [hash, setHash] = useState(() => (typeof window === "undefined" ? "" : window.location.hash));
   let state = typeof window !== "undefined" ? window.history.state : null;
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
 
   if (typeof window !== "undefined") {
     const storedValue = window.sessionStorage.getItem(NAVIGATION_STATE_STORAGE_KEY);
@@ -103,7 +127,7 @@ export function useLocation() {
     }
   }
 
-  return { pathname, search, state };
+  return { pathname, search, hash, state };
 }
 
 export function useParams() {
@@ -113,13 +137,14 @@ export function useParams() {
 export function useSearchParams(): [URLSearchParams, (next: URLSearchParams | Record<string, string>) => void] {
   const router = useRouter();
   const pathname = usePathname();
-  const nextSearchParams = useNextSearchParams();
-  const nextSearch = nextSearchParams.toString();
-  const [current, setCurrent] = useState(() => new URLSearchParams(nextSearch));
+  const [current, setCurrent] = useState(() => new URLSearchParams());
 
   useEffect(() => {
-    setCurrent(new URLSearchParams(nextSearch));
-  }, [nextSearch, pathname]);
+    const syncFromLocation = () => setCurrent(new URLSearchParams(window.location.search));
+    syncFromLocation();
+    window.addEventListener("popstate", syncFromLocation);
+    return () => window.removeEventListener("popstate", syncFromLocation);
+  }, [pathname]);
 
   const setParams = useCallback((next: URLSearchParams | Record<string, string>) => {
     const normalized = next instanceof URLSearchParams ? next : new URLSearchParams(next);

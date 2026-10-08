@@ -14,6 +14,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       type="button"
       role="switch"
       aria-checked={checked}
+      data-rh-component="switch"
       disabled={disabled}
       onClick={() => onCheckedChange?.(!checked)}
       className={cn(

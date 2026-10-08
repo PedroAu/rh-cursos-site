@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useAppStore } from "@/lib/app-store";
 import type { Course } from "@/types";
+import styles from "./quote-modal.module.css";
 
 type QuoteModalContextValue = {
   openQuote: (course?: Course) => void;
@@ -84,10 +85,7 @@ export function QuoteModalProvider({ children }: { children: ReactNode }) {
   const closeQuote = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    if (open) {
-      // Capture active element as trigger for focus restoration on close
-      triggerRef.current = document.activeElement as HTMLElement;
-    } else {
+    if (!open) {
       setForm(initialForm);
       setErrors({});
       setSubmitError(null);
@@ -173,7 +171,7 @@ export function QuoteModalProvider({ children }: { children: ReactNode }) {
     <QuoteModalContext.Provider value={value}>
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-3xl p-0" triggerRef={triggerRef}>
+        <DialogContent className={`${styles.dialog} max-w-3xl p-0`} triggerRef={triggerRef} onOpenAutoFocus={() => { triggerRef.current = document.activeElement as HTMLElement; }}>
           <div className="flex max-h-[calc(100vh-2rem)] flex-col">
             <DialogHeader className="border-b border-border px-6 py-5">
               <DialogTitle>Orçamento personalizado In Company</DialogTitle>

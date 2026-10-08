@@ -38,8 +38,9 @@ async function handlePost(request: Request) {
     );
   }
 
-  const body = (await request.json().catch(() => null)) as { email?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { email?: unknown; role?: unknown } | null;
   const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+  const role = body?.role === "student" || body?.role === "instructor" || body?.role === "admin" ? body.role : undefined;
   if (!email || !email.includes("@")) {
     return NextResponse.json({ ok: false, error: "Informe um e-mail válido." }, { status: 400 });
   }
@@ -48,7 +49,7 @@ async function handlePost(request: Request) {
   if (!supabase) return NextResponse.json({ ok: false, error: "Auth indisponível." }, { status: 503 });
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: getRecoveryRedirectUrl(new URL(request.url).origin)
+    redirectTo: getRecoveryRedirectUrl(new URL(request.url).origin, role)
   });
   if (error) {
     logger.error("password recovery request failed", { err: error });

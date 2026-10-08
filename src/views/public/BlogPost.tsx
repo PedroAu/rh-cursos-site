@@ -44,8 +44,8 @@ export function BlogPostPage() {
   return (
     <>
       <section className="bg-tk-surface py-14 md:py-16">
-        <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] gap-8 md:w-[min(var(--tk-container),calc(100%-40px))] xl:grid-cols-[1.1fr_0.9fr]">
-          <article className="space-y-8">
+        <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] grid-cols-1 gap-8 md:w-[min(var(--tk-container),calc(100%-40px))] xl:grid-cols-[1.1fr_0.9fr]">
+          <article className="min-w-0 space-y-8">
             <div className="space-y-4">
               <Badge tone="accent" className="w-fit px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
                 {post.category}
@@ -66,15 +66,15 @@ export function BlogPostPage() {
                 ))}
               </div>
             </div>
-            <Card className="border-tk-line bg-tk-surface">
+            <Card className="min-w-0 border-tk-line bg-tk-surface p-0">
               <CardContent className="space-y-5 p-7 md:p-10">
                 <BlogContent content={post.content} format={post.contentFormat ?? "plain"} className="mx-auto max-w-3xl text-base leading-8 text-tk-ink-muted" />
               </CardContent>
             </Card>
           </article>
 
-          <div className="space-y-6">
-            <Card className="border-tk-line bg-tk-surface-2">
+          <div className="min-w-0 space-y-6">
+            <Card className="min-w-0 border-tk-line bg-tk-surface-2 p-0">
               <CardContent className="space-y-4 p-6">
                 <div className="text-sm uppercase tracking-[0.18em] text-tk-ink-muted">Leitura guiada</div>
                 <ul className="space-y-3 text-sm leading-6 text-tk-ink-muted">
@@ -87,17 +87,17 @@ export function BlogPostPage() {
                 </ul>
               </CardContent>
             </Card>
-            <Card className="bg-tk-brand text-white">
+            <Card className="min-w-0 bg-tk-brand p-0 text-white">
               <CardContent className="space-y-4 p-6">
-                <div className="text-sm uppercase tracking-[0.18em] text-white/72">CTA relacionado</div>
+                <div className="text-sm uppercase tracking-[0.18em] text-white/72">Continue aprendendo</div>
                 <h3 className="font-tk-display text-2xl font-bold text-white">
                   {relatedCourse?.title ?? "Curso relacionado indisponível no momento"}
                 </h3>
                 <p className="text-sm leading-6 text-white/82">
-                  Conecte o conteúdo do artigo à jornada comercial com um CTA direto para o curso relacionado.
+                  Aprofunde este tema com os cursos da RH Cursos.
                 </p>
                 {relatedCourse ? (
-                  <Button asChild className="bg-white text-tk-brand hover:bg-white/90">
+                  <Button asChild className="w-full whitespace-normal bg-white text-tk-brand hover:bg-white/90 sm:w-fit">
                     <Link to={`/cursos/${relatedCourse.slug}`}>
                       Ver curso relacionado
                       <ArrowRight className="h-4 w-4" />
@@ -107,9 +107,9 @@ export function BlogPostPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-tk-line bg-tk-surface">
+            <Card className="min-w-0 border-tk-line bg-tk-surface p-0">
               <CardContent className="space-y-4 p-6">
-                <div className="text-sm uppercase tracking-[0.18em] text-tk-ink-muted">Taxonomia</div>
+                <div className="text-sm uppercase tracking-[0.18em] text-tk-ink-muted">Sobre este artigo</div>
                 <div className="space-y-3 text-sm leading-6 text-tk-ink-muted">
                   <p><strong className="text-tk-ink">Categoria:</strong> {post.category}</p>
                   <p><strong className="text-tk-ink">Autor:</strong> {post.author}</p>
@@ -134,7 +134,7 @@ export function BlogPostPage() {
                   ))}
                 </div>
               ) : (
-                <Card className="border-tk-line bg-tk-surface">
+                <Card className="min-w-0 border-tk-line bg-tk-surface p-0">
                   <CardContent className="p-6 text-sm text-tk-ink-muted">
                     Nenhum outro artigo relacionado foi publicado nesta categoria até agora.
                   </CardContent>

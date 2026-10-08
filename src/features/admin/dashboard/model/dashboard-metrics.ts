@@ -21,10 +21,9 @@ export function buildDashboardMetrics({
 }: DashboardMetricInput): DashboardMetric[] {
   const confirmedEnrollments = getConfirmedEnrollments(enrollments);
 
-  const totalRevenue = confirmedEnrollments.reduce((sum, enrollment) => {
-    const course = courses.find((item) => item.id === enrollment.courseId);
-    return sum + (course?.price ?? 0);
-  }, 0);
+  const totalRevenue = enrollments
+    .filter((enrollment) => enrollment.paymentStatus === "Pago")
+    .reduce((sum, enrollment) => sum + enrollment.amountPaid, 0);
 
   const conversionRate = leads.length > 0
     ? ((confirmedEnrollments.length / leads.length) * 100).toFixed(1)
@@ -53,7 +52,7 @@ export function buildDashboardMetrics({
       value: confirmedEnrollments.length,
       helper: "Inscrições com status Confirmada ou Concluída."
     },
-    { label: "Receita total", value: revenueFormatted, helper: "Soma dos preços das inscrições confirmadas." },
+    { label: "Receita total", value: revenueFormatted, helper: "Soma dos valores efetivamente pagos." },
     { label: "Taxa de conversão", value: `${conversionRate}%`, helper: "Inscrições confirmadas ÷ leads totais." },
     { label: "Cursos populares", value: topCoursesCount || courses.length, helper: "Cursos com 3 ou mais inscrições." }
   ];

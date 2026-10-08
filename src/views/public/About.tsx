@@ -10,6 +10,10 @@ import { company } from "@/lib/company";
 import { Link } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
 
+function countLabel(count: number, singular: string, plural: string) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
 const values = [
   "Ética e transparência em todas as relações.",
   "Responsabilidade, comprometimento e honestidade em cada treinamento.",
@@ -22,21 +26,21 @@ const solutions = [
     description:
       "Presenciais e online, com temas atualizados para as áreas pública e privada, focados em qualificação técnica e atualização profissional.",
     glyph: "§",
-    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in_srgb,var(--tk-brand) 76%,var(--tk-accent)))",
+    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-brand) 76%,var(--tk-accent)))",
     title: "Cursos abertos"
   },
   {
     description:
-      "Programas personalizados conforme as necessidades de cada instituição, com adequação de horário, agenda e conteúdo e redução de custos para o cliente.",
+      "Programas definidos com cada instituição, com horário, agenda, conteúdo e condições descritos na proposta.",
     glyph: "◆",
-    tint: "linear-gradient(135deg,var(--tk-accent),color-mix(in_srgb,var(--tk-accent) 72%,white))",
+    tint: "linear-gradient(135deg,var(--tk-accent),color-mix(in srgb,var(--tk-accent) 72%,white))",
     title: "Treinamentos in company"
   },
   {
     description:
-      "Apoio especializado a órgãos públicos e empresas na estruturação de processos, conformidade legal e desenvolvimento de pessoas.",
+      "Atendimento a órgãos públicos e empresas para avaliar demandas de processos, requisitos e desenvolvimento de pessoas.",
     glyph: "◈",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in_srgb,var(--tk-focus) 78%,white))",
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in srgb,var(--tk-focus) 78%,white))",
     title: "Consultoria empresarial"
   }
 ];
@@ -47,15 +51,15 @@ const trackDefinitions = [
     description: "Da legislação trabalhista à conformidade digital com eSocial, FGTS Digital e LGPD.",
     icon: Section,
     matchCategories: ["Departamento Pessoal", "eSocial"],
-    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in_srgb,var(--tk-brand) 76%,var(--tk-accent)))",
+    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-brand) 76%,var(--tk-accent)))",
     title: "Departamento Pessoal, Folha & eSocial"
   },
   {
     audience: "Pregoeiros, gestores e fiscais de contratos, equipes de licitação e procurement público.",
-    description: "Da legislação básica à fiscalização avançada, com cobertura completa da Lei nº 14.133/2021.",
+    description: "Conteúdos sobre legislação, compras públicas, gestão e fiscalização de contratos e Lei nº 14.133/2021.",
     icon: Scale,
     matchCategories: ["Licitações e Contratos", "Licitações"],
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 72%,var(--tk-accent)),var(--tk-success))",
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 72%,var(--tk-accent)),var(--tk-success))",
     title: "Licitações, Compras & Contratos"
   },
   {
@@ -63,7 +67,7 @@ const trackDefinitions = [
     description: "Formação humanizada para líderes e equipes: inteligência emocional, cultura e gestão por resultados.",
     icon: Gem,
     matchCategories: ["Gestão de Pessoas", "Liderança"],
-    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in_srgb,var(--tk-success) 58%,var(--tk-brand)))",
+    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-success) 58%,var(--tk-brand)))",
     title: "Gestão de Pessoas & Liderança"
   },
   {
@@ -71,12 +75,12 @@ const trackDefinitions = [
     description: "Do atendimento ao cidadão à redação oficial, oratória, mídias digitais e conformidade com LAI/LGPD.",
     icon: SquareDashedMousePointer,
     matchCategories: ["Comunicação"],
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 34%,var(--tk-cream-dark)),color-mix(in_srgb,var(--tk-cream-dark) 82%,white))",
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 34%,var(--tk-cream-dark)),color-mix(in srgb,var(--tk-cream-dark) 82%,white))",
     title: "Comunicação, Redação & Atendimento"
   },
   {
     audience: "Contadores, auditores, controllers, analistas financeiros e servidores das áreas de controle.",
-    description: "Domínio técnico em contabilidade pública, obrigações acessórias, Tesouro Gerencial, SIAFI e auditoria.",
+    description: "Conteúdos sobre contabilidade pública, obrigações acessórias, Tesouro Gerencial, SIAFI e auditoria.",
     icon: Diamond,
     matchCategories: ["Compliance", "Auditoria", "Contabilidade", "Tributos"],
     tint: "linear-gradient(135deg,var(--tk-accent),var(--tk-brand))",
@@ -87,7 +91,7 @@ const trackDefinitions = [
     description: "Ferramentas digitais, análise de dados, modelagem de processos, IA e governança.",
     icon: Gem,
     matchCategories: ["Tecnologia"],
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in_srgb,var(--tk-focus) 78%,white))",
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in srgb,var(--tk-focus) 78%,white))",
     title: "Tecnologia, Dados & Inovação"
   }
 ];
@@ -104,7 +108,7 @@ export function AboutPage() {
     { label: "Ano de fundação", value: String(company.foundedYear) },
     { label: "Cursos publicados", value: String(courses.length) },
     { label: "Trilhas de conhecimento", value: String(trainingPaths.length) },
-    { label: "Alcance de atuação", value: "Nacional" }
+    { label: "CNPJ", value: company.cnpj }
   ];
   const countsByCategory = courses.reduce<Map<string, number>>((accumulator, course) => {
     const categories = [course.category, course.pathName, ...(course.categories ?? [])].filter(Boolean) as string[];
@@ -121,7 +125,7 @@ export function AboutPage() {
 
     return {
       ...track,
-      count: `${derivedCount} cursos`
+      count: countLabel(derivedCount, "curso", "cursos")
     };
   });
 
@@ -137,8 +141,7 @@ export function AboutPage() {
           </h1>
           <p className="mt-4 max-w-[62ch] font-tk-serif text-[1.14rem] font-normal leading-[1.45] text-tk-ink-muted">
             A RH Cursos &amp; Soluções é uma empresa brasileira de educação corporativa, consultoria e treinamento
-            empresarial, fundada em 2007, com sede em Águas Claras, Brasília – DF, e atuação nacional na capacitação
-            de servidores públicos e profissionais do setor privado. CNPJ: 08.703.044/0001-90.
+            empresarial, fundada em 2007 e sediada em Águas Claras, Brasília – DF. CNPJ: {company.cnpj}.
           </p>
         </div>
       </section>
@@ -171,11 +174,11 @@ export function AboutPage() {
           </div>
           <div className="space-y-5 text-[15px] leading-8 text-tk-ink-muted">
             <p>
-              Fundada em 2007, a RH Cursos &amp; Soluções nasceu da união do casal <strong className="text-tk-ink">Ester e Nilson</strong>,
-              que combinaram suas experiências em advocacia, consultoria e ensino para construir uma instituição voltada a transformar vidas por meio do conhecimento.
+              Fundada em 2007, a RH Cursos &amp; Soluções atua com cursos abertos, treinamentos in company e consultoria empresarial.
             </p>
             <p>
-              Originalmente constituída no Distrito Federal e sediada em Taguatinga, a empresa estruturou-se para oferecer cursos abertos e treinamentos in company em todo o território nacional, consolidando um histórico robusto em temas técnicos de alta relevância para o setor público, como GFIP/SEFIP, SIAFI/CPR, escrituração fiscal digital, cálculos trabalhistas, fiscalização de contratos e legislação previdenciária.
+              O portfólio reúne temas técnicos para os setores público e privado, incluindo Departamento Pessoal, eSocial,
+              licitações, contratos, gestão de pessoas, contabilidade e tecnologia.
             </p>
             <p>
               Hoje, a empresa organiza seu portfólio em trilhas de conhecimento, com progressão lógica do nível básico ao avançado dentro de cada área de especialização.
@@ -276,7 +279,8 @@ export function AboutPage() {
             <div>
               <SectionEyebrow>Áreas de conhecimento</SectionEyebrow>
               <h2 className="mt-2 font-tk-display text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] text-tk-ink">
-                {trainingPaths.length} trilhas, {courses.length} cursos publicados
+                {countLabel(trainingPaths.length, "trilha", "trilhas")},{" "}
+                {countLabel(courses.length, "curso publicado", "cursos publicados")}
               </h2>
             </div>
             <p className="max-w-[38ch] text-sm leading-7 text-tk-ink-muted">

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import type { Enrollment, EnrollmentStatus, Student } from "@/types";
+import type { Enrollment, EnrollmentStatus, PaymentStatus, Student } from "@/types";
 
 /**
  * Read models administrativos de alunos e inscrições (REC-303 — fecha FND-08).
@@ -24,7 +24,7 @@ export const MAX_PAGE_SIZE = 100;
 
 /** Colunas de `inscricao` + embeds `aluno`/`turma` necessários ao domínio. */
 const ENROLLMENT_SELECT =
-  "id,aluno_id,turma_id,status_inscricao,forma_pagamento,tipo_inscricao,observacoes,certificado_emitido,created_at," +
+  "id,aluno_id,turma_id,status_inscricao,status_pagamento,valor_pago,forma_pagamento,tipo_inscricao,observacoes,certificado_emitido,created_at," +
   "aluno:aluno_id!inner(nome_completo,email,cpf,telefone,cargo,orgao,tipo_aluno)," +
   "turma:turma_id!inner(curso_id)";
 
@@ -49,6 +49,8 @@ type EnrollmentJoinedRow = {
   aluno_id: string;
   turma_id: string;
   status_inscricao: string;
+  status_pagamento: string;
+  valor_pago: number;
   forma_pagamento: string | null;
   tipo_inscricao: string | null;
   observacoes: string | null;
@@ -95,6 +97,11 @@ export function fromDbPaymentMethod(value: string | null): Enrollment["paymentMe
   return null;
 }
 
+export function fromDbPaymentStatus(value: string | null): PaymentStatus {
+  if (value === "Pago" || value === "Estornado" || value === "Isento" || value === "Cancelado") return value;
+  return "Pendente";
+}
+
 export function mapDbEnrollment(row: EnrollmentJoinedRow): Enrollment {
   const aluno = firstOf(row.aluno);
   const turma = firstOf(row.turma);
@@ -108,6 +115,8 @@ export function mapDbEnrollment(row: EnrollmentJoinedRow): Enrollment {
     jobTitle: aluno?.cargo ?? "",
     enrollmentType: fromDbStudentType(aluno?.tipo_aluno ?? null),
     paymentMethod: fromDbPaymentMethod(row.forma_pagamento),
+    paymentStatus: fromDbPaymentStatus(row.status_pagamento),
+    amountPaid: Number.isFinite(row.valor_pago) ? row.valor_pago : 0,
     courseId: turma?.curso_id ?? "",
     classId: row.turma_id,
     status: fromDbEnrollmentStatus(row.status_inscricao),

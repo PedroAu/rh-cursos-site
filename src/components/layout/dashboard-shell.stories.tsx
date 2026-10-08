@@ -12,7 +12,10 @@ const meta = {
   title: "Layout/DashboardShell",
   component: DashboardShell,
   decorators: [withAppStore],
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    nextjs: { appDirectory: true, navigation: { pathname: "/admin" } }
+  },
   tags: ["autodocs"],
   args: { role: "admin" },
 } satisfies Meta<typeof DashboardShell>;

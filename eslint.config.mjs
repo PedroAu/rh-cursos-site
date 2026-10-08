@@ -21,6 +21,7 @@ const eslintConfig = [
       "legacy/**",
       "node_modules/**",
       "playwright-report/**",
+      "rhcursos-worktrees/**",
       "storybook-static/**",
       "test-results/**",
       "supabase/functions/**",

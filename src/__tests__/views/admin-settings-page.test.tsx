@@ -26,7 +26,7 @@ describe("AdminSettingsPage (Story 15.8)", () => {
     expect(screen.getByRole("heading", { name: "Notificações" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Equipe de acesso" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Novo Admin|Conectar|Gerenciar webhooks/i })).not.toBeInTheDocument();
-    expect(screen.getByText("A gestão de permissões não está disponível neste painel.")).toBeInTheDocument();
+    expect(screen.getByText(/A lista de acessos e a gestão de permissões não estão disponíveis/)).toBeInTheDocument();
   });
 
   it("não oferece salvamento local enganoso", () => {
@@ -38,8 +38,9 @@ describe("AdminSettingsPage (Story 15.8)", () => {
   it("mantém controles acessíveis e a equipe somente leitura", () => {
     render(<AdminSettingsPage />);
 
-    expect(screen.getByRole("list", { name: "Equipe de acesso" })).toBeInTheDocument();
+    expect(screen.getByText(/A lista de acessos e a gestão de permissões não estão disponíveis/)).toBeInTheDocument();
     expect(screen.queryAllByRole("switch")).toHaveLength(0);
     expect(screen.queryByLabelText("Selecionar logotipo")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Ricardo Oliveira|Fernanda Souza|Lucas Mendes/)).not.toBeInTheDocument();
   });
 });

@@ -16,10 +16,7 @@ type StudentProfileRow = {
 type StudentEnrollmentRow = {
   id: string;
   status_inscricao: string;
-  forma_pagamento: string | null;
   created_at: string;
-  certificado_emitido: boolean;
-  observacoes: string | null;
   turma: {
     id: string;
     data_inicio: string;
@@ -83,10 +80,7 @@ export type StudentPortalData = {
   enrollments: Array<{
     id: string;
     status: string;
-    paymentMethod: string | null;
     createdAt: string;
-    certificateIssued: boolean;
-    notes: string | null;
     class: {
       id: string;
       startDate: string;
@@ -170,10 +164,7 @@ export async function fetchStudentPortalData(client: PortalClient): Promise<Stud
     .select(`
       id,
       status_inscricao,
-      forma_pagamento,
       created_at,
-      certificado_emitido,
-      observacoes,
       turma:turma_id (
         id,
         data_inicio,
@@ -199,10 +190,7 @@ export async function fetchStudentPortalData(client: PortalClient): Promise<Stud
   const enrollments = ((enrollmentsResult.data ?? []) as StudentEnrollmentRow[]).map((row) => ({
     id: row.id,
     status: row.status_inscricao,
-    paymentMethod: row.forma_pagamento,
     createdAt: row.created_at,
-    certificateIssued: row.certificado_emitido,
-    notes: row.observacoes,
     class: row.turma
       ? {
           id: row.turma.id,

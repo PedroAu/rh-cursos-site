@@ -27,7 +27,7 @@ const rows = [
 
 export const Default: Story = {
   render: () => (
-    <Table>
+    <Table scrollLabel="Lista de inscrições">
       <TableHeader>
         <TableRow>
           <TableHead>Aluno</TableHead>

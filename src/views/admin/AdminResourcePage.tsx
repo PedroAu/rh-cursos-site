@@ -35,6 +35,22 @@ type CsvColumn = {
   exportValue?: (row: unknown) => string;
 };
 
+type ResourceCapabilities = {
+  create: boolean;
+  edit: boolean;
+  delete: boolean;
+};
+
+export const ADMIN_RESOURCE_CAPABILITIES: Record<ResourceKey, ResourceCapabilities> = {
+  courses: { create: true, edit: true, delete: true },
+  classes: { create: true, edit: true, delete: true },
+  students: { create: true, edit: true, delete: true },
+  leads: { create: true, edit: true, delete: true },
+  enrollments: { create: true, edit: true, delete: true },
+  instructors: { create: true, edit: true, delete: true },
+  blog: { create: true, edit: true, delete: true },
+};
+
 function toExportableValue(value: unknown): string {
   if (value == null) return "";
   if (Array.isArray(value)) return value.map((item) => toExportableValue(item)).join("; ");
@@ -143,7 +159,10 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
   const [form, setForm] = useState<Record<string, unknown>>({});
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
   const [formSnapshot, setFormSnapshot] = useState("");
+  const [operationError, setOperationError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const previousOpenRef = useRef(open);
+  const dialogTriggerRef = useRef<HTMLElement>(null);
   const [createAction, setCreateAction] = useState(false);
 
   useEffect(() => {
@@ -164,6 +183,30 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
   );
 
   useEffect(() => {
+    if (!open || !isFormDirty) return;
+
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    const guardLinkNavigation = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!target || event.defaultPrevented) return;
+      if (!window.confirm("Descartar as alterações deste registro e sair desta página?")) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    document.addEventListener("click", guardLinkNavigation, true);
+    return () => {
+      window.removeEventListener("beforeunload", warnBeforeLeaving);
+      document.removeEventListener("click", guardLinkNavigation, true);
+    };
+  }, [isFormDirty, open]);
+
+  useEffect(() => {
     setPage(1);
     setDetailId(null);
   }, [leadOrigin, resource, search]);
@@ -172,7 +215,25 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
     if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("action") === "create") {
       setCreateAction(true);
     }
-  }, []);
+
+    if (resource === "leads" && typeof window !== "undefined") {
+      const selectedLeadId = new URLSearchParams(window.location.search).get("leadId");
+      if (selectedLeadId) setDetailId(selectedLeadId);
+    }
+  }, [resource]);
+
+  const updateDetailSelection = (nextId: string | null) => {
+    setDetailId(nextId);
+    if (resource !== "leads" || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (nextId) params.set("leadId", nextId); else params.delete("leadId");
+    const query = params.toString();
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`
+    );
+  };
 
   const handleDialogOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
@@ -259,11 +320,14 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
 
     setCreateAction(false);
   }, [createAction, open, resource]);
-  const canCreate = true;
+  const capabilities = ADMIN_RESOURCE_CAPABILITIES[resource];
+  const canCreate = capabilities.create;
   const pageTitle = getPageTitle(resource, config.title);
   const pageDescription = getPageDescription(resource, config.description);
 
   async function handleSave() {
+    if (isSaving) return;
+    setOperationError(null);
     setIsSaving(true);
     try {
       await config.onSave();
@@ -273,14 +337,18 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
   }
 
   async function handleDelete(row: { id: string }) {
+    if (deletingId) return;
     const label = `${pageTitle.toLocaleLowerCase("pt-BR")} ${row.id}`;
     if (!window.confirm(`Excluir ${label}? Esta ação não pode ser desfeita.`)) return;
+    setOperationError(null);
+    setDeletingId(row.id);
     try {
       await config.onDelete?.(row);
-      if (detailId === row.id) setDetailId(null);
-    } catch {
-      // The store already presents the server-provided reason. Swallowing this
-      // rejection prevents an unhandled promise while keeping the row visible.
+      if (detailId === row.id) updateDetailSelection(null);
+    } catch (error) {
+      setOperationError(error instanceof Error ? error.message : "Não foi possível excluir o registro.");
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -321,6 +389,11 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
 
   return (
     <div className="space-y-8">
+      {operationError ? (
+        <div role="alert" className="rounded-2xl border border-tk-error/30 bg-tk-error/10 px-5 py-4 text-sm font-semibold text-tk-error">
+          {operationError}
+        </div>
+      ) : null}
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="max-w-3xl space-y-3">
           <h1 className="text-3xl font-extrabold tracking-tight text-tk-brand">{pageTitle}</h1>
@@ -342,24 +415,30 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
         ) : null}
       </div>
 
+      {resource === "enrollments" ? (
+        <p className="rounded-2xl border border-tk-line bg-tk-surface px-5 py-4 text-sm leading-6 text-tk-ink-muted">
+          Inscrição e pagamento são exibidos separadamente. O cadastro atual não possui um pagador distinto do participante.
+        </p>
+      ) : null}
+
       {config.stats ? (
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
           {config.stats.map((stat, index) => {
             const Icon = stat.icon;
             const accentToneClass = index === 2 ? "text-warning" : "text-success";
 
             return (
-              <Panel key={stat.label} className="p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <p className="max-w-[160px] text-[0.95rem] font-extrabold text-tk-ink-muted">{stat.label}</p>
+              <Panel key={stat.label} className="min-w-0 p-4 sm:p-6">
+                <div className="flex items-start justify-between gap-2 sm:gap-4">
+                  <p className="min-w-0 text-xs font-semibold text-tk-ink-muted sm:text-sm">{stat.label}</p>
                   {Icon ? (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tk-accent-soft text-tk-brand">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-tk-icon bg-tk-accent-soft text-tk-brand sm:h-10 sm:w-10">
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
                   ) : null}
                 </div>
-                <p className="mt-10 text-[2.2rem] font-extrabold text-tk-ink">{stat.value}</p>
-                <p className={cn("mt-1.5 font-semibold", accentToneClass)}>
+                <p className="mt-4 text-3xl font-extrabold text-tk-ink">{stat.value}</p>
+                <p className={cn("mt-1.5 text-xs leading-5 sm:text-sm", accentToneClass)}>
                   {stat.helper}
                 </p>
               </Panel>
@@ -367,24 +446,24 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
           })}
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-3">
-          <Panel className="p-8">
+        <div className="grid gap-4 md:grid-cols-3">
+          <Panel className="p-4 sm:p-6">
             <p className="text-[0.95rem] font-extrabold text-tk-ink-muted">Registros visíveis</p>
-            <p className="mt-10 text-[2.2rem] font-extrabold text-tk-ink">{rows.length}</p>
+            <p className="mt-4 text-3xl font-extrabold text-tk-ink">{rows.length}</p>
             <p className="mt-1.5 font-semibold text-tk-success">
               {search ? `Filtro ativo para “${search}”.` : "Visão operacional atual."}
             </p>
           </Panel>
-          <Panel className="p-8">
+          <Panel className="p-4 sm:p-6">
             <p className="text-[0.95rem] font-extrabold text-tk-ink-muted">Modo de operação</p>
-            <p className="mt-10 text-[2.2rem] font-extrabold text-tk-ink">{canCreate ? "CRUD" : "Supervisionado"}</p>
+            <p className="mt-4 text-3xl font-extrabold text-tk-ink">{canCreate ? "CRUD" : "Supervisionado"}</p>
             <p className="mt-1.5 font-semibold text-tk-success">
               {canCreate ? "Criação e edição liberadas" : "Atualização sob controle"}
             </p>
           </Panel>
-          <Panel className="p-8">
+          <Panel className="p-4 sm:p-6">
             <p className="text-[0.95rem] font-extrabold text-tk-ink-muted">Atalho</p>
-            <p className="mt-10 text-[2.2rem] font-extrabold text-tk-ink">N</p>
+            <p className="mt-4 text-3xl font-extrabold text-tk-ink">N</p>
             <p className="mt-1.5 font-semibold text-tk-success">Cria um novo registro rapidamente</p>
           </Panel>
         </div>
@@ -392,11 +471,11 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
 
       {detailRow ? (
         <ResourceDetail
-          title={`${pageTitle} · ${detailRow.id}`}
+          title={`${pageTitle} · Detalhes do registro`}
           columns={config.columns as Array<{ key: string; label: string; render: (row: unknown) => ReactNode }>}
           row={detailRow}
-          onBack={() => setDetailId(null)}
-          onEdit={() => config.onEdit(detailRow)}
+          onBack={() => updateDetailSelection(null)}
+          onEdit={capabilities.edit ? () => config.onEdit(detailRow) : undefined}
           footer={resource === "leads"
             ? <LeadTimeline leadId={detailRow.id} />
             : resource === "classes"
@@ -419,7 +498,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
                     aria-pressed={pressed}
                     onClick={() => setLeadOrigin(option.value)}
                     className={cn(
-                      "rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-accent focus-visible:ring-offset-2",
+                      "min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-accent focus-visible:ring-offset-2",
                       pressed ? "border-tk-accent bg-tk-accent text-white" : "border-tk-line bg-tk-surface text-tk-ink-muted hover:bg-tk-surface-2 hover:text-tk-ink"
                     )}
                   >
@@ -484,14 +563,14 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
                     </div>
                   </dl>
                   <div className="mt-5 flex justify-end gap-2">
-                    <Button variant="ghost" onClick={() => setDetailId(instructor.id)} aria-label={`Ver detalhes de ${instructor.name}`}>
+                    <Button variant="ghost" onClick={() => updateDetailSelection(instructor.id)} aria-label={`Ver detalhes de ${instructor.name}`}>
                       <Eye className="h-4 w-4" /> Detalhes
                     </Button>
-                    <Button variant="outline" onClick={() => config.onEdit(instructor)}>
+                    {capabilities.edit ? <Button variant="outline" onClick={() => config.onEdit(instructor)}>
                       <Pencil className="h-4 w-4" /> Editar
-                    </Button>
-                    {config.onDelete ? (
-                      <IconButton label={`Excluir instrutor ${instructor.name}`} tone="danger" onClick={() => void handleDelete(instructor)}>
+                    </Button> : null}
+                    {capabilities.delete && config.onDelete ? (
+                      <IconButton disabled={Boolean(deletingId)} label={`Excluir instrutor ${instructor.name}`} tone="danger" onClick={() => void handleDelete(instructor)}>
                         <Trash2 className="h-4 w-4" />
                       </IconButton>
                     ) : null}
@@ -514,7 +593,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
           </>
         ) : resource !== "instructors" ? (
           <>
-          <Table aria-label={config.title} className="min-w-[860px]">
+          <Table aria-label={config.title} scrollLabel={`Tabela de ${config.title}`} containerClassName="relative" className="min-w-[860px]">
             <TableHeader className="bg-tk-surface-2">
               <TableRow className="hover:bg-tk-surface-2">
                 {(config.columns as Array<{ key: string; label: string; render: (row: unknown) => unknown }>).map((column) => (
@@ -533,18 +612,19 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
                     <div className="flex justify-end gap-2">
                       <IconButton
                         label={`Ver detalhes do item ${row.id}`}
-                        onClick={() => setDetailId(row.id)}
+                        onClick={() => updateDetailSelection(row.id)}
                       >
                         <Eye className="h-4 w-4" />
                       </IconButton>
-                      <IconButton
+                      {capabilities.edit ? <IconButton
                         label={`Editar item ${row.id}`}
                         onClick={() => config.onEdit(row)}
                       >
                         <Pencil className="h-4 w-4" />
-                      </IconButton>
-                      {config.onDelete ? (
+                      </IconButton> : null}
+                      {capabilities.delete && config.onDelete ? (
                         <IconButton
+                          disabled={Boolean(deletingId)}
                           label={`Excluir item ${row.id}`}
                           tone="danger"
                           onClick={() => void handleDelete(row)}
@@ -609,6 +689,10 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
 
       <Dialog open={open} onOpenChange={handleDialogOpenChange}>
         <DialogContent
+          triggerRef={dialogTriggerRef}
+          onOpenAutoFocus={() => {
+            dialogTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          }}
           className="w-[min(96vw,1100px)] overflow-y-auto p-0"
           onInteractOutside={(event) => {
             event.preventDefault();
@@ -698,7 +782,7 @@ function ResourceDetail({
   columns: Array<{ key: string; label: string; render: (row: unknown) => ReactNode }>;
   row: unknown;
   onBack: () => void;
-  onEdit: () => void;
+  onEdit?: () => void;
   footer?: ReactNode;
 }) {
   return (
@@ -714,9 +798,9 @@ function ResourceDetail({
           </button>
           <h2 className="text-2xl font-bold text-tk-ink">{title}</h2>
         </div>
-        <Button variant="outline" onClick={onEdit}>
+        {onEdit ? <Button variant="outline" onClick={onEdit}>
           <Pencil className="h-4 w-4" aria-hidden="true" /> Editar
-        </Button>
+        </Button> : null}
       </div>
       <dl className="grid gap-4 p-6 sm:grid-cols-2 xl:grid-cols-3">
         {columns.map((column) => (
@@ -878,13 +962,13 @@ function ResourcePagination({
             aria-label="Itens por página"
             value={pageSize}
             onChange={(event) => onPageSizeChange(Number(event.target.value))}
-            className="rounded-lg border border-tk-line bg-tk-surface px-2 py-1.5 text-tk-ink"
+            className="min-h-11 rounded-tk-input border border-tk-line bg-tk-surface px-3 py-1.5 text-tk-ink"
           >
             {[5, 10, 25].map((size) => <option key={size} value={size}>{size}</option>)}
           </select>
         </label>
         <div className="flex max-w-full flex-wrap items-center gap-1" role="group" aria-label="Páginas">
-          <button type="button" aria-label="Página anterior" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className="h-8 min-w-8 rounded-lg px-2 hover:bg-tk-surface-2 disabled:opacity-40">‹</button>
+          <button type="button" aria-label="Página anterior" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className="h-11 min-w-11 rounded-tk-button px-2 hover:bg-tk-surface-2 disabled:opacity-40">‹</button>
           {pageItems.map((item) =>
             typeof item === "number" ? (
               <button
@@ -893,7 +977,7 @@ function ResourcePagination({
                 aria-label={`Página ${item}`}
                 aria-current={item === page ? "page" : undefined}
                 onClick={() => onPageChange(item)}
-                className={cn("h-8 min-w-8 rounded-lg px-2 font-semibold hover:bg-tk-surface-2", item === page && "bg-tk-brand text-white hover:bg-tk-brand")}
+                className={cn("h-11 min-w-11 rounded-tk-button px-2 font-semibold hover:bg-tk-surface-2", item === page && "bg-tk-brand text-white hover:bg-tk-brand")}
               >
                 {item}
               </button>
@@ -903,7 +987,7 @@ function ResourcePagination({
               </span>
             )
           )}
-          <button type="button" aria-label="Próxima página" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} className="h-8 min-w-8 rounded-lg px-2 hover:bg-tk-surface-2 disabled:opacity-40">›</button>
+          <button type="button" aria-label="Próxima página" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} className="h-11 min-w-11 rounded-tk-button px-2 hover:bg-tk-surface-2 disabled:opacity-40">›</button>
         </div>
       </div>
     </div>
@@ -914,20 +998,23 @@ function IconButton({
   children,
   label,
   onClick,
-  tone = "default"
+  tone = "default",
+  disabled = false,
 }: {
   children: ReactNode;
   label: string;
   onClick: () => void;
   tone?: "default" | "danger";
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
       onClick={onClick}
+      disabled={disabled}
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-xl border border-tk-line bg-tk-surface text-tk-ink-muted transition hover:bg-tk-surface-2 hover:text-tk-ink",
+        "inline-flex h-11 w-11 items-center justify-center rounded-tk-button border border-tk-line bg-tk-surface text-tk-ink-muted transition hover:bg-tk-surface-2 hover:text-tk-ink disabled:pointer-events-none disabled:opacity-50",
         tone === "danger" && "text-tk-error hover:bg-red-50 hover:text-tk-error"
       )}
     >
@@ -955,14 +1042,14 @@ function SearchField({
         value={value}
         onChange={(event) => onChange(event.currentTarget.value)}
         placeholder={placeholder}
-        className="pl-10 pr-10"
+        className="pl-10 pr-12"
       />
       {value ? (
         <button
           type="button"
           aria-label="Limpar busca"
           onClick={() => onChange("")}
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-tk-ink-muted transition hover:bg-tk-surface-2 hover:text-tk-ink"
+          className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-tk-button p-1 text-tk-ink-muted transition hover:bg-tk-surface-2 hover:text-tk-ink"
         >
           <X className="h-4 w-4" />
         </button>
@@ -1369,6 +1456,7 @@ function ArrayInputLite({
           <Button
             type="button"
             size="icon"
+            aria-label={`Adicionar item em ${label}`}
             onClick={() => {
               if (!inputValue.trim()) return;
               onChange([...value, inputValue.trim()]);

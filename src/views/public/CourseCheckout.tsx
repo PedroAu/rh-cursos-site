@@ -1,7 +1,7 @@
 "use client";
 
-import { cloneElement, isValidElement, useEffect, useId, useMemo, useState } from "react";
-import { Check, CheckCircle2, ClipboardCheck, LockKeyhole } from "lucide-react";
+import { cloneElement, isValidElement, useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
+import { CheckCircle2, ClipboardCheck, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/common/empty-state";
@@ -19,8 +19,6 @@ import { Link, useNavigate, useParams, useSearchParams } from "@/lib/router-comp
 import { fetchPublicClassesFromSupabase } from "@/lib/supabase/rh-cursos-api";
 import { cn, parseDate } from "@/lib/utils";
 import type { TrainingClass } from "@/types";
-
-const PRE_ENROLLMENT_RECEIPT_STORAGE_KEY = "__latest_pre_enrollment_receipt__";
 
 type ApplicantType = "person" | "company" | "public-organization";
 
@@ -101,7 +99,6 @@ function Stepper() {
     </div>
   );
 }
-
 function SectionTitle({ title, description }: { title: string; description?: string }) {
   return (
     <div className="mb-5">
@@ -273,7 +270,41 @@ export function CourseCheckoutPage() {
     }
 
     setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+    }
     return Object.keys(nextErrors).length === 0;
+  };
+
+  const selectClass = (classId: string) => {
+    updateField("classId", classId);
+    const nextParams = new URLSearchParams(params.toString());
+    nextParams.set("classId", classId);
+    setParams(nextParams);
+  };
+
+  const handleClassKeyDown = (event: KeyboardEvent<HTMLButtonElement>, classId: string) => {
+    if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    const currentIndex = courseClasses.findIndex((item) => item.id === classId);
+    if (currentIndex === -1 || !courseClasses.length) return;
+
+    event.preventDefault();
+    let nextIndex = currentIndex;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = courseClasses.length - 1;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (currentIndex + 1) % courseClasses.length;
+    if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + courseClasses.length) % courseClasses.length;
+    }
+
+    const nextClassId = courseClasses[nextIndex]?.id;
+    if (!nextClassId) return;
+    selectClass(nextClassId);
+    requestAnimationFrame(() => {
+      [...document.querySelectorAll<HTMLButtonElement>("[data-checkout-class]")]
+        .find((option) => option.dataset.checkoutClass === nextClassId)
+        ?.focus();
+    });
   };
 
   const enrollmentType =
@@ -323,14 +354,6 @@ export function CourseCheckoutPage() {
         classId: receipt.classId,
       };
 
-      try {
-        window.sessionStorage.setItem(
-          PRE_ENROLLMENT_RECEIPT_STORAGE_KEY,
-          JSON.stringify(receiptState),
-        );
-      } catch {
-        // Navigation state still transports the canonical receipt.
-      }
       navigate("/inscricao-confirmada", { state: receiptState });
     } catch (error) {
       const message =
@@ -386,9 +409,6 @@ export function CourseCheckoutPage() {
                   Seus dados são usados somente para esta solicitação.
                 </div>
               </div>
-              <div className="mt-6">
-                <Stepper />
-              </div>
             </div>
           </header>
 
@@ -406,13 +426,11 @@ export function CourseCheckoutPage() {
                         type="button"
                         role="radio"
                         aria-checked={checked}
+                        tabIndex={checked ? 0 : -1}
+                        data-checkout-class={trainingClass.id}
                         aria-label={`Selecionar turma de ${startDate} às ${trainingClass.time}`}
-                        onClick={() => {
-                          updateField("classId", trainingClass.id);
-                          const nextParams = new URLSearchParams(params.toString());
-                          nextParams.set("classId", trainingClass.id);
-                          setParams(nextParams);
-                        }}
+                        onKeyDown={(event) => handleClassKeyDown(event, trainingClass.id)}
+                        onClick={() => selectClass(trainingClass.id)}
                         className={cn(
                           "flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition",
                           checked
@@ -559,12 +577,14 @@ export function CourseCheckoutPage() {
                     <Checkbox
                       checked={form.acceptedTerms}
                       onCheckedChange={(checked) => updateField("acceptedTerms", checked)}
+                      aria-invalid={fieldErrors.acceptedTerms ? true : undefined}
+                      aria-describedby={fieldErrors.acceptedTerms ? "checkout-terms-error" : undefined}
                       aria-label="Autorizo o uso dos dados e o contato sobre esta pré-inscrição"
                     />
                     <span>Autorizo o uso dos dados enviados e o contato sobre esta pré-inscrição.</span>
                   </label>
                   {fieldErrors.acceptedTerms ? (
-                    <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-tk-error" role="alert">
+                    <div id="checkout-terms-error" className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-tk-error" role="alert">
                       {fieldErrors.acceptedTerms}
                     </div>
                   ) : null}
@@ -576,18 +596,31 @@ export function CourseCheckoutPage() {
                   </div>
                 ) : null}
 
+                <div className="mt-6 rounded-tk-card border border-tk-line bg-[var(--tk-surface-2)] p-5 md:hidden">
+                  <p className="text-caption font-semibold uppercase tracking-[0.06em] text-tk-ink-muted">Resumo da pré-inscrição</p>
+                  <p className="mt-2 font-display text-lg font-bold text-tk-ink">{course.title}</p>
+                  <p className="mt-1 text-sm text-tk-ink-muted">
+                    {selectedClass
+                      ? `${formatClassLabel(selectedClass)} · ${selectedClass.modality} · ${selectedClass.time}`
+                      : "Selecione uma turma para ver o resumo."}
+                  </p>
+                  <p className="mt-3 text-sm text-tk-ink-muted">
+                    O envio não confirma vaga nem gera cobrança. Condições comerciais e disponibilidade serão analisadas pela equipe.
+                  </p>
+                </div>
+
                 <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
                   <Button asChild size="lg" variant="secondary">
                     <Link to={`/cursos/${course.slug}`}>← Voltar ao curso</Link>
                   </Button>
-                  <Button size="lg" loading={isSaving} onClick={submit}>
+                  <Button type="button" size="lg" loading={isSaving} onClick={submit}>
                     Enviar pré-inscrição →
                   </Button>
                 </div>
               </section>
             </main>
 
-            <aside className="grid gap-4 md:sticky md:top-6 md:self-start">
+            <aside className="hidden gap-4 md:sticky md:top-6 md:grid md:self-start">
               <div className="overflow-hidden rounded-tk-card border border-tk-line bg-white shadow-card">
                 <div className="p-6">
                   <SectionTitle title="Resumo da pré-inscrição" />

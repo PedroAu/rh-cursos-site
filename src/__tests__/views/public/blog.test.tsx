@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { act, fireEvent, render, screen } from "@/__tests__/utils";
+import { act, fireEvent, render, screen, waitFor } from "@/__tests__/utils";
 import { BlogPage } from "@/views/public/Blog";
 import { mapBlogPost } from "@/lib/supabase/mappers";
 import type { BlogPost } from "@/types";
@@ -84,6 +84,7 @@ vi.mock("@/lib/app-store", () => ({
 beforeEach(() => {
   mocks.params = new URLSearchParams();
   mocks.setSearchParams.mockReset();
+  mocks.createLead.mockReset();
 });
 
 afterEach(() => {
@@ -123,6 +124,7 @@ describe("BlogPage 'Em alta esta semana'", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Folha de Pagamento" }));
 
+    expect(screen.getByRole("button", { name: "Folha de Pagamento" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("heading", { name: "Auditoria da folha em órgãos públicos" })).toBeVisible();
     expect(screen.queryByRole("heading", { name: "7 erros que travam pregões em 2026" })).not.toBeInTheDocument();
   });
@@ -167,5 +169,42 @@ describe("BlogPage 'Em alta esta semana'", () => {
 
     act(() => vi.advanceTimersByTime(300));
     expect(mocks.setSearchParams).not.toHaveBeenCalled();
+  });
+
+  it("busca títulos sem exigir acentos", () => {
+    mocks.params = new URLSearchParams("q=orgaos");
+    render(<BlogPage />);
+
+    expect(screen.getByRole("heading", { name: "Auditoria da folha em órgãos públicos" })).toBeInTheDocument();
+  });
+
+  it("exige consentimento e registra feedback inline antes de criar o lead editorial", async () => {
+    mocks.createLead.mockResolvedValue(undefined);
+    render(<BlogPage />);
+    fireEvent.change(screen.getByRole("textbox", { name: "Seu nome" }), { target: { value: "Maria" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Seu melhor e-mail" }), { target: { value: "maria@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: /Solicitar recebimento/i }));
+
+    expect(screen.getByRole("alert")).toHaveTextContent(/Autorize o contato/i);
+    expect(mocks.createLead).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("checkbox", { name: /Autorizar contato por e-mail/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Solicitar recebimento/i }));
+
+    await waitFor(() => expect(mocks.createLead).toHaveBeenCalledWith(expect.objectContaining({ type: "Newsletter" })));
+    expect(screen.getByRole("status")).toHaveTextContent(/Solicitação registrada/i);
+    expect(screen.queryByText(/4\.200|quinzenal|sem spam/i)).not.toBeInTheDocument();
+  });
+
+  it("distingue indisponibilidade editorial de catálogo vazio", async () => {
+    const posts = [...mockStore.blogPosts];
+    mockStore.blogPosts.splice(0);
+    try {
+      render(<BlogPage availability="unavailable" />);
+      expect(await screen.findByRole("alert")).toHaveTextContent(/Não foi possível carregar/i);
+      expect(screen.queryByText("Nenhum artigo publicado")).not.toBeInTheDocument();
+    } finally {
+      mockStore.blogPosts.push(...posts);
+    }
   });
 });

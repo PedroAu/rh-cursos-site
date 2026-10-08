@@ -49,6 +49,8 @@ function joinedRow() {
     aluno_id: "aluno-1",
     turma_id: "turma-1",
     status_inscricao: "Confirmada",
+    status_pagamento: "Pago",
+    valor_pago: 890,
     forma_pagamento: "Pix",
     tipo_inscricao: "Pessoa física",
     observacoes: "",

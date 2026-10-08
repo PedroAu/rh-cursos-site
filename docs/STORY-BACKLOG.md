@@ -2,9 +2,15 @@
 
 > Gerenciado por `@po` (Pax). Ver `.aiox-core/development/tasks/po-manage-story-backlog.md`.
 
-Última atualização: 2026-08-12
+Última atualização: 2026-10-08
 
-## Estatísticas
+## Novo ciclo — identidade RH Cursos
+
+A [Épica 22](epics/epic-22-identidade-rh-publico-admin-portais.md) contém 21 entregas (22.0–22.20), todas em **Ready for Review local**. O [plano](architecture/plano-implementacao-identidade-rh-2026-10.md) define fases/gates; a [matriz](design-system/matriz-superficies-identidade-rh.md) cobre as superfícies autorizadas e o [relatório G3](qa/epic22-g3-identidade-rh.md) registra a validação integrada.
+
+Próxima decisão: revisar o candidato e o [readiness local](qa/epic22-readiness-local.md). G4/G5 e publicação não foram executados. A LP DP do Zero permaneceu excluída. O [registro documental](design-system/registro-documental-2026-10.md) identifica as remoções aprovadas e os baselines históricos preservados.
+
+## Estatísticas do fechamento histórico de agosto
 
 - Total: 7
 - 🔴 HIGH: 1 (0 em aberto)

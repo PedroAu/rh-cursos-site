@@ -2,9 +2,19 @@ import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
+export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
+  scrollLabel?: string;
+  containerClassName?: string;
+}
+
+export function Table({ className, scrollLabel, containerClassName, ...props }: TableProps) {
   return (
-    <div className="w-full overflow-auto">
+    <div
+      className={cn("w-full overflow-auto", containerClassName)}
+      role={scrollLabel ? "region" : undefined}
+      aria-label={scrollLabel}
+      tabIndex={scrollLabel ? 0 : undefined}
+    >
       <table className={cn("w-full caption-bottom text-sm", className)} {...props} />
     </div>
   );

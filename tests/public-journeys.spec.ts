@@ -49,7 +49,7 @@ test.describe("epica 4 — jornadas publicas", () => {
 
   test("paginas de jornada reforcam posicionamento regulatorio", async ({ page }) => {
     await page.goto("/cursos");
-    await expect(page.getByText("Turmas presenciais e online ao vivo, com certificação e conteúdo atualizado às exigências legais e regulatórias")).toBeVisible();
+    await expect(page.getByText("Consulte turmas presenciais e online ao vivo para profissionais de organizações públicas e privadas.")).toBeVisible();
 
     await page.goto("/in-company");
     await expect(page.getByText("Desenhamos cada programa a partir das exigências legais que se aplicam ao seu órgão ou empresa e da forma como a sua equipe trabalha.")).toBeVisible();
@@ -139,7 +139,7 @@ test.describe("epica 4 — jornadas publicas", () => {
       await page.getByLabel("E-mail").fill(enrollmentEmail);
       await page.getByLabel("Telefone").fill("61999998888");
       await page.getByLabel("CPF").fill(enrollmentCpf);
-      await expect(page.getByText("Resumo da pré-inscrição")).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Resumo da pré-inscrição" })).toBeVisible();
       await expect(page.getByText("valor de referência")).toBeVisible();
       await page.getByText(
         "Autorizo o uso dos dados enviados e o contato sobre esta pré-inscrição."
@@ -180,8 +180,7 @@ test.describe("epica 4 — jornadas publicas", () => {
     await page.getByPlaceholder("Nome da organização").fill("Secretaria de Gestão");
     await page.getByRole("combobox", { name: /Área de interesse/i }).click();
     await page.getByRole("option", { name: /gestão pública/i }).click();
-    await page.getByRole("combobox", { name: /Tamanho da equipe/i }).click();
-    await page.getByRole("option", { name: /16 a 40 pessoas/i }).click();
+    await page.getByLabel("Número estimado de participantes").fill("24");
     await page.getByLabel("Objetivo do treinamento").fill("Atualizar a equipe para nova legislação.");
     await page.getByLabel("Tema a ser abordado").fill("eSocial e departamento pessoal.");
     await page.getByLabel("Desafios principais").fill("Reduzir retrabalho e padronizar execução.");
@@ -213,6 +212,8 @@ test.describe("epica 4 — jornadas publicas", () => {
     await page.goto(blogArticlePath);
     const articleBody = await page.locator("body").innerText();
     expect(articleBody).toMatch(/LEITURA GUIADA/i);
-    expect(articleBody).toMatch(/TAXONOMIA/i);
+    expect(articleBody).toMatch(/SOBRE ESTE ARTIGO/i);
+    expect(articleBody).toMatch(/Categoria: eSocial/i);
+    expect(articleBody).toMatch(/RELACIONADOS/i);
   });
 });

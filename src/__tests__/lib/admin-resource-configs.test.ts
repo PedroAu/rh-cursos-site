@@ -101,7 +101,9 @@ test("AdminResourcePage configs cover all 7 resource field contracts", () => {
       courseTitle: "eSocial Prático",
       classLabel: "10/07/2026 • Ao vivo online",
       createdAtLabel: "11 de jun. de 2026, 10:00",
+      paymentStatus: "Pago",
       paymentMethod: "Pix",
+      amountPaidLabel: "R$ 1.290,00",
       enrollmentType: "Órgão público",
       derivedStatus: "Confirmada em turma futura.",
       status: "Confirmada",
@@ -308,7 +310,9 @@ test("AdminResourcePage configs cover all 7 resource field contracts", () => {
     "courseTitle",
     "classLabel",
     "createdAtLabel",
+    "paymentStatus",
     "paymentMethod",
+    "amountPaidLabel",
     "enrollmentType",
     "derivedStatus",
     "status",
@@ -319,7 +323,9 @@ test("AdminResourcePage configs cover all 7 resource field contracts", () => {
     courseTitle: "readonly",
     classLabel: "readonly",
     createdAtLabel: "readonly",
+    paymentStatus: "readonly",
     paymentMethod: "readonly",
+    amountPaidLabel: "readonly",
     enrollmentType: "readonly",
     derivedStatus: "readonly",
     status: "select",
@@ -545,12 +551,13 @@ test("enrollments expose only supported payment and value data", () => {
     "Aluno",
     "Turma",
     "Inscrição",
-    "Pagamento",
-    "Valor",
+    "Status do pagamento",
+    "Forma de pagamento",
+    "Valor pago",
     "Tipo de inscrição",
-    "Status",
+    "Status da inscrição",
   ]);
-  expect(config.columns.find((column) => column.key === "value")?.render(store.enrollments[0])).toBe("R$ 1.200,00");
+  expect(String(config.columns.find((column) => column.key === "amountPaid")?.render(store.enrollments[0]))).toContain("1.290,00");
   const enrollmentTypeColumn = config.columns.find((column) => column.key === "enrollmentType");
   expect(enrollmentTypeColumn?.render(store.enrollments[0])).toMatchObject({
     props: { children: "Órgão público", "aria-label": "Tipo de inscrição: Órgão público" },
@@ -574,10 +581,16 @@ test("enrollments expose only supported payment and value data", () => {
 
   store.classes[0] = { ...store.classes[0], price: 0 };
   store.courses[0] = { ...store.courses[0], price: 0 };
-  store.enrollments[0] = { ...store.enrollments[0], paymentMethod: null, enrollmentType: null } as never;
+  store.enrollments[0] = {
+    ...store.enrollments[0],
+    paymentMethod: null,
+    paymentStatus: "Pendente",
+    amountPaid: 0,
+    enrollmentType: null,
+  } as never;
   const unavailable = buildResourceConfig("enrollments", store as never, createDeps() as never);
-  expect(unavailable.columns.find((column) => column.key === "value")?.render(store.enrollments[0])).toBe("Informação indisponível");
-  expect(unavailable.columns.find((column) => column.key === "paymentMethod")?.render(store.enrollments[0])).toBe("Informação indisponível");
+  expect(unavailable.columns.find((column) => column.key === "amountPaid")?.render(store.enrollments[0])).toBe("Nenhum valor pago");
+  expect(unavailable.columns.find((column) => column.key === "paymentMethod")?.render(store.enrollments[0])).toBe("Não informada");
   expect(unavailable.columns.find((column) => column.key === "enrollmentType")?.render(store.enrollments[0])).toMatchObject({
     props: { children: "Informação indisponível" },
   });

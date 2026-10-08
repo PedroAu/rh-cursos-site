@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { createAdminStoreFixture } from "../../../tests/fixtures/admin-store";
@@ -101,6 +101,34 @@ describe("AdminResourcePage — instrutores e leads", () => {
     expect(screen.queryByRole("button", { name: "Exportar" })).not.toBeInTheDocument();
   });
 
+  test("protege reload quando o formulário contém alterações pendentes", async () => {
+    mocks.useAppStore.mockReturnValue(createStore());
+    render(<AdminResourcePage resource="instructors" />);
+    fireEvent.click(screen.getByRole("button", { name: "Novo instrutor" }));
+    fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Nova pessoa" } });
+
+    await waitFor(() => {
+      const event = new Event("beforeunload", { cancelable: true });
+      window.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(true);
+    });
+  });
+
+  test("abre um lead por deep link e remove somente o leadId ao voltar", async () => {
+    const store = createStore();
+    const leadId = store.leads[0].id;
+    window.history.replaceState(null, "", `/admin/leads?leadId=${leadId}&timelineTypes=OPENED`);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true, data: [] }), { status: 200 })));
+    mocks.useAppStore.mockReturnValue(store);
+
+    render(<AdminResourcePage resource="leads" />);
+    expect(await screen.findByRole("heading", { name: "Leads · Detalhes do registro" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Voltar para a lista" }));
+
+    expect(window.location.search).not.toContain("leadId=");
+    expect(window.location.search).toContain("timelineTypes=OPENED");
+  });
+
   test("pagina recursos, abre detalhe real e exige confirmação antes de excluir", () => {
     const store = createStore();
     store.instructors = Array.from({ length: 6 }, (_, index) => ({
@@ -120,12 +148,26 @@ describe("AdminResourcePage — instrutores e leads", () => {
     expect(screen.getByRole("article", { name: "Instrutor Instrutor 6" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Ver detalhes de Instrutor 6" }));
-    expect(screen.getByRole("heading", { name: "Instrutores · instructor-6" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Instrutores · Detalhes do registro" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Voltar para a lista" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Excluir instrutor Instrutor 6" }));
     expect(window.confirm).toHaveBeenCalledWith("Excluir instrutores instructor-6? Esta ação não pode ser desfeita.");
     expect(store.deleteInstructor).not.toHaveBeenCalled();
 
+  });
+
+  test("mantém o detalhe aberto enquanto a exclusão assíncrona falha", async () => {
+    const store = createStore();
+    store.deleteInstructor.mockRejectedValueOnce(new Error("Falha ao excluir"));
+    mocks.useAppStore.mockReturnValue(store);
+    vi.stubGlobal("confirm", vi.fn().mockReturnValue(true));
+
+    render(<AdminResourcePage resource="instructors" />);
+    fireEvent.click(screen.getByRole("button", { name: "Ver detalhes de Ana Lima" }));
+    fireEvent.click(screen.getByRole("button", { name: "Excluir instrutor Ana Lima" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Falha ao excluir");
+    expect(screen.getByRole("heading", { name: "Instrutores · Detalhes do registro" })).toBeInTheDocument();
   });
 });

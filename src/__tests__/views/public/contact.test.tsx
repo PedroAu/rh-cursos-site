@@ -43,6 +43,8 @@ describe("ContactPage", () => {
       "href",
       "tel:+556139651929"
     );
+    expect(screen.getByRole("img", { name: "Imagem institucional da RH Cursos" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /Mapa/i })).not.toBeInTheDocument();
   });
 
   it("exibe mensagens de validação quando o formulário está inválido", async () => {

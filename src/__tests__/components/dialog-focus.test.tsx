@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { useState, useRef } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
+import { RhUiScope } from "@/components/providers/rh-ui-scope";
 import { describe, it, expect } from "vitest";
 
 /**
@@ -113,5 +114,23 @@ describe("Dialog Focus Management (AC9 - D-2.4)", () => {
     await waitFor(() => {
       expect(triggerButton).toHaveFocus();
     });
+  });
+
+  it("keeps the v3 dialog in the scoped host and restores focus on Escape", async () => {
+    const { container } = render(
+      <RhUiScope>
+        <DialogTestComponent />
+      </RhUiScope>
+    );
+
+    const triggerButton = screen.getByRole("button", { name: /open dialog/i });
+    fireEvent.click(triggerButton);
+
+    const host = container.querySelector('[data-rh-ui-portal-host="v3"]');
+    const dialog = screen.getByTestId("dialog-content");
+    expect(host).toContainElement(dialog);
+
+    fireEvent.keyDown(document, { key: "Escape", code: "Escape" });
+    await waitFor(() => expect(triggerButton).toHaveFocus());
   });
 });

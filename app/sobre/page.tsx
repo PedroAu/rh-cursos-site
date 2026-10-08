@@ -7,7 +7,7 @@ import {
 } from "@/lib/supabase/rh-cursos-api";
 import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-server";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Quem Somos — RH Cursos & Soluções, desde 2007 em Brasília | RH Cursos",

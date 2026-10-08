@@ -12,6 +12,7 @@ import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useHotkey } from "@/hooks/use-hotkey";
 import { useAppStore } from "@/lib/app-store";
 import { getPublicCourseName } from "@/lib/seo";
+import { normalizeSearchText } from "@/lib/search-normalization";
 import { getOpenEnrollmentClasses, resolveDisplayPrice } from "@/lib/enrollment-class-resolution";
 import { PUBLIC_COURSE_STATUSES } from "@/lib/domain/course-enums";
 import { Link, useSearchParams } from "@/lib/router-compat";
@@ -29,12 +30,12 @@ type CatalogEntry = {
 };
 
 const CATEGORY_GRADIENTS = [
-  "linear-gradient(135deg,var(--tk-brand),color-mix(in_srgb,var(--tk-brand) 76%,var(--tk-accent)))",
-  "linear-gradient(135deg,var(--tk-accent),color-mix(in_srgb,var(--tk-accent) 72%,white))",
-  "linear-gradient(135deg,var(--tk-success),color-mix(in_srgb,var(--tk-success) 70%,var(--tk-accent)))",
-  "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in_srgb,var(--tk-focus) 78%,white))",
-  "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 34%,var(--tk-cream-dark)),color-mix(in_srgb,var(--tk-cream-dark) 82%,white))",
-  "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 68%,var(--tk-success)),var(--tk-success))"
+  "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-brand) 76%,var(--tk-accent)))",
+  "linear-gradient(135deg,var(--tk-accent),color-mix(in srgb,var(--tk-accent) 72%,white))",
+  "linear-gradient(135deg,var(--tk-success),color-mix(in srgb,var(--tk-success) 70%,var(--tk-accent)))",
+  "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in srgb,var(--tk-focus) 78%,white))",
+  "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 34%,var(--tk-cream-dark)),color-mix(in srgb,var(--tk-cream-dark) 82%,white))",
+  "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 68%,var(--tk-success)),var(--tk-success))"
 ] as const;
 
 const CATEGORY_ALIASES: Record<string, string> = {
@@ -50,6 +51,8 @@ const CATEGORY_ALIASES: Record<string, string> = {
   Tecnologia: "Tecnologia",
   eSocial: "eSocial"
 };
+
+const COURSES_PER_PAGE = 9;
 
 function normalizeCategory(course: Course) {
   const source = course.category ?? course.pathName;
@@ -135,14 +138,20 @@ export function CoursesPage() {
   const [params, setParams] = useSearchParams();
   const paramsQuery = params.get("q") ?? "";
   const paramsCategory = params.get("category") ?? "";
+  const requestedPage = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
   const [query, setQuery] = useState(paramsQuery);
   const searchRef = useRef<HTMLInputElement>(null);
+  const syncingFromUrlRef = useRef(false);
 
   const activeCategory = paramsCategory;
   const debouncedQuery = useDebouncedValue(query);
 
   useEffect(() => {
-    setQuery(paramsQuery);
+    setQuery((current) => {
+      if (current === paramsQuery) return current;
+      syncingFromUrlRef.current = true;
+      return paramsQuery;
+    });
   }, [paramsQuery]);
 
   useHotkey(
@@ -160,28 +169,27 @@ export function CoursesPage() {
   );
 
   const filteredEntries = useMemo(() => {
-    const normalizedQuery = debouncedQuery.trim().toLowerCase();
+    const normalizedQuery = normalizeSearchText(debouncedQuery);
 
     return catalogEntries.filter((entry) => {
       const matchesQuery =
         !normalizedQuery ||
-        [
-          entry.course.title,
-          entry.category,
-          entry.course.pathName,
-          entry.course.shortDescription,
-          ...getCourseModalities(entry.course)
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(normalizedQuery);
+        normalizeSearchText(
+          [
+            entry.course.title,
+            entry.category,
+            entry.course.pathName,
+            entry.course.shortDescription,
+            ...getCourseModalities(entry.course)
+          ].join(" ")
+        ).includes(normalizedQuery);
 
       const matchesCategory = !activeCategory || entry.category === activeCategory;
       return matchesQuery && matchesCategory;
     });
   }, [activeCategory, catalogEntries, debouncedQuery]);
 
-  const syncParams = useCallback((nextQuery: string, nextCategory: string) => {
+  const syncParams = useCallback((nextQuery: string, nextCategory: string, nextPage = 1) => {
     const next = new URLSearchParams();
 
     if (nextQuery.trim()) {
@@ -192,19 +200,38 @@ export function CoursesPage() {
       next.set("category", nextCategory);
     }
 
+    if (nextPage > 1) {
+      next.set("page", String(nextPage));
+    }
+
     setParams(next);
   }, [setParams]);
 
   useEffect(() => {
-    if (paramsQuery === debouncedQuery && paramsCategory === activeCategory) return;
-    if (query !== paramsQuery) return;
-    if (query !== debouncedQuery) return;
+    if (syncingFromUrlRef.current) {
+      if (debouncedQuery !== paramsQuery) return;
+      syncingFromUrlRef.current = false;
+    }
+
+    if (paramsQuery === debouncedQuery) return;
     syncParams(debouncedQuery, activeCategory);
-  }, [activeCategory, debouncedQuery, paramsCategory, paramsQuery, query, syncParams]);
+  }, [activeCategory, debouncedQuery, paramsQuery, syncParams]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredEntries.length / COURSES_PER_PAGE));
+  const currentPage = Math.min(requestedPage, totalPages);
+  const paginatedEntries = filteredEntries.slice(
+    (currentPage - 1) * COURSES_PER_PAGE,
+    currentPage * COURSES_PER_PAGE
+  );
+
+  useEffect(() => {
+    if (requestedPage <= totalPages) return;
+    syncParams(paramsQuery, paramsCategory, totalPages);
+  }, [paramsCategory, paramsQuery, requestedPage, syncParams, totalPages]);
 
   const clearFilters = () => {
     setQuery("");
-    setParams({});
+    syncParams("", activeCategory);
   };
 
   return (
@@ -214,14 +241,13 @@ export function CoursesPage() {
           <div className="space-y-8">
             <div className="space-y-4">
               <Badge tone="accent" dot className="w-fit px-4 py-2 text-sm">
-                Cursos abertos · Agenda 2026
+                Cursos abertos · Catálogo
               </Badge>
               <h1 className="max-w-[20ch] font-tk-display text-[2.25rem] font-bold leading-[1.08] tracking-[-0.02em] text-tk-ink sm:text-[2.5rem] lg:text-[2.75rem]">
-                Cursos com certificado para aplicar a norma <em className="italic text-tk-accent-strong">na prática</em>
+                Cursos para acompanhar temas técnicos <em className="italic text-tk-accent-strong">na prática</em>
               </h1>
               <p className="max-w-[58ch] font-tk-serif text-[1.125rem] font-normal leading-[1.45] text-tk-ink-muted sm:text-[1.25rem] lg:text-[1.35rem]">
-                Turmas presenciais e online ao vivo, com certificação e conteúdo atualizado às exigências legais e regulatórias{" "}
-                para profissionais de organizações públicas e privadas.
+                Consulte turmas presenciais e online ao vivo para profissionais de organizações públicas e privadas.
               </p>
             </div>
 
@@ -245,16 +271,15 @@ export function CoursesPage() {
                     type="button"
                     onClick={clearFilters}
                     aria-label="Limpar busca do catálogo"
-                    className="absolute right-3 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-tk-ink-muted transition hover:bg-[var(--rh-paper-a)] hover:text-tk-ink"
+                    className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-tk-ink-muted transition hover:bg-[var(--rh-paper-a)] hover:text-tk-ink"
                   >
                     ×
                   </button>
                 ) : null}
               </div>
-              <p className="text-sm text-tk-ink-muted">
-                <strong className="font-semibold text-tk-ink">{catalogEntries.length}</strong>
-                {" "}
-                cursos no catálogo
+              <p className="text-sm text-tk-ink-muted" aria-live="polite">
+                <strong className="font-semibold text-tk-ink">{filteredEntries.length}</strong>
+                {filteredEntries.length === catalogEntries.length ? ` curso${catalogEntries.length === 1 ? "" : "s"} no catálogo` : ` de ${catalogEntries.length} curso${catalogEntries.length === 1 ? "" : "s"}`}
               </p>
             </div>
           </div>
@@ -278,7 +303,7 @@ export function CoursesPage() {
 
           {filteredEntries.length ? (
             <div className="grid gap-[22px] md:grid-cols-2 xl:grid-cols-3">
-              {filteredEntries.map((entry) => (
+              {paginatedEntries.map((entry) => (
                 <CatalogSessionCard key={`${entry.course.id}-${entry.trainingClass?.id ?? "sem-turma"}`} entry={entry} />
               ))}
             </div>
@@ -293,6 +318,30 @@ export function CoursesPage() {
               </Button>
             </Card>
           )}
+
+          {filteredEntries.length > COURSES_PER_PAGE ? (
+            <nav className="mt-8 flex items-center justify-center gap-3" aria-label="Paginação do catálogo">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={currentPage === 1}
+                onClick={() => syncParams(paramsQuery, paramsCategory, currentPage - 1)}
+              >
+                Página anterior
+              </Button>
+              <span className="text-sm text-tk-ink-muted" aria-live="polite">
+                Página {currentPage} de {totalPages}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={currentPage === totalPages}
+                onClick={() => syncParams(paramsQuery, paramsCategory, currentPage + 1)}
+              >
+                Próxima página
+              </Button>
+            </nav>
+          ) : null}
         </div>
       </section>
 
@@ -306,7 +355,7 @@ export function CoursesPage() {
               Não achou a turma ideal para o seu time?
             </h2>
             <p className="mt-3 font-tk-serif text-[1.3rem] font-normal leading-[1.45] text-tk-ink-muted">
-              Levamos qualquer tema para dentro da sua organização, com o seu contexto e o seu calendário.
+              Descreva o tema, o contexto e o calendário da sua organização para avaliação da equipe.
             </p>
           </div>
 

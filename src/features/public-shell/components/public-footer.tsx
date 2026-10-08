@@ -4,37 +4,13 @@ import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 
+import {
+  isPublicNavItemActive,
+  publicAccessItems,
+  publicFooterColumns
+} from "@/features/public-shell/config/public-navigation";
 import { company } from "@/lib/company";
 import { cn } from "@/lib/utils";
-
-const footerColumns = [
-  {
-    items: [
-      { label: "Cursos abertos", to: "/cursos" },
-      { label: "Agenda", to: "/agenda" },
-      { label: "In-company", to: "/in-company" },
-      { label: "Consultoria", to: "/consultoria" }
-    ],
-    title: "Ofertas"
-  },
-  {
-    items: [
-      { label: "Sobre", to: "/sobre" },
-      { label: "Blog", to: "/blog" },
-      { label: "Instrutores", to: "/sobre" },
-      { label: "Contato", to: "/contato" }
-    ],
-    title: "Empresa"
-  },
-  {
-    items: [
-      { label: "Área do aluno", to: "/login" },
-      { label: "Área do instrutor", to: "/login" },
-      { label: "Entrar", to: "/login" }
-    ],
-    title: "Acesso"
-  }
-] as const;
 
 const socialLinks = [
   { label: "LinkedIn", href: company.links.linkedin },
@@ -43,13 +19,12 @@ const socialLinks = [
   { label: "YouTube", href: company.links.youtube }
 ] as const;
 
-function isActive(pathname: string, to: string) {
-  return pathname === to || pathname.startsWith(`${to}/`);
-}
-
 export function PublicFooter() {
   const pathname = usePathname() ?? "/";
-  const isAboutPage = pathname.startsWith("/sobre");
+  const footerColumns = [
+    ...publicFooterColumns,
+    { title: "Acesso" as const, items: publicAccessItems }
+  ];
 
   return (
     <footer className="border-t border-tk-line bg-tk-surface-2 px-6 py-14 md:px-10 md:pb-10">
@@ -64,15 +39,13 @@ export function PublicFooter() {
               <Image
                 src="/images/brand/logo-horizontal.png"
                 alt="RH Cursos & Soluções"
-                width={453}
-                height={285}
+                width={781}
+                height={186}
                 className="h-12 w-auto"
               />
             </NextLink>
             <p className="mt-5 max-w-[34ch] text-[16px] leading-[1.6] text-tk-ink-muted">
-              {isAboutPage
-                ? "Transformando vidas por meio do conhecimento desde 2007. Brasília – Distrito Federal · www.rhcursos.com.br"
-                : "Cursos, treinamento in-company e consultoria para organizações públicas e privadas."}
+              Cursos, treinamento in-company e consultoria para organizações públicas e privadas.
             </p>
           </div>
 
@@ -81,20 +54,21 @@ export function PublicFooter() {
               <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-tk-ink-muted">
                 {column.title}
               </p>
-              <div className="space-y-2.5">
+              <div className="grid gap-2.5">
                 {column.items.map((item) => {
-                  const active = isActive(pathname, item.to);
+                  const active = isPublicNavItemActive(pathname, item.to);
 
                   return (
                     <NextLink
                       key={item.to + item.label}
                       href={item.to}
+                      aria-current={active ? "page" : undefined}
                       className={cn(
-                        "block text-[16px] leading-[1.55] text-tk-ink transition hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
+                        "inline-flex min-h-11 items-center text-[16px] leading-[1.55] text-tk-ink transition hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
                         active && "font-semibold text-tk-brand"
                       )}
                     >
-                      {item.to === "/sobre" ? "Quem Somos" : item.label}
+                      {item.desktopLabel ?? item.label}
                     </NextLink>
                   );
                 })}
@@ -110,7 +84,7 @@ export function PublicFooter() {
               href={socialLink.href}
               target="_blank"
               rel="noreferrer"
-              className="text-[14px] font-medium text-tk-ink transition hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center text-[14px] font-medium text-tk-ink transition hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
             >
               {socialLink.label}
             </a>
@@ -118,9 +92,7 @@ export function PublicFooter() {
         </nav>
 
         <p className="pt-6 text-[12px] leading-[1.4] text-tk-ink-muted">
-          {isAboutPage
-            ? "© 2026 RH Cursos & Soluções. Todos os direitos reservados."
-            : "© 2026 RH Cursos. Todos os direitos reservados."}
+          © 2026 RH Cursos & Soluções. Todos os direitos reservados.
         </p>
       </div>
     </footer>

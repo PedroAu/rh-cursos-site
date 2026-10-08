@@ -30,9 +30,9 @@ type Story = StoryObj<typeof meta>;
 export const WithHint: Story = {
   render: () => (
     <div style={{ maxWidth: 360 }}>
-      <FormField label="E-mail corporativo" hint="Usaremos para enviar o certificado." required>
-        {({ fieldId, ariaDescribedBy, ariaInvalid }) => (
-          <Input id={fieldId} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid} placeholder="seu@email.com" />
+      <FormField label="E-mail corporativo" hint="Usaremos este endereço para enviar a confirmação." required>
+        {({ fieldId, ariaDescribedBy, ariaInvalid, ariaRequired }) => (
+          <Input id={fieldId} required={ariaRequired} aria-required={ariaRequired} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid} placeholder="seu@email.com" />
         )}
       </FormField>
     </div>
@@ -43,8 +43,8 @@ export const WithError: Story = {
   render: () => (
     <div style={{ maxWidth: 360 }}>
       <FormField label="CPF" error="Informe um CPF válido." required>
-        {({ fieldId, ariaDescribedBy, ariaInvalid }) => (
-          <Input id={fieldId} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid} placeholder="000.000.000-00" />
+        {({ fieldId, ariaDescribedBy, ariaInvalid, ariaRequired }) => (
+          <Input id={fieldId} required={ariaRequired} aria-required={ariaRequired} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid} placeholder="000.000.000-00" />
         )}
       </FormField>
     </div>

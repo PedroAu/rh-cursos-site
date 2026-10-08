@@ -57,7 +57,7 @@ const contactItems = [
     icon: MapPin,
     title: "LOCALIZAÇÃO",
     headline: `${company.address.district}, ${company.address.cityState}`,
-    detail: "Atendimento de Segunda a Sexta, das 08h às 18h."
+    detail: company.address.street
   }
 ];
 
@@ -140,17 +140,17 @@ export function ContactPage() {
 
       <section className="page-section">
         <div className="ea-container grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {contactItems.map((item) => {
               const Icon = item.icon;
 
               return (
-                <Card key={item.title} className="border-outline-variant bg-surface-container-lowest shadow-card">
+                <Card key={item.title} className="min-w-0 border-outline-variant bg-surface-container-lowest p-0 shadow-card">
                   <CardContent className="mt-0 flex items-start gap-4 p-6">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-tk-brand/10 text-tk-brand">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0 break-words">
                       <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">{item.title}</p>
                       <p className="mt-2 font-tk-display text-[1.35rem] font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">
                         {"href" in item ? (
@@ -179,7 +179,7 @@ export function ContactPage() {
                   "linear-gradient(rgba(60,63,69,0.48), rgba(60,63,69,0.48)), url('/images/home-hero-reference.jpg')"
               }}
               role="img"
-              aria-label="Mapa da região de Brasília"
+              aria-label="Imagem institucional da RH Cursos"
             />
 
             <div className="flex flex-wrap gap-3">
@@ -206,8 +206,8 @@ export function ContactPage() {
             </div>
           </div>
 
-          <Card className="border-outline-variant bg-surface-container-lowest shadow-card" data-testid="ui-contact-form">
-            <CardContent className="grid gap-6 p-8 md:p-10">
+          <Card className="min-w-0 border-outline-variant bg-surface-container-lowest p-0 shadow-card" data-testid="ui-contact-form">
+            <CardContent className="mt-0 grid min-w-0 gap-6 p-6 md:p-10">
               <div className="flex items-center gap-4">
                 <div className="h-12 w-1 rounded-full bg-tk-accent" aria-hidden />
                 <div className="space-y-1">

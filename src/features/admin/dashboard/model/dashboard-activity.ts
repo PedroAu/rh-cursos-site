@@ -53,7 +53,7 @@ export function buildRecentActivities({ enrollments, leads, courses }: ActivityI
   const courseName = (courseId: string) => courses.find((course) => course.id === courseId)?.title ?? "curso";
 
   const enrollmentActivities: DashboardActivity[] = enrollments.map((enrollment) => {
-    const isPaid = enrollment.status === "Confirmada" || enrollment.status === "Concluída";
+    const isPaid = enrollment.paymentStatus === "Pago";
     return {
       id: `enr-${enrollment.id}`,
       kind: isPaid ? "payment" : "enrollment",

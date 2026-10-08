@@ -63,6 +63,8 @@ function makeEnrollment(overrides: Partial<Enrollment>): Enrollment {
     jobTitle: "Analista",
     enrollmentType: "Pessoa física",
     paymentMethod: "Pix",
+    paymentStatus: "Pago",
+    amountPaid: 890,
     courseId: "course-1",
     classId: "class-1",
     status: "Confirmada",

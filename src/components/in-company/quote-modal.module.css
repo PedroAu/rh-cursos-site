@@ -1,0 +1,12 @@
+/* Scope the scrim to the quote dialog; keep other portal consumers unchanged. */
+:global([data-rh-ui-portal-host]):has(> .dialog) > :global([data-state="open"]:not([role])) {
+  background-color: color-mix(in srgb, var(--tk-brand-hover) 45%, transparent);
+}
+
+.dialog > button:last-child {
+  display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}

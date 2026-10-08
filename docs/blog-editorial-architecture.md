@@ -1,5 +1,7 @@
 # Arquitetura editorial do blog
 
+> **Apresentação — ciclo de 08/10/2026:** a nova UI pública/admin do blog será migrada nas stories 22.8 e 22.16 da [Épica 22](epics/epic-22-identidade-rh-publico-admin-portais.md), conforme [DESIGN v3](design-system/DESIGN.md) e a [matriz](design-system/matriz-superficies-identidade-rh.md). A alteração visual preserva domínio editorial, estados, permissões, sanitização e persistência. O protótipo não executa publicação nem comprova disponibilidade do scheduler no ambiente real. Conferir o contrato operacional vigente antes de executar comandos; testes com escrita usam [ambiente isolado](guides/e2e-isolated-supabase-ci.md).
+
 ## Fluxo de publicação
 
 O módulo administrativo usa uma máquina de estados explícita:

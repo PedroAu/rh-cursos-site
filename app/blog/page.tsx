@@ -7,17 +7,19 @@ import {
   fetchPublicBlogPostsFromSupabaseServer,
 } from "@/lib/supabase/rh-cursos-api";
 import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-server";
+import type { BlogPost } from "@/types";
 
+// Mantém artigos e metadados atualizados sem retirar a página do ISR.
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Blog RH Cursos — eSocial, Departamento Pessoal, Licitações e Gestão Pública",
   description:
-    "Artigos práticos sobre eSocial, Departamento Pessoal, licitações, gestão pública, LGPD e compliance para aplicar a norma com segurança.",
+    "Artigos sobre eSocial, Departamento Pessoal, licitações, gestão pública, LGPD e compliance.",
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Blog RH Cursos — eSocial, Departamento Pessoal, Licitações e Gestão Pública",
-    description: "A norma explicada de um jeito que você usa.",
+    description: "Conteúdos sobre RH, licitações, gestão pública, LGPD e compliance.",
     url: "/blog",
     type: "website"
   }
@@ -25,12 +27,19 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const usePublicTestBaseline = await getServerPublicTestBaselineEnabled();
-  const blogPosts = await fetchPublicBlogPostsFromSupabaseServer(usePublicTestBaseline).catch(() => null);
+  let blogPosts: BlogPost[] | undefined;
+  let availability: "available" | "unavailable" = "available";
+
+  try {
+    blogPosts = (await fetchPublicBlogPostsFromSupabaseServer(usePublicTestBaseline)) ?? undefined;
+  } catch {
+    availability = "unavailable";
+  }
 
   return (
     <PublicPageShell initialData={{ blogPosts: blogPosts ?? undefined }}>
       <Suspense fallback={null}>
-        <BlogPage />
+        <BlogPage availability={availability} />
       </Suspense>
     </PublicPageShell>
   );

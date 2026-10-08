@@ -1,0 +1,59 @@
+/* Radix overlays are direct portal children without a role. Keep the scrim
+   local to the authenticated shell; shared/public dialogs retain their theme. */
+.shell :global([data-rh-ui-portal-host] > [data-state="open"]:not([role])) {
+  background-color: color-mix(in srgb, var(--tk-brand-hover) 45%, transparent);
+}
+
+.shell .sidebar {
+  background-color: var(--rh-v3-petroleum);
+  color: var(--tk-surface);
+}
+
+.shell .sidebar > div:first-child {
+  background-color: var(--tk-surface);
+  color: var(--tk-ink);
+}
+
+.shell .sidebar nav p,
+.shell .sidebar > div:last-child p {
+  color: color-mix(in srgb, var(--tk-surface) 78%, transparent);
+}
+
+.shell .sidebar nav a {
+  border-left: 3px solid transparent;
+  color: var(--tk-surface);
+}
+
+.shell .sidebar nav a svg {
+  color: inherit;
+}
+
+.shell .sidebar nav a:hover,
+.shell .sidebar > div:last-child button:hover,
+.shell .sidebar > div:last-child a:hover {
+  background-color: color-mix(in srgb, var(--tk-brand) 35%, var(--rh-v3-petroleum));
+  color: var(--tk-surface);
+}
+
+.shell .sidebar nav a[aria-current="page"] {
+  background-color: color-mix(in srgb, var(--tk-brand) 45%, var(--rh-v3-petroleum));
+  border-left-color: var(--rh-v3-cyan);
+  color: var(--tk-surface);
+}
+
+.shell .sidebar > div:last-child button,
+.shell .sidebar > div:last-child a {
+  color: var(--tk-surface);
+}
+
+.shell .sidebar hr {
+  border-color: color-mix(in srgb, var(--tk-surface) 20%, transparent);
+}
+
+.shell .sidebar :focus-visible {
+  outline-color: var(--rh-v3-cyan);
+}
+
+.shell .sidebar > div:first-child :focus-visible {
+  outline-color: var(--tk-focus);
+}

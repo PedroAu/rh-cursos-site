@@ -50,7 +50,7 @@ test.describe("epic 15 — admin dashboard fidelidade total", () => {
     await expect(page.getByText("Gerenciar Cursos")).toHaveCount(0);
     await expect(page.getByText("Atividades Recentes")).toHaveCount(0);
 
-    await expect(page.getByRole("heading", { name: "Relatório de Performance" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Gerar Relatório PDF|Configurar Alertas/ })).toHaveCount(0);
 
     expect(runtimeErrors.filter((message) => !message.includes("example.supabase.co/realtime"))).toEqual([]);
   });

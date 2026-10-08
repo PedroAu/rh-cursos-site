@@ -221,6 +221,7 @@ export function AdminBlogEditor({ initialPost }: { initialPost?: BlogPost }) {
     setIsSaving(true);
     try {
       if (isDirty || savingRef.current) await persistCurrent(true);
+      setFeedback(null);
       router.push("/admin/blog");
     } catch (error) {
       setFeedback(error instanceof Error ? error.message : "Não foi possível salvar antes de sair.");
@@ -233,6 +234,7 @@ export function AdminBlogEditor({ initialPost }: { initialPost?: BlogPost }) {
     setIsSaving(true);
     try {
       await persistCurrent();
+      setFeedback(null);
     } catch (error) {
       setFeedback(error instanceof Error ? error.message : "Não foi possível salvar o conteúdo.");
     } finally {
@@ -320,7 +322,16 @@ export function AdminBlogEditor({ initialPost }: { initialPost?: BlogPost }) {
           </CardHeader>
           <CardContent className="space-y-6">
             <fieldset disabled={isSaving} className="min-w-0 space-y-6 border-0 p-0">
-            {feedback ? <div className="rounded-2xl border border-tk-error/30 bg-tk-error/10 p-4 text-sm font-semibold text-tk-error" role="alert">{feedback}</div> : null}
+            {feedback ? (
+              <div className="rounded-2xl border border-tk-error/30 bg-tk-error/10 p-4 text-sm font-semibold text-tk-error" role="alert">
+                <p>{feedback}</p>
+                {isDirty ? (
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => void handleSave()}>
+                    Tentar salvar novamente
+                  </Button>
+                ) : null}
+              </div>
+            ) : null}
             {preview ? (
               <article className="space-y-5 rounded-2xl border border-tk-line bg-tk-surface-2 p-6">
                 <Badge>{form.category}</Badge>
@@ -362,7 +373,9 @@ export function AdminBlogEditor({ initialPost }: { initialPost?: BlogPost }) {
                       </div>
                     </div>
                   ) : (
-                    <BlogRichTextEditor value={form.content} onChange={updateFormattedContent} disabled={isSaving} />
+                    <div className="[&_button]:min-h-11 [&_button]:min-w-11">
+                      <BlogRichTextEditor value={form.content} onChange={updateFormattedContent} disabled={isSaving} />
+                    </div>
                   )}
                 </div>
                 <div className="grid content-start gap-2 text-sm text-tk-ink"><span className="font-medium">Formato</span><span className="rounded-tk-input border border-tk-line bg-tk-surface-2 px-4 py-3">{form.contentFormat === "plain" ? "Texto simples legado" : "Editor visual · Markdown seguro"}</span></div>
@@ -409,7 +422,7 @@ export function AdminBlogEditPage({ postId }: { postId: string }) {
           <CardDescription>O artigo pode ter sido removido ou estar indisponível.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button asChild variant="outline"><Link href="/admin/blog"><ArrowLeft className="h-4 w-4" /> Voltar ao acervo</Link></Button>
+          <Button asChild variant="outline"><Link href="/admin/blog" prefetch={false}><ArrowLeft className="h-4 w-4" /> Voltar ao acervo</Link></Button>
         </CardContent>
       </Card>
     );

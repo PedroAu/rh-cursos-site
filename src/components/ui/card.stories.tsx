@@ -33,7 +33,7 @@ const Body = () => (
     </CardHeader>
     <CardContent>
       <p className="text-sm text-muted-foreground">
-        16h de carga horária, turmas ao vivo online com casos reais.
+        Descrição neutra para validar textos longos, quebras de linha e conteúdo variável.
       </p>
     </CardContent>
     <CardFooter>

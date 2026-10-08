@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { fetchPublicBlogPostsFromSupabaseServer, fetchPublicCatalogFromSupabaseServer } from "@/lib/supabase/rh-cursos-api";
 import { SITE_URL } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const staticRoutes = [
   "/",

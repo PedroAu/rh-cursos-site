@@ -3,6 +3,8 @@
  * Values reference CSS variables from src/design-tokens/tokens.css.
  */
 
+export const rhV3ThemeSelector = '[data-rh-ui="v3"], .rh-ui-v3-toaster';
+
 export const tokens = {
   colors: {
     success: "var(--tk-success)",

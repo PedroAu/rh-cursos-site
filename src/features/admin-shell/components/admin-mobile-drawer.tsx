@@ -3,13 +3,16 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import Image from "next/image";
 import { BookOpen, LogOut, X } from "lucide-react";
+import { useRef } from "react";
 
+import { RhUiPortal } from "@/components/providers/rh-ui-scope";
 import type { DashboardRole } from "@/lib/auth";
-import { getDashboardNavItems } from "@/features/admin-shell/config/admin-navigation";
+import { getDashboardNavigationLabel, getDashboardNavItems, isDashboardNavItemActive } from "@/features/admin-shell/config/admin-navigation";
 import { useAppStore } from "@/lib/app-store";
 import { Link, useLocation } from "@/lib/router-compat";
 import { getDefaultDashboardPath } from "@/lib/session-routing";
 import { cn } from "@/lib/utils";
+import styles from "../dashboard-shell.module.css";
 
 export const ADMIN_MOBILE_DRAWER_ID = "admin-mobile-drawer";
 
@@ -32,19 +35,31 @@ export function AdminMobileDrawer({
   const location = useLocation();
   const navItems = getDashboardNavItems(role);
   const homePath = getDefaultDashboardPath(role);
+  const triggerRef = useRef<HTMLElement>(null);
   const newLeadsCount = leads.filter((lead) => lead.status === "Novo").length;
 
   const close = () => onOpenChange(false);
 
   return (
     <DialogPrimitive.Root open={opened} onOpenChange={onOpenChange}>
-      <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-[130] bg-tk-brand-hover/45 lg:hidden" />
-        <DialogPrimitive.Content
-          id={ADMIN_MOBILE_DRAWER_ID}
-          aria-label="Navegação administrativa"
-          className="fixed inset-y-0 left-0 z-[140] flex w-[min(84vw,320px)] flex-col border-r border-tk-line bg-tk-surface-2 shadow-xl focus:outline-none lg:hidden"
-        >
+      <RhUiPortal>
+        {(container) => (
+          <DialogPrimitive.Portal container={container}>
+            <DialogPrimitive.Overlay className="fixed inset-0 z-[130] bg-tk-brand-hover/45 lg:hidden" />
+            <DialogPrimitive.Content
+              id={ADMIN_MOBILE_DRAWER_ID}
+              aria-label={getDashboardNavigationLabel(role)}
+              onOpenAutoFocus={() => {
+                triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+              }}
+              onCloseAutoFocus={(event) => {
+                if (triggerRef.current?.isConnected) {
+                  event.preventDefault();
+                  triggerRef.current.focus();
+                }
+              }}
+              className={cn("fixed inset-y-0 left-0 z-[140] flex w-[min(84vw,320px)] flex-col border-r border-tk-line bg-tk-surface-2 shadow-xl focus:outline-none lg:hidden", styles.sidebar)}
+            >
           <div className="flex items-start justify-between gap-2 px-6 py-6">
             <div>
               <DialogPrimitive.Title asChild>
@@ -58,21 +73,23 @@ export function AdminMobileDrawer({
             </div>
             <DialogPrimitive.Close
               aria-label="Fechar navegação"
-              className="rounded-full p-2 text-tk-ink-muted transition hover:bg-tk-surface"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-tk-button p-2 text-tk-ink-muted transition hover:bg-tk-surface"
             >
               <X size={20} />
             </DialogPrimitive.Close>
           </div>
 
-          <nav aria-label="Navegação administrativa completa" className="flex-1 overflow-y-auto px-4 py-2">
+          <nav aria-label={`${getDashboardNavigationLabel(role)} completa`} className="flex-1 overflow-y-auto px-4 py-2">
             <div className="flex flex-col gap-2">
               {navItems.map((item, index) => {
                 const Icon = item.icon;
                 const showGroup = role === "admin" && item.group !== navItems[index - 1]?.group;
-                const isActive =
-                  item.to === homePath
-                    ? location.pathname === item.to
-                    : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
+                const isActive = isDashboardNavItemActive(
+                  item.to,
+                  location.pathname,
+                  location.hash ?? "",
+                  homePath
+                );
 
                 return (
                   <div key={item.to}>
@@ -86,7 +103,7 @@ export function AdminMobileDrawer({
                       onClick={close}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-[1rem] font-bold transition",
+                        "flex items-center gap-3 rounded-tk-card-compact px-3 py-2.5 text-[1rem] font-bold transition",
                         isActive ? "bg-tk-accent-soft text-tk-brand" : "text-tk-ink-muted hover:bg-tk-surface"
                       )}
                     >
@@ -110,7 +127,7 @@ export function AdminMobileDrawer({
               <Link
                 to="/cursos"
                 onClick={close}
-                className="flex items-center gap-3 rounded-[14px] px-3 py-2.5 font-bold text-tk-ink transition hover:bg-tk-surface"
+                className="flex items-center gap-3 rounded-tk-card-compact px-3 py-2.5 font-bold text-tk-ink transition hover:bg-tk-surface"
               >
                 <BookOpen size={16} />
                 Catálogo de cursos
@@ -121,15 +138,17 @@ export function AdminMobileDrawer({
                   close();
                   logout();
                 }}
-                className="flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-left font-bold text-tk-ink-muted transition hover:bg-tk-surface hover:text-tk-ink"
+                className="flex items-center gap-3 rounded-tk-card-compact px-3 py-2.5 text-left font-bold text-tk-ink-muted transition hover:bg-tk-surface hover:text-tk-ink"
               >
                 <LogOut size={16} />
                 Sair
               </button>
             </div>
           </div>
-        </DialogPrimitive.Content>
-      </DialogPrimitive.Portal>
+            </DialogPrimitive.Content>
+          </DialogPrimitive.Portal>
+        )}
+      </RhUiPortal>
     </DialogPrimitive.Root>
   );
 }

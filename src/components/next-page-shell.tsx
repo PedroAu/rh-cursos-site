@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState, type ReactNode } from "react";
 import type { DashboardRole } from "@/lib/auth";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { PublicLayout } from "@/components/layout/public-layout";
+import { RhUiScope } from "@/components/providers/rh-ui-scope";
 import { AppStoreProvider, type AppStoreInitialData } from "@/lib/app-store";
 import type { CurrentSession } from "@/types";
 
@@ -36,10 +37,12 @@ export function BarePageShell({
   initialData?: AppStoreInitialData;
 }) {
   return (
-    <AppStoreProvider initialData={initialData}>
-      <Suspense fallback={null}>
-        {children}
-      </Suspense>
+    <AppStoreProvider initialData={initialData} bootstrapPublicData={false}>
+      <RhUiScope className="min-h-screen bg-tk-surface text-tk-ink">
+        <Suspense fallback={null}>
+          {children}
+        </Suspense>
+      </RhUiScope>
     </AppStoreProvider>
   );
 }

@@ -1,4 +1,5 @@
 import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, it, expect, vi } from "vitest";
 
 import { CourseCheckoutPage } from "@/views/public/CourseCheckout";
@@ -69,6 +70,7 @@ const mockStore = {
   ],
   createEnrollment: mocks.createEnrollment,
 };
+const baseClass = mockStore.classes[0];
 
 vi.mock("@/lib/router-compat", () => ({
   Link: ({ to, children }: { to: string; children: React.ReactNode }) => <a href={to}>{children}</a>,
@@ -97,6 +99,7 @@ describe("CourseCheckoutPage — acessibilidade dos campos (REC-308)", () => {
     mocks.params = new URLSearchParams();
     mocks.fetchPublicClasses.mockReset();
     mocks.fetchPublicClasses.mockResolvedValue(null);
+    mockStore.classes = [baseClass];
   });
 
   it("expõe cada campo obrigatório pelo rótulo associado", () => {
@@ -123,6 +126,7 @@ describe("CourseCheckoutPage — acessibilidade dos campos (REC-308)", () => {
     expect(errorNode).not.toBeNull();
     expect(errorNode).toHaveAttribute("role", "alert");
     expect(errorNode).toHaveTextContent("Informe um e-mail válido.");
+    await waitFor(() => expect(screen.getByLabelText(/Nome completo/)).toHaveFocus());
   });
 
   it("mantém o erro de seleção de turma anunciado com role=alert", async () => {
@@ -131,5 +135,30 @@ describe("CourseCheckoutPage — acessibilidade dos campos (REC-308)", () => {
     // Radiogroup da turma é acessível por nome/estado.
     const radiogroup = screen.getByRole("radiogroup", { name: /Escolha a turma/ });
     expect(within(radiogroup).getAllByRole("radio").length).toBeGreaterThan(0);
+  });
+
+  it("remove o stepper decorativo e mostra o resumo antes da ação no mobile", () => {
+    render(<CourseCheckoutPage />);
+
+    expect(screen.queryByText("Recebimento")).not.toBeInTheDocument();
+    expect(document.querySelector('[aria-current="step"]')).toBeNull();
+    expect(screen.getAllByText("Resumo da pré-inscrição").length).toBeGreaterThan(0);
+  });
+
+  it("troca a turma com as setas do teclado", async () => {
+    const user = userEvent.setup();
+    mockStore.classes = [
+      baseClass,
+      { ...baseClass, id: "class-2", startDate: "2026-09-12T00:00:00.000Z", endDate: "2026-09-13T00:00:00.000Z" }
+    ];
+    render(<CourseCheckoutPage />);
+
+    const options = await screen.findAllByRole("radio");
+    await waitFor(() => expect(options[0]).toHaveAttribute("aria-checked", "true"));
+    options[0].focus();
+    await user.keyboard("{ArrowRight}");
+
+    expect(options[1]).toHaveAttribute("aria-checked", "true");
+    expect(options[1]).toHaveFocus();
   });
 });

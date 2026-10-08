@@ -236,3 +236,310 @@
   --badge-radius: var(--tk-radius-pill);
   --badge-font-size: var(--tk-text-caption);
 }
+
+/* RH Cursos v3 — opt-in only. The legacy :root contract above remains the
+ * default for consumers outside an authorized shell. Sonner lives at the
+ * root layout, so its single host receives the same contract through a route-
+ * classified class instead of a second Toaster instance. */
+[data-rh-ui="v3"],
+.rh-ui-v3-toaster {
+  color-scheme: light;
+  font-family: var(--font-open-sans), Arial, "Helvetica Neue", sans-serif;
+
+  --rh-v3-brand: #115d82;
+  --rh-v3-brand-hover: #0b4967;
+  --rh-v3-interactive: #115d82;
+  --rh-v3-petroleum: #052c41;
+  --rh-v3-cyan: #00b7f1;
+  --rh-v3-cyan-soft: #dff7ff;
+  --rh-v3-gray: #909294;
+  --rh-v3-ink-muted: #6c6d6f;
+  --rh-v3-surface-muted: #f3f8fa;
+  --rh-v3-line: #c8d7de;
+  --rh-v3-success: #13795b;
+  --rh-v3-warning: #7a5600;
+  --rh-v3-error: #b42318;
+
+  --tk-brand: var(--rh-v3-brand);
+  --tk-brand-hover: var(--rh-v3-brand-hover);
+  --tk-cta: var(--rh-v3-brand);
+  --tk-cta-hover: var(--rh-v3-brand-hover);
+  --tk-accent: var(--rh-v3-interactive);
+  --tk-accent-strong: var(--rh-v3-petroleum);
+  --tk-accent-soft: var(--rh-v3-cyan-soft);
+  --tk-focus: var(--rh-v3-interactive);
+  --tk-ink: var(--rh-v3-petroleum);
+  --tk-ink-muted: var(--rh-v3-ink-muted);
+  --tk-line: var(--rh-v3-line);
+  --tk-surface: #ffffff;
+  --tk-surface-2: var(--rh-v3-surface-muted);
+  --tk-cream: var(--rh-v3-surface-muted);
+  --tk-cream-dark: #d9e7ed;
+  --tk-success: var(--rh-v3-success);
+  --tk-error: var(--rh-v3-error);
+  --tk-text: var(--tk-ink);
+  --tk-text-muted: var(--tk-ink-muted);
+  --tk-border: var(--tk-line);
+  --tk-bg: var(--tk-surface);
+  --tk-bg-alt: var(--tk-surface-2);
+  --tk-bg-warm: var(--tk-surface-2);
+  --tk-link: var(--tk-brand);
+
+  --tk-font-body: var(--font-open-sans), Arial, "Helvetica Neue", sans-serif;
+  --tk-font-display: var(--tk-font-body);
+  --tk-font-serif: var(--tk-font-body);
+  --tk-font-hand: var(--tk-font-body);
+  --tk-text-display-hero: clamp(2.25rem, 5vw, 3.5rem);
+  --tk-text-display-large: clamp(2rem, 4vw, 2.75rem);
+  --tk-text-display: var(--tk-text-display-large);
+  --tk-text-section: clamp(1.75rem, 3vw, 2rem);
+  --tk-leading-tight: 1.12;
+  --tk-leading-snug: 1.25;
+  --tk-leading-normal: 1.45;
+  --tk-leading-relaxed: 1.6;
+  --tk-tracking-display: -0.015em;
+
+  --tk-radius-input: 4px;
+  --tk-radius-button: 6px;
+  --tk-radius-md: 6px;
+  --tk-radius-glass: 8px;
+  --tk-radius-card: 6px;
+  --tk-radius-segment: 4px;
+  --tk-radius-icon: 6px;
+  --tk-radius-field-lg: 6px;
+  --tk-radius-card-compact: 6px;
+  --tk-radius-panel: 8px;
+  --tk-pad-card: var(--tk-space-6);
+
+  --tk-shadow-hairline: inset 0 0 0 1px var(--tk-line);
+  --tk-shadow-glass: 0 4px 12px rgba(5, 44, 65, 0.08);
+  --tk-shadow-card: none;
+  --tk-shadow-pop: 0 16px 36px -18px rgba(5, 44, 65, 0.32);
+  --tk-shadow-panel: 0 22px 54px -28px rgba(5, 44, 65, 0.34);
+  --tk-shadow-lifted: 0 10px 24px -18px rgba(5, 44, 65, 0.3);
+  --tk-shadow-avatar: 0 6px 16px -12px rgba(5, 44, 65, 0.32);
+  --tk-shadow-media-control: 0 10px 24px -14px rgba(5, 44, 65, 0.4);
+  --tk-focus-ring: 3px solid var(--tk-focus);
+  --tk-focus-offset: 3px;
+  --tk-gradient-soft: linear-gradient(145deg, var(--tk-surface) 0%, var(--tk-surface-2) 100%);
+  --tk-gradient-hero: linear-gradient(135deg, var(--rh-v3-petroleum) 0%, var(--rh-v3-brand) 100%);
+  --tk-gradient-paper: linear-gradient(158deg, var(--tk-surface), var(--tk-surface-2));
+
+  --rh-teal-deep: var(--rh-v3-petroleum);
+  --rh-teal: var(--rh-v3-brand);
+  --rh-teal-lt: var(--rh-v3-cyan);
+  --rh-gray: var(--rh-v3-ink-muted);
+  --rh-paper-a: var(--tk-surface);
+  --rh-paper-b: var(--tk-surface-2);
+  --rh-paper-line: var(--tk-line);
+  --rh-hero-bg: var(--rh-v3-petroleum);
+  --rh-color-primary: var(--rh-v3-brand);
+  --rh-color-deep-navy: var(--rh-v3-petroleum);
+  --rh-color-on-primary: #ffffff;
+  --rh-color-on-primary-container: var(--rh-v3-cyan-soft);
+  --rh-color-prestige-gold: var(--rh-v3-cyan);
+  --rh-color-secondary-container: var(--rh-v3-cyan-soft);
+  --rh-color-secondary-fixed-dim: var(--rh-v3-cyan);
+  --rh-color-on-secondary-container: var(--rh-v3-petroleum);
+  --rh-color-success-green: var(--rh-v3-success);
+  --rh-color-error: var(--rh-v3-error);
+  --rh-color-surface: var(--tk-surface-2);
+  --rh-color-background: var(--tk-surface-2);
+  --rh-color-surface-muted: var(--tk-surface-2);
+  --rh-color-surface-container-lowest: var(--tk-surface);
+  --rh-color-surface-container-low: var(--tk-surface);
+  --rh-color-surface-container: #e7f0f4;
+  --rh-color-surface-container-high: #d9e7ed;
+  --rh-color-on-surface: var(--rh-v3-petroleum);
+  --rh-color-text-main: var(--rh-v3-petroleum);
+  --rh-color-text-muted: var(--rh-v3-ink-muted);
+  --rh-color-outline: var(--rh-v3-ink-muted);
+  --rh-color-outline-variant: var(--rh-v3-line);
+  --rh-color-label: var(--rh-v3-petroleum);
+  --rh-color-secondary-label: var(--rh-v3-ink-muted);
+  --rh-color-separator: var(--rh-v3-line);
+  --rh-color-surface-raised: var(--tk-surface);
+  --rh-color-control: var(--tk-surface-2);
+  --rh-color-accent: var(--rh-v3-cyan);
+  --rh-color-success: var(--rh-v3-success);
+  --rh-color-warning: var(--rh-v3-warning);
+  --rh-font-sans: var(--tk-font-body);
+  --rh-font-display: var(--tk-font-body);
+  --rh-radius-default: var(--tk-radius-input);
+  --rh-radius-lg: var(--tk-radius-card);
+  --rh-radius-xl: var(--tk-radius-glass);
+  --rh-radius-2xl: var(--tk-radius-glass);
+  --rh-radius-3xl: var(--tk-radius-glass);
+  --rh-shadow-soft: var(--tk-shadow-glass);
+  --rh-shadow-card: var(--tk-shadow-card);
+  --rh-shadow-level-1: var(--tk-shadow-glass);
+  --rh-focus: var(--tk-focus);
+  --rh-focus-ring: var(--rh-v3-interactive);
+
+  --m3-surface: var(--tk-surface-2);
+  --m3-surface-dim: #d9e7ed;
+  --m3-surface-bright: var(--tk-surface);
+  --m3-surface-container-lowest: var(--tk-surface);
+  --m3-surface-container-low: var(--tk-surface);
+  --m3-surface-container: #e7f0f4;
+  --m3-surface-container-high: #d9e7ed;
+  --m3-surface-container-highest: #c8d7de;
+  --m3-on-surface: var(--rh-v3-petroleum);
+  --m3-on-surface-variant: var(--rh-v3-ink-muted);
+  --m3-inverse-surface: var(--rh-v3-petroleum);
+  --m3-inverse-on-surface: #ffffff;
+  --m3-outline: var(--rh-v3-ink-muted);
+  --m3-outline-variant: var(--rh-v3-line);
+  --m3-surface-tint: var(--rh-v3-brand);
+  --m3-primary: var(--rh-v3-brand);
+  --m3-on-primary: #ffffff;
+  --m3-primary-container: var(--rh-v3-petroleum);
+  --m3-on-primary-container: #ffffff;
+  --m3-inverse-primary: var(--rh-v3-cyan);
+  --m3-secondary: var(--rh-v3-petroleum);
+  --m3-on-secondary: #ffffff;
+  --m3-secondary-container: var(--rh-v3-cyan-soft);
+  --m3-on-secondary-container: var(--rh-v3-petroleum);
+  --m3-tertiary: var(--rh-v3-ink-muted);
+  --m3-on-tertiary: #ffffff;
+  --m3-error: var(--rh-v3-error);
+  --m3-on-error: #ffffff;
+  --m3-error-container: #fde8e5;
+  --m3-on-error-container: #7a1610;
+  --m3-background: var(--tk-surface-2);
+  --m3-on-background: var(--rh-v3-petroleum);
+  --m3-surface-variant: #e7f0f4;
+  --m3-success: var(--rh-v3-success);
+  --m3-info: var(--rh-v3-brand);
+  --m3-warning: var(--rh-v3-warning);
+  --m3-surface-dark: var(--rh-v3-petroleum);
+  --m3-on-gold: var(--rh-v3-petroleum);
+  --m3-success-text: var(--rh-v3-success);
+  --m3-warning-text: var(--rh-v3-warning);
+  --m3-font-body: var(--tk-font-body);
+  --m3-font-display: var(--tk-font-body);
+  --m3-radius-sm: 2px;
+  --m3-radius-default: 4px;
+  --m3-radius-md: 6px;
+  --m3-radius-lg: 8px;
+  --m3-radius-xl: 8px;
+
+  --color-primary: var(--tk-brand);
+  --color-primary-hover: var(--tk-brand-hover);
+  --color-primary-light: var(--tk-accent-soft);
+  --color-secondary: var(--tk-accent);
+  --color-secondary-hover: var(--tk-accent-strong);
+  --color-tertiary: var(--rh-v3-gray);
+  --color-accent: var(--tk-accent);
+  --color-navy-deep: var(--rh-v3-petroleum);
+  --color-status-success: var(--rh-v3-success);
+  --color-status-warning: var(--rh-v3-warning);
+  --color-status-error: var(--rh-v3-error);
+  --color-background: var(--tk-surface);
+  --color-surface: var(--tk-surface-2);
+  --color-surface-raised: var(--tk-surface);
+  --color-foreground: var(--tk-ink);
+  --color-foreground-muted: var(--tk-ink-muted);
+  --color-foreground-subtle: var(--rh-v3-gray);
+  --color-border: var(--tk-line);
+  --color-border-subtle: var(--tk-line);
+  --color-border-strong: #a9bec8;
+  --color-focus-ring: var(--tk-focus);
+  --radius-sm: var(--tk-radius-input);
+  --radius-md: var(--tk-radius-md);
+  --radius-lg: var(--tk-radius-button);
+  --radius-xl: var(--tk-radius-glass);
+  --shadow-soft: var(--tk-shadow-hairline);
+  --shadow-sm: var(--tk-shadow-glass);
+  --shadow-md: var(--tk-shadow-pop);
+  --shadow-lg: var(--tk-shadow-panel);
+  --shadow-card: var(--tk-shadow-card);
+  --font-family-sans: var(--tk-font-body);
+  --font-family-display: var(--tk-font-body);
+  --button-primary-radius: var(--tk-radius-button);
+  --input-radius: var(--tk-radius-input);
+  --card-radius: var(--tk-radius-card);
+  --card-shadow: var(--tk-shadow-card);
+}
+
+[data-rh-ui="v3"] [data-rh-component="button"]:not([data-rh-variant="tertiary"]),
+[data-rh-ui="v3"] [data-rh-component="chip"],
+[data-rh-ui="v3"] [data-rh-component="dialog-close"],
+[data-rh-ui="v3"] [data-rh-component="checkbox-hit-area"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+[data-rh-ui="v3"] [data-rh-component="button"][data-rh-size="icon"] {
+  height: 44px;
+  width: 44px;
+}
+
+[data-rh-ui="v3"] [data-rh-component="button"]:focus-visible {
+  outline: 3px solid var(--tk-focus);
+  outline-offset: 3px;
+}
+
+[data-rh-ui="v3"] [data-rh-component="checkbox-hit-area"] {
+  justify-content: center;
+}
+
+[data-rh-ui="v3"] [data-rh-tabs-trigger] {
+  min-height: 44px;
+}
+
+[data-rh-ui="v3"] [data-rh-tabs-trigger]:focus-visible {
+  outline: 3px solid var(--tk-focus);
+  outline-offset: 3px;
+}
+
+[data-rh-ui="v3"] [data-rh-component="dialog-close"] {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+}
+
+[data-rh-ui="v3"] [data-rh-component="switch"] {
+  background: transparent;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  position: relative;
+  width: 44px;
+}
+
+[data-rh-ui="v3"] [data-rh-component="switch"]::before {
+  background: var(--rh-v3-gray);
+  border-radius: var(--tk-radius-pill);
+  content: "";
+  height: 24px;
+  inset: 10px 0;
+  position: absolute;
+  transition: background-color var(--tk-duration-fast) var(--tk-ease);
+  width: 44px;
+}
+
+[data-rh-ui="v3"] [data-rh-component="switch"][aria-checked="true"]::before {
+  background: var(--tk-brand);
+}
+
+[data-rh-ui="v3"] [data-rh-component="switch"] > span {
+  position: relative;
+}
+
+[data-rh-ui="v3"] [data-rh-component="skeleton"] {
+  border-radius: var(--tk-radius-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rh-ui="v3"],
+  .rh-ui-v3-toaster {
+    --tk-duration-fast: 0.01ms;
+    --tk-duration-base: 0.01ms;
+    --tk-duration-slow: 0.01ms;
+  }
+
+  [data-rh-ui="v3"] [data-rh-component="skeleton"] {
+    animation: none;
+  }
+}

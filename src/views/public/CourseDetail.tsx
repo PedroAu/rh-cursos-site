@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Clock3,
   MessageCircle,
-  Play,
   ShieldCheck,
   Star,
   TriangleAlert,
@@ -123,7 +122,7 @@ function getSpotMeta(trainingClass: TrainingClass) {
 
   return {
     label: "Inscrições abertas",
-    className: "bg-[color:color-mix(in_srgb,var(--tk-success)_14%,white)] text-tk-success"
+    className: "bg-[color:color-mix(in_srgb,var(--tk-success)_10%,white)] text-tk-success"
   };
 }
 
@@ -144,7 +143,7 @@ function getUrgencyLabel(trainingClass?: TrainingClass) {
     return "Próxima turma em breve";
   }
 
-  return "Turmas reduzidas";
+  return "Inscrições abertas";
 }
 
 function getInstructorPortrait(instructor?: Instructor) {
@@ -218,18 +217,10 @@ function buildFaqItems(course: Course, selectedClass?: TrainingClass, content?: 
         : `Este curso ainda não tem turma aberta. Clique em "Manifestar interesse" para falar com a equipe e receber a próxima agenda.`
     },
     {
-      question: "Recebo certificado?",
-      answer: `Sim. O curso tem carga de ${course.durationLabel} e a confirmação segue o fluxo padrão de inscrição e atendimento.`
-    },
-    {
       question: "Há turma presencial e online?",
       answer: selectedClass
         ? `A turma selecionada hoje está configurada como ${formatModalityLabel(selectedClass.modality, selectedClass.location)}.`
         : "As turmas abertas aparecem no card lateral com a modalidade e a data de cada opção."
-    },
-    {
-      question: "Órgãos públicos podem contratar?",
-      answer: "Sim. O fluxo do site preserva o atendimento consultivo para proposta, empenho e contratação corporativa."
     },
     {
       question: "Como escolho a melhor turma?",
@@ -340,7 +331,7 @@ export function CourseDetailPage({
       course: course?.slug ?? "",
       origin: "program_pdf_request"
     });
-    toast.message("Programa completo disponível sob solicitação pelo atendimento especializado.");
+    toast.message("Solicitação encaminhada ao atendimento para informar o programa disponível.");
     window.location.assign("/falar-com-especialista");
   };
 
@@ -387,7 +378,7 @@ export function CourseDetailPage({
     supportTitle: courseContent?.sidebar?.supportTitle ?? "Dúvidas sobre a inscrição?",
     supportText: courseContent?.sidebar?.supportText ?? "Fale com nossa equipe comercial para validar turma, proposta e formato ideal.",
     supportCtaLabel: courseContent?.sidebar?.supportCtaLabel ?? "Chamar no WhatsApp",
-    programPdfLabel: courseContent?.sidebar?.programPdfLabel ?? "Programa PDF →",
+    programPdfLabel: courseContent?.sidebar?.programPdfLabel ?? "Solicitar programa →",
     preEnrollmentLabel: courseContent?.sidebar?.preEnrollmentLabel ?? "Pré-inscrição pronta"
   };
   const corporateCta = {
@@ -404,6 +395,36 @@ export function CourseDetailPage({
   const canStartEnrollment = Boolean(selectedClass && isEnrollmentClassOpen(selectedClass));
   const primaryCtaLabel = canStartEnrollment ? "Enviar pré-inscrição →" : "Manifestar interesse →";
   const primaryCtaHref = canStartEnrollment ? startCheckoutHref : "/falar-com-especialista";
+
+  const handleClassOptionKeyDown = (event: KeyboardEvent<HTMLButtonElement>, classId: string) => {
+    if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(event.key)) {
+      return;
+    }
+
+    const selectableClasses = courseClasses.filter((item) => isEnrollmentClassOpen(item) || !firstOpenClass);
+    const currentIndex = selectableClasses.findIndex((item) => item.id === classId);
+    if (currentIndex === -1 || !selectableClasses.length) return;
+
+    event.preventDefault();
+    let nextIndex = currentIndex;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = selectableClasses.length - 1;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % selectableClasses.length;
+    }
+    if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + selectableClasses.length) % selectableClasses.length;
+    }
+
+    const nextClassId = selectableClasses[nextIndex]?.id;
+    if (!nextClassId) return;
+    setSelectedClassId(nextClassId);
+    requestAnimationFrame(() => {
+      [...document.querySelectorAll<HTMLButtonElement>("[data-class-option]")]
+        .find((option) => option.dataset.classOption === nextClassId)
+        ?.focus();
+    });
+  };
 
   return (
     <>
@@ -456,21 +477,13 @@ export function CourseDetailPage({
                     </span>
                     <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <ShieldCheck aria-hidden="true" className="h-4 w-4 text-tk-accent" />
-                      Certificado de {course.durationHours}h
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
-                      <ShieldCheck aria-hidden="true" className="h-4 w-4 text-tk-accent" />
                       Nível {course.level}
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
-                      <UserRound aria-hidden="true" className="h-4 w-4 text-tk-accent" />
-                      Turmas reduzidas
                     </span>
                   </div>
                 </div>
               </header>
 
-              <main className="grid gap-14 px-4 py-12 sm:px-8 lg:px-10">
+              <div className="grid gap-14 px-4 py-12 sm:px-8 lg:px-10">
                 <section aria-labelledby="beneficios">
                   <div className="mb-6">
                     <h2 id="beneficios" className="font-tk-display text-[2rem] font-bold tracking-[-0.02em] text-tk-ink">
@@ -517,12 +530,6 @@ export function CourseDetailPage({
                       <p className="text-sm text-tk-ink-muted">Público-alvo não especificado.</p>
                     )}
                   </div>
-                  {course.level === "Básico" ? (
-                    <p className="mt-4 max-w-[68ch] text-sm leading-6 text-tk-ink-muted">
-                      Não é necessário conhecimento prévio da temática do curso. Partimos do essencial e avançamos até os pontos
-                      mais controversos.
-                    </p>
-                  ) : null}
                 </section>
 
                 <section aria-labelledby="programa">
@@ -531,7 +538,7 @@ export function CourseDetailPage({
                       Conteúdo programático
                     </h2>
                     <p className="mt-2 font-tk-serif text-[1.05rem] font-normal leading-[1.45] text-tk-ink-muted">
-                      {course.modules.length} módulos · {course.durationLabel} · material de apoio e modelos incluídos
+                      {course.modules.length} módulo{course.modules.length === 1 ? "" : "s"} · {course.durationLabel}
                     </p>
                   </div>
 
@@ -603,15 +610,18 @@ export function CourseDetailPage({
 
                     <div className="min-w-0 flex-1">
                       <h2 id="instrutor" className="font-tk-display text-[1.7rem] font-bold tracking-[-0.01em] text-tk-ink">
-                        {instructor?.name ?? "Instrutor"}
+                        {instructor?.name ?? "Instrutor a confirmar"}
                       </h2>
-                      <div className="mt-1 text-sm font-medium text-tk-accent-strong">
-                        {instructor?.specialty ?? "Especialista do curso"}
-                      </div>
-                      <p className="mt-4 max-w-[70ch] text-sm leading-7 text-tk-ink-muted">
-                        {instructor?.bio ??
-                          "Mestre em sua área de atuação, com experiência prática em órgãos e empresas, conduzindo turmas com foco em aplicação imediata."}
-                      </p>
+                      {instructor?.specialty ? (
+                        <div className="mt-1 text-sm font-medium text-tk-accent-strong">{instructor.specialty}</div>
+                      ) : null}
+                      {instructor?.bio ? (
+                        <p className="mt-4 max-w-[70ch] text-sm leading-7 text-tk-ink-muted">{instructor.bio}</p>
+                      ) : (
+                        <p className="mt-4 max-w-[70ch] text-sm leading-7 text-tk-ink-muted">
+                          A equipe responsável será informada quando a turma for confirmada.
+                        </p>
+                      )}
                       <div className="mt-5 flex flex-wrap gap-2">
                         <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-[var(--tk-surface-2)] px-3 py-1.5 text-caption font-semibold text-tk-ink">
                           <UserRound aria-hidden="true" className="h-4 w-4 text-tk-accent" />
@@ -649,7 +659,7 @@ export function CourseDetailPage({
                         </div>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="mb-3 flex gap-1" aria-label={`Avaliação ${testimonial.rating} de 5`}>
+                        <div role="img" className="mb-3 flex gap-1" aria-label={`Avaliação ${testimonial.rating} de 5`}>
                           {Array.from({ length: testimonial.rating }).map((_, index) => (
                             <Star key={`star-${index}`} aria-hidden="true" className="h-4 w-4 fill-tk-accent text-tk-accent" />
                           ))}
@@ -692,7 +702,7 @@ export function CourseDetailPage({
                     </Accordion>
                   </div>
                 </section>
-              </main>
+              </div>
             </div>
 
             <aside className="border-t border-[var(--tk-border)] bg-[var(--tk-surface)] xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:self-start">
@@ -742,7 +752,10 @@ export function CourseDetailPage({
                               type="button"
                               role="radio"
                               aria-checked={selected}
+                              tabIndex={selected ? 0 : -1}
+                              data-class-option={trainingClass.id}
                               disabled={!selectable}
+                              onKeyDown={(event) => handleClassOptionKeyDown(event, trainingClass.id)}
                               onClick={() => {
                                 if (selectable) setSelectedClassId(trainingClass.id);
                               }}

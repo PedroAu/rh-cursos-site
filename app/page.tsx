@@ -7,7 +7,7 @@ import {
 } from "@/lib/supabase/rh-cursos-api";
 import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-server";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const HOME_META_DESCRIPTION =
   "Cursos, treinamentos in company e consultoria em eSocial, Departamento Pessoal e licitações para órgãos públicos e empresas. Desde 2007, em todo o Brasil.";
@@ -35,6 +35,7 @@ export default async function Page() {
 
   return (
     <PublicPageShell
+      bootstrapPublicData={false}
       initialData={{
         courses: catalogState.catalog.courses,
         classes: catalogState.catalog.classes,

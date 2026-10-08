@@ -1,19 +1,33 @@
 "use client";
 
-import { Bell, CircleHelp, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 
 import type { DashboardRole } from "@/lib/auth";
 import { ADMIN_MOBILE_DRAWER_ID } from "@/features/admin-shell/components/admin-mobile-drawer";
 import { Button } from "@/components/ui/button";
+import {
+  getDashboardContextLabel,
+  getDashboardNavItems,
+  isDashboardNavItemActive,
+} from "@/features/admin-shell/config/admin-navigation";
+import { useLocation } from "@/lib/router-compat";
+import { getDefaultDashboardPath } from "@/lib/session-routing";
 
 export function AdminTopbar({
   opened,
-  onToggle
+  onToggle,
+  role,
 }: {
   opened: boolean;
   onToggle: () => void;
   role: DashboardRole;
 }) {
+  const location = useLocation();
+  const homePath = getDefaultDashboardPath(role);
+  const activeItem = getDashboardNavItems(role).find((item) =>
+    isDashboardNavItemActive(item.to, location.pathname, location.hash ?? "", homePath)
+  );
+
   return (
     <header className="fixed inset-x-0 top-0 z-40 flex h-[72px] items-center gap-3 border-b border-tk-line bg-tk-surface/96 px-4 backdrop-blur-md sm:px-5 lg:left-[248px] lg:px-6">
       <Button
@@ -28,29 +42,11 @@ export function AdminTopbar({
         <Menu size={20} />
       </Button>
 
-      <div className="flex flex-1 items-center justify-end gap-3">
-        <Button
-          variant="ghost"
-          size="icon"
-          disabled
-          aria-disabled="true"
-          title="Notificações em breve"
-          aria-label="Notificações (em breve)"
-          className="rounded-full text-tk-ink"
-        >
-          <Bell size={19} />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          disabled
-          aria-disabled="true"
-          title="Central de ajuda em breve"
-          aria-label="Ajuda (em breve)"
-          className="rounded-full text-tk-ink"
-        >
-          <CircleHelp size={19} />
-        </Button>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-tk-ink-muted">
+          {getDashboardContextLabel(role)}
+        </p>
+        <p className="truncate text-base font-bold text-tk-ink">{activeItem?.label ?? "Área autenticada"}</p>
       </div>
     </header>
   );

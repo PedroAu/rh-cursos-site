@@ -13,12 +13,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/router-compat", () => ({
-  useNavigate: () => mocks.navigate
+  useNavigate: () => mocks.navigate,
+  useSearchParams: () => [mocks.searchParams, vi.fn()]
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => mocks.pathname,
-  useSearchParams: () => mocks.searchParams
+  usePathname: () => mocks.pathname
 }));
 
 vi.mock("next/image", () => ({
@@ -74,6 +74,19 @@ describe("LoginPage — destino deriva do papel server-side (REC-305)", () => {
     await submitCredentials();
 
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith("/aluno"));
+  });
+
+  it("preserva o papel do entrypoint real /login?next=/aluno no pedido de sessão", async () => {
+    mocks.pathname = "/login";
+    mocks.searchParams = new URLSearchParams({ next: "/aluno" });
+    mockLoginResponse("student");
+    render(<LoginPage />);
+    await submitCredentials();
+
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    const request = vi.mocked(global.fetch).mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(String(request.body))).toMatchObject({ role: "student" });
+    expect(screen.getByText("Portal do aluno")).toBeInTheDocument();
   });
 
   it("redireciona o instrutor para /instrutor quando o servidor devolve role=instructor", async () => {
@@ -139,7 +152,7 @@ describe("LoginPage — recuperação de senha real", () => {
   it("oferece recuperação real e navega para a tela segura", () => {
     render(<LoginPage />);
     fireEvent.click(screen.getByRole("button", { name: /Esqueci minha senha/i }));
-    expect(mocks.navigate).toHaveBeenCalledWith("/recuperar-senha");
+    expect(mocks.navigate).toHaveBeenCalledWith("/recuperar-senha?role=student");
   });
 
   it("não dispara toast de sucesso sem resposta do servidor", () => {
@@ -178,5 +191,18 @@ describe("LoginPage — acessibilidade da jornada crítica (REC-308)", () => {
     expect(describedBy).toBeTruthy();
     const errorNode = document.getElementById(describedBy as string);
     expect(errorNode).toHaveAttribute("role", "alert");
+  });
+
+  it("distingue bloqueio por excesso de tentativas de credenciais inválidas", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      json: async () => ({ error: "rate_limited" })
+    }) as unknown as typeof fetch;
+    render(<LoginPage />);
+    await submitCredentials();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Muitas tentativas/i);
+    expect(screen.queryByText(/E-mail ou senha incorretos/i)).not.toBeInTheDocument();
   });
 });

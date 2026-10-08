@@ -6,12 +6,13 @@ import { BookOpen, LogOut, Sparkles } from "lucide-react";
 import type { DashboardRole } from "@/lib/auth";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { getDashboardNavItems } from "@/features/admin-shell/config/admin-navigation";
+import { getDashboardNavigationLabel, getDashboardNavItems, isDashboardNavItemActive } from "@/features/admin-shell/config/admin-navigation";
 import { useAppStore } from "@/lib/app-store";
 import { getInitials } from "@/lib/get-initials";
 import { Link, useLocation } from "@/lib/router-compat";
 import { getDefaultDashboardPath } from "@/lib/session-routing";
 import { cn } from "@/lib/utils";
+import styles from "../dashboard-shell.module.css";
 
 function getRoleLabel(role: DashboardRole) {
   if (role === "student") return "portal do aluno";
@@ -28,7 +29,7 @@ export function AdminSidebar({ role }: { role: DashboardRole }) {
   const newLeadsCount = leads.filter((lead) => lead.status === "Novo").length;
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-tk-line bg-tk-surface-2 lg:flex">
+    <aside className={cn("fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-tk-line bg-tk-surface-2 lg:flex", styles.sidebar)}>
       <div className="px-6 py-8">
         <div className="flex items-start justify-between gap-2">
           <Link to="/" className="text-inherit no-underline">
@@ -43,15 +44,17 @@ export function AdminSidebar({ role }: { role: DashboardRole }) {
         </div>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-4 py-2" aria-label="Navegação administrativa principal">
+      <nav className="flex-1 overflow-y-auto px-4 py-2" aria-label={getDashboardNavigationLabel(role)}>
         <div className="flex flex-col gap-2">
           {navItems.map((item, index) => {
             const Icon = item.icon;
             const showGroup = role === "admin" && item.group !== navItems[index - 1]?.group;
-            const isActive =
-              item.to === homePath
-                ? location.pathname === item.to
-                : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
+            const isActive = isDashboardNavItemActive(
+              item.to,
+              location.pathname,
+              location.hash ?? "",
+              homePath
+            );
 
             return (
               <div key={item.to}>
@@ -64,7 +67,7 @@ export function AdminSidebar({ role }: { role: DashboardRole }) {
                   to={item.to}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-[1rem] font-bold transition",
+                    "flex items-center gap-3 rounded-tk-card-compact px-3 py-2.5 text-[1rem] font-bold transition",
                     isActive ? "bg-tk-accent-soft text-tk-brand" : "text-tk-ink-muted hover:bg-tk-surface"
                   )}
                 >

@@ -8,7 +8,7 @@ import {
 } from "@/lib/supabase/rh-cursos-api";
 import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-server";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Cursos para Servidores Públicos e Empresas — Presenciais e Online | RH Cursos",

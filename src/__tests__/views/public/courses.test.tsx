@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { render, screen } from "@/__tests__/utils";
+import { act, fireEvent, render, screen } from "@/__tests__/utils";
 import { CoursesPage } from "@/views/public/Courses";
 
 const mocks = vi.hoisted(() => ({
@@ -94,6 +94,11 @@ describe("CoursesPage", () => {
     mocks.setSearchParams.mockReset();
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+    mockStore.courses.splice(3);
+  });
+
   it("lista curso elegível mesmo sem turma aberta e oculta curso não elegível", () => {
     render(<CoursesPage />);
 
@@ -105,5 +110,42 @@ describe("CoursesPage", () => {
     expect(screen.getByRole("link", { name: /ver detalhes/i })).toHaveAttribute("href", "/cursos/curso-sem-turma");
     expect(screen.getByRole("link", { name: /ver turma/i })).toHaveAttribute("href", "/cursos/curso-com-turma");
     expect(screen.queryByText("Curso oculto")).not.toBeInTheDocument();
+  });
+
+  it("busca sem acento e anuncia a contagem filtrada", () => {
+    mocks.params = new URLSearchParams("q=pratica");
+    render(<CoursesPage />);
+
+    expect(screen.getByText("Curso de Departamento Pessoal na Prática (CLT)")).toBeInTheDocument();
+    expect(screen.queryByText("Curso de eSocial Leiaute 1.3")).not.toBeInTheDocument();
+    expect(screen.getByText((_, element) => element?.textContent === "1 de 2 cursos")).toBeInTheDocument();
+  });
+
+  it("grava a busca na URL após o debounce", () => {
+    vi.useFakeTimers();
+    render(<CoursesPage />);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Buscar no catálogo" }), { target: { value: "esocial" } });
+
+    act(() => vi.advanceTimersByTime(400));
+
+    const nextParams = mocks.setSearchParams.mock.calls.at(-1)?.[0] as URLSearchParams;
+    expect(nextParams.get("q")).toBe("esocial");
+  });
+
+  it("pagina o catálogo e preserva a navegação por URL", () => {
+    mockStore.courses.push(
+      ...Array.from({ length: 8 }, (_, index) => ({
+        ...mockStore.courses[0],
+        id: `course-extra-${index}`,
+        slug: `course-extra-${index}`,
+        title: `Curso Extra ${index}`
+      }))
+    );
+    render(<CoursesPage />);
+
+    expect(screen.getByRole("navigation", { name: "Paginação do catálogo" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
+    const nextParams = mocks.setSearchParams.mock.calls.at(-1)?.[0] as URLSearchParams;
+    expect(nextParams.get("page")).toBe("2");
   });
 });

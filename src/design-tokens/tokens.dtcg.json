@@ -278,6 +278,57 @@
     }
   },
 
+  "themes": {
+    "rh-v3": {
+      "$description": "Scoped RH Cursos visual identity activated by data-rh-ui=v3",
+      "selector": {
+        "$type": "string",
+        "$value": "[data-rh-ui=\"v3\"], .rh-ui-v3-toaster"
+      },
+      "colors": {
+        "$type": "color",
+        "brand": { "$value": "#115d82" },
+        "brand-hover": { "$value": "#0b4967" },
+        "interactive": { "$value": "#115d82" },
+        "petroleum": { "$value": "#052c41" },
+        "cyan": { "$value": "#00b7f1" },
+        "cyan-soft": { "$value": "#dff7ff" },
+        "gray": { "$value": "#909294" },
+        "text-muted": { "$value": "#6c6d6f" },
+        "surface": { "$value": "#ffffff" },
+        "surface-muted": { "$value": "#f3f8fa" },
+        "border": { "$value": "#c8d7de" },
+        "success": { "$value": "#13795b" },
+        "warning": { "$value": "#7a5600" },
+        "error": { "$value": "#b42318" }
+      },
+      "typography": {
+        "family": {
+          "$type": "fontFamily",
+          "$value": ["Open Sans", "Arial", "Helvetica Neue", "sans-serif"]
+        },
+        "weights": {
+          "$type": "fontWeight",
+          "regular": { "$value": "400" },
+          "semibold": { "$value": "600" },
+          "bold": { "$value": "700" }
+        }
+      },
+      "shape": {
+        "$type": "dimension",
+        "input": { "$value": "4px" },
+        "button": { "$value": "6px" },
+        "card": { "$value": "6px" },
+        "overlay": { "$value": "8px" }
+      },
+      "focus": {
+        "$type": "dimension",
+        "width": { "$value": "3px" },
+        "offset": { "$value": "3px" }
+      }
+    }
+  },
+
   "component": {
     "$description": "Component-specific tokens",
 

@@ -21,6 +21,9 @@ describe("password recovery helpers", () => {
       expect(getRecoveryRedirectUrl("https://app.example")).toBe(
         "https://app.example/auth/confirm?next=/recuperar-senha"
       );
+      expect(getRecoveryRedirectUrl("https://app.example", "student")).toBe(
+        "https://app.example/auth/confirm?next=/recuperar-senha&role=student"
+      );
     } finally {
       if (configured === undefined) delete process.env.NEXT_PUBLIC_APP_URL;
       else process.env.NEXT_PUBLIC_APP_URL = configured;

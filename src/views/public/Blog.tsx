@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useHotkey } from "@/hooks/use-hotkey";
@@ -17,6 +18,7 @@ import {
 } from "@/lib/supabase/rh-cursos-api";
 import { publicTestBaselineBlogPosts } from "@/lib/public-test-baseline";
 import { Link, useSearchParams } from "@/lib/router-compat";
+import { normalizeSearchText } from "@/lib/search-normalization";
 import type { BlogPost } from "@/types";
 import { cn, formatDate } from "@/lib/utils";
 
@@ -34,39 +36,39 @@ const canvasCategories = [
 const categoryPresentation: Record<string, { glyph: string; tint: string }> = {
   Compliance: {
     glyph: "✓",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in_srgb,var(--tk-focus) 78%,white))"
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 60%,var(--tk-focus)),color-mix(in srgb,var(--tk-focus) 78%,white))"
   },
   "Departamento Pessoal": {
     glyph: "•",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--rh-gray) 88%,var(--tk-brand)),color-mix(in_srgb,var(--rh-gray) 62%,white))"
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 88%,var(--rh-gray)),color-mix(in srgb,var(--rh-v3-petroleum) 62%,var(--tk-brand)))"
   },
   eSocial: {
     glyph: "•",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--rh-gray) 88%,var(--tk-brand)),color-mix(in_srgb,var(--rh-gray) 62%,white))"
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 88%,var(--rh-gray)),color-mix(in srgb,var(--rh-v3-petroleum) 62%,var(--tk-brand)))"
   },
   "Folha de Pagamento": {
     glyph: "≡",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-accent) 66%,var(--tk-brand)),color-mix(in_srgb,var(--tk-focus) 60%,white))"
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-accent) 66%,var(--tk-brand)),color-mix(in srgb,var(--tk-focus) 60%,white))"
   },
   "Gestão Pública": {
     glyph: "◇",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 72%,var(--tk-accent)),var(--tk-success))"
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 72%,var(--tk-accent)),var(--tk-success))"
   },
   LGPD: {
     glyph: "◆",
-    tint: "linear-gradient(135deg,var(--tk-accent),color-mix(in_srgb,var(--tk-accent) 72%,white))"
+    tint: "linear-gradient(135deg,var(--tk-accent),color-mix(in srgb,var(--tk-accent) 72%,white))"
   },
   Liderança: {
     glyph: "✦",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-brand) 34%,var(--tk-cream-dark)),color-mix(in_srgb,var(--tk-cream-dark) 82%,white))"
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-brand) 34%,var(--tk-cream-dark)),color-mix(in srgb,var(--tk-cream-dark) 82%,white))"
   },
   Licitações: {
     glyph: "§",
-    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in_srgb,var(--tk-brand) 76%,var(--tk-accent)))"
+    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-brand) 76%,var(--tk-accent)))"
   },
   Tecnologia: {
     glyph: "◈",
-    tint: "linear-gradient(135deg,color-mix(in_srgb,var(--tk-accent) 58%,var(--tk-focus)),color-mix(in_srgb,var(--tk-focus) 72%,white))"
+    tint: "linear-gradient(135deg,color-mix(in srgb,var(--tk-accent) 58%,var(--tk-focus)),color-mix(in srgb,var(--tk-focus) 72%,white))"
   }
 };
 
@@ -96,7 +98,7 @@ function normalizeCategoryParam(value: string | null): (typeof canvasCategories)
 function getPresentation(post: BlogPost) {
   return categoryPresentation[post.category] ?? {
     glyph: "•",
-    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in_srgb,var(--tk-brand) 76%,var(--tk-accent)))"
+    tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-brand) 76%,var(--tk-accent)))"
   };
 }
 
@@ -106,7 +108,7 @@ function SectionEyebrow({ children }: { children: string }) {
   );
 }
 
-export function BlogPage() {
+export function BlogPage({ availability = "available" }: { availability?: "available" | "unavailable" }) {
   const { blogPosts, createLead } = useAppStore();
   const publicBaselineEnabled =
     isExplicitPublicTestBaselineEnabled() ||
@@ -122,6 +124,8 @@ export function BlogPage() {
   const [category, setCategory] = useState<(typeof canvasCategories)[number]>("Todos");
   const [newsletterName, setNewsletterName] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterConsent, setNewsletterConsent] = useState(false);
+  const [newsletterFeedback, setNewsletterFeedback] = useState<{ tone: "error" | "success"; message: string } | null>(null);
   const [isSubmittingNewsletter, setIsSubmittingNewsletter] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -129,6 +133,11 @@ export function BlogPage() {
   const debouncedQuery = useDebouncedValue(query);
 
   useEffect(() => {
+    if (availability === "unavailable") {
+      setIsInitialLoading(false);
+      return;
+    }
+
     if (effectiveBlogPosts.length > 0) {
       setIsInitialLoading(false);
       return;
@@ -136,7 +145,7 @@ export function BlogPage() {
 
     const timer = window.setTimeout(() => setIsInitialLoading(false), 450);
     return () => window.clearTimeout(timer);
-  }, [effectiveBlogPosts.length]);
+  }, [availability, effectiveBlogPosts.length]);
 
   useEffect(() => {
     syncingFromUrlRef.current = true;
@@ -181,12 +190,12 @@ export function BlogPage() {
   );
 
   const filteredPosts = useMemo(() => {
-    const normalizedQuery = debouncedQuery.trim().toLowerCase();
+    const normalizedQuery = normalizeSearchText(debouncedQuery);
 
     return publishedPosts.filter((post) => {
       const displayCategory = normalizeBlogCategory(post.category);
       const matchesCategory = category === "Todos" || displayCategory === category;
-      const haystack = [post.title, post.summary, post.author, post.category, ...post.tags].join(" ").toLowerCase();
+      const haystack = normalizeSearchText([post.title, post.summary, post.author, post.category, ...post.tags].join(" "));
       const matchesQuery = !normalizedQuery || haystack.includes(normalizedQuery);
 
       return matchesCategory && matchesQuery;
@@ -210,13 +219,19 @@ export function BlogPage() {
   const visibleCount = filteredPosts.length;
 
   const submitNewsletter = async () => {
+    setNewsletterFeedback(null);
     if (!newsletterName.trim()) {
-      toast.error("Informe seu nome para continuar.");
+      setNewsletterFeedback({ tone: "error", message: "Informe seu nome para continuar." });
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail)) {
-      toast.error("Informe um e-mail válido para continuar.");
+      setNewsletterFeedback({ tone: "error", message: "Informe um e-mail válido para continuar." });
+      return;
+    }
+
+    if (!newsletterConsent) {
+      setNewsletterFeedback({ tone: "error", message: "Autorize o contato por e-mail para enviar a solicitação." });
       return;
     }
 
@@ -229,13 +244,17 @@ export function BlogPage() {
         type: "Newsletter",
         courseInterest: "Newsletter",
         origin: "Blog",
-        message: "Cadastro de newsletter pelo blog."
+        message: "Solicitação de recebimento de conteúdos pelo blog, com consentimento expresso para contato por e-mail."
       });
       setNewsletterName("");
       setNewsletterEmail("");
-      toast.success("Cadastro concluído para a newsletter.");
+      setNewsletterConsent(false);
+      setNewsletterFeedback({ tone: "success", message: "Solicitação registrada. A equipe usará o e-mail informado para este contato." });
+      toast.success("Solicitação registrada.");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Não foi possível concluir o cadastro.");
+      const message = error instanceof Error ? error.message : "Não foi possível enviar a solicitação.";
+      setNewsletterFeedback({ tone: "error", message });
+      toast.error(message);
     } finally {
       setIsSubmittingNewsletter(false);
     }
@@ -247,7 +266,7 @@ export function BlogPage() {
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] py-14 md:w-[min(var(--tk-container),calc(100%-40px))] md:py-16">
           <SectionEyebrow>Conteúdo · Análises · Prática</SectionEyebrow>
           <h1 className="mt-5 max-w-[12ch] font-tk-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.03em] text-tk-ink md:text-[3rem]">
-            Blog: a norma explicada de um jeito que você <em className="italic">usa</em>
+            Conteúdos para acompanhar temas de <em className="italic">RH e gestão pública</em>
           </h1>
           <p className="mt-4 max-w-[60ch] font-tk-serif text-[1.16rem] font-normal leading-[1.45] text-tk-ink-muted">
             Análises práticas de eSocial, folha de pagamento e Departamento Pessoal para organizações públicas,
@@ -258,6 +277,11 @@ export function BlogPage() {
 
       <section className="py-14">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]">
+          {availability === "unavailable" ? (
+            <div role="alert" className="mb-8 rounded-tk-card border border-tk-error/25 bg-tk-error/10 px-6 py-5 text-sm text-tk-error">
+              Não foi possível carregar as publicações agora. Tente novamente mais tarde.
+            </div>
+          ) : null}
           {featuredPost ? (
             <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr]">
               <Card className="overflow-hidden rounded-tk-card border-tk-line bg-tk-surface">
@@ -265,11 +289,11 @@ export function BlogPage() {
                   className="relative flex h-[300px] items-start overflow-hidden px-8 py-7 text-white"
                   style={{ background: getPresentation(featuredPost).tint }}
                 >
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-tk-brand-hover px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
                     <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden />
                     Em destaque · {featuredPost.category}
                   </span>
-                  <span className="absolute bottom-3 right-4 font-tk-display text-[96px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/25">
+                  <span aria-hidden="true" className="absolute bottom-3 right-4 font-tk-display text-[96px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/25">
                     {getPresentation(featuredPost).glyph}
                   </span>
                 </div>
@@ -293,7 +317,7 @@ export function BlogPage() {
                 <CardContent className="p-7">
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-tk-error" aria-hidden />
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-tk-ink-muted">Em alta esta semana</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-tk-ink-muted">Publicações recentes</p>
                   </div>
                   <div className="mt-5">
                     {trendingItems.map((item, index) => (
@@ -328,7 +352,9 @@ export function BlogPage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 className="font-tk-display text-[2rem] font-bold tracking-[-0.02em] text-tk-ink">Últimos artigos</h2>
-              <p className="mt-1 text-sm text-tk-ink-muted">{visibleCount} publicações · atualizado toda semana</p>
+              <p className="mt-1 text-sm text-tk-ink-muted" aria-live="polite">
+                {visibleCount} {visibleCount === 1 ? "publicação" : "publicações"}
+              </p>
             </div>
             <div role="search" className="flex w-full max-w-[420px] items-center gap-2">
               <div className="relative flex-1">
@@ -360,6 +386,7 @@ export function BlogPage() {
               <button
                 key={item}
                 type="button"
+                aria-pressed={category === item}
                 onClick={() => setCategory(item)}
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm font-semibold transition",
@@ -393,10 +420,10 @@ export function BlogPage() {
                   <Link key={post.id} to={`/blog/${post.slug}`} className="block">
                     <Card interactive className="h-full overflow-hidden rounded-tk-card border-tk-line bg-tk-surface transition hover:-translate-y-1">
                       <div className="relative h-[158px] px-5 py-4 text-white" style={{ background: presentation.tint }}>
-                        <span className="inline-flex rounded-full bg-white/18 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
+                        <span className="inline-flex rounded-full bg-tk-brand-hover px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
                           {post.category}
                         </span>
-                        <span className="absolute bottom-2 right-4 font-tk-display text-[56px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/30">
+                        <span aria-hidden="true" className="absolute bottom-2 right-4 font-tk-display text-[56px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/30">
                           {presentation.glyph}
                         </span>
                       </div>
@@ -415,11 +442,17 @@ export function BlogPage() {
               })}
             </div>
             ) : null
-          ) : (
+          ) : availability === "unavailable" ? null : (
             <Card className="rounded-tk-card border-tk-line bg-tk-surface">
               <CardContent className="p-10 text-center">
-                <h3 className="font-tk-display text-[1.5rem] font-bold text-tk-ink">Nenhum artigo encontrado</h3>
-                <p className="mt-3 text-sm text-tk-ink-muted">Tente outra palavra-chave ou categoria.</p>
+                <h3 className="font-tk-display text-[1.5rem] font-bold text-tk-ink">
+                  {query || category !== "Todos" ? "Nenhum artigo encontrado" : "Nenhum artigo publicado"}
+                </h3>
+                <p className="mt-3 text-sm text-tk-ink-muted">
+                  {query || category !== "Todos"
+                    ? "Tente outra palavra-chave ou categoria."
+                    : "Novas publicações aparecerão aqui quando estiverem disponíveis."}
+                </p>
               </CardContent>
             </Card>
           )}
@@ -427,39 +460,71 @@ export function BlogPage() {
       </section>
 
       <section className="border-y border-[var(--rh-paper-line)] bg-[var(--rh-paper-a)] py-16">
-        <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] gap-10 md:w-[min(var(--tk-container),calc(100%-40px))] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] grid-cols-1 gap-10 md:w-[min(var(--tk-container),calc(100%-40px))] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <Badge tone="neutral" className="w-fit border-transparent bg-tk-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-tk-surface">
-              Newsletter quinzenal
+              Atualizações por e-mail
             </Badge>
             <h2 className="mt-5 max-w-[12ch] font-tk-display text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] text-tk-ink">
-              Receba a leitura certa antes da <em className="italic">próxima</em> mudança
+              Solicite o recebimento de novos <em className="italic">conteúdos</em>
             </h2>
             <p className="mt-4 max-w-[36ch] font-tk-serif text-[1.12rem] font-normal leading-[1.5] text-tk-ink-muted">
-              Uma edição a cada duas semanas com o que mudou nas normas, o que fazer a respeito e os artigos que valem
-              o seu tempo. Sem spam.
+              Informe seu contato para receber comunicações editoriais da RH Cursos por e-mail.
             </p>
           </div>
 
-          <Card className="rounded-tk-card border-tk-line bg-tk-surface">
-            <CardContent className="space-y-4 p-8">
+          <Card className="min-w-0 rounded-tk-card border-tk-line bg-tk-surface p-0">
+            <CardContent className="mt-0 p-6 sm:p-8">
+              <form
+                noValidate
+                className="space-y-4"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void submitNewsletter();
+                }}
+              >
               <Input
                 value={newsletterName}
-                onChange={(event) => setNewsletterName(event.target.value)}
+                onChange={(event) => {
+                  setNewsletterName(event.target.value);
+                  setNewsletterFeedback(null);
+                }}
                 placeholder="Seu nome"
                 aria-label="Seu nome"
               />
               <Input
                 type="email"
                 value={newsletterEmail}
-                onChange={(event) => setNewsletterEmail(event.target.value)}
+                onChange={(event) => {
+                  setNewsletterEmail(event.target.value);
+                  setNewsletterFeedback(null);
+                }}
                 placeholder="Seu melhor e-mail"
                 aria-label="Seu melhor e-mail"
               />
-              <Button className="w-full" size="lg" loading={isSubmittingNewsletter} onClick={submitNewsletter}>
-                Quero receber →
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-tk-ink-muted">
+                <Checkbox
+                  checked={newsletterConsent}
+                  onCheckedChange={(checked) => {
+                    setNewsletterConsent(checked);
+                    setNewsletterFeedback(null);
+                  }}
+                  aria-label="Autorizar contato por e-mail"
+                />
+                <span>Autorizo a RH Cursos a usar este e-mail para enviar conteúdos e comunicações editoriais.</span>
+              </label>
+              {newsletterFeedback ? (
+                <p
+                  role={newsletterFeedback.tone === "error" ? "alert" : "status"}
+                  className={newsletterFeedback.tone === "error" ? "text-sm text-tk-error" : "text-sm text-tk-success"}
+                >
+                  {newsletterFeedback.message}
+                </p>
+              ) : null}
+              <Button type="submit" className="w-full" size="lg" loading={isSubmittingNewsletter}>
+                Solicitar recebimento →
               </Button>
-              <p className="text-center text-xs text-tk-ink-muted">+4.200 profissionais já recebem. Cancele quando quiser.</p>
+              </form>
             </CardContent>
           </Card>
         </div>

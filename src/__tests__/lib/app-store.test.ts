@@ -96,6 +96,8 @@ const mocks = vi.hoisted(() => {
       jobTitle: "Analista",
       enrollmentType: "Pessoa física",
       paymentMethod: "Pix",
+      paymentStatus: "Pago",
+      amountPaid: 890,
       courseId: "course-1",
       classId: "class-1",
       status: "Confirmada",
@@ -304,7 +306,7 @@ function renderStore(
 
 function buildEnrollmentPayload(
   store: Store,
-): Omit<Enrollment, "id" | "createdAt" | "status" | "paymentMethod"> {
+): Omit<Enrollment, "id" | "createdAt" | "status" | "paymentMethod" | "paymentStatus" | "amountPaid"> {
   const targetClass = store.classes.find((item) => item.availableSeats > 0);
   const course = store.courses.find((item) => item.id === targetClass?.courseId) ?? store.courses[0];
 

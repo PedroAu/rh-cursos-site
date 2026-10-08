@@ -6,6 +6,7 @@ import {
   MAX_PAGE_SIZE,
   fromDbEnrollmentStatus,
   fromDbPaymentMethod,
+  fromDbPaymentStatus,
   fromDbStudentType,
   listEnrollments,
   listStudents,
@@ -26,6 +27,8 @@ function joinedRow(overrides: Record<string, unknown> = {}) {
     aluno_id: "aluno-1",
     turma_id: "turma-1",
     status_inscricao: "Confirmada",
+    status_pagamento: "Pago",
+    valor_pago: 890,
     forma_pagamento: "Cartao",
     tipo_inscricao: "Empresa",
     observacoes: "obs interna",
@@ -92,6 +95,12 @@ describe("fromDb* — conversões inversas de enum", () => {
     expect(fromDbPaymentMethod(null)).toBeNull();
     expect(fromDbPaymentMethod("Desconhecido")).toBeNull();
   });
+
+  it("status_pagamento permanece independente do status da inscrição", () => {
+    expect(fromDbPaymentStatus("Pago")).toBe("Pago");
+    expect(fromDbPaymentStatus("Estornado")).toBe("Estornado");
+    expect(fromDbPaymentStatus(null)).toBe("Pendente");
+  });
 });
 
 describe("mapDbEnrollment / mapDbStudent — projeção DB→domínio", () => {
@@ -106,6 +115,8 @@ describe("mapDbEnrollment / mapDbStudent — projeção DB→domínio", () => {
       jobTitle: "Analista",
       enrollmentType: "Empresa",
       paymentMethod: "Cartão",
+      paymentStatus: "Pago",
+      amountPaid: 890,
       courseId: "curso-9",
       classId: "turma-1",
       status: "Confirmada",

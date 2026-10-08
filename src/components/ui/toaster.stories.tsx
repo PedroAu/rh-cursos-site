@@ -24,7 +24,7 @@ export const Playground: Story = {
   render: () => (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       <AppToaster />
-      <Button onClick={() => toast.success("Inscrição confirmada!")}>Sucesso</Button>
+      <Button onClick={() => toast.success("Ação concluída.")}>Sucesso</Button>
       <Button variant="outline" onClick={() => toast.error("Falha ao salvar.")}>
         Erro
       </Button>

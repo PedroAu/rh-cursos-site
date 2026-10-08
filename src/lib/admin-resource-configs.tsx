@@ -154,7 +154,7 @@ export type ResourceConfig = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onEdit: (row: any) => void;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onDelete?: (row: any) => void;
+  onDelete?: (row: any) => void | Promise<void>;
   onSave: () => Promise<void>;
   fields: FieldConfig[];
 };
@@ -1116,6 +1116,8 @@ export function buildResourceConfig(
           trainingClass?.modality ?? "",
           item.enrollmentType ?? "",
           item.status,
+          item.paymentStatus,
+          item.paymentMethod ?? "",
         ]
           .some((value) => lower(value).includes(normalizedSearch));
       });
@@ -1172,7 +1174,7 @@ export function buildResourceConfig(
         (item) => item.status === "Confirmada" || item.status === "Concluída"
       ).length;
       const awaitingPaymentEnrollments = store.enrollments.filter(
-        (item) => item.status === "Aguardando pagamento"
+        (item) => item.paymentStatus === "Pendente"
       ).length;
       const completedEnrollmentsTotal = store.enrollments.filter((item) => item.status === "Concluída").length;
 
@@ -1226,23 +1228,25 @@ export function buildResourceConfig(
           },
           { key: "createdAt", label: "Inscrição", render: (row: Enrollment) => formatAdminDate(row.createdAt) },
           {
-            key: "paymentMethod",
-            label: "Pagamento",
-            render: (row: Enrollment) => row.paymentMethod
-              ? <Badge variant="muted">{row.paymentMethod}</Badge>
-              : "Informação indisponível",
+            key: "paymentStatus",
+            label: "Status do pagamento",
+            render: (row: Enrollment) => renderStatusBadge(row.paymentStatus),
           },
           {
-            key: "value",
-            label: "Valor",
-            render: (row: Enrollment) => {
-              const trainingClass = store.classes.find((item) => item.id === row.classId);
-              const course = store.courses.find((item) => item.id === row.courseId);
-              const value = trainingClass?.price || course?.price;
-              return typeof value === "number" && value > 0
-                ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value)
-                : "Informação indisponível";
-            },
+            key: "paymentMethod",
+            label: "Forma de pagamento",
+            render: (row: Enrollment) => row.paymentMethod
+              ? <Badge variant="muted">{row.paymentMethod}</Badge>
+              : "Não informada",
+          },
+          {
+            key: "amountPaid",
+            label: "Valor pago",
+            render: (row: Enrollment) => row.paymentStatus === "Isento"
+              ? "Isento"
+              : row.amountPaid > 0
+                ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(row.amountPaid)
+                : "Nenhum valor pago",
           },
           {
             key: "enrollmentType",
@@ -1257,7 +1261,7 @@ export function buildResourceConfig(
             },
             exportValue: (row: Enrollment) => row.enrollmentType || "Informação indisponível",
           },
-          { key: "status", label: "Status", render: (row: Enrollment) => renderStatusBadge(row.status) },
+          { key: "status", label: "Status da inscrição", render: (row: Enrollment) => renderStatusBadge(row.status) },
         ],
         onEdit: (row: Enrollment) => {
           const selectedCourse = store.courses.find((course) => course.id === row.courseId);
@@ -1277,6 +1281,12 @@ export function buildResourceConfig(
               : "Turma não localizada",
             createdAtLabel: formatAdminDate(row.createdAt),
             paymentMethod: row.paymentMethod,
+            paymentStatus: row.paymentStatus,
+            amountPaidLabel: row.paymentStatus === "Isento"
+              ? "Isento"
+              : row.amountPaid > 0
+                ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(row.amountPaid)
+                : "Nenhum valor pago",
             enrollmentType: row.enrollmentType,
             derivedStatus: deriveEnrollmentOperationalStatus(row, selectedClass),
             status: row.status,
@@ -1324,7 +1334,9 @@ export function buildResourceConfig(
               { key: "courseTitle", label: "Curso", type: "readonly", section: "Contexto da inscrição" },
               { key: "classLabel", label: "Turma", type: "readonly", section: "Contexto da inscrição" },
               { key: "createdAtLabel", label: "Data da inscrição", type: "readonly", section: "Contexto da inscrição" },
-              { key: "paymentMethod", label: "Pagamento", type: "readonly", section: "Contexto da inscrição" },
+              { key: "paymentStatus", label: "Status do pagamento", type: "readonly", section: "Contexto financeiro" },
+              { key: "paymentMethod", label: "Forma de pagamento", type: "readonly", section: "Contexto financeiro" },
+              { key: "amountPaidLabel", label: "Valor pago", type: "readonly", section: "Contexto financeiro" },
               { key: "enrollmentType", label: "Tipo de inscrição", type: "readonly", section: "Contexto da inscrição" },
               { key: "derivedStatus", label: "Status derivado", type: "readonly", section: "Contexto da inscrição" },
               {

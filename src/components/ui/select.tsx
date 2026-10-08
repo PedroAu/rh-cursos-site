@@ -1,7 +1,10 @@
+"use client";
+
 import type * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 
+import { RhUiPortal } from "@/components/providers/rh-ui-scope";
 import { cn } from "@/lib/utils";
 
 export const Select = SelectPrimitive.Root;
@@ -34,17 +37,21 @@ export function SelectContent({
   ...props
 }: React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>) {
   return (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
-        className={cn(
-          "z-50 overflow-hidden rounded-tk-glass border border-tk-line bg-tk-surface shadow-tk-card",
-          className
-        )}
-        {...props}
-      >
-        <SelectPrimitive.Viewport className="p-2">{children}</SelectPrimitive.Viewport>
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
+    <RhUiPortal>
+      {(container) => (
+        <SelectPrimitive.Portal container={container}>
+          <SelectPrimitive.Content
+            className={cn(
+              "z-50 overflow-hidden rounded-tk-glass border border-tk-line bg-tk-surface shadow-tk-card",
+              className
+            )}
+            {...props}
+          >
+            <SelectPrimitive.Viewport className="p-2">{children}</SelectPrimitive.Viewport>
+          </SelectPrimitive.Content>
+        </SelectPrimitive.Portal>
+      )}
+    </RhUiPortal>
   );
 }
 

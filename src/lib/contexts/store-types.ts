@@ -37,7 +37,7 @@ export type AppStoreInitialData = Partial<Omit<AppState, "currentSession">>;
 
 export type EnrollmentPayload = Omit<
   Enrollment,
-  "id" | "createdAt" | "status" | "paymentMethod"
+  "id" | "createdAt" | "status" | "paymentMethod" | "paymentStatus" | "amountPaid"
 >;
 export type EnrollmentReceipt = {
   enrollmentId: string;

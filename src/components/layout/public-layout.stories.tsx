@@ -12,7 +12,13 @@ const meta = {
   title: "Layout/PublicLayout",
   component: PublicLayout,
   decorators: [withAppStore],
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    nextjs: {
+      appDirectory: true,
+      navigation: { pathname: "/" },
+    },
+  },
   tags: ["autodocs"],
 } satisfies Meta<typeof PublicLayout>;
 

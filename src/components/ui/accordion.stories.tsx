@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 const items = [
   { value: "a", q: "Como faço minha inscrição?", a: "Escolha o curso, selecione a turma e conclua o checkout." },
-  { value: "b", q: "Recebo certificado?", a: "Sim, emitido conforme a turma contratada." },
+  { value: "b", q: "Existe material complementar?", a: "A disponibilidade é informada na descrição de cada oferta." },
   { value: "c", q: "Órgãos públicos podem contratar?", a: "Sim, inclusive por empenho." },
 ];
 
