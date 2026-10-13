@@ -85,7 +85,7 @@ Todas passam por `app/admin/layout.tsx`, que valida sessão/role no servidor e c
 
 ## Extensão CRM — 13/10/2026
 
-A [Story CRM-01](../stories/2026-10-13-crm-operacao-comercial.md) acrescenta uma rota administrativa ao inventário histórico de 08/10. O candidato de publicação parte de `origin/main` em `4e5ca319a9d1ecc552c879090542316e4b621812`, preserva os demais módulos e inclui somente o escopo CRM. O usuário autorizou migração, verificação com sessão real e publicação em 13/10; essa autorização não representa execução concluída.
+A [Story CRM-01](../stories/2026-10-13-crm-operacao-comercial.md) acrescenta uma rota administrativa ao inventário histórico de 08/10. A versão foi preparada de `origin/main` em `4e5ca319a9d1ecc552c879090542316e4b621812`, preservando os demais módulos. Migração e runtime `33d64fb` foram publicados após autorização de 13/10: Worker `5ad3c4cb-5f14-4f47-9942-a405e2f5cb0d`, com smoke e sessão real no domínio aprovados. Evidência própria no [gate de release](../qa/gates/2026-10-13-crm-release.md); o inventário histórico não é reescrito como uma nova validação geral.
 
 | Rota | Código real | Escopo e contratos | Validação |
 |---|---|---|---|

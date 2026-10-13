@@ -1,5 +1,5 @@
 ---
-status: Ready for Review
+status: Done
 story: "CRM-01"
 title: "CRM — oportunidades, atividades e visão comercial"
 ---
@@ -8,11 +8,11 @@ title: "CRM — oportunidades, atividades e visão comercial"
 
 ## Status
 
-Ready for Review
+Done
 
-Implementação CRM validada no candidato isolado: 1150 testes unitários, build completo Next/OpenNext e gates de lint/typecheck/design/API passaram. O helper final de banco passou 81 asserções SQL e concorrência real, incluindo acesso direto com MFA. A única migração CRM foi aplicada em produção, com postflight aprovado e tabelas inicialmente vazias. Sessão real de desenvolvimento passou 4/4 jornadas; o gate das mesmas jornadas no bundle compilado está em execução e publicação do frontend permanece pendente. A compilação isolada e lacunas do checkout original são histórico da preparação e não descrevem o estado atual do candidato.
+CRM publicado em [www.rhcursos.com.br/admin/crm/](https://www.rhcursos.com.br/admin/crm/), runtime `33d64fb`, Worker `5ad3c4cb-5f14-4f47-9942-a405e2f5cb0d`. Migração exclusiva aplicada; 1150 unidades, 81 asserções SQL, build completo e quatro jornadas reais via npm test passaram. Smoke e sessão administrativa real confirmaram o workspace no domínio. A PR 58 permanece aberta, com CI em curso; Done representa esta implementação/publicação, sem declarar merge.
 
-**Publicação autorizada em 13/10/2026.** O novo pedido do usuário cobre migração CRM, validação com sessão real e publicação. A execução segue no candidato isolado `.worktrees/crm-operacao-release`, criado de `origin/main` em `4e5ca319a9d1ecc552c879090542316e4b621812`, com alterações CRM selecionadas. A migração `20261013120000` foi aplicada no destino de produção; deploy do frontend ainda não ocorreu. Evidências locais anteriores pertencem à preparação; cada gate de release identifica o candidato e ambiente efetivamente usados.
+**Publicação autorizada e executada em 13/10/2026.** O pedido cobriu migração CRM, validação com sessão real e publicação. A versão foi preparada em `.worktrees/crm-operacao-release`, a partir de `origin/main` em `4e5ca319a9d1ecc552c879090542316e4b621812`, com alterações CRM selecionadas. Migração `20261013120000` e frontend foram publicados; o [gate de release](../qa/gates/2026-10-13-crm-release.md) identifica ambiente, artefato e resultados.
 
 **Autoridade da versão de publicação:** `/Users/pedroaugusto/Documents/RH Cursos/site_1.0/.worktrees/crm-operacao-release` e o commit/artefato registrado no [gate de release](../qa/gates/2026-10-13-crm-release.md). O checkout `rh-cursos-site` contém outros trabalhos e contratos de autorização anteriores; não é a versão desta publicação. O backport de API/testes dependente do guard MFA novo foi retirado desse checkout para preservar compatibilidade, sem copiar dependências globais.
 
@@ -122,8 +122,8 @@ A iniciativa acrescenta contratos próprios para as capacidades antes omitidas p
 - [x] Validar helper CRM de banco/RLS/RPC com MFA antes da migração alvo.
 - [x] Aplicar somente migração CRM `20261013120000` em produção e registrar postflight aprovado.
 - [x] Validar operações CRM com sessão real em desenvolvimento: quatro jornadas PASS, zero skips, com persistência HTTP/SSR.
-- [ ] Concluir gate npm test focado nas quatro jornadas reais com bundle compilado.
-- [ ] Publicar candidato identificado e verificar smoke pós-release.
+- [x] Concluir gate npm test focado nas quatro jornadas reais com bundle compilado: 4/4 PASS, zero skips, 49,5 s.
+- [x] Publicar runtime `33d64fb` e verificar smoke/sessão real no domínio de produção.
 
 ## Testing
 
@@ -175,7 +175,7 @@ A iniciativa acrescenta contratos próprios para as capacidades antes omitidas p
 
 ### Evidence
 
-A versão de publicação é a worktree isolada, baseada em `4e5ca319a9d1ecc552c879090542316e4b621812`. O [gate de release](../qa/gates/2026-10-13-crm-release.md) consolida logs, ambiente, commit/artefato, backup e rollout.
+A versão publicada é o runtime `33d64fb` da worktree isolada, Worker `5ad3c4cb-5f14-4f47-9942-a405e2f5cb0d`. O [gate de release](../qa/gates/2026-10-13-crm-release.md) consolida logs, ambiente, commit/artefato, backup e rollout. Atualizações documentais posteriores não mudam o identificador desse runtime.
 
 | Verificação atual | Resultado e alcance |
 |---|---|
@@ -187,8 +187,9 @@ A versão de publicação é a worktree isolada, baseada em `4e5ca319a9d1ecc552c
 | SQL e concorrência | 81/81 pgTAP PASS em `crm_qa_20261013_mfa`; uma gravação confirma e outra recebe `40001`, versão 2 e dois eventos. RLS/RPC confere usuário, perfil e Auth metadata frescos; permite AAL2 ou AAL1 sem fator verificado. |
 | Produção — migração | Aplicada somente `20261013120000`. Postflight confirmou migração registrada, três RLS/policies de garantia, seis definers com search_path seguro, EXECUTE authenticated sem anon/service_role, ausência de DML direto e auditoria append-only. As tabelas estavam vazias. Evidência: `site_1.0/outputs/crm-operacao-2026-10-13/release/postflight-result.json`. |
 | Sessão real — servidor de desenvolvimento isolado | **4/4 PASS, zero skips**, sem mocks de Auth/PostgREST/SSR: criação/edição persistidas, CAS 200/409, atividades/conclusão/reabertura, auditoria/autoria e Leads; sem sessão bloqueado; aluno/instrutor HTTP 403, RLS vazia e RPC 42501; MFA AAL1 bloqueado e TOTP/AAL2 HTTP 200/RPC aceito. |
-| Sessão real — bundle compilado | Gate `npm test` focado nas mesmas quatro jornadas em execução; resultado ainda pendente nesta atualização. |
-| Publicação do frontend | Pendente; schema aplicado não representa frontend publicado. |
+| Sessão real — bundle compilado | `npm test -- tests/crm-real-session.spec.ts --project=functional`: TypeScript, build Next completo e 4/4 jornadas PASS, zero skips, 49,5 s. |
+| Publicação e smoke | Worker publicado com 100% do tráfego; `npm run verify:workers` PASS: home 200/headers, admin 307, apex 308; CRM sem sessão 307 e APIs 401/no-store. |
+| Sessão real — produção | CRM carregou cinco visões, zero oportunidades reais e contatos existentes. Nova oportunidade abriu com 1001 opções (placeholder + 1000 leads); formulário cancelado sem mutação de negócio. Captura: `site_1.0/outputs/crm-operacao-2026-10-13/release/crm-producao.jpg`. Gravações/MFA foram verificadas no ambiente isolado. |
 
 SHA-256 da migração final: `9cfd2a1b587ac2cdf15a313cc0b21c6210c2644ccf80179ec7026f413515764b`.
 
@@ -196,11 +197,11 @@ A revisão de apresentação anterior aprovou fluxos, teclado, scroll interno e 
 
 ### Completion Notes
 
-CRM implementado com oportunidades, atividades, métricas de recorte, auditoria, versão/CAS, JWT, MFA e RLS. Migração exclusiva aplicada em produção; sessão real de desenvolvimento passou quatro jornadas. Permanecem o gate das jornadas no bundle compilado e a publicação/verificação final do frontend, já autorizados.
+CRM implementado com oportunidades, atividades, métricas de recorte, auditoria, versão/CAS, JWT, MFA e RLS. Migração exclusiva e runtime publicados, com smoke e sessão administrativa no domínio aprovados. Carteira inicia vazia e contatos existentes são preservados. Código na [PR 58](https://github.com/PedroAu/rh-cursos-site/pull/58), aberta para revisão/CI; merge não declarado.
 
 ## QA Results
 
-**Ready for Review.** Unidades, build, contratos, SQL/concorrência e sessão real de desenvolvimento passaram. Postflight de produção confirma schema/permissões; o frontend ainda aguarda publicação. O gate `npm test` do bundle compilado está em execução. Status não é promovido a Done antes da evidência final de rollout no [gate de release](../qa/gates/2026-10-13-crm-release.md).
+**Done — publicação verificada.** Unidades, build, contratos, SQL/concorrência e quatro jornadas reais sobre bundle compilado passaram. Postflight confirma schema/permissões; smoke e leitura administrativa real confirmam o workspace em produção. Nenhuma gravação de teste ou comunicação externa ocorreu em produção. A PR/CI permanece aberta e a dívida herdada está documentada; esses limites não são apresentados como resolvidos. Evidência final no [gate de release](../qa/gates/2026-10-13-crm-release.md).
 
 ## Change Log
 
@@ -213,3 +214,4 @@ CRM implementado com oportunidades, atividades, métricas de recorte, auditoria,
 | 2026-10-13 | 0.5 | Candidato consolidado com 1150 unidades, build completo, helper SQL final MFA e 81 pgTAP; origem autoritativa de publicação e compatibilidade do checkout original documentadas. Execução remota permanece no gate DevOps. | @architect / @po / @qa / @data-engineer |
 | 2026-10-13 | 0.6 | Aplicação exclusiva da migração CRM em produção e postflight PASS registrados; sessão real em QA e deploy frontend pendente. Story preservada em Ready for Review. | @architect / @po / @devops |
 | 2026-10-13 | 0.7 | Sessão real de desenvolvimento 4/4 PASS registrada; evidências atuais consolidadas, npm test do bundle compilado e deploy ainda pendentes. | @architect / @po / @qa |
+| 2026-10-13 | 1.0 | npm test real 4/4 PASS; runtime 33d64fb e Worker publicados, smoke e sessão administrativa no domínio aprovados. Story Done; PR 58 aberta/CI em curso, sem merge declarado. | @architect / @po / @qa / @devops |

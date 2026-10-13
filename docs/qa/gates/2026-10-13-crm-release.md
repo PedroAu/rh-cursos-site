@@ -45,10 +45,17 @@ Quatro jornadas reais, sem mocks de Auth/PostgREST/SSR, passaram (zero skips): c
 
 Reexecução pelo comando padrão `npm test -- tests/crm-real-session.spec.ts --project=functional`: TypeScript, build Next completo e quatro jornadas PASS (zero skips, 49,5 s de teste).
 
-## Etapas pendentes
+## Publicação confirmada
 
+- Commit do runtime: `33d64fb`.
+- Worker publicado: `5ad3c4cb-5f14-4f47-9942-a405e2f5cb0d`, 100% do tráfego, domínio `https://www.rhcursos.com.br/admin/crm/`.
+- `npm run verify:workers`: PASS. Homepage 200 com headers de segurança; admin sem sessão 307; apex 308 para canônico.
+- CRM sem sessão: página 307; APIs de carteira/histórico 401 com no-store.
+- Sessão administrativa real no domínio: CRM carregou as cinco visões, carteira vazia real, contatos existentes e formulário Nova oportunidade com opções reais. Formulário cancelado sem criar dados empresariais de teste.
+- Gravações e MFA foram exercitados no ambiente isolado. Nenhuma comunicação externa foi enviada.
+- Evidência visual: `site_1.0/outputs/crm-operacao-2026-10-13/release/crm-producao.jpg`.
+- Código disponível na [PR 58](https://github.com/PedroAu/rh-cursos-site/pull/58); publicação executada pelo CLI. A PR permanece aberta para revisão/CI, sem afirmar merge concluído.
 
+## Limites registrados
 
-- Publicação do Worker e leitura pela sessão administrativa real no domínio.
-
-Este registro será atualizado com identificadores e resultados finais, sem tokens ou dados pessoais.
+Backups exportados e hashes conferidos, sem ensaio de restauração. A dívida de dependências herdada permanece acima. O CRM novo inicia sem oportunidades; contatos existentes são preservados e podem ser associados às novas vendas. A equivalência funcional com Salesforce, HubSpot e Pipedrive não é uma promessa de paridade integral.

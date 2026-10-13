@@ -1,10 +1,10 @@
 # CRM — configuração e implantação
 
-**Data:** 13/10/2026. **Estado:** migração exclusiva CRM aplicada em produção, postflight aprovado e sessão real de desenvolvimento 4/4 PASS. Gate das mesmas jornadas no bundle compilado está em execução; deploy do frontend permanece pendente. Escopo e critérios: [CRM-01](../stories/2026-10-13-crm-operacao-comercial.md). Contratos: [arquitetura](../architecture/crm-operacao-comercial.md) e [OpenAPI](../api/openapi.yaml).
+**Data:** 13/10/2026. **Estado:** migração exclusiva e frontend publicados; postflight, npm test real 4/4 e smoke/sessão administrativa no domínio aprovados. Acesso: [www.rhcursos.com.br/admin/crm/](https://www.rhcursos.com.br/admin/crm/). Escopo e critérios: [CRM-01](../stories/2026-10-13-crm-operacao-comercial.md). Contratos: [arquitetura](../architecture/crm-operacao-comercial.md) e [OpenAPI](../api/openapi.yaml).
 
 O usuário autorizou migração CRM, verificação com sessão real e publicação em 13/10/2026. O trabalho ocorre no candidato `.worktrees/crm-operacao-release`, baseado em `origin/main` (`4e5ca319a9d1ecc552c879090542316e4b621812`), sem promover outros trabalhos locais. Essa autorização está registrada; execução e resultados devem ser acrescentados quando comprovados.
 
-O candidato isolado é a autoridade da versão de publicação: `/Users/pedroaugusto/Documents/RH Cursos/site_1.0/.worktrees/crm-operacao-release`. Suíte final de 1150 unidades, build completo Next/OpenNext, lint/typecheck/design/API e SQL final de 81 pgTAP/concorrência passaram. Os limites de configuração da preparação no checkout original são históricos. Não publicar a árvore original nem presumir execução remota a partir dos testes. O [gate de release](../qa/gates/2026-10-13-crm-release.md) identifica commit/artefato, destino, rollback e resultados de sessão real/migração/deploy.
+A versão publicada deriva de `/Users/pedroaugusto/Documents/RH Cursos/site_1.0/.worktrees/crm-operacao-release`, runtime `33d64fb`, Worker `5ad3c4cb-5f14-4f47-9942-a405e2f5cb0d` com 100% do tráfego. Essa worktree e seu runtime são a autoridade; não publicar a árvore original com trabalhos paralelos. O [gate de release](../qa/gates/2026-10-13-crm-release.md) identifica artefato, destino, rollback e resultados. A [PR 58](https://github.com/PedroAu/rh-cursos-site/pull/58) permanece aberta/CI em curso; publicação via CLI não representa merge.
 
 ## Pré-requisitos
 
@@ -35,7 +35,9 @@ Migração final SHA-256: `9cfd2a1b587ac2cdf15a313cc0b21c6210c2644ccf80179ec7026
 5. Verificar grants/RLS/RPC e leitura autenticada no ambiente alvo. Publicar o runtime compatível depois do banco. A ausência da migração no ambiente causa 503 com mensagem de configuração pendente.
 6. Fazer smoke de leitura das rotas com admin e confirmar negação de outros papéis; registrar ambiente e resultado. Escrita remota exige autorização própria e dados de operação definidos, sem fixtures promovidas automaticamente.
 
-A etapa 4 já foi concluída no destino de produção desta publicação e não deve ser reaplicada. A sessão real de desenvolvimento isolado passou quatro jornadas, zero skips, em `tests/crm-real-session.spec.ts`: CRUD/CAS, atividades/audit/Leads, proteção de papéis e MFA/TOTP. A continuidade é concluir o gate npm test focado sobre bundle compilado, publicar o runtime e registrar o smoke final no gate.
+As etapas de migração/publicação foram concluídas no destino desta versão; não reaplicar a migração. `npm test -- tests/crm-real-session.spec.ts --project=functional` passou TypeScript/build e quatro jornadas reais, zero skips, em 49,5 s. `npm run verify:workers` passou: home 200 com headers, admin sem sessão 307 e apex 308 para o canônico; CRM sem sessão 307 e APIs 401/no-store.
+
+A sessão administrativa real em produção carregou as cinco visões, zero oportunidades e contatos existentes. Nova oportunidade apresentou 1001 opções (placeholder + 1000 leads) e foi cancelada sem mutação de negócio. Gravações/MFA foram exercitados no ambiente isolado. Captura: `site_1.0/outputs/crm-operacao-2026-10-13/release/crm-producao.jpg`.
 
 Aplicar a migração por ferramenta normal não exige editar `status_crm` ou a timeline de lead. Não conceder escrita direta nem service role para contornar erro de configuração.
 
