@@ -29,6 +29,7 @@ const adminNavItems: DashboardNavItem[] = [
   { to: "/admin/turmas", label: "Turmas", mobileLabel: "Turmas", icon: CalendarDays, group: "Gestão" },
   { to: "/admin/alunos", label: "Alunos", mobileLabel: "Alunos", icon: GraduationCap, group: "Gestão" },
   { to: "/admin/leads", label: "Leads", mobileLabel: "Leads", icon: Users, group: "Gestão" },
+  { to: "/admin/crm", label: "CRM comercial", mobileLabel: "CRM", icon: ContactRound, group: "Gestão" },
   {
     to: "/admin/inscricoes",
     label: "Pré-inscrições e matrículas",

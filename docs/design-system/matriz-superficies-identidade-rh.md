@@ -83,6 +83,16 @@ Todas passam por `app/admin/layout.tsx`, que valida sessão/role no servidor e c
 
 `src/lib/admin-resource-configs.tsx`, `src/lib/admin-form-validation.ts`, `src/lib/app-store.tsx` e `src/components/admin/form-fields.tsx` sustentam os seis recursos. Trocar Dialog por edição lateral precisa manter campos controlados, snapshot de alterações, confirmação de descarte, atalhos, validação, loading/erro, API, foco e restauração ao gatilho. Reaproveitar Radix; não transplantar `admin.js`.
 
+## Extensão CRM — 13/10/2026
+
+A [Story CRM-01](../stories/2026-10-13-crm-operacao-comercial.md) acrescenta uma rota administrativa ao inventário histórico de 08/10. O candidato de publicação parte de `origin/main` em `4e5ca319a9d1ecc552c879090542316e4b621812`, preserva os demais módulos e inclui somente o escopo CRM. O usuário autorizou migração, verificação com sessão real e publicação em 13/10; essa autorização não representa execução concluída.
+
+| Rota | Código real | Escopo e contratos | Validação |
+|---|---|---|---|
+| `/admin/crm` | `app/admin/crm/page.tsx` → `src/features/admin/crm/crm-page.tsx`, `deal-editor.tsx`, `model.ts`, `client.ts`, `schemas.ts`, `server.ts`, `api-auth.ts`; navegação em `src/features/admin-shell/config/admin-navigation.ts` | Contatos existentes associados a oportunidades, funil/lista, CSV seguro, atividades manuais, recortes explícitos, auditoria atômica e versão/409. Entrada `CRM comercial` exclusiva de admin, mantendo `/admin/leads` e demais destinos. Sessão SSR e garantia MFA canônicas na página/API; RLS/RPC também devem bloquear acesso direto sem autorização válida. | Unidades de backend/modelos/UI/CLI, SQL/RLS/concorrência, sessão real e build/release do candidato com evidência própria; não herda PASS da Épica 22. |
+
+Dependências importadas da base foram verificadas: primitivas RH, cliente SSR, tipos de lead, CSV, `useAppStore` e componente `LeadTimeline` existem. `LeadTimeline` mantém seu contrato `leadId`; melhorias locais de outro trabalho não são copiadas. O `app-store` da base conserva seu recorte de matrículas por rota. Nenhuma mudança de tema global ou componente legado acompanha esta extensão.
+
 ## Portais — 2 páginas fora do protótipo
 
 | Rota | Código real | Escopo | Validação |
