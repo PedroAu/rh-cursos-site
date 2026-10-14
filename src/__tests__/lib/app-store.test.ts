@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { CurrentSession, Enrollment, Lead, Student } from "@/types";
@@ -229,6 +229,7 @@ let AppStoreProvider: AppStoreModule["AppStoreProvider"];
 let useAppStore: AppStoreModule["useAppStore"];
 let useCourseBySlug: AppStoreModule["useCourseBySlug"];
 let useDashboardCharts: AppStoreModule["useDashboardCharts"];
+let AdminResourcePage: typeof import("@/views/admin/AdminResourcePage")["AdminResourcePage"];
 let mockClasses: Array<(typeof mocks.data.mockClasses)[number]>;
 let mockCourses: Array<(typeof mocks.data.mockCourses)[number]>;
 let mockLeads: Array<(typeof mocks.data.mockLeads)[number]>;
@@ -385,6 +386,7 @@ describe("AppStoreProvider and hooks", () => {
     useAppStore = appStore.useAppStore;
     useCourseBySlug = appStore.useCourseBySlug;
     useDashboardCharts = appStore.useDashboardCharts;
+    ({ AdminResourcePage } = await import("@/views/admin/AdminResourcePage"));
     mockClasses = mocks.data.mockClasses;
     mockCourses = mocks.data.mockCourses;
     mockLeads = mocks.data.mockLeads;
@@ -1483,6 +1485,105 @@ describe("AppStoreProvider and hooks", () => {
         }),
       },
     });
+  });
+
+  it.each([
+    { scenario: "create", payload: { title: "Curso que não deve entrar" } },
+    { scenario: "update", payload: { id: "course-1", title: "Título que não deve persistir" } },
+  ])("does not mutate the course collection when $scenario persistence rejects", async ({ payload }) => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockRejectedValueOnce(new Error("Falha de transporte sintética."));
+    const harness = renderStore();
+    const originalCourses = structuredClone(harness.store.courses);
+    let rejected: unknown;
+
+    await act(async () => {
+      try {
+        await harness.store.upsertCourse(payload);
+      } catch (error) {
+        rejected = error;
+      }
+    });
+
+    expect(rejected).toEqual(new Error("Falha de transporte sintética."));
+    expect(harness.store.courses).toEqual(originalCourses);
+    expect(mocks.toastSuccess).not.toHaveBeenCalled();
+  });
+
+  it("shows exactly one actionable feedback when a course save receives a real 502 response", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockResolvedValueOnce(
+      new Response(JSON.stringify({
+        ok: false,
+        error: "Não foi possível conectar ao serviço do Supabase.",
+      }), {
+        status: 502,
+        headers: { "content-type": "application/json" },
+      })
+    );
+
+    render(
+      h(
+        AppStoreProvider,
+        {
+          initialSession: { role: "admin", email: "admin@example.com", name: "Admin" },
+          initialData: {
+            courses: mockCourses,
+            trainingPaths: mocks.data.trainingPaths,
+          } as Parameters<typeof AppStoreProvider>[0]["initialData"],
+          bootstrapPublicData: false,
+        },
+        h(AdminResourcePage, { resource: "courses" })
+      )
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Editar item course-1" }));
+    fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
+
+    await waitFor(() => {
+      expect(mocks.invokeFunction).toHaveBeenCalledWith("admin-resources", expect.objectContaining({
+        body: expect.objectContaining({ resource: "courses", action: "upsert" }),
+      }));
+      expect(mocks.toastError).toHaveBeenCalledTimes(1);
+    });
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "Erro ao salvar: Não foi possível conectar ao serviço do Supabase."
+    );
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(mocks.toastSuccess).not.toHaveBeenCalled();
+  });
+
+  it("restores a deleted course at its original position when persistence rejects", async () => {
+    mocks.functionsConfigured = true;
+    const harness = renderStore(
+      undefined,
+      {
+        courses: [
+          mockCourses[0],
+          { ...mockCourses[0], id: "course-2", slug: "curso-dois", title: "Curso Dois" },
+        ],
+        trainingPaths: mocks.data.trainingPaths,
+      } as Parameters<typeof AppStoreProvider>[0]["initialData"]
+    );
+    const originalCourses = structuredClone(harness.store.courses);
+    const targetId = originalCourses[1]!.id;
+    mocks.invokeFunction.mockRejectedValueOnce(new Error("Falha de transporte sintética."));
+    let rejected: unknown;
+
+    await act(async () => {
+      try {
+        await harness.store.deleteCourse(targetId);
+      } catch (error) {
+        rejected = error;
+      }
+    });
+
+    expect(rejected).toEqual(new Error("Falha de transporte sintética."));
+    expect(harness.store.courses).toEqual(originalCourses);
+    expect(harness.store.courses.map((course) => course.id)).toEqual(
+      originalCourses.map((course) => course.id)
+    );
+    expect(mocks.toastSuccess).not.toHaveBeenCalled();
   });
 
   it("exposes derived course and dashboard hooks through the provider", async () => {

@@ -201,6 +201,10 @@ export async function ensureAuthUser(options: {
     });
 
     if (error) throw error;
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .upsert({ id: existing.id, role: options.role }, { onConflict: "id" });
+    if (profileError) throw profileError;
     return { email: options.email, password, userId: existing.id };
   }
 
@@ -214,6 +218,11 @@ export async function ensureAuthUser(options: {
 
   if (error) throw error;
   if (!data.user) throw new Error(`Não foi possível criar o usuário ${options.email}.`);
+
+  const { error: profileError } = await supabase
+    .from("profiles")
+    .upsert({ id: data.user.id, role: options.role }, { onConflict: "id" });
+  if (profileError) throw profileError;
 
   return { email: options.email, password, userId: data.user.id };
 }
@@ -350,6 +359,8 @@ export async function loginWithSsrSession(options: {
         role,
       },
       headers: {
+        origin: new URL(options.baseURL).origin,
+        "sec-fetch-site": "same-origin",
         "cf-connecting-ip": createUniqueIp(`epic15-${role}-ssr`),
         "x-forwarded-for": createUniqueIp(`epic15-${role}-ssr-forwarded`),
         "x-real-ip": createUniqueIp(`epic15-${role}-ssr-real`),

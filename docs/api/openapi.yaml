@@ -355,6 +355,8 @@ paths:
           $ref: '#/components/responses/SsrSessionInvalid'
         '403':
           $ref: '#/components/responses/SsrAccessDenied'
+        '502':
+          $ref: '#/components/responses/FunctionProxyTransportError'
         '503':
           $ref: '#/components/responses/FunctionProxyUnavailable'
     post:
@@ -380,6 +382,8 @@ paths:
           $ref: '#/components/responses/SsrSessionInvalid'
         '403':
           $ref: '#/components/responses/SsrAccessDenied'
+        '502':
+          $ref: '#/components/responses/FunctionProxyTransportError'
         '503':
           $ref: '#/components/responses/FunctionProxyUnavailable'
     delete:
@@ -402,6 +406,8 @@ paths:
           $ref: '#/components/responses/SsrSessionInvalid'
         '403':
           $ref: '#/components/responses/SsrAccessDenied'
+        '502':
+          $ref: '#/components/responses/FunctionProxyTransportError'
         '503':
           $ref: '#/components/responses/FunctionProxyUnavailable'
   /api/admin/courses:
@@ -1407,6 +1413,15 @@ components:
           schema:
             type: object
             additionalProperties: true
+    FunctionProxyTransportError:
+      description: Falha de transporte antes de a Edge Function produzir uma resposta
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            ok: false
+            error: Não foi possível conectar ao serviço do Supabase.
     FunctionProxyUnavailable:
       description: Sessão SSR indisponível ou Supabase Functions não configurado
       content:

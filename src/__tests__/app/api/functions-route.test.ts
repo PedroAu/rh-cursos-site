@@ -1,4 +1,15 @@
+// @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  loggerError: vi.fn(),
+}));
+
+vi.mock("@/lib/logger", () => ({
+  logger: {
+    error: mocks.loggerError,
+  },
+}));
 
 const originalEnv = {
   SUPABASE_FUNCTIONS_URL: process.env.SUPABASE_FUNCTIONS_URL,
@@ -12,6 +23,7 @@ describe("app/api/functions/[name] route", () => {
   beforeEach(() => {
     vi.resetModules();
     vi.restoreAllMocks();
+    mocks.loggerError.mockReset();
     vi.unstubAllEnvs();
     process.env.SUPABASE_FUNCTIONS_URL = "";
     process.env.NEXT_PUBLIC_SUPABASE_FUNCTIONS_URL = "";
@@ -200,6 +212,119 @@ describe("app/api/functions/[name] route", () => {
         body: JSON.stringify({ resource: "leads", action: "delete", id: "lead-1" }),
       })
     );
+  });
+
+  it.each(["GET", "POST", "DELETE"] as const)(
+    "returns a sanitized no-store 502 when %s upstream transport rejects",
+    async (method) => {
+      const trap = "TRAP_transport_secret_admin@example.invalid_Bearer.jwt.secret";
+      process.env.SUPABASE_FUNCTIONS_URL = "https://upstream-trap.example.invalid/functions/v1";
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error(trap)));
+
+      const route = await import("../../../../app/api/functions/[name]/route");
+      const request = new Request("http://localhost/api/functions/leads", {
+        method,
+        headers: method === "GET"
+          ? { cookie: `session=${trap}` }
+          : {
+              "content-type": "application/json",
+              cookie: `session=${trap}`,
+              authorization: `Bearer ${trap}`,
+              apikey: trap,
+            },
+        body: method === "GET" ? undefined : JSON.stringify({ secret: trap }),
+      });
+
+      const response = await route[method](request, {
+        params: Promise.resolve({ name: "leads" }),
+      });
+      const responseText = await response.text();
+
+      expect(response.status).toBe(502);
+      expect(response.headers.get("Content-Type")).toContain("application/json");
+      expect(response.headers.get("Cache-Control")).toContain("no-store");
+      expect(JSON.parse(responseText)).toEqual({
+        ok: false,
+        error: "Não foi possível conectar ao serviço do Supabase.",
+      });
+      expect(responseText).not.toContain(trap);
+      expect(mocks.loggerError).toHaveBeenCalledTimes(1);
+      expect(mocks.loggerError).toHaveBeenCalledWith("functions_proxy_transport_error", {
+        method,
+        functionName: "leads",
+      });
+      expect(JSON.stringify(mocks.loggerError.mock.calls)).not.toContain(trap);
+    }
+  );
+
+
+  it("cancels an oversized request stream before forwarding", async () => {
+    process.env.SUPABASE_FUNCTIONS_URL = "https://functions.example.invalid/functions/v1";
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const cancel = vi.fn();
+    let reads = 0;
+    const stream = new ReadableStream({
+      pull(controller) { reads += 1; if (reads <= 2) controller.enqueue(new Uint8Array(8193)); else controller.close(); }, cancel,
+    }, { highWaterMark: 0 });
+    const { POST } = await import("../../../../app/api/functions/[name]/route");
+    const response = await POST(new Request("http://localhost/api/functions/leads", {
+      method: "POST", headers: { "content-type": "application/json" }, body: stream, duplex: "half",
+    } as RequestInit), { params: Promise.resolve({ name: "leads" }) });
+    expect(response.status).toBe(413);
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
+    expect(reads).toBe(1);
+    expect(cancel).toHaveBeenCalledOnce();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("returns a no-store 404 for a function outside the allowlist", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { GET } = await import("../../../../app/api/functions/[name]/route");
+
+    const response = await GET(new Request("http://localhost/api/functions/not-allowed"), {
+      params: Promise.resolve({ name: "not-allowed" }),
+    });
+
+    expect(response.status).toBe(404);
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
+    await expect(response.json()).resolves.toEqual({ ok: false, error: "Função não encontrada." });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("returns a no-store 415 before forwarding a non-JSON mutation", async () => {
+    process.env.SUPABASE_FUNCTIONS_URL = "https://functions.example.invalid/functions/v1";
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { POST } = await import("../../../../app/api/functions/[name]/route");
+
+    const response = await POST(new Request("http://localhost/api/functions/leads", {
+      method: "POST",
+      headers: { "content-type": "text/plain" },
+      body: "not-json",
+    }), { params: Promise.resolve({ name: "leads" }) });
+
+    expect(response.status).toBe(415);
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
+    await expect(response.json()).resolves.toEqual({
+      ok: false,
+      error: "Content-Type deve ser application/json.",
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the server attestation key is missing", async () => {
+    process.env.SUPABASE_FUNCTIONS_URL = "https://functions.example.invalid/functions/v1";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "";
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { POST } = await import("../../../../app/api/functions/[name]/route");
+    const response = await POST(new Request("https://www.rhcursos.com.br/api/functions/leads", {
+      method: "POST", headers: { "content-type": "application/json", authorization: "Bearer visitor-key" }, body: "{}",
+    }), { params: Promise.resolve({ name: "leads" }) });
+    expect(response.status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("returns 503 when no functions host is configured", async () => {

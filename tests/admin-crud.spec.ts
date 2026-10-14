@@ -242,6 +242,19 @@ async function findCourseByTitle(title: string) {
   return data;
 }
 
+async function readAdminCourseByTitle(page: Page, title: string) {
+  const response = await page.request.get(
+    `/api/admin/courses?search=${encodeURIComponent(title)}&page=1&pageSize=20`
+  );
+  expect(response.status()).toBe(200);
+  const body = (await response.json()) as {
+    ok?: unknown;
+    data?: Array<{ id?: string; title?: string; price?: number }>;
+  };
+  expect(body.ok).toBe(true);
+  return body.data?.find((course) => course.title === title) ?? null;
+}
+
 async function findBlogPostByTitle(title: string) {
   const { supabaseUrl, serviceRoleKey } = getIntegrationEnv();
   const supabase = createClient(supabaseUrl, serviceRoleKey, {
@@ -333,6 +346,22 @@ async function deleteCourseById(id: string) {
   });
 
   const { error } = await supabase.from("curso").delete().eq("id", id);
+  if (error) {
+    throw error;
+  }
+}
+
+async function deleteSyntheticCoursesByTitle(titles: string[]) {
+  const uniqueTitles = Array.from(new Set(titles));
+  if (!uniqueTitles.length || uniqueTitles.some((title) => !title.startsWith("[E2E] "))) {
+    throw new Error("Cleanup recusado: título fora do marcador sintético [E2E].");
+  }
+
+  const { supabaseUrl, serviceRoleKey } = getIntegrationEnv();
+  const supabase = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  const { error } = await supabase.from("curso").delete().in("titulo", uniqueTitles);
   if (error) {
     throw error;
   }
@@ -444,28 +473,79 @@ test.describe("admin CRUD — ciclo completo criar → salvar → excluir", () =
     await loginAsAdmin(page, email, baseURL ?? undefined);
   });
 
-  test("cursos: cria com todos os campos obrigatórios preenchidos e exclui", async ({ page }) => {
+  test("cursos: comprova create, read, update, read-after-update e delete", async ({ page }) => {
     const title = `${MARKER} curso`;
-    await page.goto("/admin/cursos");
+    const updatedTitle = `${title} atualizado`;
+    let createdId = "";
 
-    const dialog = await openCreateDialog(page);
-    await fillText(dialog, "Nome do curso", title);
-    await fillSelectByIndex(dialog, "Trilha");
-    await dialog.getByRole("checkbox").first().check(); // Modalidades (multiselect)
-    await fillSelectByIndex(dialog, "Nível");
-    await fillSelectByIndex(dialog, "Status");
-    await fillSelectByIndex(dialog, "Curso destaque");
-    await fillText(dialog, "Carga horária", "8");
-    await fillText(dialog, "Preço (R$)", "990");
-    await fillText(dialog, "Descrição curta", "Descrição curta gerada pelo teste E2E de admin.");
-    await fillText(
-      dialog,
-      "Descrição completa",
-      "Descrição completa gerada pelo teste E2E de admin, cobrindo o fluxo de criação de curso ponta a ponta."
-    );
+    try {
+      await page.goto("/admin/cursos");
 
-    await saveAndExpectSuccess(page, dialog);
-    await deleteRowByName(page, title);
+      const dialog = await openCreateDialog(page);
+      await fillText(dialog, "Nome do curso", title);
+      await fillSelectByIndex(dialog, "Trilha");
+      await dialog.getByRole("checkbox").first().check(); // Modalidades (multiselect)
+      await fillSelectByIndex(dialog, "Nível");
+      await fillSelectByIndex(dialog, "Status");
+      await fillSelectByIndex(dialog, "Curso destaque");
+      await fillText(dialog, "Carga horária", "8");
+      await fillText(dialog, "Preço (R$)", "990");
+      await fillText(dialog, "Descrição curta", "Descrição curta gerada pelo teste E2E de admin.");
+      await fillText(
+        dialog,
+        "Descrição completa",
+        "Descrição completa gerada pelo teste E2E de admin, cobrindo o fluxo de criação de curso ponta a ponta."
+      );
+
+      const created = await test.step("C — criar curso sintético pelo BFF", () =>
+        saveAndExpectSuccess(page, dialog, {
+          resource: "courses",
+          action: "upsert",
+          requireId: true,
+        })
+      );
+      createdId = created.id;
+
+      await test.step("R — ler curso criado pelo read model administrativo", async () => {
+        await expect.poll(async () => readAdminCourseByTitle(page, title), { timeout: 15_000 }).toMatchObject({
+          id: createdId,
+          title,
+          price: 990,
+        });
+      });
+
+      await test.step("U — alterar título e preço pelo BFF", async () => {
+        const editDialog = await openEditDialogForRow(page, title);
+        await fillText(editDialog, "Nome do curso", updatedTitle);
+        await fillText(editDialog, "Preço (R$)", "1190");
+        await saveAndExpectSuccess(page, editDialog, {
+          resource: "courses",
+          action: "upsert",
+          requireId: true,
+        });
+      });
+
+      await test.step("R — reler e confirmar os valores atualizados", async () => {
+        await expect
+          .poll(async () => readAdminCourseByTitle(page, updatedTitle), { timeout: 15_000 })
+          .toMatchObject({ id: createdId, title: updatedTitle, price: 1190 });
+      });
+
+      await test.step("D — excluir pelo contrato administrativo", async () => {
+        await deleteRowByName(page, updatedTitle);
+        await expect
+          .poll(async () => readAdminCourseByTitle(page, updatedTitle), { timeout: 15_000 })
+          .toBeNull();
+      });
+    } finally {
+      if (createdId) {
+        await deleteCourseById(createdId);
+      } else {
+        // Último recurso para falhas ocorridas após o insert, mas antes de a
+        // resposta expor o ID. Este cleanup direto não comprova a etapa D.
+        await deleteSyntheticCoursesByTitle([title, updatedTitle]);
+      }
+    }
   });
 
   test("cursos: salva categoria sugerida + nova categoria livre e persiste na edição", async ({ page }) => {

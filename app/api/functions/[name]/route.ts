@@ -1,5 +1,7 @@
 import { cookies } from "next/headers";
 
+import { readLimitedBody } from "@/lib/http/read-limited-body";
+import { logger } from "@/lib/logger";
 import { applyNoStore } from "@/lib/security-headers";
 import { requireServerRole } from "@/lib/supabase/authorize";
 import {
@@ -160,16 +162,9 @@ async function proxyRequest(request: Request, context: RouteContext) {
   if (request.method !== "GET" && !requestContentType.startsWith("application/json")) {
     return new Response(JSON.stringify({ ok: false, error: "Content-Type deve ser application/json." }), { status: 415, headers: { "Content-Type": "application/json" } });
   }
-  const declaredLength = Number(request.headers.get("content-length"));
-  if (request.method !== "GET" && Number.isFinite(declaredLength) && declaredLength > MAX_PROXY_BODY_BYTES) {
-    return new Response(JSON.stringify({ ok: false, error: "Corpo da requisição excede o tamanho máximo permitido." }), { status: 413, headers: { "Content-Type": "application/json" } });
-  }
-  const rawBody = request.method === "GET" ? null : await request.text().catch(() => null);
+  const rawBody = request.method === "GET" ? null : await readLimitedBody(request, MAX_PROXY_BODY_BYTES);
   if (request.method !== "GET" && rawBody === null) {
-    return new Response(JSON.stringify({ ok: false, error: "Corpo da requisição inválido." }), { status: 400, headers: { "Content-Type": "application/json" } });
-  }
-  if (rawBody !== null && new TextEncoder().encode(rawBody).byteLength > MAX_PROXY_BODY_BYTES) {
-    return new Response(JSON.stringify({ ok: false, error: "Corpo da requisição excede o tamanho máximo permitido." }), { status: 413, headers: { "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ ok: false, error: "Corpo da requisição excede o tamanho máximo permitido ou é inválido." }), { status: 413, headers: { "Content-Type": "application/json" } });
   }
   const body = rawBody ?? undefined;
 
@@ -198,11 +193,31 @@ async function proxyRequest(request: Request, context: RouteContext) {
     headers.set("x-rh-client-ip", trustedClientIp);
   }
 
-  const upstream = await fetch(upstreamUrl, {
-    method: request.method,
-    headers,
-    body,
-  });
+  let upstream: Response;
+  try {
+    upstream = await fetch(upstreamUrl, {
+      method: request.method,
+      headers,
+      body,
+      // Never follow an upstream redirect carrying the private apikey header.
+      redirect: "error",
+    });
+  } catch {
+    logger.error("functions_proxy_transport_error", {
+      method: request.method,
+      functionName: name,
+    });
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: "Não foi possível conectar ao serviço do Supabase.",
+      }),
+      {
+        status: 502,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  }
 
   const responseHeaders = new Headers();
   for (const key of FORWARDED_HEADERS) {

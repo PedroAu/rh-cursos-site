@@ -691,3 +691,57 @@ test("manual lead creation preserves modal data and emits one error when persist
   expect(mocks.toastError).toHaveBeenCalledWith("Erro ao salvar: Supabase indisponível.");
   expect(mocks.toastSuccess).not.toHaveBeenCalled();
 });
+
+test.each([
+  { scenario: "create", editingId: null },
+  { scenario: "update", editingId: "course-esocial" },
+])("course $scenario preserves the open modal and draft when persistence rejects", async ({ editingId }) => {
+  const upsertCourse = vi.fn().mockRejectedValue(new Error("Supabase indisponível."));
+  const store = { ...createAdminStoreFixture(), upsertCourse };
+  const setOpen = vi.fn();
+  const setForm = vi.fn();
+  const setValidationErrors = vi.fn();
+  const course = store.courses[0];
+  const form = {
+    title: `${course.title} editado`,
+    pathId: course.pathId,
+    modalities: [...(course.modalities ?? [course.modality])],
+    durationHours: course.durationHours,
+    price: course.price,
+    status: course.status,
+    shortDescription: course.shortDescription,
+    fullDescription: course.fullDescription,
+    image: course.image,
+    level: course.level,
+    targetAudience: [...course.targetAudience],
+    categories: [...(course.categories ?? [])],
+    featured: course.featured ? "Sim" : "Não",
+    objectives: [...course.objectives],
+    benefits: [...course.benefits],
+    modules: structuredClone(course.modules),
+  };
+  const originalDraft = structuredClone(form);
+  const config = buildResourceConfig(
+    "courses",
+    store as never,
+    {
+      ...createDeps(),
+      editingId,
+      form,
+      setForm,
+      setOpen,
+      setValidationErrors,
+    } as never
+  );
+
+  await config.onSave();
+
+  expect(upsertCourse).toHaveBeenCalledTimes(1);
+  expect(setOpen).not.toHaveBeenCalled();
+  expect(setForm).not.toHaveBeenCalled();
+  expect(setValidationErrors).not.toHaveBeenCalled();
+  expect(form).toEqual(originalDraft);
+  expect(mocks.toastError).toHaveBeenCalledTimes(1);
+  expect(mocks.toastError).toHaveBeenCalledWith("Erro ao salvar: Supabase indisponível.");
+  expect(mocks.toastSuccess).not.toHaveBeenCalled();
+});

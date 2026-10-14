@@ -383,16 +383,15 @@ function persistAdminMutation(
       if (!response.ok) {
         if (response.status === 401) {
           // Keep the BFF fail-closed, but do not navigate away from an open
-          // form. The operator can copy the data, reauthenticate, and retry.
+          // form. The caller owns the single user-visible feedback so this
+          // persistence layer cannot duplicate its toast.
           const message = "Sua sessão administrativa expirou. Faça login novamente e tente salvar outra vez.";
-          toast.error(message);
           throw new Error(message);
         }
         const message = await getFunctionErrorMessage(
           response,
           "Não foi possível sincronizar a alteração com o Supabase."
         );
-        toast.error(message);
         throw new Error(message);
       }
       if (successMessage) toast.success(successMessage);
