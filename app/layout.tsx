@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, Merriweather } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import "@/styles/globals.css";
@@ -10,27 +10,43 @@ import { company } from "@/lib/company";
 import "@/lib/env-validation";
 import { organizationJsonLd, SITE_URL } from "@/lib/seo";
 
-const inter = Inter({
+const inter = localFont({
   display: "swap",
-  subsets: ["latin"],
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
-  weight: ["400", "500", "600", "700"]
+  weight: "100 900"
 });
 
-const fraunces = Fraunces({
+const fraunces = localFont({
   display: "swap",
-  subsets: ["latin"],
+  src: [
+    {
+      path: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
+      style: "normal"
+    },
+    {
+      path: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2",
+      style: "italic"
+    }
+  ],
   variable: "--font-fraunces",
-  weight: ["700"],
-  style: ["normal", "italic"]
+  weight: "100 900"
 });
 
-const merriweather = Merriweather({
+const merriweather = localFont({
   display: "swap",
-  subsets: ["latin"],
+  src: [
+    {
+      path: "../node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-normal.woff2",
+      style: "normal"
+    },
+    {
+      path: "../node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-italic.woff2",
+      style: "italic"
+    }
+  ],
   variable: "--font-merriweather",
-  weight: ["300", "400", "700"],
-  style: ["normal", "italic"]
+  weight: "300 900"
 });
 
 export const metadata: Metadata = {
