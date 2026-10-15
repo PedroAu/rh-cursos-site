@@ -16,7 +16,7 @@ O baseline de `origin/main` apresenta falhas de ambiente E2E, fixtures/baselines
 - [x] Dependências críticas atualizadas ou mitigadas com testes de regressão documentados.
 - [x] Typecheck, lint, unitários, E2E, visual, build, OpenAPI, segredos e auditoria de dependências repetidos.
 - [x] Revisão automatizada executada; os cinco apontamentos não críticos foram tratados e submetidos a novo passe.
-- [x] Commit preparado; push permanece bloqueado até confirmação humana final.
+- [x] Push inicial executado após confirmação humana; falha cross-platform do patch foi reproduzida e corrigida antes de novo envio.
 
 ## Tarefas
 
@@ -36,6 +36,7 @@ O baseline de `origin/main` apresenta falhas de ambiente E2E, fixtures/baselines
 ## Evidências
 
 - Instalação reproduzível: `npm ci` aplicou com sucesso os patches de `@opennextjs/cloudflare@1.20.11` e `braces@3.0.3`.
+- Compatibilidade Linux: o primeiro pipeline remoto (`38665790952`) revelou erro de parsing no patch manual de `braces`; o patch foi regenerado pelo `patch-package@8.0.1` e validado em instalação limpa com Node 24/Debian, seguida de 47/47 regressões aprovadas.
 - Dependências: `npm audit --omit=dev` retornou 0 críticas e 4 altas, todas propagadas pelo advisory `GHSA-vfj7-8cjw-p6xm` de `braces`; a mitigação local limita profundidade e ciclos e passou em 47/47 regressões. A auditoria completa apresenta 9 altas pelo mesmo encadeamento.
 - Unitários/cobertura: 128 arquivos e 1.099 testes aprovados; cobertura global de 67,63% statements, 58,97% branches, 65,44% functions e 70,8% lines.
 - CRUD administrativo: 10/10 cenários aprovados no Supabase local isolado, incluindo create/read/update/delete de cursos e a regra de exclusão de inscrição.

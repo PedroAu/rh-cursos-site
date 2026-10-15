@@ -3,11 +3,11 @@ index dce69be..fb4f7d3 100644
 --- a/node_modules/braces/lib/compile.js
 +++ b/node_modules/braces/lib/compile.js
 @@ -2,9 +2,15 @@
-
+ 
  const fill = require('fill-range');
  const utils = require('./utils');
 +const { MAX_DEPTH } = require('./constants');
-
+ 
  const compile = (ast, options = {}) => {
 -  const walk = (node, parent = {}) => {
 +  const maxDepth = Number.isFinite(options.maxDepth) ? Math.min(MAX_DEPTH, options.maxDepth) : MAX_DEPTH;
@@ -20,21 +20,21 @@ index dce69be..fb4f7d3 100644
      const invalidNode = node.invalid === true && options.escapeInvalid === true;
      const invalid = invalidBlock === true || invalidNode === true;
 @@ -47,14 +53,15 @@ const compile = (ast, options = {}) => {
-
+ 
      if (node.nodes) {
        for (const child of node.nodes) {
 -        output += walk(child, node);
 +        output += walk(child, node, child.nodes ? depth + 1 : depth);
        }
      }
-
+ 
      return output;
    };
-
+ 
 -  return walk(ast);
 +  return walk(ast, {}, ast.type === 'root' ? 0 : 1);
  };
-
+ 
  module.exports = compile;
 +
 diff --git a/node_modules/braces/lib/constants.js b/node_modules/braces/lib/constants.js
@@ -43,11 +43,11 @@ index 2bb3b88..16b431f 100644
 +++ b/node_modules/braces/lib/constants.js
 @@ -1,6 +1,7 @@
  'use strict';
-
+ 
  module.exports = {
 +  MAX_DEPTH: 100,
    MAX_LENGTH: 10000,
-
+ 
    // Digits
 @@ -55,3 +56,4 @@ module.exports = {
    CHAR_VERTICAL_LINE: '|', /* | */
@@ -63,13 +63,13 @@ index 35b2c41..8234ccd 100644
  const stringify = require('./stringify');
  const utils = require('./utils');
 +const { MAX_DEPTH } = require('./constants');
-
+ 
  const append = (queue = '', stash = '', enclose = false) => {
    const result = [];
 @@ -30,19 +31,31 @@ const append = (queue = '', stash = '', enclose = false) => {
    return utils.flatten(result);
  };
-
+ 
 +const queueOwner = node => {
 +  if (node.type === 'brace' || node.type === 'root' || !node.parent) return node;
 +
@@ -87,14 +87,14 @@ index 35b2c41..8234ccd 100644
  const expand = (ast, options = {}) => {
    const rangeLimit = options.rangeLimit === undefined ? 1000 : options.rangeLimit;
 +  const maxDepth = Number.isFinite(options.maxDepth) ? Math.min(MAX_DEPTH, options.maxDepth) : MAX_DEPTH;
-
+ 
 -  const walk = (node, parent = {}) => {
 +  const walk = (node, parent = {}, depth = 0) => {
 +    if (node.nodes && depth > maxDepth) {
 +      throw new RangeError(`AST depth (${depth}), exceeds max depth (${maxDepth})`);
 +    }
      node.queue = [];
-
+ 
 -    let p = parent;
 -    let q = parent.queue;
 -
@@ -103,12 +103,12 @@ index 35b2c41..8234ccd 100644
 -      q = p.queue;
 -    }
 +    const q = queueOwner(parent).queue;
-
+ 
      if (node.invalid || node.dollar) {
        q.push(append(q.pop(), stringify(node, options)));
 @@ -72,13 +85,7 @@ const expand = (ast, options = {}) => {
      }
-
+ 
      const enclose = utils.encloseBrace(node);
 -    let queue = node.queue;
 -    let block = node;
@@ -118,25 +118,25 @@ index 35b2c41..8234ccd 100644
 -      queue = block.queue;
 -    }
 +    const queue = queueOwner(node).queue;
-
+ 
      for (let i = 0; i < node.nodes.length; i++) {
        const child = node.nodes[i];
 @@ -100,14 +107,15 @@ const expand = (ast, options = {}) => {
        }
-
+ 
        if (child.nodes) {
 -        walk(child, node);
 +        walk(child, node, child.nodes ? depth + 1 : depth);
        }
      }
-
+ 
      return queue;
    };
-
+ 
 -  return utils.flatten(walk(ast));
 +  return utils.flatten(walk(ast, {}, ast.type === 'root' ? 0 : 1));
  };
-
+ 
  module.exports = expand;
 +
 diff --git a/node_modules/braces/lib/parse.js b/node_modules/braces/lib/parse.js
@@ -145,14 +145,14 @@ index 3a6988e..4954709 100644
 +++ b/node_modules/braces/lib/parse.js
 @@ -7,6 +7,7 @@ const stringify = require('./stringify');
   */
-
+ 
  const {
 +  MAX_DEPTH,
    MAX_LENGTH,
    CHAR_BACKSLASH, /* \ */
    CHAR_BACKTICK, /* ` */
 @@ -35,6 +36,7 @@ const parse = (input, options = {}) => {
-
+ 
    const opts = options || {};
    const max = typeof opts.maxLength === 'number' ? Math.min(MAX_LENGTH, opts.maxLength) : MAX_LENGTH;
 +  const maxDepth = Number.isFinite(opts.maxDepth) ? Math.min(MAX_DEPTH, opts.maxDepth) : MAX_DEPTH;
@@ -165,11 +165,11 @@ index 3a6988e..4954709 100644
    let depth = 0;
 +  let nesting = 0;
    let value;
-
+ 
    /**
 @@ -143,6 +146,10 @@ const parse = (input, options = {}) => {
       */
-
+ 
      if (value === CHAR_LEFT_PARENTHESES) {
 +      if (nesting + 1 > maxDepth) {
 +        throw new SyntaxError(`Input depth (${nesting + 1}), exceeds max depth (${maxDepth})`);
@@ -188,26 +188,26 @@ index 3a6988e..4954709 100644
      }
 @@ -195,6 +203,10 @@ const parse = (input, options = {}) => {
       */
-
+ 
      if (value === CHAR_LEFT_CURLY_BRACE) {
 +      if (nesting + 1 > maxDepth) {
 +        throw new SyntaxError(`Input depth (${nesting + 1}), exceeds max depth (${maxDepth})`);
 +      }
 +      nesting++;
        depth++;
-
+ 
        const dollar = prev.value && prev.value.slice(-1) === '$' || block.dollar === true;
 @@ -231,6 +243,7 @@ const parse = (input, options = {}) => {
-
+ 
        push({ type, value });
        depth--;
 +      nesting--;
-
+ 
        block = stack[stack.length - 1];
        continue;
 @@ -329,3 +342,4 @@ const parse = (input, options = {}) => {
  };
-
+ 
  module.exports = parse;
 +
 diff --git a/node_modules/braces/lib/stringify.js b/node_modules/braces/lib/stringify.js
@@ -216,10 +216,10 @@ index 8bcf872..14694fe 100644
 +++ b/node_modules/braces/lib/stringify.js
 @@ -1,9 +1,15 @@
  'use strict';
-
+ 
  const utils = require('./utils');
 +const { MAX_DEPTH } = require('./constants');
-
+ 
  module.exports = (ast, options = {}) => {
 -  const stringify = (node, parent = {}) => {
 +  const maxDepth = Number.isFinite(options.maxDepth) ? Math.min(MAX_DEPTH, options.maxDepth) : MAX_DEPTH;
@@ -232,7 +232,7 @@ index 8bcf872..14694fe 100644
      const invalidNode = node.invalid === true && options.escapeInvalid === true;
      let output = '';
 @@ -21,12 +27,12 @@ module.exports = (ast, options = {}) => {
-
+ 
      if (node.nodes) {
        for (const child of node.nodes) {
 -        output += stringify(child);
@@ -241,7 +241,8 @@ index 8bcf872..14694fe 100644
      }
      return output;
    };
-
+ 
 -  return stringify(ast);
 +  return stringify(ast, {}, ast.type === 'root' ? 0 : 1);
  };
+ 
