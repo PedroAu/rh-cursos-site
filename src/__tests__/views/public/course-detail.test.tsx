@@ -186,7 +186,6 @@ describe("CourseDetailPage", () => {
   it("classifica a solicitação do programa PDF como CTA, não como lead persistido", async () => {
     const user = userEvent.setup();
     mocks.params = new URLSearchParams("");
-    const assignSpy = vi.spyOn(window.location, "assign").mockImplementation(() => undefined);
 
     render(<CourseDetailPage />);
 
@@ -197,9 +196,7 @@ describe("CourseDetailPage", () => {
       origin: "program_pdf_request"
     });
     expect(mocks.trackEvent.mock.calls.filter(([event]) => event === "generate_lead")).toHaveLength(0);
-    expect(assignSpy).toHaveBeenCalledWith("/falar-com-especialista");
-
-    assignSpy.mockRestore();
+    expect(mocks.navigate).toHaveBeenCalledWith("/falar-com-especialista");
   });
 
   it("exibe o contador persistido de alunos como prova social", () => {

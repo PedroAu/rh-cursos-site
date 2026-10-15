@@ -37,8 +37,9 @@ O baseline de `origin/main` apresenta falhas de ambiente E2E, fixtures/baselines
 
 - Instalação reproduzível: `npm ci` aplicou com sucesso os patches de `@opennextjs/cloudflare@1.20.11` e `braces@3.0.3`.
 - Compatibilidade Linux: o primeiro pipeline remoto (`38665790952`) revelou erro de parsing no patch manual de `braces`; o patch foi regenerado pelo `patch-package@8.0.1` e validado em instalação limpa com Node 24/Debian, seguida de 47/47 regressões aprovadas.
+- Baseline unitário: o segundo pipeline remoto (`38669605183`) passou instalação, smoke, banco, infraestrutura e performance, mas revelou uma expectativa legada de `window.location.assign`; o teste foi alinhado à navegação interna atual e passou em 15/15 casos focados e 1.099/1.099 testes com cobertura.
 - Dependências: `npm audit --omit=dev` retornou 0 críticas e 4 altas, todas propagadas pelo advisory `GHSA-vfj7-8cjw-p6xm` de `braces`; a mitigação local limita profundidade e ciclos e passou em 47/47 regressões. A auditoria completa apresenta 9 altas pelo mesmo encadeamento.
-- Unitários/cobertura: 128 arquivos e 1.099 testes aprovados; cobertura global de 67,63% statements, 58,97% branches, 65,44% functions e 70,8% lines.
+- Unitários/cobertura: 128 arquivos e 1.099 testes aprovados; cobertura global de 67,67% statements, 59,06% branches, 65,51% functions e 70,84% lines.
 - CRUD administrativo: 10/10 cenários aprovados no Supabase local isolado, incluindo create/read/update/delete de cursos e a regra de exclusão de inscrição.
 - E2E completo: 195 aprovados, 223 skips declarados e 0 falhas em 418 casos; acessibilidade, teclado, contraste e snapshots visuais incluídos.
 - Banco: 27 arquivos e 442 testes SQL aprovados, mais os três testes de concorrência sem overbooking ou duplicidade.
