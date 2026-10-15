@@ -25,7 +25,7 @@ values
     'admin-ep14@rhcursos.test',
     '',
     now(),
-    '{"provider":"email","providers":["email"]}'::jsonb,
+    '{"provider":"email","providers":["email"],"role":"admin"}'::jsonb,
     '{"name":"Admin EP14"}'::jsonb,
     now(),
     now()
@@ -135,6 +135,11 @@ select is(
 );
 
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000442', true);
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-000000000442","aal":"aal2"}',
+  true
+);
 select is(
   (select count(*)::int from public.meu_perfil_instrutor()),
   0,

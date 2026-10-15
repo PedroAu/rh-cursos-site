@@ -255,7 +255,7 @@ values
     'ep12-rls-admin-user@rhcursos.test',
     '',
     now(),
-    '{"provider":"email","providers":["email"]}'::jsonb,
+    '{"provider":"email","providers":["email"],"role":"admin"}'::jsonb,
     '{"name":"Admin RLS EP12"}'::jsonb,
     now(),
     now()
@@ -344,6 +344,11 @@ select is(
 );
 
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000222', true);
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-000000000222","aal":"aal2"}',
+  true
+);
 
 select is(
   (select count(*)::int from public.lead where id = 'ep12-rls-lead'),
