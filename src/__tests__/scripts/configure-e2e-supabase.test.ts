@@ -20,6 +20,48 @@ function readEnvironment(source: string) {
 }
 
 describe("configure-e2e-supabase", () => {
+  it("configura a stack local somente com trava explícita de produção", () => {
+    const fixtureRoot = mkdtempSync(join(tmpdir(), "rh-cursos-e2e-local-config-"));
+    const binDir = join(fixtureRoot, "bin");
+    const fakeSupabase = join(binDir, "supabase");
+    const productionRef = "prodref1234567890123";
+
+    mkdirSync(binDir);
+    writeFileSync(
+      fakeSupabase,
+      `#!/usr/bin/env node\nprocess.stdout.write(JSON.stringify({\n  API_URL: "http://127.0.0.1:54321",\n  PUBLISHABLE_KEY: "publishable-local-key",\n  ANON_KEY: "anon-local-jwt",\n  SECRET_KEY: "service-role-local-key",\n  SERVICE_ROLE_KEY: "service-role-local-jwt"\n}));\n`,
+    );
+    chmodSync(fakeSupabase, 0o755);
+
+    try {
+      const result = spawnSync(process.execPath, [scriptPath, "local", ""], {
+        cwd: fixtureRoot,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          E2E_PRODUCTION_PROJECT_REF: productionRef,
+          PATH: `${binDir}${delimiter}${process.env.PATH ?? ""}`,
+        },
+      });
+
+      if (result.error) throw result.error;
+      expect(result.status, `stdout:\n${result.stdout}\nstderr:\n${result.stderr}`).toBe(0);
+
+      const configured = readEnvironment(readFileSync(join(fixtureRoot, ".env.e2e.local"), "utf8"));
+      expect(configured.NEXT_PUBLIC_SUPABASE_URL).toBe("http://127.0.0.1:54321");
+      expect(configured.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY).toBe("anon-local-jwt");
+      expect(configured.SUPABASE_SERVICE_ROLE_KEY).toBe("service-role-local-jwt");
+      expect(configured.NEXT_PUBLIC_SUPABASE_FUNCTIONS_URL).toBe("http://127.0.0.1:54321/functions/v1");
+      expect(configured.E2E_LOCAL_SUPABASE).toBe("1");
+      expect(configured.E2E_SUPABASE_PROJECT_REF).toBe("local");
+      expect(configured.E2E_PRODUCTION_PROJECT_REF).toBe(productionRef);
+      expect(configured.ALLOW_LOCALHOST).toBe("true");
+      expect(configured.PUBLIC_APP_URL).toBe("http://127.0.0.1:3100");
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
   it("remove referências locais obsoletas ao configurar o projeto isolado", () => {
     const fixtureRoot = mkdtempSync(join(tmpdir(), "rh-cursos-e2e-config-"));
     const binDir = join(fixtureRoot, "bin");

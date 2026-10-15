@@ -240,6 +240,83 @@ const PORTAL_FIXTURE = {
   enrollmentB: "e2e-portal-enrollment-b",
 } as const;
 
+const ADMIN_ENROLLMENT_FIXTURE = {
+  courseId: "e2e-admin-enrollment-course",
+  classId: "e2e-admin-enrollment-class",
+  title: "Curso isolado para inscrição administrativa",
+  slug: "e2e-admin-enrollment-course",
+} as const;
+
+export async function ensureAdminEnrollmentTarget(): Promise<CheckoutTarget> {
+  assertSafeWritableIntegrationEnv();
+  const supabase = createServiceRoleClient();
+
+  const { error: courseError } = await supabase.from("curso").upsert({
+    id: ADMIN_ENROLLMENT_FIXTURE.courseId,
+    titulo: ADMIN_ENROLLMENT_FIXTURE.title,
+    slug: ADMIN_ENROLLMENT_FIXTURE.slug,
+    carga_horaria: 8,
+    preco_base: 100,
+    status: "Ativo",
+  });
+  if (courseError) throw courseError;
+
+  const { error: classError } = await supabase.from("turma").upsert({
+    id: ADMIN_ENROLLMENT_FIXTURE.classId,
+    curso_id: ADMIN_ENROLLMENT_FIXTURE.courseId,
+    data_inicio: "2099-10-01",
+    data_fim: "2099-10-02",
+    horario: "09:00",
+    vagas_total: 10,
+    vagas_preenchidas: 0,
+    preco_turma: 100,
+    modalidade: "Online",
+    status: "Aberta",
+    local: "Sala E2E isolada",
+    deleted_at: null,
+  });
+  if (classError) throw classError;
+
+  return {
+    classId: ADMIN_ENROLLMENT_FIXTURE.classId,
+    courseId: ADMIN_ENROLLMENT_FIXTURE.courseId,
+    courseTitle: ADMIN_ENROLLMENT_FIXTURE.title,
+    coursePath: `/cursos/${ADMIN_ENROLLMENT_FIXTURE.slug}`,
+    location: "Sala E2E isolada",
+    modality: "Online",
+    startDate: "2099-10-01",
+    time: "09:00",
+  };
+}
+
+export async function cleanupAdminEnrollmentTarget(email: string) {
+  assertSafeWritableIntegrationEnv();
+  const supabase = createServiceRoleClient();
+  const errors: unknown[] = [];
+
+  try {
+    await cleanupEnrollmentArtifacts(email);
+  } catch (error) {
+    errors.push(error);
+  }
+
+  const { error: classError } = await supabase
+    .from("turma")
+    .delete()
+    .eq("id", ADMIN_ENROLLMENT_FIXTURE.classId);
+  if (classError) errors.push(classError);
+
+  const { error: courseError } = await supabase
+    .from("curso")
+    .delete()
+    .eq("id", ADMIN_ENROLLMENT_FIXTURE.courseId);
+  if (courseError) errors.push(courseError);
+
+  if (errors.length > 0) {
+    throw new AggregateError(errors, "Falha ao limpar a fixture de inscrição administrativa.");
+  }
+}
+
 export async function cleanupPortalFixtures() {
   assertSafeWritableIntegrationEnv();
   const supabase = createServiceRoleClient();

@@ -333,7 +333,7 @@ export function CourseDetailPage({
       origin: "program_pdf_request"
     });
     toast.message("Programa completo disponível sob solicitação pelo atendimento especializado.");
-    window.location.assign("/falar-com-especialista");
+    navigate("/falar-com-especialista");
   };
 
   useEffect(() => {

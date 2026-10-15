@@ -71,7 +71,7 @@ async function prepareStableCapture(routeName: string, page: import("@playwright
 
   if (routeName === "blog") {
     await page.getByRole("heading", { name: "Últimos artigos", exact: true }).waitFor({ state: "visible" });
-    await expect(page.getByText(/\d+ publicações · atualizado toda semana/i)).toBeVisible();
+    await expect(page.getByText(/^\d+ publicaç(?:ão|ões)$/i)).toBeVisible();
     await expect(page.getByText("Nenhum artigo encontrado", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Ler artigo/ }).first()).toBeVisible();
   }

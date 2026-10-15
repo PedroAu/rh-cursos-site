@@ -49,9 +49,11 @@ test.describe("epic 14 smoke — mantine removal", () => {
     await page.getByPlaceholder("Nome da organização").fill("Secretaria de Gestão");
     await page.getByRole("combobox", { name: /Área de interesse/i }).click();
     await page.getByRole("option", { name: /gestão pública/i }).click();
-    await page.getByRole("combobox", { name: /Tamanho da equipe/i }).click();
-    await page.getByRole("option", { name: /16 a 40 pessoas/i }).click();
+    await page.getByRole("spinbutton", { name: /Número estimado de participantes/i }).fill("24");
     await page.getByLabel("Mensagem").fill("Atualizar a equipe para nova legislação e reduzir retrabalho.");
+    await page.getByLabel("Objetivo do treinamento").fill("Atualizar a equipe para nova legislação.");
+    await page.getByLabel("Tema a ser abordado").fill("eSocial e departamento pessoal.");
+    await page.getByLabel("Desafios principais").fill("Reduzir retrabalho e padronizar execução.");
     await page.getByRole("button", { name: /enviar solicitação de proposta/i }).click();
 
     await expect(page.getByText(/Recebemos os seus dados\./)).toBeVisible();

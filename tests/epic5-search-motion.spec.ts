@@ -24,13 +24,15 @@ test.describe("epica 5 - busca, loading, motion e imagens", () => {
 
   test("buscas locais expõem limpar e resumo de resultados", async ({ page }) => {
     // Cursos com busca
-    await page.goto("/cursos?q=lgpd");
+    await page.goto("/cursos");
     await expect(page.locator("role=search").first()).toBeVisible();
+    await page.getByRole("searchbox", { name: "Buscar no catálogo" }).fill("lgpd");
     await expect(page.getByRole("button", { name: "Limpar busca do catálogo" })).toBeVisible();
 
     // Blog com busca
-    await page.goto("/blog?q=esocial");
+    await page.goto("/blog");
     await expect(page.locator("role=search").first()).toBeVisible();
+    await page.getByRole("textbox", { name: "Buscar por tema ou palavra-chave" }).fill("esocial");
     await expect(page.getByRole("button", { name: "Limpar busca do blog" })).toBeVisible();
   });
 

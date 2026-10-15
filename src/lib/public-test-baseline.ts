@@ -61,8 +61,8 @@ export const publicTestBaselineClasses: TrainingClass[] = [
   {
     id: "class-public-licitacoes-1",
     courseId: "course-public-licitacoes-1",
-    startDate: "2026-08-20",
-    endDate: "2026-08-20",
+    startDate: "2099-08-20",
+    endDate: "2099-08-20",
     time: "09:00 às 17:00",
     modality: "Presencial",
     location: "Brasília • DF",
@@ -78,8 +78,8 @@ export const publicTestBaselineClasses: TrainingClass[] = [
   {
     id: "class-public-esocial-1",
     courseId: "course-public-esocial-1",
-    startDate: "2026-08-27",
-    endDate: "2026-08-27",
+    startDate: "2099-08-27",
+    endDate: "2099-08-27",
     time: "09:00 às 17:00",
     modality: "Ao vivo online",
     location: "Online ao vivo",

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loginWithSsrSession } from "./helpers/integration-env";
+import { createUniqueEmail, loginWithSsrSession } from "./helpers/integration-env";
 
 // Crawl de fumaça: visita cada rota conhecida do app (pública, portal e admin)
 // e falha se a página cair no error boundary ("Algo deu errado") ou disparar
@@ -145,10 +145,14 @@ test.describe("smoke crawl — páginas públicas", () => {
 });
 
 test.describe("smoke crawl — admin", () => {
-  test.beforeEach(async ({ context, baseURL }) => {
+  test.beforeEach(async ({ context, baseURL }, testInfo) => {
     await loginWithSsrSession({
       baseURL: baseURL ?? "http://127.0.0.1:3100",
       context,
+      // Cada rota recebe sua própria identidade. O dashboard dispara vários
+      // read models administrativos; reutilizar um único usuário fazia o
+      // smoke completo consumir legitimamente o bucket de 30 req/min.
+      email: createUniqueEmail(`smoke-admin-${testInfo.title}`),
       role: "admin",
       name: "Perfil admin"
     });

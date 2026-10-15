@@ -1,3 +1,4 @@
+import path from "node:path";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import bundleAnalyzer from "@next/bundle-analyzer";
 import { withSentryConfig } from "@sentry/nextjs";
@@ -10,9 +11,9 @@ const withBundleAnalyzer = bundleAnalyzer({
 initOpenNextCloudflareForDev();
 
 // Sentry is a runtime no-op without a DSN. When it is not configured, alias the
-// SDK to a local no-op stub so Turbopack does not bundle @sentry/node +
-// OpenTelemetry (~1 MiB+) into the Cloudflare Worker, which would otherwise
-// exceed the 3 MiB size limit. The alias is skipped when Sentry IS configured,
+// SDK to a local no-op stub so both bundlers omit @sentry/node +
+// its instrumentation from builds where Sentry is disabled. The alias is
+// skipped when Sentry IS configured,
 // so local/dev/observability behavior is unchanged.
 const isSentryEnabled = Boolean(
   process.env.SENTRY_AUTH_TOKEN || process.env.NEXT_PUBLIC_SENTRY_DSN
@@ -28,6 +29,16 @@ const nextConfig = {
     ...(isSentryEnabled
       ? {}
       : { resolveAlias: { "@sentry/nextjs": "./sentry-noop.ts" } })
+  },
+  webpack(config) {
+    if (!isSentryEnabled) {
+      config.resolve ??= {};
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        "@sentry/nextjs": path.join(rootDir, "sentry-noop.ts")
+      };
+    }
+    return config;
   },
   images: {
     unoptimized: true,

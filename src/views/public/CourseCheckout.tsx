@@ -1,7 +1,7 @@
 "use client";
 
 import { cloneElement, isValidElement, useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
-import { Check, CheckCircle2, ClipboardCheck, LockKeyhole } from "lucide-react";
+import { CheckCircle2, ClipboardCheck, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/common/empty-state";
@@ -69,38 +69,6 @@ function formatClassLabel(trainingClass: TrainingClass) {
   }).format(parseDate(trainingClass.startDate));
 }
 
-function Stepper() {
-  const steps = ["Dados", "Recebimento"];
-
-  return (
-    <div className="mx-auto flex max-w-[360px] items-start justify-center">
-      {steps.map((label, index) => {
-        const active = index === 0;
-        return (
-          <div key={label} className="flex flex-1 items-start">
-            <div className="flex w-full flex-col items-center gap-2">
-              <div
-                className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-full border text-sm font-bold",
-                  active
-                    ? "border-tk-brand bg-tk-brand text-white ring-4 ring-tk-accent-soft"
-                    : "border-tk-line bg-white text-tk-ink-muted",
-                )}
-                aria-current={active ? "step" : undefined}
-              >
-                {active ? <Check className="h-4 w-4" aria-hidden="true" /> : index + 1}
-              </div>
-              <span className={cn("text-caption font-semibold", active ? "text-tk-ink" : "text-tk-ink-muted")}>
-                {label}
-              </span>
-            </div>
-            {index === 0 ? <div className="mt-[19px] h-0.5 flex-1 bg-tk-line" /> : null}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 function SectionTitle({ title, description }: { title: string; description?: string }) {
   return (
     <div className="mb-5">

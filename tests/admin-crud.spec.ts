@@ -3,9 +3,10 @@ import { createClient } from "@supabase/supabase-js";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   assertSafeWritableIntegrationEnv,
+  cleanupAdminEnrollmentTarget,
+  ensureAdminEnrollmentTarget,
   getIntegrationEnv,
   loginWithSsrSession,
-  resolveAvailableCheckoutTarget,
   resolveAvailableTrainingPath,
 } from "./helpers/integration-env";
 
@@ -22,7 +23,6 @@ import {
 // produção nunca é aceita como fallback, ainda que o teste tenha cleanup.
 
 const MARKER = `[E2E] ${Date.now()}`;
-const ADMIN_EMAIL = "e2e-admin-crud@rhcursos.test";
 
 test.beforeAll(() => {
   assertSafeWritableIntegrationEnv();
@@ -468,8 +468,9 @@ async function deleteRowByName(page: Page, name: string) {
 test.describe("admin CRUD — ciclo completo criar → salvar → excluir", () => {
   test.describe.configure({ timeout: 60_000 });
 
-  test.beforeEach(async ({ page, baseURL }) => {
-    const email = ADMIN_EMAIL;
+  test.beforeEach(async ({ page, baseURL }, testInfo) => {
+    const testIdentity = slugifyForEmail(testInfo.title).slice(0, 48);
+    const email = `e2e-admin-${testIdentity}@rhcursos.test`;
     await loginAsAdmin(page, email, baseURL ?? undefined);
   });
 
@@ -897,8 +898,9 @@ test.describe("admin CRUD — ciclo completo criar → salvar → excluir", () =
     }
   });
 
-  test("inscrições: cria inscrição administrativa e exclui", async ({ page }) => {
+  test("inscrições: cria inscrição e bloqueia exclusão fora do estado Pendente", async ({ page }) => {
     const name = `${MARKER} inscricao`;
+    const email = buildUniqueEmail("inscricao");
     await page.goto("/admin/inscricoes");
     await expect(page.getByRole("heading", { name: "Pré-inscrições e matrículas", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Pré-inscrições e matrículas", exact: true })).toBeVisible();
@@ -908,23 +910,44 @@ test.describe("admin CRUD — ciclo completo criar → salvar → excluir", () =
     await page.getByRole("button", { name: "Alternar navegação" }).click();
     await expect(page.getByRole("link", { name: "Pré-inscrições e matrículas", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Fechar navegação" }).click();
-    const target = await resolveAvailableCheckoutTarget();
+    const target = await ensureAdminEnrollmentTarget();
 
-    const dialog = await openCreateDialog(page);
-    await fillText(dialog, "Aluno", name);
-    await fillText(dialog, "E-mail", buildUniqueEmail("inscricao"));
-    await fillText(dialog, "Telefone", "(61) 97777-6666");
-    await fillText(dialog, "CPF", buildUniqueCpf("01"));
-    await fillText(dialog, "Empresa/Órgão", "Instituição E2E");
-    await fillText(dialog, "Cargo", "Coordenador");
-    await forceSelectValue(dialog, "Tipo de inscrição", "Empresa");
-    await forceSelectValue(dialog, "Pagamento", "Pix");
-    await forceSelectValue(dialog, "Curso", target.courseTitle);
-    await forceSelectValue(dialog, "Turma", target.classId);
+    try {
+      await page.reload({ waitUntil: "networkidle" });
+      const dialog = await openCreateDialog(page);
+      await fillText(dialog, "Aluno", name);
+      await fillText(dialog, "E-mail", email);
+      await fillText(dialog, "Telefone", "(61) 97777-6666");
+      await fillText(dialog, "CPF", buildUniqueCpf("01"));
+      await fillText(dialog, "Empresa/Órgão", "Instituição E2E");
+      await fillText(dialog, "Cargo", "Coordenador");
+      await forceSelectValue(dialog, "Tipo de inscrição", "Empresa");
+      await forceSelectValue(dialog, "Pagamento", "Pix");
+      await forceSelectValue(dialog, "Curso", target.courseTitle);
+      await forceSelectValue(dialog, "Turma", target.classId);
 
-    await saveAndExpectSuccess(page, dialog);
-    const createdRow = page.getByRole("row", { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) });
-    await expect(createdRow).toContainText("Empresa");
-    await deleteRowByName(page, name);
+      await saveAndExpectSuccess(page, dialog);
+      const createdRow = page.getByRole("row", { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) });
+      await expect(createdRow).toContainText("Empresa");
+
+      const deleteResponsePromise = page.waitForResponse((response) => {
+        if (!response.url().includes("/api/functions/admin-resources")) return false;
+        try {
+          const body = response.request().postDataJSON() as { action?: string };
+          return body.action === "delete";
+        } catch {
+          return false;
+        }
+      });
+      page.once("dialog", (confirmation) => confirmation.accept());
+      await createdRow.getByRole("button", { name: /^Excluir item/ }).click();
+      const deleteResponse = await deleteResponsePromise;
+      const deleteBody = (await deleteResponse.json()) as { ok?: boolean; error?: string };
+      expect(deleteResponse.status()).toBe(409);
+      expect(deleteBody.ok).toBe(false);
+      expect(deleteBody.error).toMatch(/Somente pré-inscrições pendentes podem ser excluídas/);
+    } finally {
+      await cleanupAdminEnrollmentTarget(email);
+    }
   });
 });
