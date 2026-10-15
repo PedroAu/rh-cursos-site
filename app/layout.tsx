@@ -12,6 +12,7 @@ import { organizationJsonLd, SITE_URL } from "@/lib/seo";
 
 const inter = localFont({
   display: "swap",
+  preload: false,
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
   weight: "100 900"
@@ -19,6 +20,7 @@ const inter = localFont({
 
 const fraunces = localFont({
   display: "swap",
+  preload: false,
   src: [
     {
       path: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
@@ -35,6 +37,7 @@ const fraunces = localFont({
 
 const merriweather = localFont({
   display: "swap",
+  preload: false,
   src: [
     {
       path: "../node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-normal.woff2",
