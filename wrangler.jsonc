@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "site-rh-cursos",
-  "main": ".open-next/worker.js",
+  "main": "worker-entry.mjs",
   "compatibility_date": "2026-06-09",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
@@ -29,6 +29,44 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "07176dee5c83479f9cf4797dbfd7db95"
+    }
+  ],
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "site-rh-cursos"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler"
+      },
+      {
+        "name": "RH_APP_ORIGIN",
+        "class_name": "OriginRuntime"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "DOQueueHandler"
+      ]
+    },
+    {
+      "tag": "v2-origin-runtime",
+      "new_sqlite_classes": [
+        "OriginRuntime"
+      ]
+    }
+  ],
   "observability": {
     "enabled": true
   }
