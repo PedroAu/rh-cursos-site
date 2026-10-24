@@ -8,6 +8,10 @@ import { handleOptions, jsonResponse, isOriginAllowed } from "../_shared/cors.ts
 import { adminClient } from "../_shared/supabase.ts";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "../_shared/rate-limit.ts";
 import { isLockdownActive, LOCKDOWN_RESPONSE_BODY } from "../_shared/lockdown.ts";
+import {
+  logTelegramNotificationResult,
+  sendTelegramNotification,
+} from "../_shared/telegram.ts";
 
 type LeadPayload = {
   name?: string;
@@ -88,6 +92,25 @@ Deno.serve(async (request) => {
       });
 
     if (error) throw error;
+
+    try {
+      const telegramResult = await sendTelegramNotification({
+        title: "Novo contato no site",
+        phone: payload.phone,
+        fields: [
+          { label: "Nome", value: payload.name },
+          { label: "Telefone", value: payload.phone },
+          { label: "E-mail", value: payload.email },
+          { label: "Interesse", value: payload.courseInterest },
+          { label: "Organização", value: payload.organization },
+          { label: "Origem", value: payload.origin },
+          { label: "Mensagem", value: payload.message },
+        ],
+      });
+      logTelegramNotificationResult("leads", telegramResult);
+    } catch {
+      logTelegramNotificationResult("leads", { status: "network_error" });
+    }
 
     return jsonResponse({ ok: true }, 201, request);
   } catch (error) {

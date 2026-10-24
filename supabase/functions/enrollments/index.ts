@@ -14,6 +14,10 @@ import { anonClient, adminClient } from "../_shared/supabase.ts";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "../_shared/rate-limit.ts";
 import { isLockdownActive, LOCKDOWN_RESPONSE_BODY } from "../_shared/lockdown.ts";
 import {
+  logTelegramNotificationResult,
+  sendTelegramNotification,
+} from "../_shared/telegram.ts";
+import {
   enrollmentReceiptSchema,
   enrollmentSchema,
   type EnrollmentInput,
@@ -157,6 +161,26 @@ Deno.serve(async (request) => {
     });
     if (!receipt.success) {
       throw new Error("RPC retornou recibo de pré-inscrição inválido.");
+    }
+
+    try {
+      const telegramResult = await sendTelegramNotification({
+        title: "Nova inscrição no site",
+        phone: data.phone,
+        fields: [
+          { label: "Nome", value: data.studentName },
+          { label: "Telefone", value: data.phone },
+          { label: "E-mail", value: data.email },
+          { label: "Organização", value: data.organization },
+          { label: "Tipo de inscrição", value: data.enrollmentType },
+          { label: "Curso", value: data.courseId },
+          { label: "Turma", value: resolvedClassId },
+          { label: "Confirmação", value: confirmationCode },
+        ],
+      });
+      logTelegramNotificationResult("enrollments", telegramResult);
+    } catch {
+      logTelegramNotificationResult("enrollments", { status: "network_error" });
     }
 
     return jsonResponse(receipt.data, 201, request, {
