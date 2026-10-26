@@ -16,12 +16,7 @@ export const revalidate = 3600;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ classId?: string | string[]; checkout?: string | string[]; slug?: string | string[] }>;
 };
-
-function firstSearchValue(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
 
 // Pré-renderiza os cursos publicados no build e os mantém em ISR. Novos
 // slugs ainda podem ser atendidos pelo fallback padrão até a revalidação.
@@ -72,9 +67,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function Page({ params, searchParams: searchParamsPromise }: PageProps) {
+export default async function Page({ params }: PageProps) {
   const { slug } = await params;
-  const searchParams = await searchParamsPromise;
   const usePublicTestBaseline = await getPublicTestBaselineEnabled();
   const [catalogState, testimonials] = await Promise.all([
     fetchPublicCatalogServerState(usePublicTestBaseline),
@@ -129,9 +123,6 @@ export default async function Page({ params, searchParams: searchParamsPromise }
             coursePublicContents: catalogState.catalog.coursePublicContents,
             testimonials: testimonials ?? []
           }}
-          initialClassId={firstSearchValue(searchParams.classId)}
-          initialCheckout={firstSearchValue(searchParams.checkout) === "1"}
-          initialQuerySlug={firstSearchValue(searchParams.slug)}
         />
       </Suspense>
     </>

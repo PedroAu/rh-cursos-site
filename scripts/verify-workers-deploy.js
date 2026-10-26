@@ -40,6 +40,7 @@ async function fetchWithRetry(url, options, validate, label) {
       });
 
       validate(response);
+      await response.arrayBuffer();
       console.log(`✅ ${label} (${response.status})`);
       return response;
     } catch (error) {
@@ -54,6 +55,41 @@ async function fetchWithRetry(url, options, validate, label) {
   }
 
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
+async function verifyPublicCache(url) {
+  const cacheProbeUrl = new URL(url);
+  cacheProbeUrl.searchParams.set("__workers_cache_probe", "1");
+
+  await fetchWithRetry(
+    cacheProbeUrl,
+    {},
+    (response) => {
+      if (response.status !== 200) {
+        throw new Error(`Esperado 200 ao aquecer cache público, recebido ${response.status}`);
+      }
+    },
+    "Cache público aquecido"
+  );
+
+  await fetchWithRetry(
+    cacheProbeUrl,
+    {},
+    (response) => {
+      if (response.status !== 200) {
+        throw new Error(`Esperado 200 no cache público, recebido ${response.status}`);
+      }
+
+      const cacheHeader = getHeader(response.headers, "x-opennext-cache")
+        ? "x-opennext-cache"
+        : "x-nextjs-cache";
+      const cacheStatus = getHeader(response.headers, cacheHeader).toUpperCase();
+      if (!cacheStatus || cacheStatus === "MISS" || cacheStatus === "BYPASS") {
+        throw new Error(`Cache incremental não reutilizado: ${cacheHeader}=${cacheStatus || "ausente"}`);
+      }
+    },
+    "Segunda resposta pública reutiliza o cache incremental"
+  );
 }
 
 if (!canonicalUrl) {
@@ -100,6 +136,8 @@ async function main() {
     },
     "Homepage canônica responde com headers de segurança"
   );
+
+  await verifyPublicCache(canonical.origin);
 
   const adminPath = "/admin/";
   await fetchWithRetry(

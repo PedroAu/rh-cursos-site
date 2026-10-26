@@ -10,7 +10,7 @@ import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-s
 import type { BlogPost } from "@/types";
 
 // Mantém artigos e metadados atualizados sem retirar a página do ISR.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Blog: eSocial, Departamento Pessoal e Folha | RH Cursos",

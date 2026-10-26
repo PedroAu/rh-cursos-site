@@ -54,8 +54,8 @@ describe("public blog article cache contract", () => {
     mocks.fetchCatalog.mockResolvedValue({ courses: [] });
   });
 
-  it("regenerates article output within the documented five-minute window", () => {
-    expect(revalidate).toBe(300);
+  it("regenerates article output within the free-plan one-hour window", () => {
+    expect(revalidate).toBe(3600);
   });
 
   it("builds metadata from the same current server-side article", async () => {
