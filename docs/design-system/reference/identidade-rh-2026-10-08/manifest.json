@@ -1,0 +1,80 @@
+{
+  "version": "rh-identidade-2026-10-08",
+  "purpose": "Referência visual aprovada; não baseline de produção",
+  "client_date": "2026-10-08",
+  "source_prototype_sha256": {
+    "index.html": "599563607805cf09d73ac4bcbca2014609c0669def41678aad05c5b60bb63167",
+    "styles.css": "9613ac543fcbcf644168de0e8fb7ef6da834c8c50410774b49e4eeee4e6b2d21",
+    "app.js": "89bfc24055e97b1610c239b58e6f8200f44fb1159bd0dcef3f1e1e032b2a9e59",
+    "admin.html": "70fcb74dc82d63d499b40b98254961a03550eff67036802f30694da162065c08",
+    "admin.css": "21e4948a2757c137fd481da3ac23a6fdac0c9c42c908431e67b9b8559d87220d",
+    "admin.js": "8cf142f6588e6112afaa1e0040cd859dbb1d80065837fbc9aa1795ef149784e5"
+  },
+  "files": [
+    {
+      "file": "home-preview.png",
+      "sha256": "87c89547b59fb7100bf78e7eb62e268459ee179ad28e58be1a61bce72cda20b4",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/home-preview.png"
+    },
+    {
+      "file": "catalog-desktop.png",
+      "sha256": "49663326faf24a86181ecf2358bfd0913ef5a09b9ab90dad2f3d22943401e83b",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/catalog-desktop.png"
+    },
+    {
+      "file": "course-desktop.png",
+      "sha256": "76ae506a61861f6a71a2c7038805f47bf5f97849df9ecfab9c91977ae030d9f2",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/course-desktop.png"
+    },
+    {
+      "file": "home-mobile.png",
+      "sha256": "0777dbbcb09488e8447c20368240f9b3a3e61f3ba6e4ed06932b21e11ac7d733",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/home-mobile.png"
+    },
+    {
+      "file": "admin-preview.png",
+      "sha256": "76263f6b7d4fbe19a949d3c68c13562a4bca939c6f9cdaca3db183f4574cb764",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/admin-preview.png"
+    },
+    {
+      "file": "admin-courses.png",
+      "sha256": "c53003cc2ed9eba7c235cf114d61dc583049aa0a98f829265b3dedabbe3ceaea",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/admin-courses.png"
+    },
+    {
+      "file": "admin-leads.png",
+      "sha256": "853efd9bc6a1db8e506972c1e2ebfb04d8d3ae9f61c8eb92a8aa92ba8f1797d6",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/admin-leads.png"
+    },
+    {
+      "file": "admin-mobile.png",
+      "sha256": "f4b05591da83ba1c08e60adc5af936553d0d606ded985dd4a7321e3532bb99e2",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/admin-mobile.png"
+    },
+    {
+      "file": "brand-analysis.md",
+      "sha256": "a4e4a916a55f2259872c8f4ab11fe484846edb20adf8c082c4f896c00c46d682",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/brand-analysis.md"
+    },
+    {
+      "file": "ux-analysis.md",
+      "sha256": "50e2ccad282ca584f0a159e1c727accffbfb5f936e372093feddfe5a8393b696",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/ux-analysis.md"
+    },
+    {
+      "file": "admin-ux-analysis.md",
+      "sha256": "70ccd4ea1ab4487691919f28114e9e186f21433663b97ac79e423f8ebe7f3189",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/admin-ux-analysis.md"
+    },
+    {
+      "file": "qa-report.md",
+      "sha256": "a77336d225cc58e9197e1488dc50c9fb17e7436ceded4a5d420bb865392666c0",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/qa-report.md"
+    },
+    {
+      "file": "admin-qa-report.md",
+      "sha256": "0b6df77b99072246fa54ba51784ad9134c78af3865acf2295feeb1d92b919e91",
+      "origin": "outputs/prototipo-identidade-rh-2026-10-08/admin-qa-report.md"
+    }
+  ]
+}
