@@ -244,10 +244,10 @@ export function CoursesPage() {
                 Cursos abertos · Catálogo
               </Badge>
               <h1 className="max-w-[20ch] font-tk-display text-[2.25rem] font-bold leading-[1.08] tracking-[-0.02em] text-tk-ink sm:text-[2.5rem] lg:text-[2.75rem]">
-                Cursos para acompanhar temas técnicos <em className="italic text-tk-accent-strong">na prática</em>
+                Encontre o curso para sua rotina de <em className="italic text-tk-accent-strong">trabalho</em>
               </h1>
               <p className="max-w-[58ch] font-tk-serif text-[1.125rem] font-normal leading-[1.45] text-tk-ink-muted sm:text-[1.25rem] lg:text-[1.35rem]">
-                Consulte turmas presenciais e online ao vivo para profissionais de organizações públicas e privadas.
+                Explore temas de eSocial, Departamento Pessoal, folha e gestão pública. Consulte o programa e as condições de cada edição.
               </p>
             </div>
 

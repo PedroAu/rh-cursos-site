@@ -13,13 +13,13 @@ import type { BlogPost } from "@/types";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Blog RH Cursos — eSocial, Departamento Pessoal, Licitações e Gestão Pública",
+  title: "Blog: eSocial, Departamento Pessoal e Folha | RH Cursos",
   description:
-    "Artigos sobre eSocial, Departamento Pessoal, licitações, gestão pública, LGPD e compliance.",
+    "Artigos sobre eSocial, Departamento Pessoal, folha e gestão pública para apoiar o estudo e a consulta na rotina de trabalho.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog RH Cursos — eSocial, Departamento Pessoal, Licitações e Gestão Pública",
-    description: "Conteúdos sobre RH, licitações, gestão pública, LGPD e compliance.",
+    title: "Blog: eSocial, Departamento Pessoal e Folha | RH Cursos",
+    description: "eSocial, Departamento Pessoal e folha: conteúdo para sua rotina de trabalho.",
     url: "/blog",
     type: "website"
   }

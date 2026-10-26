@@ -60,13 +60,12 @@ export function DepartmentPersonnelZeroLandingPage() {
               # Primeira vaga · DP
             </p>
             <h1 className="mt-6 max-w-[11ch] !font-sans text-[2.85rem] font-black leading-[0.9] tracking-[-0.065em] text-[#111820] sm:text-[4.7rem] lg:text-[5.55rem]">
-              As vagas pedem experiência. Você pode começar criando prática
-              demonstrável.
+              Comece no Departamento Pessoal com prática.
             </h1>
             <div className="mt-7 h-3 w-28 bg-[#ff685b]" aria-hidden="true" />
             <p className="mt-7 max-w-[48ch] text-lg font-bold leading-7 text-[#314255] sm:text-xl sm:leading-8">
-              <strong>Departamento Pessoal do Zero</strong> é uma formação
-              prática para você se preparar para disputar a sua primeira vaga.
+              <strong>Departamento Pessoal do Zero</strong>: aprenda as rotinas de
+              admissão, folha, férias e rescisão com exercícios e simulações para preparar sua entrada na área.
             </p>
             <DepartmentPersonnelZeroCta className="mt-8 w-full rounded-none bg-[#3156f5] font-black shadow-[7px_7px_0_#111820] hover:bg-[#2148e8] sm:w-auto" />
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-black text-[#111820]">

@@ -12,13 +12,13 @@ import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-s
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Agenda de Cursos e Treinamentos Presenciais e Online | RH Cursos",
+  title: "Próximas Turmas: Agenda de Cursos | RH Cursos",
   description:
-    "Confira as próximas turmas de cursos presenciais e online da RH Cursos: eSocial, Departamento Pessoal, licitações, gestão pública e outros temas.",
+    "Compare datas, modalidades e locais das próximas turmas da RH Cursos. Planeje sua participação em cursos de eSocial, DP, folha e outros temas.",
   alternates: { canonical: "/agenda" },
   openGraph: {
-    title: "Agenda de Cursos e Treinamentos | RH Cursos",
-    description: "Próximas turmas presenciais e online da RH Cursos.",
+    title: "Próximas Turmas: Agenda de Cursos | RH Cursos",
+    description: "Compare datas, modalidades e locais para escolher sua próxima turma da RH Cursos.",
     url: "/agenda",
     type: "website"
   }

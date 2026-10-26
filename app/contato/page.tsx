@@ -5,7 +5,7 @@ import { ContactPage } from "@/features/public/contact/contact-page";
 
 export const metadata: Metadata = {
   title: "Contato | RH Cursos & Soluções",
-  description: "Fale com a RH Cursos sobre cursos, treinamentos in company e consultoria.",
+  description: "Tire dúvidas sobre cursos, inscrições ou treinamento para sua equipe. Fale com a RH Cursos pelo formulário ou pelos canais de atendimento.",
   alternates: { canonical: "/contato" }
 };
 

@@ -470,10 +470,10 @@ export function AgendaPage() {
                 Agenda
               </Badge>
               <h1 className="max-w-[20ch] font-tk-display text-[2.25rem] font-bold leading-[1.08] tracking-[-0.02em] text-tk-ink sm:text-[2.5rem] lg:text-[2.75rem]">
-                Próximas turmas, em <em className="italic text-tk-accent-strong">ordem</em> de data
+                Escolha sua <em className="italic text-tk-accent-strong">próxima</em> turma
               </h1>
               <p className="max-w-[58ch] font-tk-serif text-[1.125rem] font-normal leading-[1.45] text-tk-ink-muted sm:text-[1.25rem] lg:text-[1.35rem]">
-                Consulte as turmas publicadas e refine por modalidade, área ou local.
+                Compare datas, modalidades e locais para planejar sua participação.
               </p>
             </div>
 

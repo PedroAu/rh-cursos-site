@@ -38,20 +38,20 @@ const journeyCards: JourneyCard[] = [
     badge: "Para profissionais",
     badgeTone: "neutral",
     description:
-      "Turmas para profissionais que precisam dominar temas críticos com clareza, segurança e aplicação prática desde o primeiro encontro.",
+      "Escolha um tema e consulte o programa, as datas e a modalidade da turma.",
     href: "/agenda",
     icon: BookOpen,
-    linkLabel: "Ver agenda de cursos →",
+    linkLabel: "Ver próximas turmas →",
     title: "Cursos abertos"
   },
   {
     badge: "Para organizações",
     badgeTone: "neutral",
     description:
-      "Programas desenhados para a realidade da sua equipe, com foco em contexto, rotina, casos reais e aplicação consistente.",
+      "Solicite uma proposta considerando o público, o objetivo e a rotina da sua organização.",
     href: "/in-company",
     icon: BriefcaseBusiness,
-    linkLabel: "Levar para minha equipe →",
+    linkLabel: "Treinamento para equipes →",
     title: "Cursos in-company"
   },
   {
@@ -59,35 +59,35 @@ const journeyCards: JourneyCard[] = [
     badgeTone: "accent",
     bordered: true,
     description:
-      "Apoio técnico para transformar normas, exigências e requisitos regulatórios em decisões mais claras e execução mais segura.",
+      "Apresente a demanda da sua equipe para avaliar o escopo de atendimento.",
     href: "/falar-com-especialista",
     icon: Star,
     iconSolid: true,
-    linkLabel: "Solicitar proposta →",
+    linkLabel: "Apresentar minha demanda →",
     title: "Consultoria"
   }
 ] as const;
 
 const consultingSteps: ConsultingStep[] = [
   {
-    description: "Entendemos o contexto, as exigências aplicáveis e os pontos em que a equipe mais precisa de clareza.",
-    title: "Diagnóstico do cenário"
+    description: "Conhecemos a rotina da equipe e a situação que precisa ser analisada.",
+    title: "Análise da demanda"
   },
   {
-    description: "Estruturamos um caminho com escopo, etapas e ganhos práticos esperados.",
-    title: "Plano sob medida"
+    description: "Definimos escopo, etapas e entregas na proposta de atendimento.",
+    title: "Definição do escopo"
   },
   {
-    description: "Apoiamos a execução junto com a equipe para transformar entendimento em prática segura.",
+    description: "O acompanhamento da equipe segue as atividades e condições previstas na proposta.",
     solid: true,
-    title: "Aplicação acompanhada"
+    title: "Acompanhamento previsto"
   }
 ] as const;
 
 const consultingBullets = [
-  "Diagnóstico do seu contexto normativo e operacional",
-  "Plano de adequação aplicável, com passos priorizados",
-  "Acompanhamento por especialistas com experiência de campo"
+  "Análise da rotina e das exigências aplicáveis",
+  "Escopo e entregas definidos em proposta",
+  "Próximos passos alinhados com a equipe"
 ] as const;
 
 function getClassDateParts(value: string) {
@@ -159,18 +159,17 @@ export function HomePage() {
               Educação corporativa desde {company.foundedYear}
             </Badge>
             <h1 className="mt-5 max-w-[15ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-[2.75rem] lg:text-display-hero">
-              Conhecimento que conecta. <span className="text-[color:var(--rh-v3-cyan)]">Prática que transforma.</span>
+              eSocial, DP e folha <span className="text-[color:var(--rh-v3-cyan)]">na prática.</span>
             </h1>
             <p className="mt-5 max-w-[56ch] font-tk-serif text-base font-normal leading-[1.55] text-white/85 sm:text-subheading lg:text-subheading-lg">
-              A RH Cursos &amp; Soluções oferece cursos presenciais e online, treinamentos in company e consultoria em eSocial,
-              Departamento Pessoal, licitações e contratos, contabilidade pública e gestão — para órgãos públicos e empresas
-              de todo o Brasil, desde 2007.
+              Formação para quem precisa compreender as regras, conferir informações e conduzir as rotinas de pessoal.
+              Conheça os cursos da RH Cursos para profissionais de órgãos públicos e empresas.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="lg" className="bg-white text-[color:var(--rh-v3-petroleum)] hover:bg-white/90 [--tk-focus:var(--rh-v3-cyan)]">
                 <Link to="/agenda">
-                  Ver agenda de cursos
+                  Ver próximas turmas
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
@@ -180,7 +179,7 @@ export function HomePage() {
                 variant="secondary"
                 className="border border-white/55 bg-transparent text-white hover:bg-white/10 [--tk-focus:var(--rh-v3-cyan)]"
               >
-                <Link to="/in-company">Solicitar proposta in company</Link>
+                <Link to="/in-company">Treinamento para equipes</Link>
               </Button>
             </div>
 
@@ -251,9 +250,9 @@ export function HomePage() {
       <section className="bg-tk-surface py-16 lg:py-[88px]">
         <div className={`${sectionContainerClass} grid gap-10`}>
           <SectionHeading
-            eyebrow="Três caminhos, uma mesma transformação"
-            title="Escolha como quer avançar"
-            subtitle="Conteúdo aplicável à legislação vigente e à realidade de organizações públicas e privadas."
+            eyebrow="Cursos, treinamento para equipes e consultoria"
+            title="Escolha o formato para sua necessidade"
+            subtitle="Participe de uma turma, capacite sua equipe ou apresente uma demanda de apoio técnico."
             className="mb-11 max-w-[640px]"
           />
 
@@ -304,11 +303,11 @@ export function HomePage() {
               Consultoria
             </Badge>
             <h2 className="mt-[18px] max-w-[18ch] font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink sm:max-w-[20ch]">
-              A norma aplicada ao seu contexto
+              Apoio técnico para a rotina da sua equipe
             </h2>
             <p className="mt-4 max-w-[56ch] font-tk-serif text-subheading font-normal leading-[1.5] text-tk-ink-muted">
-              Cada exigência normativa impacta a operação de um jeito. Nossa consultoria transforma complexidade regulatória
-              em clareza, direcionamento e prática para a sua equipe atuar com segurança.
+              Descreva a situação que sua equipe precisa resolver. O atendimento inicial orienta a avaliação da demanda
+              e a definição do escopo em eSocial, Departamento Pessoal, folha e outras áreas de atuação.
             </p>
 
             <div className="mt-7 grid gap-[12px]">
@@ -325,7 +324,7 @@ export function HomePage() {
 
             <Button asChild size="lg" className="mt-8">
               <Link to="/falar-com-especialista">
-                Solicitar proposta
+                Apresentar minha demanda
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -333,7 +332,7 @@ export function HomePage() {
 
           <Card variant="base" className="h-fit self-center p-4 sm:p-5">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[var(--tk-tracking-eyebrow)] text-tk-ink-muted">
-              Como transformamos conhecimento em aplicação
+              Como começa o atendimento
             </p>
             <div className="grid gap-3">
               {consultingSteps.map((step, index) => (
@@ -363,10 +362,10 @@ export function HomePage() {
         <div className={`${sectionContainerClass} grid max-w-[760px] gap-10`}>
           <div>
             <h2 className="font-tk-display text-display-large font-bold leading-[1.12] tracking-[var(--tk-tracking-display)] text-tk-surface">
-              Pronto para capacitar a sua equipe?
+              Planeje a capacitação da sua equipe
             </h2>
             <p className="mt-4 font-tk-serif text-subheading font-normal leading-[1.5] text-tk-surface">
-              Converse com um especialista e monte a trilha certa: curso aberto, in-company ou consultoria.
+              Informe o tema, o público e o objetivo para avaliar cursos abertos, treinamento para equipes ou consultoria.
             </p>
             <Button asChild variant="secondary" size="lg" className="mt-8 bg-white text-tk-brand hover:bg-white/90">
               <Link to="/falar-com-especialista">

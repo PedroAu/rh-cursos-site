@@ -109,10 +109,10 @@ describe("SEO de cursos", () => {
     };
 
     expect(getCourseMetaDescription(planningCourse)).toBe(
-      "Curso de planejamento da contratação pública: ETP, Termo de Referência, matriz de riscos e plano de fiscalização. Conteúdo prático. Turmas abertas."
+      "Estude ETP, Termo de Referência, matriz de riscos e plano de fiscalização. Consulte o programa e as condições do curso de planejamento da contratação."
     );
     expect(getCourseMetaDescription(payrollAuditCourse)).toBe(
-      "Curso de auditoria da folha de pagamento: jornada, rubricas, encargos e riscos trabalhistas. Revisão prática com método. Turmas abertas."
+      "Estude jornada, rubricas, encargos e riscos trabalhistas na auditoria da folha de pagamento. Consulte o programa e as condições de cada edição."
     );
   });
 
@@ -129,9 +129,9 @@ describe("SEO de cursos", () => {
     expect(buildCourseBreadcrumbJsonLd(publishedEsocialCourse)).toMatchObject({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { position: 1, name: "Home", item: "https://www.rhcursos.com.br/" },
+        { position: 1, name: "Início", item: "https://www.rhcursos.com.br/" },
         { position: 2, item: "https://www.rhcursos.com.br/cursos/" },
-        { position: 3, name: "Departamento Pessoal", item: "https://www.rhcursos.com.br/cursos/curso-de-esocial-pratico-para-orgaos-publicos-atualizado-com-o-novo-leiaute-1-3/" }
+        { position: 3, name: "Curso de eSocial Leiaute 1.3", item: "https://www.rhcursos.com.br/cursos/curso-de-esocial-pratico-para-orgaos-publicos-atualizado-com-o-novo-leiaute-1-3/" }
       ]
     });
   });
@@ -146,7 +146,7 @@ describe("SEO de cursos", () => {
 
     expect(getCourseMetaTitle(unmappedCourse)).toBe("Curso de Folha de Pagamento Aplicada | RH Cursos");
     expect(getCourseMetaDescription(unmappedCourse)).toBe(
-      "Curso de Folha de Pagamento Aplicada: Estudo prático de folha de pagamento. Turmas abertas — conheça o conteúdo e garanta sua vaga."
+      "Curso de Folha de Pagamento Aplicada: Estudo prático de folha de pagamento. Consulte o programa e as condições de cada edição."
     );
   });
 

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const route = "/lp/departamento-pessoal-do-zero";
 const checkoutPath = "/lp/departamento-pessoal-do-zero/checkout";
-const ctaLabel = "Quero me preparar para vagas de DP";
+const ctaLabel = "Quero começar no DP";
 
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
@@ -18,7 +18,7 @@ for (const viewport of [
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "As vagas pedem experiência. Você pode começar criando prática demonstrável.",
+        name: "Comece no Departamento Pessoal com prática.",
       }),
     ).toBeVisible();
 

@@ -128,11 +128,11 @@ export function ContactPage() {
         <div className="ea-container py-12 md:py-14">
           <div className="max-w-4xl space-y-4">
             <h1 className="font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink">
-              Entre em Contato
+              Fale com a RH Cursos
             </h1>
             <p className="max-w-3xl font-tk-serif text-subheading leading-relaxed text-tk-ink-muted">
-              Estamos prontos para atender suas dúvidas sobre treinamentos corporativos e gestão pública. Fale conosco
-              através do formulário ou nossos canais diretos.
+              Tire dúvidas sobre cursos, inscrições ou treinamento para sua equipe. Use o formulário
+              ou entre em contato pelos canais abaixo.
             </p>
           </div>
         </div>

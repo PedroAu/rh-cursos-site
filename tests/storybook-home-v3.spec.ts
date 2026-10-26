@@ -18,7 +18,7 @@ test.describe("home pública v3 no Storybook", () => {
       await page.goto(storyUrl, { waitUntil: "networkidle" });
 
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-      await expect(page.getByRole("link", { name: "Ver agenda de cursos", exact: true })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Ver próximas turmas", exact: true })).toBeVisible();
 
       const overflow = await page.evaluate(() => ({
         clientWidth: document.documentElement.clientWidth,

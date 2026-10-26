@@ -41,8 +41,8 @@ const guarantees = [
 ];
 
 const consultoriaHighlights = [
-  "Diagnóstico do impacto das normas no seu processo atual",
-  "Plano de adequação aplicável à realidade do seu órgão ou empresa",
+  "Análise da demanda e das exigências aplicáveis",
+  "Escopo definido conforme a necessidade da organização",
   "Definição de próximos passos após a análise da solicitação"
 ] as const;
 
@@ -127,7 +127,7 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
       setErrors({});
       setSubmitError(null);
       setSubmitSuccess(
-        "Solicitação registrada. Um especialista retorna com diagnóstico e próximos passos."
+        "Solicitação registrada. A equipe usará os canais informados para continuar o atendimento."
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Não foi possível enviar sua solicitação.";
@@ -144,15 +144,15 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
         <div className="ea-container">
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex rounded bg-tk-brand px-3 py-1.5 text-label font-bold uppercase tracking-[0.05em] text-white">
-              {isConsultoriaJourney ? "Consultoria para órgãos e empresas" : "Consultoria exclusiva"}
+              {isConsultoriaJourney ? "Consultoria para órgãos e empresas" : "Atendimento para sua equipe"}
             </span>
             <h1 className="font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-white md:text-display-hero">
-              {isConsultoriaJourney ? "Consultoria para aplicar norma com clareza operacional." : "Fale com um especialista da RH Cursos."}
+              {isConsultoriaJourney ? "Apoio técnico em eSocial, DP e folha." : "Fale com um especialista da RH Cursos."}
             </h1>
             <p className="max-w-2xl font-tk-serif text-subheading leading-relaxed text-white/80 md:text-subheading-large">
               {isConsultoriaJourney
-                ? "A RH Cursos apoia equipes públicas e privadas a traduzirem exigências legais e regulatórias em processos claros, treinamento aplicável e execução acompanhada."
-                : "Conte o desafio da sua equipe e receba um diagnóstico orientado antes de qualquer proposta."}
+                ? "Descreva a situação que sua equipe precisa resolver. O atendimento inicial orienta a avaliação da demanda e a definição do escopo."
+                : "Conte sua demanda para orientar o atendimento inicial sobre cursos, treinamento para equipes ou consultoria."}
             </p>
             {isConsultoriaJourney ? (
               <div className="flex flex-wrap gap-3">
@@ -174,15 +174,15 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
         <div className="ea-container grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div className="space-y-6 lg:sticky lg:top-24">
             <div className="space-y-4">
-              <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">Diagnóstico personalizado</p>
+              <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">Atendimento inicial</p>
               <h2 className="font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink">
-                Entenda o caminho antes de propor a solução.
+                Apresente a necessidade da sua equipe.
               </h2>
               <p className="max-w-2xl font-tk-serif text-subheading leading-relaxed text-tk-ink-muted">
-                O atendimento começa pelo contexto da equipe para orientar o formato mais adequado, com foco em
+                Informe o tema, o público e o objetivo para avaliar uma demanda de
                 {isConsultoriaJourney
-                  ? " exigências legais, requisitos regulatórios e resultado prático."
-                  : " gestão pública, treinamento e resultado prático."}
+                  ? " apoio técnico aos processos e às exigências aplicáveis."
+                  : " capacitação ou consultoria para sua organização."}
               </p>
             </div>
 

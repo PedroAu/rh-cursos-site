@@ -10,14 +10,14 @@ import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-s
 export const revalidate = 3600;
 
 const HOME_META_DESCRIPTION =
-  "Cursos, treinamentos in company e consultoria em eSocial, Departamento Pessoal e licitações para órgãos públicos e empresas. Desde 2007, em todo o Brasil.";
+  "Formação em eSocial, Departamento Pessoal e folha para órgãos públicos e empresas. Conheça cursos, próximas turmas e treinamento para equipes.";
 
 export const metadata: Metadata = {
-  title: "Cursos e Treinamentos para Setor Público e Privado | RH Cursos",
+  title: "Cursos de eSocial, Departamento Pessoal e Folha | RH Cursos",
   description: HOME_META_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Cursos e Treinamentos para Setor Público e Privado | RH Cursos",
+    title: "Cursos de eSocial, Departamento Pessoal e Folha | RH Cursos",
     description: HOME_META_DESCRIPTION,
     url: "/",
     type: "website"

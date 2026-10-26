@@ -332,7 +332,7 @@ export function CourseDetailPage({
       course: course?.slug ?? "",
       origin: "program_pdf_request"
     });
-    toast.message("Programa completo disponível sob solicitação pelo atendimento especializado.");
+    toast.message("Solicitação encaminhada ao atendimento para informar o programa disponível.");
     navigate("/falar-com-especialista");
   };
 
@@ -377,17 +377,17 @@ export function CourseDetailPage({
     guaranteeTitle: courseContent?.sidebar?.guaranteeTitle ?? "Solicitação sujeita a análise.",
     guaranteeText: courseContent?.sidebar?.guaranteeText ?? "A pré-inscrição não confirma vaga nem gera cobrança.",
     supportTitle: courseContent?.sidebar?.supportTitle ?? "Dúvidas sobre a inscrição?",
-    supportText: courseContent?.sidebar?.supportText ?? "Fale com nossa equipe comercial para validar turma, proposta e formato ideal.",
+    supportText: courseContent?.sidebar?.supportText ?? "Consulte nossa equipe sobre a turma, as condições de participação e a proposta.",
     supportCtaLabel: courseContent?.sidebar?.supportCtaLabel ?? "Chamar no WhatsApp",
-    programPdfLabel: courseContent?.sidebar?.programPdfLabel ?? "Programa PDF →",
+    programPdfLabel: courseContent?.sidebar?.programPdfLabel ?? "Solicitar programa →",
     preEnrollmentLabel: courseContent?.sidebar?.preEnrollmentLabel ?? "Pré-inscrição pronta"
   };
   const corporateCta = {
     badge: courseContent?.corporateCta?.badge ?? "Para equipes",
-    title: courseContent?.corporateCta?.title ?? "Quer este curso dentro da sua organização?",
+    title: courseContent?.corporateCta?.title ?? "Solicite este curso para sua equipe",
     description:
       courseContent?.corporateCta?.description ??
-      "Levamos este conteúdo para o seu time, adaptado ao seu contexto e ao seu calendário - presencial ou online.",
+      "Informe o público e o objetivo para solicitar uma proposta de capacitação para sua organização.",
     primaryLabel: courseContent?.corporateCta?.primaryLabel ?? "Conhecer in-company",
     primaryHref: courseContent?.corporateCta?.primaryHref ?? "/in-company",
     secondaryLabel: courseContent?.corporateCta?.secondaryLabel ?? "Solicitar proposta",
@@ -488,10 +488,10 @@ export function CourseDetailPage({
                 <section aria-labelledby="beneficios">
                   <div className="mb-6">
                     <h2 id="beneficios" className="font-tk-display text-[2rem] font-bold tracking-[-0.02em] text-tk-ink">
-                      O que você vai dominar
+                      O que você vai aprender
                     </h2>
                     <p className="mt-2 max-w-[46ch] font-tk-serif text-[1.05rem] font-normal leading-[1.45] text-tk-ink-muted">
-                      Competências práticas para aplicar no dia seguinte ao curso.
+                      Conheça os aprendizados previstos e consulte o programa para avaliar o recorte desta formação.
                     </p>
                   </div>
 
@@ -528,7 +528,7 @@ export function CourseDetailPage({
                         </div>
                       ))
                     ) : (
-                      <p className="text-sm text-tk-ink-muted">Público-alvo não especificado.</p>
+                      <p className="text-sm text-tk-ink-muted">Consulte a equipe para confirmar o público e os conhecimentos prévios indicados para esta edição.</p>
                     )}
                   </div>
                 </section>

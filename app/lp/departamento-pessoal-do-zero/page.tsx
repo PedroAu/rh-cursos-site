@@ -8,12 +8,12 @@ import {
 } from "@/features/public/landing-pages/departamento-pessoal-do-zero/content";
 
 export const metadata: Metadata = {
-  title: "Departamento Pessoal do Zero — Formação Prática",
+  title: "Departamento Pessoal do Zero: Comece com Prática",
   description: "Formação gravada e online de 40 horas para aprender rotinas de Departamento Pessoal, praticar com simulações e construir um miniportfólio técnico.",
   alternates: { canonical: DP_ZERO_LANDING_PATH },
   openGraph: {
-    title: "Departamento Pessoal do Zero — Formação Prática",
-    description: "Aprenda, pratique e construa um miniportfólio para disputar vagas de entrada em Departamento Pessoal com mais preparo.",
+    title: "Departamento Pessoal do Zero: Comece com Prática",
+    description: "Aprenda rotinas de admissão, folha, férias e rescisão com exercícios e simulações para preparar sua entrada no Departamento Pessoal.",
     url: DP_ZERO_LANDING_PATH,
     type: "website",
     images: [

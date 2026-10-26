@@ -45,7 +45,7 @@ export function PublicFooter() {
               />
             </NextLink>
             <p className="mt-5 max-w-[34ch] text-[16px] leading-[1.6] text-tk-ink-muted">
-              Cursos, treinamento in-company e consultoria para organizações públicas e privadas.
+              Formação em eSocial, DP e folha, com cursos e apoio técnico para órgãos públicos e empresas.
             </p>
           </div>
 
