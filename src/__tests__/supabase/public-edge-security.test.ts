@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // Execute the real Edge callback with synthetic persistence/notifications and
 // local Zod. No Deno process, credentials, or network are used by these probes.
 const root = process.cwd();
-const mocks = { insert: vi.fn(), adminClient: vi.fn(), rate: vi.fn() };
+const mocks = { insert: vi.fn(), adminClient: vi.fn(), rate: vi.fn(), telegram: vi.fn() };
 let handler: (request: Request) => Promise<Response>;
 
 function load(file: string, overrides: Record<string, unknown>, deno: Record<string, unknown>): Record<string, unknown> {
@@ -46,6 +46,7 @@ beforeEach(() => {
   mocks.insert.mockReset().mockResolvedValue({ error: null });
   mocks.adminClient.mockReset().mockImplementation(() => ({ from: () => ({ insert: mocks.insert }) }));
   mocks.rate.mockReset().mockResolvedValue({ allowed: true, remaining: 9, retryAfter: 0 });
+  mocks.telegram.mockReset().mockResolvedValue({ status: "disabled" });
   load("supabase/functions/leads/index.ts", {
     "../_shared/cors.ts": {
       handleOptions: () => null,
@@ -55,7 +56,7 @@ beforeEach(() => {
     "../_shared/supabase.ts": { adminClient: mocks.adminClient },
     "../_shared/rate-limit.ts": { checkRateLimit: mocks.rate, clientIp: () => "unknown", rateLimitConfigs: { lead: {} } },
     "../_shared/lockdown.ts": { isLockdownActive: () => false },
-    "../_shared/telegram.ts": { sendTelegramNotification: async () => ({ status: "disabled" }), logTelegramNotificationResult: () => {} },
+    "../_shared/telegram.ts": { sendTelegramNotification: mocks.telegram, logTelegramNotificationResult: () => {} },
   }, { serve: (callback: typeof handler) => { handler = callback; }, env: { get: () => undefined } });
 });
 
@@ -80,6 +81,10 @@ describe("SEC-008 public lead Edge validation", () => {
     const response = await handler(request({ ...validLead(), name: "  Contato fictício  ", email: "FIXTURE@example.invalid", type: "Consultoria" }));
     expect(response.status).toBe(201);
     expect(mocks.insert).toHaveBeenCalledWith(expect.objectContaining({ nome: "Contato fictício", email: "fixture@example.invalid", tipo: "Mentoria", status_crm: "Novo" }));
+    expect(mocks.telegram).toHaveBeenCalledWith(expect.objectContaining({
+      title: "Novo contato no site",
+      fields: expect.arrayContaining([{ label: "E-mail", value: "fixture@example.invalid" }]),
+    }));
   });
 
   it("rejects an excessive directly submitted body", async () => {
@@ -123,7 +128,7 @@ describe("SEC-007 direct enrollment Edge body limits", () => {
       "../_shared/supabase.ts": { adminClient: mocks.adminClient, anonClient: mocks.adminClient },
       "../_shared/rate-limit.ts": { checkRateLimit: mocks.rate, clientIp: () => "unknown", rateLimitConfigs: { enrollment: {} } },
       "../_shared/lockdown.ts": { isLockdownActive: () => false },
-      "../_shared/telegram.ts": { sendTelegramNotification: async () => ({ status: "disabled" }), logTelegramNotificationResult: () => {} },
+      "../_shared/telegram.ts": { sendTelegramNotification: mocks.telegram, logTelegramNotificationResult: () => {} },
     }, { serve: (callback: typeof handler) => { handler = callback; }, env: { get: () => undefined } });
   }
 
@@ -150,6 +155,53 @@ describe("SEC-007 direct enrollment Edge body limits", () => {
     }));
     expect(response.status).toBe(400);
     expect(mocks.adminClient).not.toHaveBeenCalled();
+  });
+
+  it("notifies only after a persisted enrollment and omits CPF from the message", async () => {
+    const telegram = vi.fn().mockResolvedValue({ status: "sent" });
+    const rpc = vi.fn().mockResolvedValue({ data: "enrollment-fixture", error: null });
+    const adminClient = vi.fn(() => ({
+      rpc,
+      from: () => ({
+        select: () => ({
+          eq: () => ({ maybeSingle: async () => ({ data: { codigo_confirmacao: "CONF-123" }, error: null }) }),
+        }),
+      }),
+    }));
+    const anonClient = vi.fn(() => ({
+      from: () => ({
+        select: () => ({
+          eq: () => ({
+            eq: () => ({ limit: async () => ({ data: [{ id: "class-fixture", curso_id: "course-fixture", status: "Aberta", vagas_restantes: 5 }], error: null }) }),
+          }),
+        }),
+      }),
+    }));
+    load("supabase/functions/enrollments/index.ts", {
+      "../_shared/cors.ts": {
+        handleOptions: () => null, isOriginAllowed: () => true,
+        jsonResponse: (data: unknown, status: number) => new Response(JSON.stringify(data), { status }),
+      },
+      "../_shared/supabase.ts": { adminClient, anonClient },
+      "../_shared/rate-limit.ts": { checkRateLimit: mocks.rate, clientIp: () => "unknown", rateLimitConfigs: { enrollment: {} } },
+      "../_shared/lockdown.ts": { isLockdownActive: () => false },
+      "../_shared/telegram.ts": { sendTelegramNotification: telegram, logTelegramNotificationResult: () => {} },
+    }, { serve: (callback: typeof handler) => { handler = callback; }, env: { get: () => undefined } });
+
+    const response = await handler(new Request("https://fixture.supabase.co/functions/v1/enrollments", {
+      method: "POST",
+      headers: { origin: "https://www.rhcursos.com.br", "content-type": "application/json" },
+      body: JSON.stringify({
+        studentName: "Pessoa Fictícia", email: "fixture@example.invalid", cpf: "123.456.789-00",
+        phone: "(61) 99999-9999", courseId: "course-fixture", classId: "class-fixture",
+        organization: "Órgão Fictício", jobTitle: "Analista", enrollmentType: "Órgão público", notes: "",
+      }),
+    }));
+
+    expect(response.status).toBe(201);
+    expect(rpc).toHaveBeenCalledOnce();
+    expect(telegram).toHaveBeenCalledWith(expect.objectContaining({ title: "Nova inscrição no site" }));
+    expect(JSON.stringify(telegram.mock.calls[0])).not.toContain("123.456.789-00");
   });
 });
 
