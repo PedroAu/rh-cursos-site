@@ -17,3 +17,11 @@ Os 12 rascunhos iniciais foram revisados com `$triagem-vicios-ia` antes de entra
 - os CTAs passaram a mencionar o aspecto do curso que aprofunda aquele artigo.
 
 Os rascunhos continuam sujeitos à revisão técnica e comercial antes da publicação.
+
+## Aprofundamento de 14/09/2026
+
+Nos artigos sobre eSocial S-1.3, a triagem apontou abstração excessiva e CTA genérico. A revisão adicionou sequência de fechamento, responsáveis, evidências, eventos exemplificados, checklist verificável, fontes oficiais e limites explícitos para decisões jurídicas, previdenciárias, contábeis ou dependentes do fornecedor. O CTA passou a identificar o aspecto prático do curso e manteve o status Rascunho.
+
+## Aprofundamento SEO de 15/09/2026
+
+O briefing de autoridade e SEO foi aplicado aos dez rascunhos restantes e aos metadados dos dois já aprofundados. A triagem removeu aberturas amplas, listas que não indicavam critério e CTAs repetitivos. Cada texto passou a responder uma pergunta de busca logo no início, trazer procedimento ou checklist, delimitar o que depende de análise especializada, incluir FAQ independente e apontar fontes oficiais. Os links internos ficaram documentados em `seo-briefs.md` para serem inseridos somente quando os artigos de destino também estiverem publicados.
