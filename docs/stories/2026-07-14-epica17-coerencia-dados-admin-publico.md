@@ -1,6 +1,6 @@
 # Épica 17 — Coerência de dados: Banco → Admin → Páginas Públicas
 
-**Status:** Draft (revisado por QA — ressalvas incorporadas). Fase 1 parcialmente implementada em 2026-07-15: 17.1/17.2/17.3/17.4/17.5 `Done` (commits `92f6a8b`, `a992597`, `7768972`, `fd9be06` — nenhuma ação remota/produção executada). 17.12 pendente (requer autorização humana para tocar produção). Fase 2/3/4 permanecem bloqueadas pelas decisões D1–D4 ou fora do escopo desta sessão.
+**Status:** Partially Done; restante Deferred. Fase 1 implementada em 17.1/17.2/17.3/17.4/17.5. A 17.12 depende de autorização humana para produção, e as fases 2/3/4 ficam formalmente diferidas até as decisões de produto D1–D4.
 **Origem:** Auditoria de 2026-07-14 (análise completa schema/migrations × `admin-resource-configs.tsx` × páginas públicas)
 **Objetivo:** Eliminar copy hardcoded que contradiz os dados reais, dar ao admin controle sobre todo conteúdo exibido ao público e remover campos de formulário sem efeito.
 

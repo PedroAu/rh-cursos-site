@@ -2,7 +2,7 @@
 
 ## Status
 
-Draft
+Superseded / Done local — a implementação foi decomposta nas stories de persistência e aplicação Asaas, ambas concluídas e validadas localmente; ativação real permanece externa
 
 ## Executor Assignment
 

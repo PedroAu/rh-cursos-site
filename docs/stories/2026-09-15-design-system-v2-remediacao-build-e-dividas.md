@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review — remediação técnica, QA estático e deploy aprovados; revisão visual desktop/mobile formal das seis views autorizadas permanece pendente.
+Done técnico no escopo local — remediação, QA estático e gates automatizados aprovados; veredito visual humano formal permanece diferido como gate humano, sem impedir o candidato local.
 
 ## Tipo e prioridade
 

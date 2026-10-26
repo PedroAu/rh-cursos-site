@@ -1,5 +1,9 @@
 # Reconciliação local da fábrica de conteúdo
 
+## Status
+
+Done no escopo local; revisão editorial e publicação permanecem gates humanos/externos
+
 ## Resultado
 
 O candidato de release contém 14 pautas editoriais em estado `Rascunho`: 12 pautas iniciais aprofundadas e duas pautas da primeira rodada semanal. Nenhuma pauta foi publicada.

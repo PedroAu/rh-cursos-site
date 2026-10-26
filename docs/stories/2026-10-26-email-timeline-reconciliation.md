@@ -1,5 +1,9 @@
 # Reconciliação local da linha do tempo de e-mails
 
+## Status
+
+Done no escopo local; operação externa permanece formalmente diferida
+
 ## Resultado
 
 A linha do tempo administrativa, o event store append-only, as ingestões normalizadas de SES/IMAP, o descadastro e a interrupção terminal de sequências estão presentes no candidato derivado de `origin/main`.

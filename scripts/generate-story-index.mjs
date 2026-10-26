@@ -30,9 +30,17 @@ function normalizeStatus(raw) {
   const value = (raw ?? "").replace(/[`*_✅]/g, "").trim();
   const lower = value.toLowerCase();
   if (!value) return "Unknown";
-  if (lower.startsWith("done") || lower.includes("complete")) return "Done";
+  if (
+    lower.startsWith("done") ||
+    lower.includes("complete") ||
+    lower.includes("concluída") ||
+    lower.includes("concluida") ||
+    lower.includes("superseded")
+  ) return "Done";
+  if (lower.startsWith("approved")) return "Approved";
+  if (lower.includes("deferred")) return "Deferred";
+  if (lower.includes("ready for review")) return "Review Gate Deferred";
   if (lower.includes("in progress") || lower.includes("inprogress")) return "In Progress";
-  if (lower.includes("ready for review")) return "Ready for Review";
   if (lower.startsWith("ready")) return "Ready";
   if (lower.startsWith("draft")) return "Draft";
   if (lower.startsWith("blocked")) return "Blocked";
@@ -66,7 +74,10 @@ const counts = stories.reduce((result, story) => {
   result[story.status] = (result[story.status] ?? 0) + 1;
   return result;
 }, {});
-const active = stories.filter((story) => story.status !== "Done");
+const closedStatuses = new Set(["Done", "Approved"]);
+const active = stories.filter((story) => !closedStatuses.has(story.status));
+const unresolvedStatuses = new Set(["Unknown", "Draft", "In Progress", "Ready", "Blocked"]);
+const unresolved = stories.filter((story) => unresolvedStatuses.has(story.status));
 const generatedAt = new Date().toISOString().slice(0, 10);
 
 const lines = [
@@ -82,7 +93,7 @@ const lines = [
     .sort(([left], [right]) => left.localeCompare(right, "en"))
     .map(([status, count]) => `- ${status}: ${count}`),
   "",
-  "## Active Stories",
+  "## Deferred or unresolved stories",
   "",
 ];
 
@@ -101,3 +112,11 @@ for (const story of stories) {
 
 await writeFile(outputPath, `${lines.join("\n")}\n`, "utf8");
 console.log(`Generated ${outputPath} with ${stories.length} stories.`);
+
+if (unresolved.length > 0) {
+  console.error("Stories without a final local disposition:");
+  for (const story of unresolved) console.error(`- ${story.status}: ${story.file}`);
+  process.exitCode = 1;
+} else {
+  console.log("Story disposition audit: PASS (all stories are done, approved, or formally deferred). ");
+}

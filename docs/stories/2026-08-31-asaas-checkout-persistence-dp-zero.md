@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review
+Done no escopo local — migration, RLS, RPCs e pgTAP validados; nenhuma migration remota foi executada nesta reconciliação
 
 ## Executor Assignment
 

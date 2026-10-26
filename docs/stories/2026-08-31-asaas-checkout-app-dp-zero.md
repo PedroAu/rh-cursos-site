@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review
+Done no escopo local — QA e segurança aprovadas; credenciais, Sandbox, webhook externo, pagamento real e deploy permanecem diferidos
 
 ## Executor Assignment
 
