@@ -13,9 +13,13 @@ async function loginAsAdmin(context: import("@playwright/test").BrowserContext, 
 
 test.describe("epic 15 — admin dashboard fidelidade total", () => {
   test("falha fechado quando as credenciais SSR são inválidas", async ({ context, baseURL }) => {
+    const origin = new URL(baseURL ?? "http://127.0.0.1:3100").origin;
     const response = await context.request.post(
-      new URL("/api/auth/session", baseURL ?? "http://127.0.0.1:3100").toString(),
-      { data: { email: "admin-contract@rhcursos.test", password: "credencial-invalida", role: "admin" } }
+      new URL("/api/auth/session", origin).toString(),
+      {
+        data: { email: "admin-contract@rhcursos.test", password: "credencial-invalida", role: "admin" },
+        headers: { Origin: origin, "Sec-Fetch-Site": "same-origin" },
+      }
     );
 
     expect(response.status()).toBe(401);

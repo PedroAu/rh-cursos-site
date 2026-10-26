@@ -82,14 +82,20 @@ test.describe("protecao server-side das areas autenticadas", () => {
     const studentPortal = await context.request.get("/aluno");
     expect(studentPortal.status()).toBe(200);
 
-    await context.request.delete("/api/auth/session");
+    await context.request.delete("/api/auth/session", {
+      data: {},
+      headers: { Origin: new URL(origin).origin, "Sec-Fetch-Site": "same-origin" }
+    });
     await loginWithSsrSession({ baseURL: origin, context, role: "instructor", name: "Perfil instructor" });
     const instructorPortal = await context.request.get("/instrutor");
     expect(instructorPortal.status()).toBe(200);
     const blockedStudent = await context.request.get("/aluno", { maxRedirects: 0 });
     expect(blockedStudent.status()).toBe(307);
 
-    await context.request.delete("/api/auth/session");
+    await context.request.delete("/api/auth/session", {
+      data: {},
+      headers: { Origin: new URL(origin).origin, "Sec-Fetch-Site": "same-origin" }
+    });
     await loginWithSsrSession({ baseURL: origin, context, role: "admin", name: "Perfil admin" });
     const blockedInstructor = await context.request.get("/instrutor", { maxRedirects: 0 });
     expect(blockedInstructor.status()).toBe(307);
@@ -151,13 +157,17 @@ test.describe("contrato da rota /api/auth/session", () => {
     context,
     baseURL
   }) => {
+    const origin = new URL(baseURL ?? "http://127.0.0.1:3100").origin;
     await loginWithSsrSession({
-      baseURL: baseURL ?? "http://127.0.0.1:3100",
+      baseURL: origin,
       context,
       role: "student",
       name: "Perfil student"
     });
-    const response = await context.request.delete("/api/auth/session");
+    const response = await context.request.delete("/api/auth/session", {
+      data: {},
+      headers: { Origin: origin, "Sec-Fetch-Site": "same-origin" }
+    });
     expect(response.status()).toBe(200);
     await expect(response.json()).resolves.toMatchObject({ ok: true, mode: "global", revoked: true });
     const read = await context.request.get("/api/auth/session");
