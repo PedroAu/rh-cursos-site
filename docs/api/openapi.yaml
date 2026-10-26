@@ -30,6 +30,8 @@ tags:
     description: Mutações administrativas autenticadas
   - name: Admin Read Models
     description: Leituras paginadas same-origin do painel administrativo
+  - name: Admin CRM
+    description: Oportunidades, atividades e auditoria com JWT administrativo e RLS
   - name: Email Timeline
     description: Histórico auditável de interações de e-mail por lead
   - name: Email Events
@@ -560,6 +562,197 @@ paths:
           $ref: '#/components/responses/AdminListError'
         '503':
           $ref: '#/components/responses/AdminUnavailable'
+  /api/admin/crm:
+    get:
+      tags: [Admin CRM]
+      summary: Lista a carteira comercial e atividades associadas
+      description: >-
+        Sessão Supabase SSR validada, metadata e perfil com papel admin.
+        Usa o JWT da pessoa autenticada, RLS e Cache-Control no-store, sem service role.
+        Oportunidades são paginadas por atualização decrescente e ID; atividades
+        pertencem somente às oportunidades desta página, com limite de 1000.
+        Responsáveis administrativos têm limite de 200. Counts e truncated
+        explicitam os recortes; filtros comerciais da interface são locais.
+        Parâmetros diferentes de offset e limit são rejeitados.
+      operationId: listAdminCrmWorkspace
+      security:
+        - supabaseSsrCookies: []
+      parameters:
+        - $ref: '#/components/parameters/CrmOffset'
+        - $ref: '#/components/parameters/CrmLimit'
+      responses:
+        '200':
+          description: Oportunidades paginadas, atividades da página e responsáveis
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrmWorkspaceResponse' }
+        '400': { $ref: '#/components/responses/CrmInvalidRequest' }
+        '401': { $ref: '#/components/responses/AdminSessionInvalid' }
+        '403': { $ref: '#/components/responses/CrmAccessDenied' }
+        '500': { $ref: '#/components/responses/CrmError' }
+        '503': { $ref: '#/components/responses/CrmUnavailable' }
+  /api/admin/crm/deals:
+    post:
+      tags: [Admin CRM]
+      summary: Cria uma oportunidade associada a um lead
+      description: >-
+        Mutação admin com JWT da sessão, Origin same-origin obrigatório e JSON de
+        até 16384 bytes. Contato deve existir e não estar arquivado; responsável
+        opcional deve ser admin. O ID opcional permite retry idempotente para o
+        mesmo autor e payload normalizado. Campos extras são rejeitados.
+        A RPC crm_create_deal grava oportunidade e evento atomicamente.
+        Won fixa probabilidade em 100; lost fixa em 0 e exige motivo.
+        Resposta privada no-store; não cria matrícula, pagamento ou envio externo.
+      operationId: createAdminCrmDeal
+      security:
+        - supabaseSsrCookies: []
+      parameters:
+        - $ref: '#/components/parameters/CrmOrigin'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CrmCreateDealRequest' }
+      responses:
+        '201':
+          description: Oportunidade criada ou retry da mesma criação reconhecido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrmDealResponse' }
+        '400': { $ref: '#/components/responses/CrmInvalidRequest' }
+        '401': { $ref: '#/components/responses/AdminSessionInvalid' }
+        '403': { $ref: '#/components/responses/CrmAccessDenied' }
+        '409': { $ref: '#/components/responses/CrmConflict' }
+        '500': { $ref: '#/components/responses/CrmError' }
+        '503': { $ref: '#/components/responses/CrmUnavailable' }
+  /api/admin/crm/deals/{dealId}:
+    get:
+      tags: [Admin CRM]
+      summary: Lista os eventos auditados de uma oportunidade
+      description: >-
+        Verifica a existência da oportunidade e lista somente eventos persistidos,
+        em ordem decrescente de occurred_at e ID. Usa JWT admin, RLS e no-store.
+        A resposta contém eventos, contagem e paginação; os dados da oportunidade
+        são fornecidos pela carteira. Parâmetros extras são rejeitados.
+      operationId: listAdminCrmDealEvents
+      security:
+        - supabaseSsrCookies: []
+      parameters:
+        - $ref: '#/components/parameters/CrmDealId'
+        - $ref: '#/components/parameters/CrmOffset'
+        - $ref: '#/components/parameters/CrmLimit'
+      responses:
+        '200':
+          description: Eventos auditados da oportunidade
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrmEventsResponse' }
+        '400': { $ref: '#/components/responses/CrmInvalidRequest' }
+        '401': { $ref: '#/components/responses/AdminSessionInvalid' }
+        '403': { $ref: '#/components/responses/CrmAccessDenied' }
+        '404': { $ref: '#/components/responses/CrmNotFound' }
+        '500': { $ref: '#/components/responses/CrmError' }
+        '503': { $ref: '#/components/responses/CrmUnavailable' }
+    patch:
+      tags: [Admin CRM]
+      summary: Edita ou muda o estágio de uma oportunidade
+      description: >-
+        Exige JWT admin, Origin same-origin e JSON de até 16384 bytes. Enviar
+        version esperada e ao menos um campo editável; o contato não pode ser
+        reassociado. crm_update_deal valida a versão, incrementa-a e grava o
+        evento na mesma transação. Conflito não sobrescreve dados recentes.
+        Won fixa probability em 100, lost fixa em 0 e exige lost_reason; ao sair
+        de lost o motivo é limpo. Campos extras são rejeitados. Resposta no-store.
+      operationId: updateAdminCrmDeal
+      security:
+        - supabaseSsrCookies: []
+      parameters:
+        - $ref: '#/components/parameters/CrmDealId'
+        - $ref: '#/components/parameters/CrmOrigin'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CrmUpdateDealRequest' }
+      responses:
+        '200':
+          description: Oportunidade persistida com versão incrementada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrmDealResponse' }
+        '400': { $ref: '#/components/responses/CrmInvalidRequest' }
+        '401': { $ref: '#/components/responses/AdminSessionInvalid' }
+        '403': { $ref: '#/components/responses/CrmAccessDenied' }
+        '404': { $ref: '#/components/responses/CrmNotFound' }
+        '409': { $ref: '#/components/responses/CrmConflict' }
+        '500': { $ref: '#/components/responses/CrmError' }
+        '503': { $ref: '#/components/responses/CrmUnavailable' }
+  /api/admin/crm/activities:
+    post:
+      tags: [Admin CRM]
+      summary: Registra uma atividade manual de oportunidade
+      description: >-
+        Exige JWT admin, Origin same-origin e JSON de até 16384 bytes.
+        crm_create_activity associa a atividade e seu evento atomicamente.
+        ID opcional permite retry da mesma criação pelo mesmo autor. Email,
+        chamada e reunião são registros manuais; não há envio, chamada ou
+        agendamento externo. Campos extras são rejeitados. Resposta no-store.
+      operationId: createAdminCrmActivity
+      security:
+        - supabaseSsrCookies: []
+      parameters:
+        - $ref: '#/components/parameters/CrmOrigin'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CrmCreateActivityRequest' }
+      responses:
+        '201':
+          description: Atividade criada ou retry da mesma criação reconhecido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrmActivityResponse' }
+        '400': { $ref: '#/components/responses/CrmInvalidRequest' }
+        '401': { $ref: '#/components/responses/AdminSessionInvalid' }
+        '403': { $ref: '#/components/responses/CrmAccessDenied' }
+        '404': { $ref: '#/components/responses/CrmNotFound' }
+        '409': { $ref: '#/components/responses/CrmConflict' }
+        '500': { $ref: '#/components/responses/CrmError' }
+        '503': { $ref: '#/components/responses/CrmUnavailable' }
+  /api/admin/crm/activities/{activityId}:
+    patch:
+      tags: [Admin CRM]
+      summary: Conclui ou reabre uma atividade
+      description: >-
+        Exige JWT admin, Origin same-origin e JSON de até 16384 bytes.
+        completed true define completed_at no servidor; false limpa a conclusão.
+        crm_complete_activity grava o evento correspondente atomicamente.
+        Repetir o estado atual é idempotente e não cria novo evento.
+        Campos extras são rejeitados. Resposta no-store.
+      operationId: completeAdminCrmActivity
+      security:
+        - supabaseSsrCookies: []
+      parameters:
+        - $ref: '#/components/parameters/CrmActivityId'
+        - $ref: '#/components/parameters/CrmOrigin'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CrmCompleteActivityRequest' }
+      responses:
+        '200':
+          description: Atividade concluída, reaberta ou já no estado solicitado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CrmActivityResponse' }
+        '400': { $ref: '#/components/responses/CrmInvalidRequest' }
+        '401': { $ref: '#/components/responses/AdminSessionInvalid' }
+        '403': { $ref: '#/components/responses/CrmAccessDenied' }
+        '404': { $ref: '#/components/responses/CrmNotFound' }
+        '500': { $ref: '#/components/responses/CrmError' }
+        '503': { $ref: '#/components/responses/CrmUnavailable' }
   /api/admin/leads/{leadId}/timeline:
     get:
       tags: [Email Timeline]
@@ -1139,6 +1332,34 @@ components:
         Segredo aleatório server-to-server, com no mínimo 32 caracteres. SES e
         coletor IMAP usam valores distintos embora compartilhem este contrato.
   parameters:
+    CrmOffset:
+      name: offset
+      in: query
+      required: false
+      schema: { type: integer, minimum: 0, maximum: 1000000, default: 0 }
+    CrmLimit:
+      name: limit
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 200, default: 100 }
+    CrmDealId:
+      name: dealId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    CrmActivityId:
+      name: activityId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    CrmOrigin:
+      name: Origin
+      in: header
+      required: true
+      description: >-
+        Deve coincidir exatamente com a origem da URL requisitada.
+        Sec-Fetch-Site, quando presente, não pode ser cross-site nem same-site.
+      schema: { type: string, format: uri }
     FunctionName:
       name: name
       in: path
@@ -1198,6 +1419,44 @@ components:
         minLength: 1
         maxLength: 80
   responses:
+    CrmInvalidRequest:
+      description: JSON, ID, paginação ou dados inválidos; inclui corpo acima de 16384 bytes
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    CrmAccessDenied:
+      description: Metadata ou perfil sem papel admin, RPC sem autorização ou origem da mutação inválida
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    CrmNotFound:
+      description: Oportunidade ou atividade não encontrada
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    CrmConflict:
+      description: Versão obsoleta ou ID reutilizado por outro autor ou com outro payload
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    CrmError:
+      description: Banco não confirmou a operação ou ocorreu falha de consulta; detalhes privados são omitidos
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    CrmUnavailable:
+      description: Configuração ou migração CRM pendente, verificação de acesso indisponível, lockdown ou falha temporária
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/ErrorResponse'
+              - $ref: '#/components/schemas/LockdownResponse'
+          examples:
+            migrationPending:
+              value:
+                ok: false
+                error: 'CRM indisponível: a configuração ou migração do banco ainda está pendente.'
     SessionInvalid:
       description: Sessão ausente, inválida ou expirada
       content:
@@ -1438,6 +1697,199 @@ components:
                 ok: false
                 error: Supabase Functions não configurado.
   schemas:
+    CrmPipeline:
+      type: string
+      enum: [course, in_company, consulting]
+    CrmStage:
+      type: string
+      enum: [qualification, proposal, negotiation, won, lost]
+    CrmActivityKind:
+      type: string
+      enum: [call, email, meeting, task, note]
+    CrmDeal:
+      type: object
+      additionalProperties: false
+      required: [id, lead_id, title, pipeline, stage, amount_cents, probability, owner_id, expected_close, lost_reason, version, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        lead_id: { type: string, minLength: 1, maxLength: 80 }
+        title: { type: string, minLength: 1, maxLength: 240 }
+        pipeline: { $ref: '#/components/schemas/CrmPipeline' }
+        stage: { $ref: '#/components/schemas/CrmStage' }
+        amount_cents: { type: integer, minimum: 0, maximum: 1000000000000 }
+        probability:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Explícita nas etapas abertas; won fixa 100 e lost fixa 0 no banco.
+        owner_id: { type: [string, 'null'], format: uuid }
+        expected_close: { type: [string, 'null'], format: date }
+        lost_reason: { type: [string, 'null'], minLength: 1, maxLength: 1000 }
+        version: { type: integer, minimum: 1, maximum: 2147483647 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    CrmActivity:
+      type: object
+      additionalProperties: false
+      required: [id, deal_id, kind, title, notes, due_at, completed_at, created_at, created_by]
+      properties:
+        id: { type: string, format: uuid }
+        deal_id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/CrmActivityKind' }
+        title: { type: string, minLength: 1, maxLength: 240 }
+        notes: { type: [string, 'null'], maxLength: 4000 }
+        due_at: { type: [string, 'null'], format: date-time }
+        completed_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        created_by: { type: string, format: uuid }
+    CrmEvent:
+      type: object
+      additionalProperties: false
+      required: [id, deal_id, event_type, actor_id, occurred_at, changes]
+      properties:
+        id: { type: string, format: uuid }
+        deal_id: { type: string, format: uuid }
+        event_type:
+          type: string
+          enum: [deal_created, deal_updated, stage_changed, activity_created, activity_completed, activity_reopened]
+        actor_id: { type: string, format: uuid }
+        occurred_at: { type: string, format: date-time }
+        changes: { type: object, additionalProperties: true }
+    CrmOwner:
+      type: object
+      additionalProperties: false
+      required: [id, name, email]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        email: { type: string }
+    CrmPagination:
+      type: object
+      additionalProperties: false
+      required: [offset, limit, has_more]
+      properties:
+        offset: { type: integer, minimum: 0, maximum: 1000000 }
+        limit: { type: integer, minimum: 1, maximum: 200 }
+        has_more: { type: boolean }
+    CrmWorkspaceResponse:
+      type: object
+      additionalProperties: false
+      required: [ok, data, counts, pagination, truncated]
+      properties:
+        ok: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [deals, activities, owners]
+          properties:
+            deals: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/CrmDeal' } }
+            activities: { type: array, maxItems: 1000, items: { $ref: '#/components/schemas/CrmActivity' } }
+            owners: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/CrmOwner' } }
+        counts:
+          type: object
+          additionalProperties: false
+          required: [deals, activities, owners]
+          properties:
+            deals: { type: integer, minimum: 0, description: Total de oportunidades acessíveis antes da paginação. }
+            activities: { type: integer, minimum: 0, description: Total de atividades associadas às oportunidades da página. }
+            owners: { type: integer, minimum: 0, description: Total de responsáveis administrativos. }
+        pagination: { $ref: '#/components/schemas/CrmPagination' }
+        truncated:
+          type: object
+          additionalProperties: false
+          required: [activities, owners]
+          properties:
+            activities: { type: boolean }
+            owners: { type: boolean }
+    CrmEventsResponse:
+      type: object
+      additionalProperties: false
+      required: [ok, data, count, pagination]
+      properties:
+        ok: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [events]
+          properties:
+            events: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/CrmEvent' } }
+        count: { type: integer, minimum: 0 }
+        pagination: { $ref: '#/components/schemas/CrmPagination' }
+    CrmDealResponse:
+      type: object
+      additionalProperties: false
+      required: [ok, data]
+      properties:
+        ok: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [deal]
+          properties:
+            deal: { $ref: '#/components/schemas/CrmDeal' }
+    CrmActivityResponse:
+      type: object
+      additionalProperties: false
+      required: [ok, data]
+      properties:
+        ok: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [activity]
+          properties:
+            activity: { $ref: '#/components/schemas/CrmActivity' }
+    CrmCreateDealRequest:
+      type: object
+      additionalProperties: false
+      description: Textos são aparados; lost exige lost_reason não vazio e outras etapas exigem motivo nulo.
+      required: [lead_id, title, pipeline, amount_cents, probability]
+      properties:
+        id: { type: string, format: uuid, description: UUID opcional para retry da mesma criação pelo mesmo autor. }
+        lead_id: { type: string, minLength: 1, maxLength: 80 }
+        title: { type: string, minLength: 1, maxLength: 240 }
+        pipeline: { $ref: '#/components/schemas/CrmPipeline' }
+        stage: { $ref: '#/components/schemas/CrmStage', default: qualification }
+        amount_cents: { type: integer, minimum: 0, maximum: 1000000000000 }
+        probability: { type: integer, minimum: 0, maximum: 100 }
+        owner_id: { type: [string, 'null'], format: uuid, default: null }
+        expected_close: { type: [string, 'null'], format: date, default: null }
+        lost_reason: { type: [string, 'null'], minLength: 1, maxLength: 1000, default: null }
+    CrmUpdateDealRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 2
+      required: [version]
+      description: >-
+        Version esperada e ao menos um campo editável. A regra de motivo de perda
+        considera a etapa resultante e o estado persistido; lead_id não é editável.
+      properties:
+        version: { type: integer, minimum: 1, maximum: 2147483646 }
+        title: { type: string, minLength: 1, maxLength: 240 }
+        pipeline: { $ref: '#/components/schemas/CrmPipeline' }
+        stage: { $ref: '#/components/schemas/CrmStage' }
+        amount_cents: { type: integer, minimum: 0, maximum: 1000000000000 }
+        probability: { type: integer, minimum: 0, maximum: 100 }
+        owner_id: { type: [string, 'null'], format: uuid }
+        expected_close: { type: [string, 'null'], format: date }
+        lost_reason: { type: [string, 'null'], minLength: 1, maxLength: 1000 }
+    CrmCreateActivityRequest:
+      type: object
+      additionalProperties: false
+      required: [deal_id, kind, title]
+      properties:
+        id: { type: string, format: uuid, description: UUID opcional para retry da mesma criação pelo mesmo autor. }
+        deal_id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/CrmActivityKind' }
+        title: { type: string, minLength: 1, maxLength: 240 }
+        notes: { type: [string, 'null'], maxLength: 4000, default: null }
+        due_at: { type: [string, 'null'], format: date-time, default: null, description: Timestamp ISO com timezone explícito. }
+    CrmCompleteActivityRequest:
+      type: object
+      additionalProperties: false
+      required: [completed]
+      properties:
+        completed: { type: boolean }
     LeadInteractionType:
       type: string
       enum: [SENT, DELIVERED, OPENED, CLICKED, REPLIED, BOUNCED, COMPLAINED, UNSUBSCRIBED]

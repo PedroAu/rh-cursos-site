@@ -49,7 +49,13 @@ test.describe("epica 4 — jornadas publicas", () => {
 
   test("paginas de jornada reforcam posicionamento regulatorio", async ({ page }) => {
     await page.goto("/cursos");
-    await expect(page.getByText("Consulte turmas presenciais e online ao vivo para profissionais de organizações públicas e privadas.")).toBeVisible();
+    await expect(
+      page
+        .locator("#main-content")
+        .getByText(
+          "Consulte turmas presenciais e online ao vivo para profissionais de organizações públicas e privadas."
+        )
+    ).toBeVisible();
 
     await page.goto("/in-company");
     await expect(page.getByText("Desenhamos cada programa a partir das exigências legais que se aplicam ao seu órgão ou empresa e da forma como a sua equipe trabalha.")).toBeVisible();
@@ -103,9 +109,14 @@ test.describe("epica 4 — jornadas publicas", () => {
       const detailsLink = page
         .locator(`a[href="/cursos/${slug}"]`)
         .filter({ hasText: "Ver detalhes →" });
-      await expect(page.getByText(getPublicCourseName(title), { exact: true })).toBeVisible();
+      await expect(
+        page
+          .locator("#main-content")
+          .getByText(getPublicCourseName(title), { exact: true })
+          .first()
+      ).toBeVisible();
       await expect(page.getByText("Sem turma aberta").first()).toBeVisible();
-      await expect(detailsLink).toHaveText("Ver detalhes →");
+      await expect(detailsLink.first()).toHaveText("Ver detalhes →");
 
       await page.goto("/agenda");
       await expect(page.getByText(title)).toHaveCount(0);

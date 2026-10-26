@@ -121,6 +121,7 @@ try {
   run("node", ["scripts/test-db-concurrency.mjs"], dbEnv);
   run("node", ["scripts/test-db-rec105-concurrency.mjs"], dbEnv);
   run("node", ["scripts/test-db-contact-import-concurrency.mjs"], dbEnv);
+  run("node", ["scripts/test-db-crm-concurrency.mjs"], dbEnv);
 } finally {
   let cleanupSucceeded = true;
   if (started) {
