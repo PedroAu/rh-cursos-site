@@ -1,7 +1,8 @@
+import { runAuthMutation } from "@/lib/auth-request";
+import { readLimitedJson } from "@/lib/request-body";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
-import { applyNoStore } from "@/lib/security-headers";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "@/lib/rate-limit";
 import {
   createSupabaseSSRClient,
@@ -9,9 +10,10 @@ import {
   type SsrCookieAdapter,
 } from "@/lib/supabase/session";
 
-async function getCookieAdapter(): Promise<SsrCookieAdapter> {
+async function getCookieAdapter(requestUrl?: string): Promise<SsrCookieAdapter> {
   const cookieStore = await cookies();
   return {
+    requestUrl,
     getAll: () => cookieStore.getAll().map(({ name, value }) => ({ name, value })),
     setAll: (toSet) => {
       for (const { name, value, options } of toSet) cookieStore.set(name, value, options);
@@ -20,7 +22,7 @@ async function getCookieAdapter(): Promise<SsrCookieAdapter> {
 }
 
 export async function POST(request: Request) {
-  return applyNoStore(await handlePost(request));
+  return runAuthMutation(request, () => handlePost(request));
 }
 
 async function handlePost(request: Request) {
@@ -36,7 +38,7 @@ async function handlePost(request: Request) {
     );
   }
 
-  const body = (await request.json().catch(() => null)) as {
+  const body = (await readLimitedJson(request)) as {
     accessToken?: unknown;
     refreshToken?: unknown;
   } | null;
@@ -44,7 +46,7 @@ async function handlePost(request: Request) {
     return NextResponse.json({ ok: false, error: "Sessão de recuperação inválida." }, { status: 400 });
   }
 
-  const supabase = createSupabaseSSRClient(await getCookieAdapter());
+  const supabase = createSupabaseSSRClient(await getCookieAdapter(request.url));
   if (!supabase) return NextResponse.json({ ok: false, error: "Auth indisponível." }, { status: 503 });
 
   const { error } = await supabase.auth.setSession({

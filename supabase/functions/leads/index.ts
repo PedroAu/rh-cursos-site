@@ -4,27 +4,15 @@
 // insert direto por anon/authenticated foi revogado (REC-102), este endpoint é o único
 // caminho de escrita, com validação, rate limit e checagem de origem já aplicados abaixo.
 
+import { readLimitedBody } from "../_shared/read-limited-body.ts";
+import { publicLeadSchema } from "../_shared/validation.ts";
 import { handleOptions, jsonResponse, isOriginAllowed } from "../_shared/cors.ts";
 import { adminClient } from "../_shared/supabase.ts";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "../_shared/rate-limit.ts";
 import { isLockdownActive, LOCKDOWN_RESPONSE_BODY } from "../_shared/lockdown.ts";
 
-type LeadPayload = {
-  name?: string;
-  email?: string;
-  phone?: string;
-  type?: "Curso" | "InCompany" | "Consultoria" | "Newsletter" | "Orçamento" | "Contato";
-  organization?: string;
-  teamSize?: number;
-  courseInterest?: string;
-  courseId?: string;
-  origin?: string;
-  preferredModality?: string;
-  trainingObjective?: string;
-  trainingTheme?: string;
-  mainChallenges?: string;
-  message?: string;
-};
+// The same 8 KiB budget applies to direct Edge calls and the BFF.
+const MAX_BODY_BYTES = 8 * 1024;
 
 Deno.serve(async (request) => {
   const preflight = handleOptions(request);
@@ -54,11 +42,21 @@ Deno.serve(async (request) => {
     );
   }
 
-  const payload = (await request.json().catch(() => null)) as LeadPayload | null;
-
-  if (!payload?.name || !payload.email || !payload.courseInterest || !payload.origin) {
-    return jsonResponse({ ok: false, error: "Campos obrigatórios ausentes." }, 400, request);
+  const rawBody = await readLimitedBody(request, MAX_BODY_BYTES);
+  if (rawBody === null) {
+    return jsonResponse({ ok: false, error: "Corpo da requisição excede o tamanho máximo permitido ou é inválido." }, 413, request);
   }
+  let input: unknown;
+  try {
+    input = JSON.parse(rawBody);
+  } catch {
+    return jsonResponse({ ok: false, error: "Corpo da requisição inválido." }, 400, request);
+  }
+  const parsed = publicLeadSchema.safeParse(input);
+  if (!parsed.success) {
+    return jsonResponse({ ok: false, error: "Dados do contato inválidos." }, 400, request);
+  }
+  const payload = parsed.data;
 
   try {
     const supabase = adminClient();

@@ -1,9 +1,10 @@
+import { runAuthMutation } from "@/lib/auth-request";
+import { readLimitedJson } from "@/lib/request-body";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 import { logger } from "@/lib/logger";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "@/lib/rate-limit";
-import { applyNoStore } from "@/lib/security-headers";
 import {
   createSupabaseSSRClient,
   isSupabaseSsrConfigured,
@@ -11,9 +12,10 @@ import {
 } from "@/lib/supabase/session";
 import { getRecoveryRedirectUrl } from "@/lib/password-recovery";
 
-async function getCookieAdapter(): Promise<SsrCookieAdapter> {
+async function getCookieAdapter(requestUrl?: string): Promise<SsrCookieAdapter> {
   const cookieStore = await cookies();
   return {
+    requestUrl,
     getAll: () => cookieStore.getAll().map(({ name, value }) => ({ name, value })),
     setAll: (toSet) => {
       for (const { name, value, options } of toSet) cookieStore.set(name, value, options);
@@ -22,7 +24,7 @@ async function getCookieAdapter(): Promise<SsrCookieAdapter> {
 }
 
 export async function POST(request: Request) {
-  return applyNoStore(await handlePost(request));
+  return runAuthMutation(request, () => handlePost(request));
 }
 
 async function handlePost(request: Request) {
@@ -38,14 +40,14 @@ async function handlePost(request: Request) {
     );
   }
 
-  const body = (await request.json().catch(() => null)) as { email?: unknown; role?: unknown } | null;
+  const body = (await readLimitedJson(request)) as { email?: unknown; role?: unknown } | null;
   const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
   const role = body?.role === "student" || body?.role === "instructor" || body?.role === "admin" ? body.role : undefined;
   if (!email || !email.includes("@")) {
     return NextResponse.json({ ok: false, error: "Informe um e-mail válido." }, { status: 400 });
   }
 
-  const supabase = createSupabaseSSRClient(await getCookieAdapter());
+  const supabase = createSupabaseSSRClient(await getCookieAdapter(request.url));
   if (!supabase) return NextResponse.json({ ok: false, error: "Auth indisponível." }, { status: 503 });
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {

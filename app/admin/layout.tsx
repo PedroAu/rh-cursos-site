@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 
 import { DashboardPageShell } from "@/components/next-page-shell";
+import { SensitivePageLayout } from "@/components/security/sensitive-page-layout";
 import { getServerSession } from "@/lib/server-session";
 import {
   fetchAdminCatalogFromSupabaseServer,
@@ -41,6 +42,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     : undefined;
 
   return (
+    <SensitivePageLayout>
     <DashboardPageShell
       role="admin"
       initialSession={session}
@@ -49,5 +51,6 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     >
       {children}
     </DashboardPageShell>
+    </SensitivePageLayout>
   );
 }

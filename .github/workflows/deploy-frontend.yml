@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify dependency security contracts
+        run: npm run test:dependencies
+
       - name: Validate required Worker secrets
         run: npm run check:workers:secrets
         env:

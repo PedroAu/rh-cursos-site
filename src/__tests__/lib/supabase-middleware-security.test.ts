@@ -16,8 +16,8 @@ type CookieToSet = {
   options?: Record<string, unknown>;
 };
 
-async function loadConfiguredMiddleware() {
-  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://project.supabase.co");
+async function loadConfiguredMiddleware(supabaseUrl = "https://project.supabase.co") {
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", supabaseUrl);
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "anon-key-for-test-only");
   vi.resetModules();
   return import("@/lib/supabase/middleware");
@@ -131,10 +131,11 @@ describe("updateSupabaseSession — política canônica de cookies", () => {
 
   it("mantém HttpOnly/Lax/Path e desativa Secure somente no E2E local", async () => {
     vi.stubEnv("E2E_LOCAL_SUPABASE", "1");
+    vi.stubEnv("PLAYWRIGHT_BASE_URL", "http://127.0.0.1:3000");
     captureSetAll([
       { name: "sb-local-auth-token", value: "renewed", options: { maxAge: 60 } },
     ]);
-    const { updateSupabaseSession } = await loadConfiguredMiddleware();
+    const { updateSupabaseSession } = await loadConfiguredMiddleware("http://127.0.0.1:54321");
 
     const response = await updateSupabaseSession(new NextRequest("http://127.0.0.1:3000/admin"));
 

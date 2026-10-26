@@ -1,3 +1,6 @@
+import { runAuthMutation } from "@/lib/auth-request";
+import { readLimitedBody, readLimitedJson, RequestBodyError } from "@/lib/request-body";
+import { z } from "zod";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
@@ -28,9 +31,10 @@ const GLOBAL_SIGNOUT_TIMEOUT_MS = 1_500;
  */
 const LEGACY_SESSION_COOKIE = "rh_cursos_demo_session";
 
-async function getSsrCookieAdapter(): Promise<SsrCookieAdapter> {
+async function getSsrCookieAdapter(requestUrl?: string): Promise<SsrCookieAdapter> {
   const cookieStore = await cookies();
   return {
+    requestUrl,
     getAll: () => cookieStore.getAll().map(({ name, value }) => ({ name, value })),
     setAll: (toSet) => {
       for (const { name, value, options } of toSet) cookieStore.set(name, value, options);
@@ -59,21 +63,21 @@ function clearLegacySessionCookie(response: NextResponse) {
 // exportados delegam à implementação e aplicam o contrato de cache no único
 // ponto de saída, cobrindo sucesso, erro, logout, MFA e rate limit sem alterar
 // payload, status ou o fluxo de autorização (REC-204 Fase B intocado — AC7).
-export async function GET() {
-  return applyNoStore(await handleGet());
+export async function GET(request: Request) {
+  return applyNoStore(await handleGet(request));
 }
 
 export async function POST(request: Request) {
-  return applyNoStore(await handlePost(request));
+  return runAuthMutation(request, () => handlePost(request));
 }
 
 export async function DELETE(request: Request) {
-  return applyNoStore(await handleDelete(request));
+  return runAuthMutation(request, () => handleDelete(request));
 }
 
-async function handleGet() {
+async function handleGet(request?: Request) {
   if (isSupabaseSsrConfigured) {
-    const ssrClient = createSupabaseSSRClient(await getSsrCookieAdapter());
+    const ssrClient = createSupabaseSSRClient(await getSsrCookieAdapter(request?.url));
     if (ssrClient) {
       const ssrSession = await readSSRSession(ssrClient);
       if (ssrSession.status === "active" && ssrSession.role) {
@@ -127,7 +131,7 @@ async function handlePost(request: Request) {
   if (!isSupabaseSsrConfigured) {
     return NextResponse.json({ ok: false, error: "Auth indisponivel." }, { status: 503 });
   }
-  const ssrClient = createSupabaseSSRClient(await getSsrCookieAdapter());
+  const ssrClient = createSupabaseSSRClient(await getSsrCookieAdapter(request?.url));
   if (!ssrClient) {
     return NextResponse.json({ ok: false, error: "Auth indisponivel." }, { status: 503 });
   }
@@ -169,13 +173,13 @@ async function handlePost(request: Request) {
 }
 
 async function handleDelete(request: Request) {
-  const body = (await request.json().catch(() => null)) as { accessToken?: string } | null;
-  const accessToken = body?.accessToken;
+  const body = request.body ? (await readLimitedJson(request)) as { accessToken?: unknown } | null : null;
+  const accessToken = typeof body?.accessToken === "string" ? body.accessToken : undefined;
   let mode: "global" | "local-only" = "local-only";
   let revoked = false;
 
   if (isSupabaseSsrConfigured) {
-    const ssrClient = createSupabaseSSRClient(await getSsrCookieAdapter());
+    const ssrClient = createSupabaseSSRClient(await getSsrCookieAdapter(request?.url));
     if (ssrClient) {
       // A sessão SSR já contém o refresh token no servidor; não é necessário
       // expor access_token ao browser para solicitar logout global.
@@ -233,56 +237,35 @@ async function handleDelete(request: Request) {
   return clearLegacySessionCookie(response);
 }
 
-async function readLoginBody(request: Request): Promise<{
-  role?: string;
-  email?: string;
-  password?: string;
-  mfaCode?: string;
-} | null> {
-  const contentType = request.headers.get("content-type") ?? "";
+const loginSchema = z.object({
+  role: z.enum(["admin", "instructor", "student"]).optional(),
+  email: z.string().trim().max(254).email(),
+  password: z.string().min(1).max(1024),
+  mfaCode: z.string().trim().regex(/^\d{6}$/).optional(),
+}).strict();
 
-  if (contentType.includes("multipart/form-data") || contentType.includes("application/x-www-form-urlencoded")) {
-    try {
-      const form = await request.formData();
-      if (Array.from(form.keys()).length > 0) {
-        const readTextField = (name: string) => {
-          const value = form.get(name);
-          return typeof value === "string" ? value : undefined;
-        };
-
-        return {
-          role: readTextField("role"),
-          email: readTextField("email"),
-          password: readTextField("password"),
-          mfaCode: readTextField("mfaCode"),
-        };
-      }
-    } catch {
-      // Continua para o fallback de texto.
+async function readLoginBody(request: Request): Promise<z.infer<typeof loginSchema>> {
+  const contentType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  const rawBody = await readLimitedBody(request);
+  let body: unknown;
+  if (contentType === "application/json") {
+    try { body = JSON.parse(rawBody); } catch { throw new RequestBodyError(400, "JSON inválido."); }
+  } else if (contentType === "application/x-www-form-urlencoded" || contentType === "multipart/form-data") {
+    let entries: [string, FormDataEntryValue | string][];
+    if (contentType === "multipart/form-data") {
+      try {
+        const bounded = new Request(request.url, { method: "POST", headers: request.headers, body: rawBody });
+        entries = Array.from((await bounded.formData()).entries());
+      } catch { throw new RequestBodyError(400, "Formulário inválido."); }
+    } else entries = Array.from(new URLSearchParams(rawBody).entries());
+    const seen = new Set<string>();
+    for (const [key, value] of entries) {
+      if (seen.has(key) || typeof value !== "string") throw new RequestBodyError(400, "Dados de login inválidos.");
+      seen.add(key);
     }
-  }
-
-  const rawBody = await request.text().catch(() => "");
-  if (!rawBody) return null;
-
-  try {
-    return JSON.parse(rawBody) as {
-      role?: string;
-      email?: string;
-      password?: string;
-      mfaCode?: string;
-    };
-  } catch {
-    const params = new URLSearchParams(rawBody);
-    if (Array.from(params.keys()).length === 0) {
-      return null;
-    }
-
-    return {
-      role: params.get("role") ?? undefined,
-      email: params.get("email") ?? undefined,
-      password: params.get("password") ?? undefined,
-      mfaCode: params.get("mfaCode") ?? undefined,
-    };
-  }
+    body = Object.fromEntries(entries.filter(([key, value]) => !(["role", "mfaCode"].includes(key) && value === "")));
+  } else throw new RequestBodyError(415, "Formato de login não suportado.");
+  const parsed = loginSchema.safeParse(body);
+  if (!parsed.success) throw new RequestBodyError(400, "Dados de login inválidos.");
+  return parsed.data;
 }

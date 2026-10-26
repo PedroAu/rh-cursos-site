@@ -59,6 +59,8 @@ jobs:
           node-version: '24'
           cache: 'npm'
       - run: npm ci
+      - name: Verify dependency security contracts
+        run: npm run test:dependencies
       - run: npm run typecheck
       - run: npm run lint
 

@@ -3,6 +3,7 @@
 // Valida com Zod e delega a lógica de negócio à RPC registrar_inscricao_publica
 // (SECURITY DEFINER — valida turma, vagas e cria aluno + inscrição atomicamente).
 
+import { readLimitedBody } from "../_shared/read-limited-body.ts";
 import { handleOptions, jsonResponse, isOriginAllowed } from "../_shared/cors.ts";
 import {
   getEnrollmentErrorMessage,
@@ -58,20 +59,10 @@ Deno.serve(async (request) => {
     );
   }
 
-  // REC-107: body limit — rejeita corpos excessivos antes de qualquer parse.
-  // Content-Length pode estar ausente/incorreto (chunked), então o tamanho
-  // real do texto lido é sempre validado, não apenas o header.
-  const contentLength = request.headers.get("content-length");
-  if (contentLength && Number(contentLength) > MAX_BODY_BYTES) {
-    return jsonResponse({ ok: false, error: "Corpo da requisição excede o tamanho máximo permitido." }, 413, request);
-  }
-
-  const rawBody = await request.text().catch(() => null);
+  // Enforce the limit on direct Edge calls too, before materializing JSON.
+  const rawBody = await readLimitedBody(request, MAX_BODY_BYTES);
   if (rawBody === null) {
-    return jsonResponse({ ok: false, error: "Invalid request body" }, 400, request);
-  }
-  if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
-    return jsonResponse({ ok: false, error: "Corpo da requisição excede o tamanho máximo permitido." }, 413, request);
+    return jsonResponse({ ok: false, error: "Corpo da requisição excede o tamanho máximo permitido ou é inválido." }, 413, request);
   }
 
   let payload: unknown = null;

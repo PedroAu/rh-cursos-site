@@ -18,7 +18,7 @@ vi.mock("@/lib/supabase/authorize", () => ({
 
 vi.mock("@/lib/supabase/session", () => ({
   isSupabaseSsrConfigured: true,
-  createSupabaseSSRClient: vi.fn(() => ({ auth: { getUser: mocks.getUser } })),
+  createSupabaseSSRClient: vi.fn(() => ({ from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { role: "admin" }, error: null }) }) }) })), auth: { getUser: mocks.getUser, mfa: { listFactors: vi.fn().mockResolvedValue({ data: { all: [] }, error: null }), getAuthenticatorAssuranceLevel: vi.fn().mockResolvedValue({ data: { currentLevel: "aal1" }, error: null }) } } })),
 }));
 
 const originalEnv = {
@@ -98,6 +98,7 @@ describe("REC-204 Fase B — admin-resources via SSR exclusiva no BFF", () => {
     );
 
     expect(response.status).toBe(401);
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
     await expect(response.json()).resolves.toEqual({
       ok: false,
       error: "Sessão inválida ou expirada.",
@@ -127,6 +128,7 @@ describe("REC-204 Fase B — admin-resources via SSR exclusiva no BFF", () => {
     );
 
     expect(response.status).toBe(403);
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
     await expect(response.json()).resolves.toEqual({ ok: false, error: "Acesso não autorizado." });
   });
 });

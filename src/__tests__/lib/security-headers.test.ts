@@ -48,6 +48,12 @@ describe("CSP canônica de produção (REC-408 AC2)", () => {
   it("não contém 'unsafe-eval'", () => {
     expect(policy).not.toContain("unsafe-eval");
   });
+  it("não permite código inline nas áreas sensíveis e proíbe objetos", () => {
+    const strict = buildContentSecurityPolicy("production", undefined, "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3");
+    expect(strict.split(";").find((part) => part.trim().startsWith("script-src"))).not.toContain("unsafe-inline");
+    expect(strict).toContain("object-src 'none'");
+    expect(strict).toContain("'nonce-MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3'");
+  });
 
   it("mantém as diretivas mínimas de endurecimento", () => {
     expect(policy).toContain("base-uri 'self'");

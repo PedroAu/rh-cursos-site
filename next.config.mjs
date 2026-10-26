@@ -63,9 +63,9 @@ const nextConfig = {
     // `middleware.ts`. Nenhuma CSP é declarada aqui para que não exista uma
     // segunda política concorrente/divergente (AC1). Os demais headers abaixo
     // cobrem assets estáticos que o matcher do middleware exclui.
-    return [
+    return ["/_next/:path*", "/favicon.ico"].map((source) => (
       {
-        source: "/(.*)",
+        source,
         headers: [
           {
             key: "Strict-Transport-Security",
@@ -93,7 +93,7 @@ const nextConfig = {
           },
         ]
       }
-    ];
+    ));
   }
 };
 
