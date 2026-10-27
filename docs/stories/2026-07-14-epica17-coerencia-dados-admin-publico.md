@@ -4,7 +4,7 @@
 **Origem:** Auditoria de 2026-07-14 (análise completa schema/migrations × `admin-resource-configs.tsx` × páginas públicas)
 **Objetivo:** Eliminar copy hardcoded que contradiz os dados reais, dar ao admin controle sobre todo conteúdo exibido ao público e remover campos de formulário sem efeito.
 
-A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. A 17.8 está concluída no código atual e D1/D2 foram resolvidas.
+A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.8 e 17.10 estão concluídas no código atual e D1/D2 foram resolvidas.
 
 ---
 
@@ -123,7 +123,7 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 
 ## Fase 4 — Copy dinâmica nas páginas institucionais
 
-### Story 17.10 — ⏸ Pendente (fora do escopo desta sessão) — Home: números e curadoria reais
+### Story 17.10 — ✅ Done — Home: números e curadoria reais
 - Stats "+18 anos / +320 turmas / 96%" e "Quase 80 cursos em 6 trilhas": derivar do banco o que for derivável e centralizar o restante em `src/lib/company.ts`.
 - **Fonte de verdade por número (AC reescrito — gate QA):**
 
@@ -134,11 +134,13 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 | Turmas realizadas, % recomendação | Constante revisada em `company.ts` (não derivável hoje) | Valor único referenciado; sem literal duplicado em views |
 
 - **AC:** cada número da Home tem fonte de verdade única; teste falha se algum literal divergir da fonte.
+- **Evidência atual:** `Home.tsx` deriva anos com `getCompanyYears()`, conta cursos/trilhas do store e lê turmas realizadas/recomendação exclusivamente de `company.reportedMetrics`. `company.test.ts`, `home.test.tsx` e `seo-indexability-contract.test.ts` cobrem origem única, catálogo vazio e ausência dos literais antigos.
 
-### Story 17.11 — ⏸ Pendente (fora do escopo desta sessão) — Blog: curadoria via dados
+### Story 17.11 — 🟡 Parcial — Blog: curadoria via dados
 - Substituir `curatedFeaturedSlug`/`curatedGridSlugs` fixos por flag `destaque`/`ordem_curadoria` em `post_blog` (migração + campo no form) com fallback para "mais recentes".
 - Remover o "14.133" decorativo fixo do card de destaque (ou derivar da categoria).
 - **AC:** post novo publicado no admin aparece no blog sem deploy.
+- **Estado atual:** os slugs curados e o número decorativo foram removidos; posts publicados são ordenados por data e o mais recente vira destaque, portanto conteúdo novo aparece sem deploy. Ainda falta persistir `destaque`/`ordem_curadoria` para permitir ordenação editorial explícita no admin.
 
 ---
 
@@ -150,7 +152,7 @@ Fase 1: 17.1–17.5 independentes (1 PR cada) → auditoria 17.12 concluída; 2 
         17.2 requer decisão sobre R1 (schema de 17.7 definido OU janela aceita no PR)
 Fase 2: 17.6 → sem dependências | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
 Fase 3: 17.8 concluída | 17.9 parcialmente bloqueada por D4
-Fase 4: 17.10 independente | 17.11 precisa de migração própria
+Fase 4: 17.10 concluída | 17.11 precisa de migração própria para ordenação editorial explícita
 ```
 
 ## Gates de qualidade (todas as stories)
