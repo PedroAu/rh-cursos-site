@@ -37,6 +37,30 @@ function runOptional(command, args, extraEnv = {}) {
   });
 }
 
+async function runWithRetries(command, args, { attempts = 3, baseDelayMs = 20_000 } = {}) {
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const result = runOptional(command, args);
+
+    if (result.status === 0 && !result.error) {
+      return;
+    }
+
+    const spawnError = result.error instanceof Error ? `; ${result.error.message}` : "";
+    if (attempt === attempts) {
+      throw new Error(
+        `Command failed after ${attempts} attempts (${result.status ?? 1}): ${command} ${args.join(" ")}${spawnError}`
+      );
+    }
+
+    const delayMs = baseDelayMs * attempt;
+    console.warn(
+      `Command failed (${result.status ?? 1}): ${command} ${args.join(" ")}${spawnError}. ` +
+        `Retrying in ${delayMs / 1_000}s (${attempt + 1}/${attempts})...`
+    );
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
+}
+
 function reserveFreePort(excludedPorts) {
   return new Promise((resolve, reject) => {
     const server = createServer();
@@ -102,7 +126,7 @@ try {
   // Mark the stack for cleanup before startup so a partially-created Docker
   // project is also removed when `supabase start` exits with an error.
   started = true;
-  run("supabase", [
+  await runWithRetries("supabase", [
     "start",
     "-x",
     "edge-runtime,gotrue,imgproxy,kong,logflare,mailpit,postgres-meta,postgrest,realtime,storage-api,studio,supavisor,vector",
