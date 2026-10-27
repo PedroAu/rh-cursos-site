@@ -353,6 +353,7 @@ export function mapCoursePublicContent(row: CoursePublicContentRow): CoursePubli
   return {
     id: row.id,
     courseId: row.curso_id,
+    updatedAt: row.updated_at,
     heroSubtitle: row.hero_subtitle,
     highlights: mapCoursePublicHighlights(row.highlights),
     faqItems: mapCoursePublicFaqItems(row.faq_items),

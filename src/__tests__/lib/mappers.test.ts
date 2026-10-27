@@ -256,6 +256,7 @@ describe("Supabase mappers", () => {
     expect(mapCoursePublicContent(coursePublicContentRow)).toEqual({
       id: "content-1",
       courseId: "course-1",
+      updatedAt: "2026-06-01T10:00:00Z",
       heroSubtitle: "Subtitulo do curso",
       highlights: [
         { title: "Destaque 1", description: "Descricao 1" },
@@ -264,13 +265,25 @@ describe("Supabase mappers", () => {
       faqItems: [{ question: "Pergunta?", answer: "Resposta." }],
       sidebar: {
         investmentLabel: "Investimento",
+        installmentText: undefined,
+        nextClassesLabel: undefined,
+        nextClassesEmptyLabel: undefined,
+        guaranteeTitle: undefined,
+        guaranteeText: undefined,
         supportTitle: "Suporte",
-        supportText: "Fale conosco"
+        supportText: "Fale conosco",
+        supportCtaLabel: undefined,
+        programPdfLabel: undefined,
+        preEnrollmentLabel: undefined
       },
       corporateCta: {
+        badge: undefined,
         title: "CTA corporativo",
+        description: undefined,
         primaryLabel: "Primario",
-        primaryHref: "/in-company"
+        primaryHref: "/in-company",
+        secondaryLabel: undefined,
+        secondaryHref: undefined
       },
       testimonialOverride: {
         name: "Cliente",

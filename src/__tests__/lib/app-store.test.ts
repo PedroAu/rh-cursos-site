@@ -1207,6 +1207,17 @@ describe("AppStoreProvider and hooks", () => {
       id: "inst-inactive",
       status: "Inativo" as const,
     };
+    const unpublishedContent = {
+      id: "content-private",
+      courseId: "course-1",
+      heroSubtitle: "Rascunho administrativo",
+      highlights: [],
+      faqItems: [],
+      sidebar: {},
+      corporateCta: {},
+      testimonialOverride: null,
+      published: false,
+    };
     const harness = renderStore(
       { role: "admin", email: "admin@example.com", name: "Admin" },
       {
@@ -1214,6 +1225,7 @@ describe("AppStoreProvider and hooks", () => {
         classes: mockClasses,
         instructors: [inactiveInstructor],
         trainingPaths: mocks.data.trainingPaths,
+        coursePublicContents: [unpublishedContent],
         blogPosts: mocks.data.mockBlogPosts,
       } as Parameters<typeof AppStoreProvider>[0]["initialData"],
       false
@@ -1222,6 +1234,7 @@ describe("AppStoreProvider and hooks", () => {
     await act(async () => Promise.resolve());
 
     expect(harness.store.instructors).toEqual([inactiveInstructor]);
+    expect(harness.store.coursePublicContents).toEqual([unpublishedContent]);
     expect(harness.store.blogPosts).toEqual(mocks.data.mockBlogPosts);
     expect(mocks.fetchPublicCatalog).not.toHaveBeenCalled();
     expect(mocks.fetchPublicBlogPosts).not.toHaveBeenCalled();
@@ -1431,6 +1444,208 @@ describe("AppStoreProvider and hooks", () => {
     await waitFor(() => expect(harness.store.courses).toHaveLength(initialCourseCount + 1));
 
     expect(harness.store.courses).toHaveLength(initialCourseCount + 1);
+  });
+
+  it("loads unpublished course content through the authorized admin read model", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockResolvedValueOnce(
+      new Response(JSON.stringify({
+        ok: true,
+        data: [{
+          id: "content-private-1",
+          curso_id: "course-1",
+          hero_subtitle: "Rascunho privado",
+          highlights: [],
+          faq_items: [],
+          sidebar: {},
+          corporate_cta: {},
+          testimonial_override: {},
+          published: false,
+          created_at: "2026-10-27T12:00:00.000Z",
+          updated_at: "2026-10-27T12:00:00.000Z",
+          deleted_at: null,
+        }],
+      }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    const harness = renderStore(undefined, {
+      courses: mockCourses,
+      coursePublicContents: [],
+      trainingPaths: mocks.data.trainingPaths,
+    } as Parameters<typeof AppStoreProvider>[0]["initialData"]);
+
+    await act(async () => harness.store.refreshCoursePublicContents());
+
+    expect(mocks.invokeFunction).toHaveBeenCalledWith("admin-resources", {
+      body: { resource: "coursePublicContent", action: "list" },
+    });
+    await waitFor(() => expect(harness.store.coursePublicContents).toEqual([
+      expect.objectContaining({
+        id: "content-private-1",
+        courseId: "course-1",
+        heroSubtitle: "Rascunho privado",
+        published: false,
+      }),
+    ]));
+  });
+
+  it("persists course public content and adopts the canonical database id", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockResolvedValueOnce(
+      new Response(JSON.stringify({ ok: true, data: { id: "content-db-1" } }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    const harness = renderStore(undefined, {
+      courses: mockCourses,
+      coursePublicContents: [],
+      trainingPaths: mocks.data.trainingPaths,
+    } as Parameters<typeof AppStoreProvider>[0]["initialData"]);
+
+    await act(async () => {
+      await harness.store.upsertCoursePublicContent({
+        courseId: "course-1",
+        heroSubtitle: "Subtítulo editorial",
+        highlights: [{ title: "Aplicação", description: "Conteúdo prático" }],
+        faqItems: [{ question: "Há certificado?", answer: "Sim." }],
+        sidebar: { investmentLabel: "Investimento" },
+        corporateCta: { primaryLabel: "Falar com consultor", primaryHref: "/contato" },
+        testimonialOverride: null,
+        published: true,
+      });
+    });
+
+    expect(mocks.invokeFunction).toHaveBeenCalledWith("admin-resources", {
+      body: {
+        resource: "coursePublicContent",
+        action: "upsert",
+        payload: {
+          courseId: "course-1",
+          heroSubtitle: "Subtítulo editorial",
+          highlights: [{ title: "Aplicação", description: "Conteúdo prático" }],
+          faqItems: [{ question: "Há certificado?", answer: "Sim." }],
+          sidebar: { investmentLabel: "Investimento" },
+          corporateCta: { primaryLabel: "Falar com consultor", primaryHref: "/contato" },
+          testimonialOverride: null,
+          published: true,
+        },
+      },
+    });
+    await waitFor(() => expect(harness.store.coursePublicContents).toEqual([
+      expect.objectContaining({ id: "content-db-1", courseId: "course-1", published: true }),
+    ]));
+  });
+
+  it("sends the content version and stores the updated version after editing", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockResolvedValueOnce(
+      new Response(JSON.stringify({
+        ok: true,
+        data: { id: "content-1", updated_at: "2026-10-27T13:00:00.000Z" },
+      }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    const existingContent = {
+      id: "content-1",
+      courseId: "course-1",
+      updatedAt: "2026-10-27T12:00:00.000Z",
+      heroSubtitle: "Versão anterior",
+      highlights: [],
+      faqItems: [],
+      sidebar: {},
+      corporateCta: {},
+      testimonialOverride: null,
+      published: false,
+    };
+    const harness = renderStore(undefined, {
+      courses: mockCourses,
+      coursePublicContents: [existingContent],
+      trainingPaths: mocks.data.trainingPaths,
+    } as Parameters<typeof AppStoreProvider>[0]["initialData"]);
+
+    await act(async () => harness.store.upsertCoursePublicContent({
+      ...existingContent,
+      heroSubtitle: "Versão editada",
+    }));
+
+    expect(mocks.invokeFunction).toHaveBeenCalledWith("admin-resources", {
+      body: expect.objectContaining({
+        resource: "coursePublicContent",
+        action: "upsert",
+        payload: expect.objectContaining({ updatedAt: "2026-10-27T12:00:00.000Z" }),
+      }),
+    });
+    await waitFor(() => expect(harness.store.coursePublicContents[0]).toMatchObject({
+      heroSubtitle: "Versão editada",
+      updatedAt: "2026-10-27T13:00:00.000Z",
+    }));
+  });
+
+  it("does not mutate course public content when the Edge Function rejects", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockResolvedValueOnce(
+      new Response(JSON.stringify({ ok: false, error: "Payload editorial inválido." }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    const harness = renderStore(undefined, {
+      courses: mockCourses,
+      coursePublicContents: [],
+      trainingPaths: mocks.data.trainingPaths,
+    } as Parameters<typeof AppStoreProvider>[0]["initialData"]);
+
+    await act(async () => {
+      await expect(harness.store.upsertCoursePublicContent({
+        courseId: "course-1",
+        heroSubtitle: null,
+        highlights: [],
+        faqItems: [],
+        sidebar: {},
+        corporateCta: {},
+        testimonialOverride: null,
+        published: false,
+      })).rejects.toThrow("Payload editorial inválido.");
+    });
+
+    expect(harness.store.coursePublicContents).toEqual([]);
+    expect(mocks.toastSuccess).not.toHaveBeenCalled();
+  });
+
+  it("rejects a successful remote response without a canonical content id", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockResolvedValueOnce(
+      new Response(JSON.stringify({ ok: true, data: {} }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    const harness = renderStore(undefined, {
+      courses: mockCourses,
+      coursePublicContents: [],
+      trainingPaths: mocks.data.trainingPaths,
+    } as Parameters<typeof AppStoreProvider>[0]["initialData"]);
+
+    await act(async () => {
+      await expect(harness.store.upsertCoursePublicContent({
+        courseId: "course-1",
+        heroSubtitle: null,
+        highlights: [],
+        faqItems: [],
+        sidebar: {},
+        corporateCta: {},
+        testimonialOverride: null,
+        published: false,
+      })).rejects.toThrow("Resposta inválida ao salvar o conteúdo público do curso.");
+    });
+
+    expect(harness.store.coursePublicContents).toEqual([]);
+    expect(mocks.toastSuccess).not.toHaveBeenCalled();
   });
 
   it("preserves the full modalities array when creating and editing courses", async () => {

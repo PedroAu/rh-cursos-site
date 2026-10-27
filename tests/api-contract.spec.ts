@@ -281,5 +281,31 @@ test.describe("contratos HTTP — edge functions", () => {
       ok: false,
       error: expect.stringMatching(/status/i),
     });
+
+    const unsafeCourseContent = await context.request.post(
+      new URL("/api/functions/admin-resources", baseURL ?? "http://127.0.0.1:3100").toString(),
+      {
+        data: {
+          resource: "coursePublicContent",
+          action: "upsert",
+          payload: {
+            courseId: "course-1",
+            heroSubtitle: "Conteúdo editorial",
+            highlights: [],
+            faqItems: [],
+            sidebar: {},
+            corporateCta: { primaryHref: "https://forbidden.example/phishing" },
+            testimonialOverride: null,
+            published: false,
+          },
+        },
+        headers: { "x-rh-client-ip": createUniqueIp("edge-content-400") },
+      }
+    );
+    expect(unsafeCourseContent.status()).toBe(400);
+    await expect(unsafeCourseContent.json()).resolves.toMatchObject({
+      ok: false,
+      error: expect.stringMatching(/rhcursos\.com\.br/i),
+    });
   });
 });

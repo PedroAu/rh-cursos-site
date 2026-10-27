@@ -2,6 +2,10 @@
 // Espelha src/lib/admin-form-validation.ts mas usa Zod para rejeitar
 // requests malformados antes de tocar o banco.
 import { z } from "https://esm.sh/zod@4.4.3";
+import {
+  COURSE_PUBLIC_CONTENT_LIMITS,
+  isAllowedCoursePublicContentHref,
+} from "./course-public-content-validation.ts";
 
 const emailSchema = z.string().min(1, "Email é obrigatório").email("Email inválido");
 const adminVarchar240 = (label: string) =>
@@ -26,6 +30,67 @@ const resourceIdSchema = z
   .min(1, "ID é obrigatório")
   .max(80, "ID excede o tamanho permitido")
   .regex(/^[A-Za-z0-9_-]+$/, "ID inválido");
+
+const optionalEditorialText = (label: string, max: number) =>
+  z.string().trim().max(max, `${label} não pode ter mais de ${max} caracteres`).optional();
+
+const publicCtaHrefSchema = z
+  .string()
+  .trim()
+  .max(COURSE_PUBLIC_CONTENT_LIMITS.href, "Link da CTA não pode ter mais de 500 caracteres")
+  .refine(isAllowedCoursePublicContentHref, "Link da CTA deve ser relativo ou usar o domínio rhcursos.com.br")
+  .optional();
+
+export const coursePublicContentSchema = z.object({
+  courseId: resourceIdSchema,
+  updatedAt: z.string().datetime({ offset: true }).optional(),
+  heroSubtitle: z.string().trim().max(COURSE_PUBLIC_CONTENT_LIMITS.heroSubtitle, "Subtítulo não pode ter mais de 2000 caracteres").nullable().optional(),
+  highlights: z.array(z.object({
+    title: z.string().trim().min(1, "Título do destaque é obrigatório").max(COURSE_PUBLIC_CONTENT_LIMITS.highlightTitle),
+    description: z.string().trim().min(1, "Descrição do destaque é obrigatória").max(COURSE_PUBLIC_CONTENT_LIMITS.highlightDescription),
+  }).strict()).max(COURSE_PUBLIC_CONTENT_LIMITS.highlights, "Use no máximo 8 destaques"),
+  faqItems: z.array(z.object({
+    question: z.string().trim().min(1, "Pergunta é obrigatória").max(COURSE_PUBLIC_CONTENT_LIMITS.faqQuestion),
+    answer: z.string().trim().min(1, "Resposta é obrigatória").max(COURSE_PUBLIC_CONTENT_LIMITS.faqAnswer),
+  }).strict()).max(COURSE_PUBLIC_CONTENT_LIMITS.faqItems, "Use no máximo 20 perguntas"),
+  sidebar: z.object({
+    investmentLabel: optionalEditorialText("Rótulo de investimento", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    installmentText: optionalEditorialText("Texto de parcelamento", COURSE_PUBLIC_CONTENT_LIMITS.shortText),
+    nextClassesLabel: optionalEditorialText("Rótulo de próximas turmas", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    nextClassesEmptyLabel: optionalEditorialText("Mensagem sem turmas", COURSE_PUBLIC_CONTENT_LIMITS.shortText),
+    guaranteeTitle: optionalEditorialText("Título de garantia", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    guaranteeText: optionalEditorialText("Texto de garantia", COURSE_PUBLIC_CONTENT_LIMITS.text),
+    supportTitle: optionalEditorialText("Título de suporte", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    supportText: optionalEditorialText("Texto de suporte", COURSE_PUBLIC_CONTENT_LIMITS.text),
+    supportCtaLabel: optionalEditorialText("Rótulo do suporte", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    programPdfLabel: optionalEditorialText("Rótulo do programa", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    preEnrollmentLabel: optionalEditorialText("Rótulo de pré-inscrição", COURSE_PUBLIC_CONTENT_LIMITS.label),
+  }).strict(),
+  corporateCta: z.object({
+    badge: optionalEditorialText("Selo corporativo", COURSE_PUBLIC_CONTENT_LIMITS.shortLabel),
+    title: optionalEditorialText("Título corporativo", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    description: optionalEditorialText("Descrição corporativa", COURSE_PUBLIC_CONTENT_LIMITS.corporateDescription),
+    primaryLabel: optionalEditorialText("Rótulo da CTA principal", COURSE_PUBLIC_CONTENT_LIMITS.shortLabel),
+    primaryHref: publicCtaHrefSchema,
+    secondaryLabel: optionalEditorialText("Rótulo da CTA secundária", COURSE_PUBLIC_CONTENT_LIMITS.shortLabel),
+    secondaryHref: publicCtaHrefSchema,
+  }).strict(),
+  testimonialOverride: z.object({
+    name: optionalEditorialText("Nome do depoimento", COURSE_PUBLIC_CONTENT_LIMITS.shortLabel),
+    role: optionalEditorialText("Cargo do depoimento", COURSE_PUBLIC_CONTENT_LIMITS.shortLabel),
+    organization: optionalEditorialText("Organização do depoimento", COURSE_PUBLIC_CONTENT_LIMITS.label),
+    text: optionalEditorialText("Texto do depoimento", COURSE_PUBLIC_CONTENT_LIMITS.testimonialText),
+    rating: z.number().min(1).max(5).optional(),
+  }).strict().nullable().optional(),
+  published: z.boolean(),
+}).strict().superRefine((value, context) => {
+  if (new TextEncoder().encode(JSON.stringify(value)).byteLength > COURSE_PUBLIC_CONTENT_LIMITS.totalBytes) {
+    context.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "Conteúdo público excede o limite total de 7500 bytes",
+    });
+  }
+});
 
 const modalityEnum = z.enum([
   "Ao vivo online",

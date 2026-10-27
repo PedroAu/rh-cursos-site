@@ -17,6 +17,8 @@ export type CourseStoreValue = {
   courseCategories: string[];
   coursePublicContents: CoursePublicContent[];
   testimonials: Testimonial[];
+  refreshCoursePublicContents: () => Promise<void>;
+  upsertCoursePublicContent: (content: Omit<CoursePublicContent, "id"> & { id?: string }) => Promise<void>;
   upsertCourse: (course: Partial<Course>) => Promise<void>;
   deleteCourse: (id: string) => Promise<void>;
   duplicateCourse: (id: string) => void;

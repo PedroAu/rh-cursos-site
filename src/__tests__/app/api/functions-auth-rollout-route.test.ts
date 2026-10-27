@@ -69,7 +69,11 @@ describe("REC-204 Fase B — admin-resources via SSR exclusiva no BFF", () => {
           "x-rh-ssr-admin-id": "spoofed-user",
           "x-rh-ssr-admin-email": "spoofed@example.com",
         },
-        body: JSON.stringify({ resource: "leads", action: "list" }),
+        body: JSON.stringify({
+          resource: "coursePublicContent",
+          action: "upsert",
+          payload: { courseId: "course-1" },
+        }),
       }),
       { params: Promise.resolve({ name: "admin-resources" }) }
     );
@@ -92,7 +96,7 @@ describe("REC-204 Fase B — admin-resources via SSR exclusiva no BFF", () => {
       new Request("http://localhost/api/functions/admin-resources", {
         method: "POST",
         headers: { "x-rh-session": "legacy-token" },
-        body: "{}",
+        body: JSON.stringify({ resource: "coursePublicContent", action: "upsert", payload: {} }),
       }),
       { params: Promise.resolve({ name: "admin-resources" }) }
     );
@@ -122,7 +126,7 @@ describe("REC-204 Fase B — admin-resources via SSR exclusiva no BFF", () => {
     const response = await POST(
       new Request("http://localhost/api/functions/admin-resources", {
         method: "POST",
-        body: "{}",
+        body: JSON.stringify({ resource: "coursePublicContent", action: "upsert", payload: {} }),
       }),
       { params: Promise.resolve({ name: "admin-resources" }) }
     );

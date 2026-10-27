@@ -95,6 +95,7 @@ export type CoursePublicTestimonialOverride = {
 export type CoursePublicContent = {
   id: string;
   courseId: string;
+  updatedAt?: string;
   heroSubtitle?: string | null;
   highlights: CoursePublicHighlight[];
   faqItems: CoursePublicFaqItem[];

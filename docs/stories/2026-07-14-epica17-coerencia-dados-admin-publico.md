@@ -4,7 +4,7 @@
 **Origem:** Auditoria de 2026-07-14 (análise completa schema/migrations × `admin-resource-configs.tsx` × páginas públicas)
 **Objetivo:** Eliminar copy hardcoded que contradiz os dados reais, dar ao admin controle sobre todo conteúdo exibido ao público e remover campos de formulário sem efeito.
 
-A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.8 e 17.10 estão concluídas no código atual e D1/D2 foram resolvidas.
+A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.6, 17.8 e 17.10 estão concluídas no código atual e D1/D2 foram resolvidas.
 
 ---
 
@@ -72,21 +72,51 @@ A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota soment
 
 ## Fase 2 — Admin para conteúdo público hoje inacessível
 
-### Story 17.6 — ⏸ Bloqueada (fora do escopo desta sessão) — CRUD de `curso_public_content`
+### Story 17.6 — ✅ Done — CRUD de `curso_public_content`
 
-> Requer migration + Edge Function + gate de segurança dedicado (payload jsonb, allowlist de hrefs, audit log) — trabalho de `@data-engineer`/`@architect`, não uma correção pontual.
+> A tabela, RLS e leitura pública já existiam na migration `20260710000000`; não foi necessária nova alteração de schema. A implementação completa o caminho de escrita autenticado sobre o contrato existente.
 - **Problema:** hero subtitle, highlights, FAQ, sidebar, CTA corporativo e depoimento override do detalhe do curso não têm tela — só editáveis via SQL (seed da migration `20260710`).
-- **Solução:** novo `ResourceKey: "coursePublicContent"` em `admin-resource-configs.tsx` + rota no `admin-resources` edge function + mappers (`admin-mappers.ts`; `mappers.ts` já cobre leitura). Form com seções: Hero, Destaques (array de título/descrição), FAQ (array pergunta/resposta), Sidebar (labels), CTA corporativo, Depoimento override, Publicado.
+- **Solução implementada:** novo resource `coursePublicContent` no `admin-resources`, ação dedicada no store e editor em `/admin/paginas`. O mapper de leitura existente continua canônico; a escrita converte o payload validado diretamente para as colunas da tabela. O form cobre Hero, Destaques (array de título/descrição), FAQ (array pergunta/resposta), Sidebar (labels), CTA corporativo, Depoimento override e Publicado.
 - **Segurança (gate QA C3 — obrigatório):**
   - Validação de shape e tamanho dos payloads jsonb **no servidor** (não confiar no form): limites de itens e de comprimento por campo;
   - `primaryHref`/`secondaryHref` restritos a paths relativos ou allowlist de domínios — conteúdo é renderizado no site público;
   - Novo resource coberto pelo `admin_audit_log`;
-  - Cobertura em `tests/route-auth.spec.ts` (anon/authenticated/admin).
+  - Cobertura de autorização para o resource em `functions-auth-rollout-route.test.ts` (anônimo, autenticado sem role admin e admin).
 - **AC:**
   - Admin edita a copy do detalhe de qualquer curso sem SQL;
   - Conteúdo com `published = false` reproduz **exatamente** o comportamento atual de fallback (teste de regressão explícito comparando com snapshot pré-mudança);
   - Payload jsonb malformado ou href externo fora da allowlist é rejeitado com 400 (teste de integração);
-  - Testes em `admin-resource-configs.test.ts` e `admin-mappers.test.ts` atualizados.
+  - Testes do editor dedicado, store, autorização, allowlist e contrato HTTP atualizados.
+- **Implementação atual:** editor dedicado em `/admin/paginas` (em vez de encaixar JSON editorial no formulário genérico), ações administrativas de listagem/upsert no store e resource `coursePublicContent` na Edge Function. A leitura admin inclui rascunhos com `published = false`; rascunhos locais são preservados e conflitos remotos exigem descarte explícito. O servidor aplica concorrência otimista por `updated_at` e responde 409 a gravações obsoletas. A validação server-side limita shape, itens, comprimentos e payload total a 7.500 bytes; links aceitam apenas paths relativos ou HTTPS em `rhcursos.com.br`; toda escrita entra em `admin_audit_log`.
+- **Evidência:**
+  - `admin-pages-page.test.tsx`: edição, persistência e bloqueio de JSON inválido;
+  - `app-store.test.ts`: payload e ID canônico retornado pelo banco;
+  - `course-public-content-validation.test.ts`: allowlist de hrefs seguros e bloqueio de destinos externos/protocolos perigosos;
+  - `functions-auth-rollout-route.test.ts`: anon 401, role não-admin 403 e admin encaminhado com identidade SSR;
+  - `api-contract.spec.ts`: payload com href externo rejeitado com HTTP 400 no ambiente integrado;
+  - `rh-cursos-api.test.ts`: conteúdo `published = false` é excluído do catálogo público, preservando o fallback anterior do detalhe.
+- **Adaptação arquitetural:** o editor não usa `admin-resource-configs.tsx` nem mapper client-side novo; por isso a cobertura foi colocada no componente dedicado, store e validação Edge, sem testes artificiais em módulos que não participam do fluxo. O teste existente em `rh-cursos-api.test.ts` já cobre explicitamente o filtro de `published = false` e permaneceu verde na suíte integral.
+
+#### File List — Story 17.6
+
+- `src/features/admin/pages/admin-pages-page.tsx`
+- `src/lib/app-store.tsx`
+- `src/lib/contexts/course-context.tsx`
+- `src/lib/supabase/mappers.ts`
+- `src/lib/validation.ts`
+- `src/types/index.ts`
+- `tsconfig.json`
+- `vitest.config.ts`
+- `supabase/functions/admin-resources/index.ts`
+- `supabase/functions/_shared/admin-validation.ts`
+- `supabase/functions/_shared/course-public-content-validation.ts`
+- `src/__tests__/features/admin-pages/admin-pages-page.test.tsx`
+- `src/__tests__/lib/app-store.test.ts`
+- `src/__tests__/lib/mappers.test.ts`
+- `src/__tests__/supabase/course-public-content-validation.test.ts`
+- `src/__tests__/app/api/functions-auth-rollout-route.test.ts`
+- `tests/api-contract.spec.ts`
+- `tests/epic15-blog-pages.spec.ts`
 
 ### Story 17.7 — 🔒 Bloqueada por D3 (decisão de produto pendente) — Depoimentos gerenciáveis
 - **Problema:** `avaliacao` não guarda nome/cargo/órgão (`mapAssessmentToTestimonial` anonimiza tudo para "Aluno RH Cursos"); Home usa 3 depoimentos hardcoded; matching por título de curso é frágil.
@@ -150,7 +180,7 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 Elicitação D3–D4 (@po/@architect) ─── antes do sprint restante; D1–D2 já resolvidas
 Fase 1: 17.1–17.5 independentes (1 PR cada) → auditoria 17.12 concluída; 2 preços aguardam revisão
         17.2 requer decisão sobre R1 (schema de 17.7 definido OU janela aceita no PR)
-Fase 2: 17.6 → sem dependências | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
+Fase 2: 17.6 concluída | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
 Fase 3: 17.8 concluída | 17.9 parcialmente bloqueada por D4
 Fase 4: 17.10 concluída | 17.11 precisa de migração própria para ordenação editorial explícita
 ```
