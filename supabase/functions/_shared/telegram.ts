@@ -119,7 +119,7 @@ export async function sendTelegramNotification(
     );
 
     const responseBody = (await response.json().catch(() => null)) as { ok?: boolean } | null;
-    if (!response.ok || responseBody?.ok === false) {
+    if (!response.ok || responseBody?.ok !== true) {
       return { status: "api_error", httpStatus: response.status };
     }
 

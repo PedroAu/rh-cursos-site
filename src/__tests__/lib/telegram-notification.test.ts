@@ -102,6 +102,15 @@ describe("telegram notifications", () => {
       })
     );
     const networkFailure = vi.fn().mockRejectedValue(new Error("offline"));
+    const invalidJson = vi.fn().mockResolvedValue(
+      new Response("not-json", { status: 200 })
+    );
+    const missingConfirmation = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ result: {} }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
 
     await expect(
       sendTelegramNotification(
@@ -115,6 +124,18 @@ describe("telegram notifications", () => {
         { getEnv, fetchImpl: networkFailure }
       )
     ).resolves.toEqual({ status: "network_error" });
+    await expect(
+      sendTelegramNotification(
+        { title: "Novo contato", fields: [] },
+        { getEnv, fetchImpl: invalidJson }
+      )
+    ).resolves.toEqual({ status: "api_error", httpStatus: 200 });
+    await expect(
+      sendTelegramNotification(
+        { title: "Novo contato", fields: [] },
+        { getEnv, fetchImpl: missingConfirmation }
+      )
+    ).resolves.toEqual({ status: "api_error", httpStatus: 200 });
   });
 
   it("aborts a request that exceeds the configured timeout", async () => {
