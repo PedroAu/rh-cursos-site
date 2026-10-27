@@ -233,7 +233,7 @@ jobs:
           retry_supabase supabase functions deploy enrollments --project-ref "$E2E_SUPABASE_PROJECT_REF"
           retry_supabase supabase functions deploy admin-resources --project-ref "$E2E_SUPABASE_PROJECT_REF"
         env:
-          SUPABASE_INTERNAL_IMAGE_REGISTRY: public.ecr.aws
+          SUPABASE_INTERNAL_IMAGE_REGISTRY: docker.io
       - name: Install Playwright browsers
         run: npx playwright install chromium
       - run: npm run build
