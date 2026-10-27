@@ -256,11 +256,11 @@ describe("consumidores públicos de createLead", () => {
     expect(mocks.createLead).toHaveBeenCalledWith(expect.objectContaining({ origin: expectedOrigin }));
     expect(mocks.toastError).toHaveBeenCalledTimes(1);
     expect(mocks.toastSuccess).not.toHaveBeenCalled();
-    expect(screen.queryByText(/Solicitação registrada\. Um especialista retorna/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Solicitação registrada\. A equipe usará os canais informados/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Solicitar contato" }));
 
-    expect(await screen.findByText(/Solicitação registrada\. Um especialista retorna/)).toBeInTheDocument();
+    expect(await screen.findByText(/Solicitação registrada\. A equipe usará os canais informados/)).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Ex.: Maria Oliveira")).toHaveValue("");
     expect(screen.getByPlaceholderText("voce@empresa.com.br")).toHaveValue("");
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);

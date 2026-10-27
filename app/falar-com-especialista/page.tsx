@@ -5,7 +5,7 @@ import { SpecialistContactPage } from "@/features/public/specialist/specialist-p
 
 export const metadata: Metadata = {
   title: "Fale com um Especialista | RH Cursos",
-  description: "Receba orientação sobre capacitação, consultoria e treinamentos para sua equipe.",
+  description: "Conte sua demanda para orientar o atendimento inicial sobre cursos, treinamento para equipes ou consultoria da RH Cursos.",
   alternates: { canonical: "/falar-com-especialista" }
 };
 

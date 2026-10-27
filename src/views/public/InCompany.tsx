@@ -76,19 +76,19 @@ const interestAreaOptions = [
 
 const heroPoints = [
   {
-    description: "Exercícios e exemplos partem dos processos e normas da sua organização.",
+    description: "O conteúdo e os exemplos são definidos a partir do objetivo e do contexto informado pela organização.",
     icon: ClipboardCheck,
     title: "Conteúdo com o seu caso"
   },
   {
-    description: "Datas e formato definidos com você, sem parar a operação.",
+    description: "Datas e formato alinhados à disponibilidade da equipe.",
     icon: CalendarDays,
     title: "No seu calendário"
   },
   {
-    description: "Uma linguagem comum entre áreas, do gestor ao operacional.",
+    description: "Conteúdo para os profissionais e as áreas definidos no escopo da capacitação.",
     icon: Users,
-    title: "Time todo alinhado"
+    title: "Para a sua equipe"
   }
 ];
 
@@ -246,11 +246,11 @@ export function InCompanyPage() {
             <div>
               <SectionEyebrow>Treinamento in-company · Para organizações</SectionEyebrow>
               <h1 className="mt-5 max-w-[11ch] font-tk-display text-[2.85rem] font-bold leading-[0.98] tracking-[var(--tk-tracking-display)] text-tk-ink md:text-[3.75rem]">
-                Treinamento in company sob medida para sua equipe
+                Capacite sua equipe nos desafios da organização
               </h1>
               <p className="mt-5 max-w-[48ch] font-tk-serif text-[1.22rem] font-normal leading-[1.45] text-tk-ink-muted">
-                Programas sob medida, no seu contexto operacional, com o seu calendário e os seus casos reais: do
-                curso pontual à trilha de formação contínua para o time inteiro.
+                Conte o tema, o perfil dos participantes e o objetivo. A proposta apresenta conteúdo, carga horária,
+                modalidade e condições.
               </p>
 
               <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
@@ -319,11 +319,11 @@ export function InCompanyPage() {
           <div className="max-w-[620px]">
             <SectionEyebrow>Feito para a sua operação</SectionEyebrow>
             <h2 className="mt-5 max-w-[13ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[var(--tk-tracking-display)] text-tk-ink md:text-[3rem]">
-              Mais do que um curso: uma formação com contexto
+              Conteúdo definido com a sua organização
             </h2>
             <p className="mt-4 max-w-[40ch] font-tk-serif text-[1.16rem] font-normal leading-[1.45] text-tk-ink-muted">
-              Desenhamos cada programa a partir das exigências legais que se aplicam ao seu órgão ou empresa e da
-              forma como a sua equipe trabalha.
+              O planejamento considera o objetivo da capacitação, as exigências aplicáveis e a rotina da equipe.
+              O escopo e as condições são apresentados para validação antes da contratação.
             </p>
           </div>
 
@@ -425,10 +425,10 @@ export function InCompanyPage() {
             <CardContent className="grid p-0 lg:grid-cols-[0.9fr_1.1fr]">
               <div className="bg-tk-brand p-8 text-white md:p-10">
                 <h2 className="max-w-[10ch] font-tk-display text-[2.25rem] font-bold leading-[1.08] tracking-[var(--tk-tracking-display)] text-white">
-                  Vamos montar o programa da sua equipe
+                  Solicite uma proposta para sua equipe
                 </h2>
                 <p className="mt-4 max-w-[26ch] font-tk-serif text-[1.08rem] font-normal leading-[1.55] text-white/86">
-                  Conte um pouco sobre a sua organização para que a equipe prepare o atendimento.
+                  Informe o tema, o público e o objetivo do treinamento para orientar o atendimento.
                 </p>
                 <div className="mt-8 space-y-4">
                   {checklistItems.map((item) => (

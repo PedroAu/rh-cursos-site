@@ -1,5 +1,9 @@
 # Correções de confiabilidade da administração
 
+## Status
+
+Done
+
 ## Objetivo
 
 Eliminar o erro de limite de recursos no painel administrativo e corrigir a operação de turmas e pré-inscrições.

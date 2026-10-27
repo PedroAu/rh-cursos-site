@@ -2,43 +2,19 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { type DashboardRole, normalizeDashboardRole } from "@/lib/auth";
+import { resolveUserServerRole } from "@/lib/supabase/authorize";
+import { buildSsrCookieOptions } from "@/lib/supabase/cookie-options";
+import { readSessionAssurance, readVerifiedMfaFactors, type AuthenticatorAssuranceLevel } from "@/lib/supabase/mfa-assurance";
+export { buildSsrCookieOptions } from "@/lib/supabase/cookie-options";
+export type { AuthenticatorAssuranceLevel } from "@/lib/supabase/mfa-assurance";
 
-/**
- * Sessão SSR do Supabase (REC-202 — implementa D2 e D3 do ADR-016).
- *
- * Este módulo é o NOVO caminho de identidade: sessão do Supabase Auth mantida
- * em cookies `httpOnly`/`secure`/`SameSite=Lax` (D2) e login que exige AAL2,
- * fail-closed, quando a conta possui fator MFA ativo (D3, fecha SEC-104).
- *
- * IMPORTANTE (D5 / anti-lockout): durante REC-202 esta sessão SSR COEXISTE com
- * a sessão HMAC própria (`src/lib/auth.ts`), que continua sendo a autoridade de
- * autorização até REC-203/REC-204. Nada aqui remove, altera ou desabilita o
- * fluxo HMAC. A remoção do HMAC é escopo de REC-204.
- */
+/** Supabase Auth SSR: HttpOnly cookies and fresh MFA assurance on protected reads. */
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export const isSupabaseSsrConfigured = Boolean(supabaseUrl && supabaseAnonKey);
-
-/**
- * Atributos de cookie da sessão SSR. Espelham `getCookieOptions`
- * (`src/lib/auth.ts:18-26`) conforme D2: `httpOnly`, `secure` em produção,
- * `SameSite=Lax`, `path=/`. O tempo de vida da sessão SSR é gerido pelo próprio
- * Supabase (expiração do JWT + refresh token), não por um TTL assinado local.
- */
-export function buildSsrCookieOptions(): CookieOptions {
-  const isLocalE2E =
-    process.env.E2E_LOCAL_SUPABASE === "1" || process.env.PLAYWRIGHT_EXTERNAL_SERVER === "1";
-
-  return {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production" && !isLocalE2E,
-    sameSite: "lax",
-    path: "/"
-  };
-}
 
 export type SsrCookie = { name: string; value: string; options?: CookieOptions };
 
@@ -48,6 +24,7 @@ export type SsrCookie = { name: string; value: string; options?: CookieOptions }
  * implementação concreta ligada ao `cookies()` do Next.
  */
 export type SsrCookieAdapter = {
+  requestUrl?: string;
   getAll: () => { name: string; value: string }[];
   setAll: (cookies: SsrCookie[]) => void;
 };
@@ -63,15 +40,13 @@ export function createSupabaseSSRClient(cookies: SsrCookieAdapter): SupabaseClie
   }
 
   return createServerClient(supabaseUrl!, supabaseAnonKey!, {
-    cookieOptions: buildSsrCookieOptions(),
+    cookieOptions: buildSsrCookieOptions(cookies.requestUrl),
     cookies: {
       getAll: () => cookies.getAll(),
-      setAll: (toSet) => cookies.setAll(toSet)
+      setAll: (toSet) => cookies.setAll(toSet.map((cookie) => ({ ...cookie, options: { ...cookie.options, ...buildSsrCookieOptions(cookies.requestUrl) } })))
     }
   });
 }
-
-export type AuthenticatorAssuranceLevel = "aal1" | "aal2";
 
 export type SsrLoginResult =
   | { status: "unconfigured" }
@@ -86,22 +61,6 @@ export type SsrLoginResult =
       email: string;
       name: string;
     };
-
-type MinimalFactor = { id: string; factor_type?: string; status?: string };
-
-function resolveVerifiedTotpFactor(data: {
-  all?: MinimalFactor[] | null;
-  totp?: MinimalFactor[] | null;
-} | null): MinimalFactor | null {
-  if (!data) return null;
-  const candidates = data.all ?? data.totp ?? [];
-  return (
-    candidates.find(
-      (factor) =>
-        (factor.factor_type ? factor.factor_type === "totp" : true) && factor.status === "verified"
-    ) ?? null
-  );
-}
 
 function resolveName(user: { email?: string | null; user_metadata?: Record<string, unknown> | null }, fallbackEmail: string): string {
   const metaName = user.user_metadata?.name;
@@ -152,12 +111,21 @@ export async function signInSSR(
   const email = data.user.email ?? params.email;
   const name = resolveName(data.user, params.email);
 
-  const factorsResult = await client.auth.mfa.listFactors();
-  const factor = resolveVerifiedTotpFactor(factorsResult.data ?? null);
-
-  if (!factor) {
+  const factors = await readVerifiedMfaFactors(client);
+  if (!factors) {
+    await client.auth.signOut();
+    return { status: "mfa_failed" };
+  }
+  if (factors.length === 0) {
     // Sem MFA ativo: AAL1 é o nível máximo alcançável para esta conta.
     return { status: "authenticated", aal: "aal1", role, email, name };
+  }
+
+  const factor = factors.find((candidate) => candidate.factor_type === "totp");
+  if (!factor) {
+    // Unsupported factors must not downgrade a verified MFA account to AAL1.
+    await client.auth.signOut();
+    return { status: "mfa_failed" };
   }
 
   // Há fator MFA ativo: AAL2 é obrigatório (D3, fail-closed).
@@ -183,7 +151,7 @@ export async function signInSSR(
   }
 
   const aal = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (aal.data?.currentLevel !== "aal2") {
+  if (aal.error || aal.data?.currentLevel !== "aal2") {
     await client.auth.signOut();
     return { status: "mfa_failed" };
   }
@@ -201,24 +169,20 @@ export type SsrSessionRead =
       name: string;
     };
 
-/**
- * Lê a sessão SSR atual a partir dos cookies (via `client`), resolvendo papel e
- * nível de garantia (AAL). Usado pelo GET da rota SSR. A resolução de
- * autorização por papel no servidor a cada operação é escopo de REC-203; aqui
- * apenas expomos a leitura da identidade SSR.
- */
+/** Validate identity and require AAL2 whenever Auth currently has verified MFA factors. */
 export async function readSSRSession(client: SupabaseClient): Promise<SsrSessionRead> {
   const { data, error } = await client.auth.getUser();
   if (error || !data?.user) {
     return { status: "none" };
   }
 
-  const role = normalizeDashboardRole(data.user.app_metadata?.role);
+  const role = await resolveUserServerRole(client, data.user);
+  if (!role) return { status: "none" };
   const email = data.user.email ?? "";
   const name = resolveName(data.user, email);
 
-  const aalResult = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-  const aal: AuthenticatorAssuranceLevel = aalResult.data?.currentLevel === "aal2" ? "aal2" : "aal1";
+  const aal = await readSessionAssurance(client);
+  if (!aal) return { status: "none" };
 
   return { status: "active", aal, role, email, name };
 }

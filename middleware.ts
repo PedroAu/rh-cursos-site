@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-import { applySecurityHeaders } from "@/lib/security-headers";
+import { applySecurityHeaders, buildContentSecurityPolicy } from "@/lib/security-headers";
+import { usesStrictPageCsp } from "@/lib/security/csp-scope";
 import {
   requiresSupabaseSession,
   updateSupabaseSession,
@@ -26,6 +27,14 @@ const LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
 };
 
 export async function middleware(request: NextRequest) {
+  const nonce = usesStrictPageCsp(request.nextUrl.pathname) ? btoa(crypto.randomUUID()) : undefined;
+  const policy = buildContentSecurityPolicy(process.env.NODE_ENV, undefined, nonce);
+  // Overwrite visitor CSP/nonce headers. Next attaches this fresh nonce to its
+  // dynamically generated scripts in sensitive routes. Public static/ISR HTML
+  // keeps the cache-compatible policy chosen by the site owner.
+  request.headers.set("Content-Security-Policy", policy);
+  request.headers.delete("x-nonce");
+  if (nonce) request.headers.set("x-nonce", nonce);
   const host = request.headers.get("host")?.toLowerCase().split(":")[0];
   const { pathname } = request.nextUrl;
   const forwardedProtocol = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
@@ -79,14 +88,14 @@ export async function middleware(request: NextRequest) {
   // They still pass through the canonicalization guard above so HTTP variants
   // cannot expose duplicate sitemap/robots resources.
   if (pathname === "/robots.txt" || pathname === "/sitemap.xml") {
-    return applySecurityHeaders(NextResponse.next());
+    return applySecurityHeaders(NextResponse.next({request: {headers: request.headers}}), {contentSecurityPolicy: policy});
   }
 
   if (!requiresSupabaseSession(pathname)) {
-    return applySecurityHeaders(NextResponse.next());
+    return applySecurityHeaders(NextResponse.next({request: {headers: request.headers}}), {contentSecurityPolicy: policy});
   }
 
-  return applySecurityHeaders(await updateSupabaseSession(request));
+  return applySecurityHeaders(await updateSupabaseSession(request), {contentSecurityPolicy: policy});
 }
 
 export const config = {

@@ -2,7 +2,7 @@
 
 ## Status
 
-Done
+Done — follow-up de 2026-10-26 eliminou os advisories e revalidou o baseline local
 
 ## Executor Assignment
 
@@ -94,6 +94,13 @@ quality_gate_tools:
    **then** `docs/history/reports/rec-407-dependencias-vulneraveis-2026-07-16.md` documenta o resultado `npm audit` antes e depois, e a story está com Tasks marcadas, File List e Change Log atualizados.
 
 ## Tasks / Subtasks
+
+- [x] **Follow-up 2026-10-26 — eliminar advisories corrigíveis no candidato de integração** (AC: 1–6)
+  - [x] Reexecutar `npm audit`, `npm audit --omit=dev` e `npm outdated` sobre `origin/main` (`a4cc03f`).
+  - [x] Atualizar dependências diretas para versões corrigidas compatíveis e overrides transitivos estritamente necessários.
+  - [x] Obter `npm audit` e `npm audit --omit=dev` sem vulnerabilidades conhecidas.
+  - [x] Reexecutar lint, typecheck, unitários, build Next.js, build Cloudflare, Storybook e gates de contratos.
+  - [x] Registrar evidências, arquivos alterados, rollback e veredito do follow-up antes de concluir a story.
 
 - [x] **Task 1 — Levantar advisories** (AC: 1, 2)
   - [x] Rodar `npm audit` e `npm audit --json`.
@@ -205,12 +212,14 @@ Nenhuma mudança de dependência foi aplicada (nenhum bump seguro disponível), 
 | 2026-07-16 | 1.0 | **Ready → InProgress → InReview.** Levantamento concluído: 8 advisories (6 low, 2 moderate), nenhum com correção segura disponível hoje. Ambas as cadeias documentadas como exceção temporária datada e justificada (elliptic sem versão corrigida upstream, dev-only; postcss interno fixado pelo próprio `next`, sem release estável disponível). Gates locais (lint, typecheck, vitest 601/601) executados como baseline sem alteração de dependências. Relatório sanitizado criado. | @dev |
 | 2026-07-16 | 1.1 | **InReview → Done.** Gate PASS (90/100) com waiver formal até 2026-08-16 emitido por `@qa` após reexecução independente de `npm audit` (idêntico) e revisão da decisão de rejeitar `npm audit fix --force`. | @qa (Quinn) |
 | 2026-07-30 | 1.2 | Follow-up concluído: atualização de dependências, migração oficial do Storybook para Vite e patch versionado do OpenNext eliminaram todos os advisories; `npm audit` e `npm audit --omit=dev` retornam zero vulnerabilidades. | @devops (Gage) |
+| 2026-10-26 | 1.3 | Story reaberta e concluída após atualização das cadeias Sentry, Storybook/Vite/Vitest, Happy DOM, Wrangler, Lighthouse e Puppeteer, com overrides transitivos mínimos. Audits retornaram zero; os gates locais integrados foram reexecutados. | @aiox-master (Orion) |
 
 ## File List
 
 ### Criado
 
 - `docs/stories/2026-07-16-rec-407-remediar-dependencias-vulneraveis.md`
+- `docs/qa/2026-10-26-integration-baseline-gate.md`
 - `docs/history/reports/rec-407-dependencias-vulneraveis-2026-07-16.md`
 
 ### Modificado

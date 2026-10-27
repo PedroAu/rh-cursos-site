@@ -1,0 +1,38 @@
+{
+  "client_date": "2026-10-08",
+  "scope": "Documentação frontend da aplicação rh-cursos-site; não arquivos de outras worktrees",
+  "backup": "/Users/pedroaugusto/Documents/RH Cursos/site_1.0/outputs/plano-layout-rh-2026-10-08/documentacao-front-antes-da-revisao.zip",
+  "backup_sha256": "29ac3516ce08dd3b2164382c944b38cd717cbff0ef09174260ea72bfb50c117e",
+  "audit_report": "outputs/plano-layout-rh-2026-10-08/auditoria-documental.md",
+  "removed": [
+    {
+      "path": "docs/design-system/RH Cursos Home.html",
+      "sha256": "fa002c99ddd063a837c8b679f901140aa30b2d62786ae2b3ada27181966a9653",
+      "bytes": 1435805,
+      "git_tracked": true,
+      "executable_consumers": 0,
+      "disposition": "removed",
+      "replacement": "docs/design-system/RH Cursos Home.dc.html + reference/home.html"
+    },
+    {
+      "path": "docs/design-system/_adherence.oxlintrc.json",
+      "sha256": "6df1c7c15228330736210cb320e3d4ad9f97ecb43a014337f989e6063a1598f3",
+      "bytes": 13844,
+      "git_tracked": true,
+      "executable_consumers": 0,
+      "disposition": "removed",
+      "replacement": "eslint.config.mjs + scripts/validate-design-system.mjs + docs/design-system/DESIGN.md"
+    }
+  ],
+  "preserved_consumer_families": [
+    ".dc.html",
+    "reference/*.html",
+    "_ds_bundle.js",
+    "_ds_manifest.json",
+    "styles.css",
+    "specs geradas",
+    "snapshots de teste",
+    "ADRs/stories/relatórios históricos"
+  ],
+  "reason": "Arquivos removidos sem consumidores executáveis; fonte Home canônica e regras de projeto continuam existentes."
+}

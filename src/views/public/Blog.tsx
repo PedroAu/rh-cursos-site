@@ -266,11 +266,11 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] py-14 md:w-[min(var(--tk-container),calc(100%-40px))] md:py-16">
           <SectionEyebrow>Conteúdo · Análises · Prática</SectionEyebrow>
           <h1 className="mt-5 max-w-[12ch] font-tk-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.03em] text-tk-ink md:text-[3rem]">
-            Conteúdos para acompanhar temas de <em className="italic">RH e gestão pública</em>
+            eSocial, DP e folha: conteúdo para sua <em className="italic">rotina</em>
           </h1>
           <p className="mt-4 max-w-[60ch] font-tk-serif text-[1.16rem] font-normal leading-[1.45] text-tk-ink-muted">
-            Análises práticas de eSocial, folha de pagamento e Departamento Pessoal para organizações públicas,
-            escritas para apoiar decisões que acontecem na rotina.
+            Artigos sobre eSocial, Departamento Pessoal e folha, além de outros temas de gestão pública,
+            para apoiar o estudo e a consulta na rotina de trabalho.
           </p>
         </div>
       </section>
@@ -466,10 +466,10 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
               Atualizações por e-mail
             </Badge>
             <h2 className="mt-5 max-w-[12ch] font-tk-display text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] text-tk-ink">
-              Solicite o recebimento de novos <em className="italic">conteúdos</em>
+              Receba novos artigos e <em className="italic">atualizações</em>
             </h2>
             <p className="mt-4 max-w-[36ch] font-tk-serif text-[1.12rem] font-normal leading-[1.5] text-tk-ink-muted">
-              Informe seu contato para receber comunicações editoriais da RH Cursos por e-mail.
+              Receba novos artigos e atualizações da RH Cursos por e-mail.
             </p>
           </div>
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Draft
+Deferred — expansão pós-MVP dependente de priorização e decisões de produto
 
 ## Origem e rastreabilidade
 

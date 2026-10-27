@@ -11,13 +11,13 @@ import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-s
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Cursos para Servidores Públicos e Empresas — Presenciais e Online | RH Cursos",
+  title: "Cursos de eSocial, DP e Folha de Pagamento | RH Cursos",
   description:
-    "Catálogo de cursos com certificado: eSocial, Departamento Pessoal, folha de pagamento, licitações (Lei 14.133), tributos e gestão pública. Turmas abertas.",
+    "Encontre cursos de eSocial, Departamento Pessoal, folha e gestão pública. Consulte programas, público e condições de cada edição.",
   alternates: { canonical: "/cursos" },
   openGraph: {
-    title: "Cursos para Servidores Públicos e Empresas | RH Cursos",
-    description: "Catálogo de cursos presenciais e online com certificado para órgãos públicos e empresas.",
+    title: "Cursos de eSocial, DP e Folha de Pagamento | RH Cursos",
+    description: "Explore cursos de eSocial, Departamento Pessoal, folha e gestão pública para sua rotina de trabalho.",
     url: "/cursos",
     type: "website"
   }

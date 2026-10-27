@@ -133,30 +133,30 @@ export function getCourseMetaDescription(course: Course) {
   const title = getPublicCourseName(course.title);
 
   if (sourceTitle.includes("esocial") && sourceTitle.includes("leiaute 1.3")) {
-    return "Curso prático de atualização do eSocial S-1.3 para órgãos públicos: eventos, prazos e conformidade na prática. Turmas abertas — garanta sua vaga.";
+    return "Estude eventos, prazos e conferência de informações no eSocial S-1.3 para órgãos públicos. Consulte o programa e as condições de cada edição.";
   }
 
   if (sourceTitle.includes("formação esocial") && sourceTitle.includes("rgps") && sourceTitle.includes("rpps")) {
-    return "Formação completa de especialista em eSocial para órgãos públicos: regimes RGPS e RPPS, eventos e obrigações integradas. Inscreva-se na próxima turma.";
+    return "Conheça a formação em eSocial para órgãos públicos nos regimes RGPS e RPPS. Consulte o conteúdo, o público e as condições de cada edição.";
   }
 
   if (sourceTitle.includes("dp na prática") && sourceTitle.includes("clt")) {
-    return "Curso de Departamento Pessoal na prática: admissão, folha, férias, rescisão e eSocial, do zero à autonomia total nas rotinas CLT. Certificado incluso.";
+    return "Estude admissão, folha, férias, rescisão e eSocial nas rotinas CLT. Consulte o programa e as condições do curso de Departamento Pessoal na prática.";
   }
 
   if (sourceTitle.includes("dp administração pública")) {
-    return "Curso completo de Departamento Pessoal para a administração pública: folha do setor celetista com controle, conformidade e precisão. Veja a próxima turma.";
+    return "Conheça o curso de Departamento Pessoal para a administração pública. Consulte o programa, o público e as condições de cada edição.";
   }
 
   if (sourceTitle.includes("planejamento da contratação")) {
-    return "Curso de planejamento da contratação pública: ETP, Termo de Referência, matriz de riscos e plano de fiscalização. Conteúdo prático. Turmas abertas.";
+    return "Estude ETP, Termo de Referência, matriz de riscos e plano de fiscalização. Consulte o programa e as condições do curso de planejamento da contratação.";
   }
 
   if (sourceTitle.includes("auditoria da folha de pagamento")) {
-    return "Curso de auditoria da folha de pagamento: jornada, rubricas, encargos e riscos trabalhistas. Revisão prática com método. Turmas abertas.";
+    return "Estude jornada, rubricas, encargos e riscos trabalhistas na auditoria da folha de pagamento. Consulte o programa e as condições de cada edição.";
   }
 
-  return `${title}: ${expandDepartmentPersonal(course.shortDescription)} Turmas abertas — conheça o conteúdo e garanta sua vaga.`;
+  return `${title}: ${expandDepartmentPersonal(course.shortDescription)} Consulte o programa e as condições de cada edição.`;
 }
 
 export function buildCourseBreadcrumbJsonLd(course: Course) {
@@ -164,9 +164,9 @@ export function buildCourseBreadcrumbJsonLd(course: Course) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "Cursos", item: `${SITE_URL}/cursos/` },
-      { "@type": "ListItem", position: 3, name: course.pathName, item: `${SITE_URL}/cursos/${course.slug}/` }
+      { "@type": "ListItem", position: 3, name: getPublicCourseName(course.title), item: `${SITE_URL}/cursos/${course.slug}/` }
     ]
   };
 }

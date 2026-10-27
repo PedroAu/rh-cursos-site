@@ -58,7 +58,7 @@ describe("DepartmentPersonnelZeroLandingPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "As vagas pedem experiência. Você pode começar criando prática demonstrável."
+        name: "Comece no Departamento Pessoal com prática."
       })
     ).toBeInTheDocument();
     expect(screen.getAllByText("Departamento Pessoal do Zero").length).toBeGreaterThan(0);

@@ -2,7 +2,7 @@
 
 ## Status
 
-In Progress
+Done no escopo local — configuração e validação em GA4, Search Console, perfil Google e produção permanecem gates externos formalmente diferidos
 
 ## Story
 

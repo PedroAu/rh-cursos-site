@@ -26,13 +26,14 @@ export interface SecurityHeadersConfig {
 // @architect/@qa de 2026-07-19 pelo mesmo critério).
 const PRODUCTION_CSP_DIRECTIVES = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
+    "script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https: blob:",
     "font-src 'self' https:",
     "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com https://analytics.google.com https://www.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
+    "object-src 'none'",
     "form-action 'self'",
     "upgrade-insecure-requests",
   ];
@@ -69,13 +70,17 @@ function getLocalSupabaseConnectSources(supabaseUrl?: string) {
 
 export function buildContentSecurityPolicy(
   environment = process.env.NODE_ENV,
-  supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL
+  supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL,
+  nonce?: string
 ) {
   const directives =
     environment === "production" ? PRODUCTION_CSP_DIRECTIVES : DEVELOPMENT_CSP_DIRECTIVES;
   const localConnectSources = getLocalSupabaseConnectSources(supabaseUrl);
 
   return directives
+    .map((directive) => directive.startsWith("script-src") && nonce && /^[A-Za-z0-9+/=_-]{22,64}$/.test(nonce)
+      ? `${directive} 'nonce-${nonce}'`
+      : directive.startsWith("script-src") && environment === "production" ? `${directive} 'unsafe-inline'` : directive)
     .map((directive) =>
       directive.startsWith("connect-src") && localConnectSources.length > 0
         ? `${directive} ${localConnectSources.join(" ")}`

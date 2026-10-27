@@ -25,6 +25,11 @@ function runEnvironmentCheck(overrides: Record<string, string | undefined> = {})
 }
 
 describe("check-production-env", () => {
+  it.each(["E2E_LOCAL_SUPABASE", "E2E_ALLOW_INSECURE_LOOPBACK_COOKIES", "PLAYWRIGHT_EXTERNAL_SERVER", "PLAYWRIGHT_TEST_BUILD", "NEXT_PUBLIC_PLAYWRIGHT_TEST_BASELINE"])("rejeita flag de teste %s no deployment", (flag) => {
+    const result = runEnvironmentCheck({[flag]: "1"});
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(flag);
+  });
   it("aceita uma configuração de produção válida", () => {
     const result = runEnvironmentCheck();
 

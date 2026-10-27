@@ -2,7 +2,7 @@
 
 ## Status
 
-InProgress
+Deferred externo — código e guardas locais concluídos; Environment GitHub, secrets, sincronização remota e primeiro CI verde exigem autorização e credenciais externas
 
 ## Contexto
 

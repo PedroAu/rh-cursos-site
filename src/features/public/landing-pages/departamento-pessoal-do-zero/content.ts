@@ -1,7 +1,7 @@
 export const DP_ZERO_SLUG = "departamento-pessoal-do-zero";
 export const DP_ZERO_LANDING_PATH = `/lp/${DP_ZERO_SLUG}`;
 export const DP_ZERO_CHECKOUT_PATH = `/lp/${DP_ZERO_SLUG}/checkout`;
-export const DP_ZERO_CTA_LABEL = "Quero me preparar para vagas de DP";
+export const DP_ZERO_CTA_LABEL = "Quero começar no DP";
 
 export const departmentPersonnelZeroContent = {
   audiences: [

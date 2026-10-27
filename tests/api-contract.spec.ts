@@ -28,7 +28,10 @@ function edgeHeaders(ip: string, origin = "https://rhcursos.com.br") {
 }
 
 function routeHeaders(ip: string) {
+  const origin = new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3100").origin;
   return {
+    Origin: origin,
+    "Sec-Fetch-Site": "same-origin",
     "cf-connecting-ip": ip,
     "x-forwarded-for": ip,
     "x-real-ip": ip,
@@ -93,7 +96,7 @@ test.describe("contratos HTTP — route handler auth-session", () => {
     expect(invalidBody.status()).toBe(400);
     await expect(invalidBody.json()).resolves.toEqual({
       ok: false,
-      error: "Dados de login invalidos.",
+      error: "Dados de login inválidos.",
     });
 
     const invalidCredentials = await request.post("/api/auth/session", {
@@ -218,7 +221,7 @@ test.describe("contratos HTTP — edge functions", () => {
     expect(leadInvalid.status()).toBe(400);
     await expect(leadInvalid.json()).resolves.toEqual({
       ok: false,
-      error: "Campos obrigatórios ausentes.",
+      error: "Dados do contato inválidos.",
     });
 
     const leadForbidden = await request.post(`${functionsBaseUrl}/leads`, {

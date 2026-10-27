@@ -81,8 +81,8 @@ describe("HomePage", () => {
     render(<HomePage />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("link", { name: "Ver agenda de cursos" })).toHaveAttribute("href", "/agenda");
-    expect(screen.getByRole("link", { name: /solicitar proposta in company/i })).toHaveAttribute("href", "/in-company");
+    expect(screen.getByRole("link", { name: "Ver próximas turmas" })).toHaveAttribute("href", "/agenda");
+    expect(screen.getByRole("link", { name: "Treinamento para equipes" })).toHaveAttribute("href", "/in-company");
     expect(screen.getByRole("link", { name: "Fale com um especialista" })).toHaveAttribute(
       "href",
       "/falar-com-especialista"

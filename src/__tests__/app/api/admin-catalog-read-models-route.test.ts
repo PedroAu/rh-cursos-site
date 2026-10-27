@@ -10,7 +10,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getUser: vi.fn(),
-  getAuthenticatorAssuranceLevel: vi.fn(),
   from: vi.fn(),
   isLockdownActive: vi.fn(() => false),
 }));
@@ -29,12 +28,7 @@ vi.mock("@/lib/lockdown", () => ({
 
 vi.mock("@/lib/supabase/session", () => ({
   isSupabaseSsrConfigured: true,
-  createSupabaseSSRClient: () => ({
-    auth: {
-      getUser: mocks.getUser,
-      mfa: { getAuthenticatorAssuranceLevel: mocks.getAuthenticatorAssuranceLevel },
-    },
-  }),
+  createSupabaseSSRClient: () => ({ from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { role: "admin" }, error: null }) }) }) })), auth: { getUser: mocks.getUser, mfa: { listFactors: vi.fn().mockResolvedValue({ data: { all: [] }, error: null }), getAuthenticatorAssuranceLevel: vi.fn().mockResolvedValue({ data: { currentLevel: "aal1" }, error: null }) } } }),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({
@@ -93,7 +87,7 @@ function catalogClient(courseData: unknown[], count: number) {
   };
 }
 
-const adminUser = { email: "admin@rhcursos.test", app_metadata: { role: "admin" } };
+const adminUser = { id: "admin-fixture", email: "admin@rhcursos.test", app_metadata: { role: "admin" } };
 const studentUser = { email: "student@rhcursos.test", app_metadata: { role: "student" } };
 
 async function importRoutes() {
@@ -106,10 +100,6 @@ async function importRoutes() {
 describe("app/api/admin catalog read model routes — fail-closed", () => {
   beforeEach(() => {
     mocks.getUser.mockReset();
-    mocks.getAuthenticatorAssuranceLevel.mockReset().mockResolvedValue({
-      data: { currentLevel: "aal1", nextLevel: "aal1" },
-      error: null,
-    });
     mocks.from.mockReset();
     mocks.isLockdownActive.mockReturnValue(false);
   });

@@ -17,7 +17,7 @@ function countLabel(count: number, singular: string, plural: string) {
 const values = [
   "Ética e transparência em todas as relações.",
   "Responsabilidade, comprometimento e honestidade em cada treinamento.",
-  "Busca constante por resultados, multiplicação da tecnologia e expansão do conhecimento.",
+  "Atualização do conhecimento e atenção aos resultados da formação.",
   "Estímulo à iniciativa, motivação, criatividade e comunicação."
 ];
 
@@ -137,11 +137,11 @@ export function AboutPage() {
             Documento institucional · Desde 2007
           </Badge>
           <h1 className="mt-5 max-w-[10ch] font-tk-display text-[2.75rem] font-bold leading-[1.03] tracking-[-0.03em] text-tk-ink md:text-[3rem]">
-            Quem somos: capacitação e consultoria desde 2007
+            Desde 2007, formação para órgãos públicos e empresas
           </h1>
           <p className="mt-4 max-w-[62ch] font-tk-serif text-[1.14rem] font-normal leading-[1.45] text-tk-ink-muted">
-            A RH Cursos &amp; Soluções é uma empresa brasileira de educação corporativa, consultoria e treinamento
-            empresarial, fundada em 2007 e sediada em Águas Claras, Brasília – DF. CNPJ: {company.cnpj}.
+            A RH Cursos &amp; Soluções oferece cursos, treinamento para equipes e consultoria, com foco em eSocial,
+            Departamento Pessoal e folha. Fundada em 2007, tem sede em Águas Claras, Brasília – DF. CNPJ: {company.cnpj}.
           </p>
         </div>
       </section>
@@ -169,7 +169,7 @@ export function AboutPage() {
           <div>
             <SectionEyebrow>Nossa história</SectionEyebrow>
             <h2 className="mt-2 max-w-[12ch] font-tk-display text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] text-tk-ink">
-              Nascida do sonho de compartilhar conhecimento
+              Formação ligada à rotina de trabalho
             </h2>
           </div>
           <div className="space-y-5 text-[15px] leading-8 text-tk-ink-muted">
@@ -177,11 +177,11 @@ export function AboutPage() {
               Fundada em 2007, a RH Cursos &amp; Soluções atua com cursos abertos, treinamentos in company e consultoria empresarial.
             </p>
             <p>
-              O portfólio reúne temas técnicos para os setores público e privado, incluindo Departamento Pessoal, eSocial,
-              licitações, contratos, gestão de pessoas, contabilidade e tecnologia.
+              eSocial, Departamento Pessoal e folha orientam a formação em rotinas de pessoal. O portfólio também reúne
+              temas de licitações, contratos, gestão de pessoas, contabilidade e tecnologia.
             </p>
             <p>
-              Hoje, a empresa organiza seu portfólio em trilhas de conhecimento, com progressão lógica do nível básico ao avançado dentro de cada área de especialização.
+              Os cursos são organizados por temas e níveis. O programa de cada edição informa o público, o conteúdo e as condições de participação.
             </p>
           </div>
         </div>
@@ -197,15 +197,15 @@ export function AboutPage() {
           <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {[
               {
-                body: "Subsidiar, por meio do conhecimento, a formação do indivíduo para desempenhar suas funções no mercado de trabalho, de forma que as instituições potencializem seus negócios e maximizem seus resultados.",
+                body: "Formar profissionais para suas atividades de trabalho e apoiar o desenvolvimento das equipes e organizações.",
                 title: "Missão"
               },
               {
-                body: "Buscar a excelência para ser a melhor empresa de cursos e treinamentos no circuito nacional.",
+                body: "Ser reconhecida pela qualidade da formação e pela contribuição ao trabalho de profissionais em todo o Brasil.",
                 title: "Visão"
               },
               {
-                body: "Ética, transparência e metodologias participativas, aulas expositivas, dinâmicas de grupo e trabalho em equipe, com aplicação de conhecimento técnico-científico.",
+                body: "Ensinar com ética, transparência e participação, relacionando explicações técnicas, exercícios e trabalho em equipe.",
                 title: "Filosofia"
               }
             ].map((item) => (
@@ -284,7 +284,7 @@ export function AboutPage() {
               </h2>
             </div>
             <p className="max-w-[38ch] text-sm leading-7 text-tk-ink-muted">
-              Cada trilha oferece progressão lógica do básico ao avançado, agrupando cursos correlacionados por especialização.
+              As trilhas agrupam cursos por área. Consulte os programas para identificar o nível e o recorte adequados à sua rotina.
             </p>
           </div>
 
@@ -327,15 +327,15 @@ export function AboutPage() {
           <div>
             <SectionEyebrow>Metodologia</SectionEyebrow>
             <h2 className="mt-2 max-w-[10ch] font-tk-display text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] text-tk-ink">
-              Aprender fazendo, aplicar no mesmo dia
+              Exercícios ligados à rotina de trabalho
             </h2>
           </div>
           <div className="space-y-5 text-[15px] leading-8 text-tk-ink-muted">
             <p>
-              Adotamos uma abordagem participativa e prática, valorizando a aplicação imediata do conhecimento. As capacitações combinam aulas expositivas, dinâmicas de grupo, trabalho em equipe e exercícios práticos, muitas vezes com uso de computador para temas que envolvem sistemas e ferramentas digitais como SIAFI, Tesouro Gerencial, eSocial, Excel e Power BI.
+              As capacitações combinam explicações, participação e exercícios para relacionar o conteúdo à rotina de trabalho. As atividades e o uso de sistemas ou ferramentas digitais dependem do programa de cada edição.
             </p>
             <p>
-              Os cursos são oferecidos nas modalidades presencial e online, com turmas em diferentes horários. Cada curso é estruturado por nível, básico, intermediário ou avançado, para que o participante avance de forma consistente dentro de sua trilha de interesse.
+              Consulte a modalidade, o nível e os conhecimentos prévios indicados no programa antes de escolher sua formação.
             </p>
           </div>
         </div>
@@ -343,9 +343,9 @@ export function AboutPage() {
 
       <section className="bg-tk-brand py-16 text-center text-tk-surface">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]">
-          <h2 className="mt-3 font-tk-display text-[var(--tk-text-display)] font-bold tracking-[-0.03em]">Pronto para capacitar sua equipe?</h2>
+          <h2 className="mt-3 font-tk-display text-[var(--tk-text-display)] font-bold tracking-[-0.03em]">Planeje a formação da sua equipe</h2>
           <p className="mx-auto mt-4 max-w-[52ch] font-tk-serif text-[1.14rem] font-normal leading-[1.5] text-white/82">
-            Fale com um especialista sobre cursos abertos, treinamentos in company e consultoria para o setor público e privado.
+            Informe o tema, o público e o objetivo para avaliar cursos, treinamento para equipes ou consultoria.
           </p>
           <div className="mt-8">
             <Button asChild variant="secondary" size="lg" className="bg-white text-tk-brand hover:bg-white/90">

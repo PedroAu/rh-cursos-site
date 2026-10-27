@@ -189,7 +189,7 @@ describe("CourseDetailPage", () => {
 
     render(<CourseDetailPage />);
 
-    await user.click(screen.getByRole("button", { name: /programa pdf/i }));
+    await user.click(screen.getByRole("button", { name: /solicitar programa/i }));
 
     expect(mocks.trackEvent).toHaveBeenCalledWith("inscricao_cta", {
       course: "curso-teste",

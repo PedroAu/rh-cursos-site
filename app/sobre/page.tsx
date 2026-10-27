@@ -10,13 +10,13 @@ import { getServerPublicTestBaselineEnabled } from "@/lib/public-test-baseline-s
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Quem Somos — RH Cursos & Soluções, desde 2007 em Brasília | RH Cursos",
+  title: "Quem Somos: Formação desde 2007 | RH Cursos",
   description:
-    "Conheça a RH Cursos & Soluções: empresa de capacitação e consultoria fundada em 2007 em Brasília-DF, com atuação nacional no setor público e privado.",
+    "Conheça a RH Cursos & Soluções, fundada em 2007 em Brasília-DF. Cursos, treinamento para equipes e consultoria com foco em eSocial, DP e folha.",
   alternates: { canonical: "/sobre" },
   openGraph: {
     title: "Quem Somos | RH Cursos & Soluções",
-    description: "Capacitação e consultoria para o setor público e privado desde 2007.",
+    description: "Desde 2007, formação para o trabalho de órgãos públicos e empresas, com foco em eSocial, DP e folha.",
     url: "/sobre",
     type: "website"
   }

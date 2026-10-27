@@ -1,7 +1,7 @@
 # Story: Higiene e consistência de cursos/turmas (código morto e campos órfãos)
 
 ## Status
-In Progress (parcial — AC3/AC4 concluídos; AC1/AC2 bloqueados por decisão @po)
+Partially Done; restante Deferred — AC3/AC4 concluídos e AC1/AC2 formalmente diferidos até decisão de produto sobre `featured` e `notes`
 
 ## Executor Assignment
 executor: "@dev"

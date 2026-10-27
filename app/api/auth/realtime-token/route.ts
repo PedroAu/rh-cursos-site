@@ -29,9 +29,10 @@ import {
  * REC-204.
  */
 
-async function getCookieAdapter(): Promise<SsrCookieAdapter> {
+async function getCookieAdapter(requestUrl?: string): Promise<SsrCookieAdapter> {
   const cookieStore = await cookies();
   return {
+    requestUrl,
     getAll: () => cookieStore.getAll().map((c) => ({ name: c.name, value: c.value })),
     setAll: (toSet) => {
       for (const { name, value, options } of toSet) {
@@ -59,7 +60,7 @@ async function handleGet(request: Request) {
     );
   }
 
-  const supabase = createSupabaseSSRClient(await getCookieAdapter());
+  const supabase = createSupabaseSSRClient(await getCookieAdapter(request.url));
   if (!supabase) {
     return NextResponse.json({ ok: false, error: "Auth indisponivel." }, { status: 503 });
   }

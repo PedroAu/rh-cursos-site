@@ -1,4 +1,8 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => vi.stubEnv("NEXT_PUBLIC_APP_URL", ""));
+afterEach(() => vi.unstubAllEnvs());
 
 const mocks = vi.hoisted(() => ({
   cookies: {
@@ -97,7 +101,7 @@ describe("app/api/auth/session POST", () => {
     const response = await POST(
       new Request("http://localhost/api/auth/session", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({
           role: "admin",
           email: "rollout@rhcursos.test",
@@ -135,7 +139,7 @@ describe("app/api/auth/session POST", () => {
     const response = await POST(
       new Request("http://localhost/api/auth/session", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({
           role: "admin",
           email: "rollout@rhcursos.test",
@@ -160,7 +164,7 @@ describe("app/api/auth/session POST", () => {
     const response = await POST(
       new Request("http://localhost/api/auth/session", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({
           role: "admin",
           email: "admin@rhcursos.test",
@@ -195,7 +199,7 @@ describe("app/api/auth/session POST", () => {
     const response = await POST(
       new Request("http://localhost/api/auth/session", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({
           role: "admin",
           email: "student@rhcursos.test",
@@ -223,6 +227,7 @@ describe("app/api/auth/session POST", () => {
     const response = await POST(
       new Request("http://localhost/api/auth/session", {
         method: "POST",
+        headers: { Origin: "http://localhost" },
         body: form,
       })
     );
@@ -247,7 +252,7 @@ describe("app/api/auth/session DELETE", () => {
     const response = await DELETE(
       new Request("http://localhost/api/auth/session", {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({ accessToken: "jwt-token" }),
       })
     );
@@ -276,7 +281,7 @@ describe("app/api/auth/session DELETE", () => {
     const response = await DELETE(
       new Request("http://localhost/api/auth/session", {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({ accessToken: "jwt-token" }),
       })
     );
@@ -304,7 +309,7 @@ describe("app/api/auth/session DELETE", () => {
     const response = await DELETE(
       new Request("http://localhost/api/auth/session", {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({ accessToken: "jwt-token" }),
       })
     );
@@ -332,7 +337,7 @@ describe("app/api/auth/session DELETE", () => {
     const response = await DELETE(
       new Request("http://localhost/api/auth/session", {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Origin: "http://localhost" },
         body: JSON.stringify({ accessToken: "jwt-token" }),
       })
     );

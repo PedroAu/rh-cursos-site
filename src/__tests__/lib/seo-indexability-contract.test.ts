@@ -67,8 +67,8 @@ describe("SEO indexability contract", () => {
     expect(description!.length).toBeLessThanOrEqual(160);
     expect(description).toContain("eSocial");
     expect(description).toContain("Departamento Pessoal");
-    expect(description).toContain("licitações");
-    expect(description).toContain("in company");
+    expect(description).toContain("folha");
+    expect(description).toContain("treinamento para equipes");
     expect(homePage.match(/description: HOME_META_DESCRIPTION/g)).toHaveLength(2);
   });
 

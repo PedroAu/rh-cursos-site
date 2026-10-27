@@ -97,7 +97,10 @@ test.describe.serial("portais SSR com dados reais e isolamento RLS", () => {
         name: portal.name,
       });
       expect((await context.request.get(portal.path)).status()).toBe(200);
-      expect((await context.request.delete("/api/auth/session")).status()).toBe(200);
+      expect((await context.request.delete("/api/auth/session", {
+        data: {},
+        headers: { Origin: origin, "Sec-Fetch-Site": "same-origin" },
+      })).status()).toBe(200);
       await page.goto(portal.path);
       await expect(page).toHaveURL(new RegExp(`/login\\?status=required&next=${portal.path}`));
     }

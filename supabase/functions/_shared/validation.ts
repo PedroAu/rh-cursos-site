@@ -62,3 +62,23 @@ export const enrollmentReceiptSchema = z.object({
   enrollmentId: resourceIdSchema,
   classId: resourceIdSchema,
 }).strict();
+
+// Public contact forms: validate runtime input before any service-role insert.
+// Limits encompass the current contact, newsletter, specialist and quote forms.
+const boundedText = (maximum: number) => z.string().trim().max(maximum);
+export const publicLeadSchema = z.object({
+  name: z.string().trim().min(3).max(100),
+  email: z.string().trim().max(254).email().toLowerCase(),
+  phone: boundedText(30).optional(),
+  type: z.enum(["Curso", "InCompany", "Consultoria", "Newsletter", "Orçamento", "Contato"]).default("Contato"),
+  organization: boundedText(200).optional(),
+  teamSize: z.number().int().positive().max(100_000).optional(),
+  courseInterest: z.string().trim().min(1).max(300),
+  courseId: resourceIdSchema.optional(),
+  origin: z.string().trim().min(1).max(200),
+  preferredModality: boundedText(100).optional(),
+  trainingObjective: boundedText(1000).optional(),
+  trainingTheme: boundedText(500).optional(),
+  mainChallenges: boundedText(1000).optional(),
+  message: boundedText(4000).optional(),
+}).strict();

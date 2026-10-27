@@ -17,7 +17,7 @@ type PageProps = {
 // Public article HTML, metadata and JSON-LD are regenerated without requiring
 // a new deployment. This matches the cache window used by the other public
 // catalog pages.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 async function getBlogPosts() {
   try {

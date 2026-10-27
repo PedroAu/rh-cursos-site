@@ -30,10 +30,11 @@ function makeClient(config?: {
   const signOut = vi.fn().mockResolvedValue({ error: null });
   const user =
     config?.user === undefined
-      ? { email: 'admin@rhcursos.demo', app_metadata: { role: 'admin' }, user_metadata: { name: 'Admin' } }
+      ? { id: "admin-fixture", email: 'admin@rhcursos.demo', app_metadata: { role: 'admin' }, user_metadata: { name: 'Admin' } }
       : config.user;
 
   const client = {
+    from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { role: "admin" }, error: null }) }) }) })),
     auth: {
       signInWithPassword: vi.fn().mockResolvedValue(
         config?.signInError ? { data: null, error: { message: 'bad' } } : { data: { user }, error: null }

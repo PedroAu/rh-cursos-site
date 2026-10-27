@@ -112,6 +112,7 @@ const values = {
     ? {
         ALLOW_LOCALHOST: "true",
         PUBLIC_APP_URL: "http://127.0.0.1:3100",
+        NEXT_PUBLIC_APP_URL: "http://127.0.0.1:3100",
       }
     : {}),
 };

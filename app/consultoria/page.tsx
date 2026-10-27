@@ -4,13 +4,13 @@ import { PublicPageShell } from "@/components/next-page-shell";
 import { SpecialistContactPage } from "@/features/public/specialist/specialist-page";
 
 export const metadata: Metadata = {
-  title: "Consultoria em eSocial, Departamento Pessoal, Licitações e Gestão Pública | RH Cursos",
+  title: "Consultoria em eSocial, DP e Folha | RH Cursos",
   description:
-    "Consultoria especializada para órgãos públicos e empresas: eSocial, folha de pagamento, licitações e contratos, contabilidade pública. Fale com um especialista.",
+    "Apoio técnico em eSocial, Departamento Pessoal e folha para órgãos públicos e empresas. Apresente sua demanda para avaliar o escopo de atendimento.",
   alternates: { canonical: "/consultoria" },
   openGraph: {
-    title: "Consultoria em eSocial, Departamento Pessoal, Licitações e Gestão Pública",
-    description: "Apoio especializado para transformar normas e requisitos em execução segura.",
+    title: "Consultoria em eSocial, DP e Folha | RH Cursos",
+    description: "Apresente a situação da sua equipe para orientar a avaliação da demanda e a definição do escopo de consultoria.",
     url: "/consultoria",
     type: "website"
   }

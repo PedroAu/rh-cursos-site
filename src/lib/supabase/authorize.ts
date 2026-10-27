@@ -1,24 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { type DashboardRole, normalizeDashboardRole } from "@/lib/auth";
+import { readSessionAssurance } from "@/lib/supabase/mfa-assurance";
 
-/**
- * Autorização administrativa resolvida no servidor (REC-203 — implementa D1 do ADR-016).
- *
- * D1 exige que o papel (`role`) seja resolvido a partir da FONTE, no servidor, a
- * cada operação protegida — e NUNCA lido de um payload assinado no momento do
- * login (como faz o HMAC de `src/lib/auth.ts`). É essa consulta fresca que torna
- * um rebaixamento/bloqueio de papel efetivo já na requisição SEGUINTE.
- *
- * A fonte reutilizada aqui é a MESMA já usada por `signInSSR`/`readSSRSession`
- * (REC-202): `app_metadata.role` lido via `client.auth.getUser()` sobre o cliente
- * da sessão SSR do Supabase. Nenhuma fonte nova de papel é introduzida (Article IV
- * — No Invention).
- *
- * Desde o cutover REC-204, este guard protege as rotas administrativas e BFFs
- * que usam a sessão SSR. Por isso, papel e garantia MFA são resolvidos de forma
- * fresca em cada operação protegida.
- */
+/** Server authorization uses fresh Auth identity, current factors and JWT assurance. */
 
 /**
  * Hierarquia de papéis para comparação de "papel mínimo exigido".
@@ -41,12 +26,24 @@ const ROLE_RANK: Record<DashboardRole, number> = {
  * @returns o papel corrente, ou `null` se não há sessão/usuário autenticado ou
  * se o `app_metadata.role` não é um papel válido.
  */
+/** Reconcile admin Auth metadata with the current profile before bypassing RLS. */
+export async function resolveUserServerRole(
+  client: SupabaseClient,
+  user: { id: string; app_metadata?: Record<string, unknown> }
+): Promise<DashboardRole | null> {
+  const role = normalizeDashboardRole(user.app_metadata?.role);
+  if (role !== "admin") return role;
+  if (!user.id) return null;
+  try {
+    const { data, error } = await client.from("profiles").select("role").eq("id", user.id).maybeSingle();
+    return !error && data?.role === "admin" ? role : null;
+  } catch { return null; }
+}
+
 export async function resolveServerRole(client: SupabaseClient): Promise<DashboardRole | null> {
   const { data, error } = await client.auth.getUser();
-  if (error || !data?.user) {
-    return null;
-  }
-  return normalizeDashboardRole(data.user.app_metadata?.role);
+  if (error || !data?.user) return null;
+  return resolveUserServerRole(client, data.user);
 }
 
 /**
@@ -63,45 +60,9 @@ export function roleSatisfies(actual: DashboardRole | null, minimum: DashboardRo
 export type ServerAuthorization =
   | { authorized: true; role: DashboardRole }
   | { authorized: false; reason: "unauthenticated"; role: null }
-  | { authorized: false; reason: "insufficient_role"; role: DashboardRole }
-  | { authorized: false; reason: "mfa_required"; role: "admin" };
+  | { authorized: false; reason: "insufficient_role" | "insufficient_assurance"; role: DashboardRole };
 
-/**
- * Valida o nível de garantia apenas para operações administrativas. A API do
- * Supabase informa `nextLevel=aal2` quando a conta possui fator verificado;
- * nesse caso uma sessão ainda em AAL1 deve fazer step-up antes de prosseguir.
- * Respostas ausentes, inválidas e erros falham fechado.
- */
-async function hasRequiredAdminAssurance(client: SupabaseClient): Promise<boolean> {
-  try {
-    const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (error || !data) {
-      return false;
-    }
-
-    const { currentLevel, nextLevel } = data;
-    return (
-      (currentLevel === "aal1" && nextLevel === "aal1") ||
-      (currentLevel === "aal2" && nextLevel === "aal2")
-    );
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Dado o cliente da sessão SSR e um papel mínimo exigido, resolve o papel na
- * FONTE (via `resolveServerRole`, sempre fresco) e decide autorizado/negado.
- *
- * Contrato (fail-closed):
- * - Sem sessão/usuário → `{ authorized: false, reason: "unauthenticated" }`.
- * - Papel abaixo do mínimo → `{ authorized: false, reason: "insufficient_role" }`.
- * - Operação admin sem garantia compatível → `{ authorized: false, reason: "mfa_required" }`.
- * - Papel suficiente → `{ authorized: true, role }`.
- *
- * Como a resolução é fresca a cada chamada, um rebaixamento entre duas
- * requisições BLOQUEIA a requisição seguinte (entrega mensurável de REC-203).
- */
+/** Resolve the role from Auth, then enforce the same MFA policy as the SQL guards. */
 export async function requireServerRole(
   client: SupabaseClient,
   minimumRole: DashboardRole
@@ -113,8 +74,8 @@ export async function requireServerRole(
   if (!roleSatisfies(role, minimumRole)) {
     return { authorized: false, reason: "insufficient_role", role };
   }
-  if (minimumRole === "admin" && !(await hasRequiredAdminAssurance(client))) {
-    return { authorized: false, reason: "mfa_required", role: "admin" };
+  if (!(await readSessionAssurance(client))) {
+    return { authorized: false, reason: "insufficient_assurance", role };
   }
   return { authorized: true, role };
 }

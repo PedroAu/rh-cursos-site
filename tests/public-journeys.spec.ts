@@ -35,28 +35,34 @@ test.describe("epica 4 — jornadas publicas", () => {
     await expect(mainNav.getByRole("link", { name: "Consultoria", exact: true })).toBeVisible();
     await expect(mainNav.getByRole("link", { name: "In Company", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Fale com um especialista ->" })).toBeVisible();
-    await expect(page.getByTestId("ui-hero-home").getByRole("link", { name: "Ver agenda de cursos" })).toBeVisible();
+    await expect(page.getByTestId("ui-hero-home").getByRole("link", { name: "Ver próximas turmas" })).toBeVisible();
 
-    await expect(page.getByRole("heading", { name: "Escolha como quer avançar" })).toBeVisible();
-    await expect(page.getByText("Conteúdo aplicável à legislação vigente e à realidade de organizações públicas e privadas.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Escolha o formato para sua necessidade" })).toBeVisible();
+    await expect(page.getByText("Participe de uma turma, capacite sua equipe ou apresente uma demanda de apoio técnico.")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Cursos abertos" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Cursos in-company" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Consultoria" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Ver agenda de cursos →" })).toHaveAttribute("href", "/agenda");
-    await expect(page.getByRole("link", { name: "Levar para minha equipe →" })).toHaveAttribute("href", "/in-company");
-    await expect(page.getByRole("link", { name: "Solicitar proposta →" }).first()).toHaveAttribute("href", "/falar-com-especialista");
+    await expect(page.getByRole("link", { name: "Ver próximas turmas →" })).toHaveAttribute("href", "/agenda");
+    await expect(page.getByRole("link", { name: "Treinamento para equipes →" })).toHaveAttribute("href", "/in-company");
+    await expect(page.getByRole("link", { name: "Apresentar minha demanda →" }).first()).toHaveAttribute("href", "/falar-com-especialista");
   });
 
   test("paginas de jornada reforcam posicionamento regulatorio", async ({ page }) => {
     await page.goto("/cursos");
-    await expect(page.getByText("Consulte turmas presenciais e online ao vivo para profissionais de organizações públicas e privadas.")).toBeVisible();
+    await expect(
+      page
+        .locator("#main-content")
+        .getByText(
+          "Explore temas de eSocial, Departamento Pessoal, folha e gestão pública. Consulte o programa e as condições de cada edição."
+        )
+    ).toBeVisible();
 
     await page.goto("/in-company");
-    await expect(page.getByText("Desenhamos cada programa a partir das exigências legais que se aplicam ao seu órgão ou empresa e da forma como a sua equipe trabalha.")).toBeVisible();
+    await expect(page.getByText("O planejamento considera o objetivo da capacitação, as exigências aplicáveis e a rotina da equipe. O escopo e as condições são apresentados para validação antes da contratação.")).toBeVisible();
 
     await page.goto("/consultoria");
-    await expect(page.getByText("Consultoria para aplicar norma com clareza operacional.")).toBeVisible();
-    await expect(page.getByText("A RH Cursos apoia equipes públicas e privadas a traduzirem exigências legais e regulatórias em processos claros, treinamento aplicável e execução acompanhada.")).toBeVisible();
+    await expect(page.getByText("Apoio técnico em eSocial, DP e folha.")).toBeVisible();
+    await expect(page.getByText("Descreva a situação que sua equipe precisa resolver. O atendimento inicial orienta a avaliação da demanda e a definição do escopo.")).toBeVisible();
   });
 
   test("catalogo publica curso elegivel sem turma e agenda continua restrita a turmas", async ({ page }) => {
@@ -103,9 +109,14 @@ test.describe("epica 4 — jornadas publicas", () => {
       const detailsLink = page
         .locator(`a[href="/cursos/${slug}"]`)
         .filter({ hasText: "Ver detalhes →" });
-      await expect(page.getByText(getPublicCourseName(title), { exact: true })).toBeVisible();
+      await expect(
+        page
+          .locator("#main-content")
+          .getByText(getPublicCourseName(title), { exact: true })
+          .first()
+      ).toBeVisible();
       await expect(page.getByText("Sem turma aberta").first()).toBeVisible();
-      await expect(detailsLink).toHaveText("Ver detalhes →");
+      await expect(detailsLink.first()).toHaveText("Ver detalhes →");
 
       await page.goto("/agenda");
       await expect(page.getByText(title)).toHaveCount(0);
