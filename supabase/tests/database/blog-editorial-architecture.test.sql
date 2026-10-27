@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(21);
+select plan(22);
 
 insert into public.post_blog (
   id, titulo, slug, resumo, conteudo, categoria, autor, status,
@@ -35,6 +35,10 @@ select throws_ok($$update public.post_blog set ordem_curadoria = 1000 where id =
 set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
 
+select lives_ok(
+  $$select destaque, ordem_curadoria from public.post_blog where id = 'blog-editorial-publicado'$$,
+  'anon pode ler as colunas públicas de curadoria'
+);
 select ok(exists(select 1 from public.post_blog where id = 'blog-editorial-publicado'), 'anon vê publicação já disponível');
 select ok(not exists(select 1 from public.post_blog where id = 'blog-editorial-futuro'), 'anon não vê publicação futura');
 select ok(not exists(select 1 from public.post_blog where id = 'blog-editorial-agendado'), 'anon não vê post agendado');

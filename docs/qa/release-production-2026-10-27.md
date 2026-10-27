@@ -91,7 +91,7 @@ Os caminhos antigos `/api/leads` e `/api/checkout` retornam 404 por não serem a
 | Código/checklist automatizado | **100%** | todos os gates obrigatórios do SHA publicado passaram |
 | Histórias concluídas/aprovadas | **85,8%** | 151 de 176 histórias estão `Done` ou `Approved` (149 `Done` e 2 `Approved`) |
 | Disposição formal das histórias | **100%** | 176 de 176 possuem estado final local; 25 permanecem formalmente diferidas (4) ou com review gate diferido (21) |
-| Candidato local | **100%** | working tree limpo e Git tree idêntico ao `origin/main` publicado |
+| Candidato local do SHA publicado | **100%** | snapshot no instante anterior a este registro pós-release: working tree limpo e Git tree idêntico ao `origin/main` então publicado; commits posteriores são auditados separadamente |
 | Prontidão técnica de produção | **100%** | 8 de 8 gates técnicos desta release passaram |
 | Homologação comercial real | **0%** | 0 de 2 provas externas: cobrança real e envio real não autorizados com parâmetros completos |
 
