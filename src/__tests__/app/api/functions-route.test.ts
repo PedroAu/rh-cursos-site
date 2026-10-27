@@ -85,6 +85,7 @@ describe("app/api/functions/[name] route", () => {
         method: "POST",
         body: JSON.stringify({ resource: "leads", action: "list" }),
         headers: expect.any(Headers),
+        redirect: "manual",
       })
     );
 
@@ -256,6 +257,36 @@ describe("app/api/functions/[name] route", () => {
       expect(JSON.stringify(mocks.loggerError.mock.calls)).not.toContain(trap);
     }
   );
+
+  it("rejects an upstream redirect locally without exposing its location or body", async () => {
+    const trap = "https://attacker.example.invalid/TRAP_private_redirect";
+    process.env.SUPABASE_FUNCTIONS_URL = "https://server-functions.example.com/functions/v1";
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(trap, {
+      status: 307,
+      headers: { location: trap, "content-type": "text/plain" },
+    })));
+
+    const { POST } = await import("../../../../app/api/functions/[name]/route");
+    const response = await POST(new Request("http://localhost/api/functions/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+    }), { params: Promise.resolve({ name: "leads" }) });
+    const responseText = await response.text();
+
+    expect(response.status).toBe(502);
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
+    expect(responseText).not.toContain(trap);
+    expect(JSON.parse(responseText)).toEqual({
+      ok: false,
+      error: "Não foi possível conectar ao serviço do Supabase.",
+    });
+    expect(mocks.loggerError).toHaveBeenCalledWith(
+      "functions_proxy_upstream_redirect_rejected",
+      { method: "POST", functionName: "leads", status: 307 },
+    );
+  });
 
 
   it("cancels an oversized request stream before forwarding", async () => {
