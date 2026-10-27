@@ -129,8 +129,10 @@ describe("updateSupabaseSession — política canônica de cookies", () => {
     expect(setCookie).toContain("SameSite=lax");
   });
 
-  it("mantém HttpOnly/Lax/Path e desativa Secure somente no E2E local", async () => {
-    vi.stubEnv("E2E_LOCAL_SUPABASE", "1");
+  it("mantém HttpOnly/Lax/Path e desativa Secure somente no app E2E em loopback", async () => {
+    vi.stubEnv("E2E_ALLOW_INSECURE_LOOPBACK_COOKIES", "1");
+    vi.stubEnv("E2E_TARGET_KIND", "isolated-test");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://127.0.0.1:3000");
     vi.stubEnv("PLAYWRIGHT_BASE_URL", "http://127.0.0.1:3000");
     captureSetAll([
       { name: "sb-local-auth-token", value: "renewed", options: { maxAge: 60 } },

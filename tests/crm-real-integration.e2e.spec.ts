@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { spawnSync } from "node:child_process";
 
 import { expect, test } from "@playwright/test";
 
@@ -36,16 +37,31 @@ async function sameOriginJson(
 }
 
 async function cleanupDatabaseFixture() {
-  const supabase = createServiceRoleClient();
-  const cleanup = [
-    supabase.from("crm_deal_events").delete().eq("deal_id", dealId),
-    supabase.from("crm_activities").delete().eq("deal_id", dealId),
-    supabase.from("crm_deals").delete().eq("id", dealId),
-    supabase.from("lead").delete().eq("id", leadId),
-  ];
-  for (const operation of cleanup) {
-    const { error } = await operation;
-    if (error) throw error;
+  // Audit events are intentionally immutable on hosted projects, including
+  // for service_role. Remote E2E records use fresh UUIDs and remain as
+  // isolated synthetic evidence; only the local disposable database is reset.
+  if (process.env.E2E_LOCAL_SUPABASE !== "1") return;
+
+  const result = spawnSync(
+    "docker",
+    ["exec", "-i", "supabase_db_site-rh-cursos", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"],
+    {
+      input: `
+        begin;
+        set local session_replication_role = replica;
+        delete from public.crm_deal_events where deal_id = '${dealId}';
+        delete from public.crm_activities where deal_id = '${dealId}';
+        delete from public.crm_deals where id = '${dealId}';
+        delete from public.lead where id = '${leadId}';
+        commit;
+      `,
+      encoding: "utf8",
+      timeout: 15_000,
+    }
+  );
+
+  if (result.status !== 0) {
+    throw new Error(result.stderr || "Falha ao limpar a fixture local do CRM.");
   }
 }
 
