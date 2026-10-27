@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ createClient: vi.fn(), getUser: vi.fn(), profile: vi.fn(), rpc: vi.fn(), list: vi.fn(), configured: true, lockdown: false }));
 vi.mock("next/headers", () => ({ cookies: vi.fn(async () => ({ getAll: () => [], set: vi.fn() })) }));
 vi.mock("@/lib/supabase/session", () => ({ createSupabaseSSRClient: mocks.createClient, get isSupabaseSsrConfigured() { return mocks.configured; } }));
@@ -12,6 +12,7 @@ function request(body: unknown, headers: Record<string, string> = {}, method = "
 const base = { lead_id: "lead-1", title: "Oportunidade", pipeline: "course", amount_cents: 10000, probability: 25 };
 describe("CRM API boundaries", () => {
   beforeEach(() => {
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "");
     vi.clearAllMocks();
     mocks.configured = true;
     mocks.lockdown = false;
@@ -21,6 +22,9 @@ describe("CRM API boundaries", () => {
     mocks.createClient.mockReturnValue({ auth: { getUser: mocks.getUser, mfa: { listFactors: vi.fn().mockResolvedValue({ data: { all: [] }, error: null }), getAuthenticatorAssuranceLevel: vi.fn().mockResolvedValue({ data: { currentLevel: "aal1" }, error: null }) } }, from, rpc: mocks.rpc });
     mocks.rpc.mockResolvedValue({ data: { id }, error: null });
     mocks.list.mockResolvedValue({ ok: true, data: { deals: [], activities: [], owners: [] }, counts: { deals: 0, activities: 0, owners: 0 }, pagination: { offset: 0, limit: 100, has_more: false }, truncated: { activities: false, owners: false } });
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
   it.each(["aal1", "factor-error"])("denies insufficient MFA assurance (%s) before CRM access", async (scenario) => {
     const client = mocks.createClient();
