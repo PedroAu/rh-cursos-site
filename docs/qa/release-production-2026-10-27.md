@@ -89,15 +89,15 @@ Os caminhos antigos `/api/leads` e `/api/checkout` retornam 404 por não serem a
 | Dimensão | Percentual | Denominador e limite |
 | --- | ---: | --- |
 | Código/checklist automatizado | **100%** | todos os gates obrigatórios do SHA publicado passaram |
-| Histórias concluídas/aprovadas | **85,2%** | 150 de 176 histórias estão `Done` ou `Approved` após reconciliar sete gates cuja evidência operacional já estava concluída |
-| Disposição formal das histórias | **100%** | 176 de 176 possuem estado final local; 26 permanecem formalmente diferidas ou com review gate diferido |
+| Histórias concluídas/aprovadas | **85,8%** | 151 de 176 histórias estão `Done` ou `Approved` (149 `Done` e 2 `Approved`) |
+| Disposição formal das histórias | **100%** | 176 de 176 possuem estado final local; 25 permanecem formalmente diferidas (4) ou com review gate diferido (21) |
 | Candidato local | **100%** | working tree limpo e Git tree idêntico ao `origin/main` publicado |
 | Prontidão técnica de produção | **100%** | 8 de 8 gates técnicos desta release passaram |
 | Homologação comercial real | **0%** | 0 de 2 provas externas: cobrança real e envio real não autorizados com parâmetros completos |
 
 Não existe um percentual único honesto que transforme as duas últimas linhas ou os gates humanos diferidos em conclusão. O site está tecnicamente publicado; o projeto não deve ser chamado de 100% homologado de ponta a ponta enquanto essas provas e decisões permanecerem abertas.
 
-A decomposição dos 26 itens ainda abertos, com decisões necessárias e opções recomendadas, está em [`project-completion-gap-audit-2026-10-27.md`](project-completion-gap-audit-2026-10-27.md).
+A decomposição dos 25 itens ainda abertos, com decisões necessárias e opções recomendadas, está em [`project-completion-gap-audit-2026-10-27.md`](project-completion-gap-audit-2026-10-27.md).
 
 ## G4, G5 e limites
 
