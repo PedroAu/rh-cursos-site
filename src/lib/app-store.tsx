@@ -1452,7 +1452,6 @@ export function AppStoreProvider({
           studentsCount: course.studentsCount ?? 0,
           status: course.status ?? "Ativo",
           featured: course.featured ?? false,
-          featuredCourseIds: course.featuredCourseIds ?? [],
           nextClassId: course.nextClassId ?? snapshot.classes[0]?.id ?? ""
         } as Course);
 

@@ -345,7 +345,6 @@ export function mapCourse(row: CourseRow, joins: CourseInstructorRow[], classes:
     studentsCount: row.total_alunos,
     status: fromDbCourseStatus(row.status),
     featured: row.destaque || row.status === "Destaque",
-    featuredCourseIds: [],
     nextClassId: nextClass?.id ?? ""
   };
 }

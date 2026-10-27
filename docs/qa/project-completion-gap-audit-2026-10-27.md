@@ -6,37 +6,34 @@
 | --- | ---: | --- |
 | Código/checklist do release | 100% | pipeline, testes, build, migrations, deploy e smoke verdes |
 | Disposição formal | 100% | 176 de 176 histórias classificadas |
-| Histórias `Done`/`Approved` | 85,2% | 150 de 176 |
-| Decisões de produto diferidas | 5 histórias | dependem de escolhas que alteram schema, comportamento ou operação |
+| Histórias `Done`/`Approved` | 85,8% | 151 de 176 |
+| Decisões de produto diferidas | 4 histórias | dependem de escolhas que alteram schema, comportamento ou operação |
 | Review gates humanos | 21 histórias | Épica 22 pronta tecnicamente, sem sign-off humano final |
 | Homologação comercial real | 0 de 2 | nenhuma nova cobrança nem mensagem real autorizada com parâmetros completos |
 
-## Fila de decisões de produto
+## Fechamento técnico reconciliado
 
-### 1. Higiene de cursos e turmas
+### Higiene de cursos e turmas — concluída
 
 Arquivo: [`2026-07-14-cursos-turmas-higiene-consistencia.md`](../stories/2026-07-14-cursos-turmas-higiene-consistencia.md)
 
-| Decisão | Opções | Recomendação |
-| --- | --- | --- |
-| `featuredCourseIds` | persistir e exibir cursos relacionados; ou remover o campo | remover até existir requisito editorial explícito |
-| `notes` da turma | expor e usar; ou remover do tipo | remover se não houver processo operacional que consuma a nota |
+`featuredCourseIds` já estava ausente do formulário e foi removido do tipo, mappers e fixtures. `featured` permanece porque persiste como `destaque` e aparece no cartão público. `price` e `notes` de turma estão expostos no formulário e persistem no banco. A story passou para `Done` sem introduzir comportamento de produto novo.
 
-### 2. Épica 17 — coerência de dados e conteúdo
+## Fila de decisões de produto
+
+### 1. Épica 17 — coerência de dados e conteúdo
 
 Arquivo: [`2026-07-14-epica17-coerencia-dados-admin-publico.md`](../stories/2026-07-14-epica17-coerencia-dados-admin-publico.md)
 
 | Decisão | Opções | Recomendação |
 | --- | --- | --- |
-| D1 — cursos relacionados | persistir/exibir; ou remover | remover agora e reabrir como feature futura |
-| D2 — categorias múltiplas | migrar para `jsonb`; ou manter seleção única | seleção única, preservando o schema atual |
 | D3 — depoimentos | ampliar `avaliacao`; ou tabela dedicada | tabela `depoimento` dedicada, com consentimento e auditoria |
 | D4 — imagem do blog | usar nos cards; ou remover do admin | usar nos cards com fallback acessível e política de dimensão |
-| limpeza de dados produtivos | executar migration conservadora; ou manter legado | primeiro gerar relatório somente leitura e submeter amostra humana |
+| duas turmas com preço zero | herdar preço-base; ou gravar preço explícito na turma | confirmar que zero significa herança; nenhuma alteração automática |
 
-Após essas decisões ainda haverá implementação de CRUD de conteúdo público, depoimentos, campos de curso, categorias/imagem do blog, números reais da Home e curadoria do blog. Nenhuma migration de limpeza deve ser executada antes da revisão do relatório de impacto.
+D1 foi encerrada por remoção de `featuredCourseIds`; D2 foi implementada pelo ADR015-F3 com `text[]`. A auditoria remota somente leitura encontrou zero leads/rating elegíveis para limpeza e duas turmas com preço zero, preservadas para revisão no relatório [`epic17-production-data-audit-2026-10-27.md`](epic17-production-data-audit-2026-10-27.md). Após as decisões restantes ainda haverá implementação de CRUD de conteúdo público, depoimentos, imagem/categorias do blog, números reais da Home e curadoria do blog.
 
-### 3. Conteúdo de consultoria no admin
+### 2. Conteúdo de consultoria no admin
 
 Arquivo: [`2026-08-03-consultoria-conteudo-admin.md`](../stories/2026-08-03-consultoria-conteudo-admin.md)
 
@@ -45,7 +42,7 @@ Arquivo: [`2026-08-03-consultoria-conteudo-admin.md`](../stories/2026-08-03-cons
 | taxonomia editorial | blocos livres; ou schema fixo | schema fixo de título, subtítulo, destaques e CTAs |
 | histórico | versionamento completo; ou versão publicada atual | versão atual com audit log; versionamento editorial pode ser evolução futura |
 
-### 4. Recursos avançados do portal do aluno
+### 3. Recursos avançados do portal do aluno
 
 Arquivo: [`2026-08-03-portal-aluno-recursos-avancados.md`](../stories/2026-08-03-portal-aluno-recursos-avancados.md)
 
@@ -55,7 +52,7 @@ Arquivo: [`2026-08-03-portal-aluno-recursos-avancados.md`](../stories/2026-08-03
 | materiais | storage privado próprio; ou provedor externo | Supabase Storage privado com URL assinada curta |
 | suporte | provedor externo; ou fila interna | fila interna por inscrição antes de integrar fornecedor |
 
-### 5. Operações do portal do instrutor
+### 4. Operações do portal do instrutor
 
 Arquivo: [`2026-08-03-portal-instrutor-operacoes.md`](../stories/2026-08-03-portal-instrutor-operacoes.md)
 
@@ -90,4 +87,4 @@ Deploy, secret configurado, resposta HTTP segura ou dry-run não comprovam receb
 
 ## Próxima decisão humana mínima
 
-Para liberar implementação das cinco histórias diferidas, basta aprovar ou alterar as recomendações das tabelas acima. Para elevar as 21 stories da Épica 22 a `Done`, é necessário registrar o sign-off humano do pacote visual/operacional. Cobrança e envio reais continuam sendo autorizações separadas e parametrizadas.
+Para liberar implementação das quatro histórias diferidas, basta aprovar ou alterar as recomendações das tabelas acima. Para elevar as 21 stories da Épica 22 a `Done`, é necessário registrar o sign-off humano do pacote visual/operacional. Cobrança e envio reais continuam sendo autorizações separadas e parametrizadas.

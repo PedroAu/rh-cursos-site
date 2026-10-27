@@ -44,7 +44,6 @@ const mocks = vi.hoisted(() => {
       studentsCount: 10,
       status: "Ativo",
       featured: false,
-      featuredCourseIds: [],
       nextClassId: "class-1",
     },
   ];

@@ -88,4 +88,4 @@ Marcar uma opção em cada grupo ou registrar a decisão equivalente no chat.
 
 ## Efeito da aprovação
 
-Com A, B, C e D aprovados, as 21 stories saem de `Review Gate Deferred` para `Done`. Isso eleva o índice formal de 150/176 para 171/176 (**97,2%**). As cinco stories restantes continuam separadas porque exigem decisões de produto e implementação; cobrança e envio reais permanecem gates comerciais independentes.
+Com A, B, C e D aprovados, as 21 stories saem de `Review Gate Deferred` para `Done`. Isso eleva o índice formal de 151/176 para 172/176 (**97,7%**). As quatro stories restantes continuam separadas porque exigem decisões de produto e implementação; cobrança e envio reais permanecem gates comerciais independentes.

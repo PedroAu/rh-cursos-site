@@ -76,7 +76,6 @@ const courses = [
     studentsCount: 1,
     status: "Ativo",
     featured: true,
-    featuredCourseIds: [],
     nextClassId: "class-esocial-jul",
   },
 ] satisfies Course[];

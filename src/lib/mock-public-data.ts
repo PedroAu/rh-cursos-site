@@ -82,7 +82,6 @@ export const mockCourses: Course[] = [
     studentsCount: 127,
     status: "Ativo",
     featured: true,
-    featuredCourseIds: [],
     nextClassId: "class-licitacoes-ago",
   },
   {
@@ -118,7 +117,6 @@ export const mockCourses: Course[] = [
     studentsCount: 89,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-lgpd-ago",
   },
   {
@@ -147,7 +145,6 @@ export const mockCourses: Course[] = [
     studentsCount: 112,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-contratos-set",
   },
   {
@@ -176,7 +173,6 @@ export const mockCourses: Course[] = [
     studentsCount: 97,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-compliance-set",
   },
   {
@@ -205,7 +201,6 @@ export const mockCourses: Course[] = [
     studentsCount: 156,
     status: "Ativo",
     featured: true,
-    featuredCourseIds: [],
     nextClassId: "class-orcamento-out",
   },
   {
@@ -234,7 +229,6 @@ export const mockCourses: Course[] = [
     studentsCount: 101,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-dpo-out",
   },
   {
@@ -263,7 +257,6 @@ export const mockCourses: Course[] = [
     studentsCount: 118,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-riscos-nov",
   },
   {
@@ -292,7 +285,6 @@ export const mockCourses: Course[] = [
     studentsCount: 104,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-fraude-nov",
   },
   {
@@ -321,7 +313,6 @@ export const mockCourses: Course[] = [
     studentsCount: 95,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-pregao-dez",
   },
 ];

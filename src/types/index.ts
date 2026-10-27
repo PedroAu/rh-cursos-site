@@ -130,7 +130,6 @@ export type Course = {
   studentsCount: number;
   status: CourseStatus;
   featured: boolean;
-  featuredCourseIds?: string[];
   nextClassId: string;
 };
 

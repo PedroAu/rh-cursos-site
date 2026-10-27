@@ -1,21 +1,23 @@
 # Épica 17 — Coerência de dados: Banco → Admin → Páginas Públicas
 
-**Status:** Partially Done; restante Deferred. Fase 1 implementada em 17.1/17.2/17.3/17.4/17.5. A 17.12 depende de autorização humana para produção, e as fases 2/3/4 ficam formalmente diferidas até as decisões de produto D1–D4.
+**Status:** Deferred — D3/D4 e as expansões das fases 2/4 permanecem diferidas.
 **Origem:** Auditoria de 2026-07-14 (análise completa schema/migrations × `admin-resource-configs.tsx` × páginas públicas)
 **Objetivo:** Eliminar copy hardcoded que contradiz os dados reais, dar ao admin controle sobre todo conteúdo exibido ao público e remover campos de formulário sem efeito.
 
+A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. A 17.8 está concluída no código atual e D1/D2 foram resolvidas.
+
 ---
 
-## Decisões de produto pendentes (elicitação prévia — bloqueiam as stories indicadas)
+## Decisões de produto e disposição atual
 
 > Constitution Art. IV (No Invention): estas decisões devem ser tomadas por @po/@architect **antes** do sprint, não pelo @dev durante a implementação.
 
-| # | Decisão | Responsável | Bloqueia |
+| # | Decisão | Disposição | Estado |
 |---|---|---|---|
-| D1 | `featuredCourseIds`: remover do form ou persistir + exibir "Cursos relacionados"? | @po | 17.8 |
-| D2 | Categorias múltiplas: banco vira jsonb ou form vira select único? (acoplado ao ADR015-F2) | @po + @architect | 17.8 |
-| D3 | Depoimentos: alterar `avaliacao` ou criar tabela `depoimento` dedicada? | @architect + @data-engineer | 17.7 |
-| D4 | Imagem do blog: usar nos cards públicos ou remover do form? | @po + @ux-design-expert | 17.9 |
+| D1 | `featuredCourseIds`: remover do form ou persistir + exibir "Cursos relacionados"? | removido do formulário, tipo, mappers e fixtures; pode voltar como feature futura | ✅ Resolvida |
+| D2 | Categorias múltiplas: banco vira jsonb ou form vira select único? | `text[]` autoritativo, com `categoria` legada sincronizada por trigger e formulário multi-valor | ✅ Resolvida pelo ADR015-F3 |
+| D3 | Depoimentos: alterar `avaliacao` ou criar tabela `depoimento` dedicada? | recomendada tabela dedicada com consentimento e auditoria | 🔒 Pendente |
+| D4 | Imagem do blog: usar nos cards públicos ou remover do form? | recomendada exibição nos cards com fallback acessível | 🔒 Pendente |
 
 ---
 
@@ -54,9 +56,9 @@
 - **Solução:** permitir telefone vazio (coluna `lead.telefone` é nullable); exibir "—" nas listagens.
 - **AC:** nenhum dado fabricado gravado no CRM.
 
-### Story 17.12 — ⏸ Pendente (fora do escopo desta sessão) — Remediação de dados já gravados em produção *(nova — gate QA C1)*
+### Story 17.12 — 🟡 Auditoria remota concluída; revisão comercial de preço pendente — Remediação de dados já gravados em produção *(gate QA C1)*
 
-> Não executada nesta sessão: depende de rodar contra o banco de **produção** (RLS/service role em `hwpsrujkxjhmmwphqdlz`), uma ação com efeito direto em dados reais que requer autorização humana explícita antes de qualquer migration de limpeza. Além disso, o gate QA exige que 17.2/17.3/17.5 estejam mergeadas primeiro — pré-condição agora satisfeita (todas `Done` acima).
+> A auditoria somente leitura foi executada em produção em 27/10/2026, dentro de transação `READ ONLY`, e está registrada em [`epic17-production-data-audit-2026-10-27.md`](../qa/epic17-production-data-audit-2026-10-27.md). Nenhuma migration de limpeza ou outra mutação foi executada.
 - **Problema:** corrigir o código não conserta o que já foi persistido desde o go-live: leads com telefone `(61) 90000-0000`, cursos com `rating = 4.8` fabricado sem nenhuma avaliação real, turmas com `preco_turma = 0` sem intenção.
 - **Solução:** migração de limpeza idempotente, com critérios **conservadores**:
   - `lead.telefone = '(61) 90000-0000'` → `null`;
@@ -64,6 +66,7 @@
   - `preco_turma = 0`: **não alterar automaticamente** — gerar relatório para revisão manual do admin (pode ser intencional após 17.3).
 - **Dependências:** executar **depois** de 17.2/17.3/17.5 mergeadas (senão o código regrava os valores).
 - **AC:** migração idempotente (re-execução não altera nada); relatório de linhas afetadas anexado ao PR; nenhum dado legítimo alterado (amostragem validada por @data-engineer).
+- **Resultado atual:** 0 leads com telefone placeholder; 0 cursos com `rating = 4.8` sem avaliação; 2 turmas com preço zero e preço-base positivo; 0 turmas com preço da turma e do curso iguais a zero. Como não há linha elegível para as correções automáticas, uma migration seria no-op. As duas turmas foram relatadas sem PII e preservadas para decisão comercial.
 
 ---
 
@@ -100,15 +103,15 @@
 
 ## Fase 3 — Campos mortos ou enganosos no admin
 
-### Story 17.8 — Curso: campos sem efeito *(bloqueada por D1 e D2)*
+### Story 17.8 — ✅ Done — Curso: campos sem efeito
 Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 
 | Campo | Situação atual | Decisão | Efeito observável | Teste |
 |---|---|---|---|---|
-| `featuredCourseIds` | Form salva, nada persiste (`admin-mappers.ts` ignora; `mappers.ts:330` devolve `[]`) | D1: remover **ou** persistir + seção "Cursos relacionados" | Form sem o campo, ou seção no detalhe | `admin-resource-configs.test.ts` + `course-detail.test.tsx` |
-| `categories` (array) | Só a 1ª persiste (`categoria` varchar); demais descartadas em silêncio | D2 (ADR015-F2) | Categorias salvas = categorias exibidas/filtráveis no catálogo | `admin-mappers.test.ts` + e2e catálogo |
-| `featured`/`destaque` | Persiste; nenhuma página pública lê | Usar (ordenação/destaque no catálogo ou Home) ou remover | Curso destacado aparece com tratamento distinto, ou campo some | e2e catálogo |
-| Carga horária | `durationHours` = dígitos concatenados do label ("16h às 18h" → 1618h) | Separar `durationHours` (number) do `durationLabel` (texto) no form | "Certificado de Xh" correto no detalhe | `admin-mappers.test.ts` + `course-detail.test.tsx` |
+| `featuredCourseIds` | Removido do formulário, tipo, mappers e fixtures | D1 concluída por remoção | Nenhum campo capturado e descartado | `admin-polish.spec.ts` + typecheck |
+| `categories` (array) | `curso.categorias text[]` autoritativo; `categoria` acompanha o primeiro item por trigger | D2 concluída pelo ADR015-F3 | Round-trip multi-valor coberto no banco e nos mappers | `adr015-f3-curso-categorias.test.sql` + `mappers.test.ts` |
+| `featured`/`destaque` | Persiste e o `CourseCard` exibe o selo de destaque | Manter | Curso destacado possui tratamento observável | `mappers.test.ts` + jornadas administrativas |
+| Carga horária | `durationHours` numérico é separado de `durationLabel` | Manter contrato separado | Formulário e detalhe usam horas sem concatenar intervalos textuais | `admin-resource-configs.test.ts` + typecheck |
 
 ### Story 17.9 — Blog: categorias e imagem *(imagem bloqueada por D4)*
 - Alinhar filtro público (4 categorias) com as 9 do admin — gerar chips dinamicamente das categorias com post publicado.
@@ -142,11 +145,11 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 ## Sequência e dependências
 
 ```
-Elicitação D1–D4 (@po/@architect) ─── antes do sprint
-Fase 1: 17.1–17.5 independentes (1 PR cada) → 17.12 por último (após 17.2/17.3/17.5)
+Elicitação D3–D4 (@po/@architect) ─── antes do sprint restante; D1–D2 já resolvidas
+Fase 1: 17.1–17.5 independentes (1 PR cada) → auditoria 17.12 concluída; 2 preços aguardam revisão
         17.2 requer decisão sobre R1 (schema de 17.7 definido OU janela aceita no PR)
 Fase 2: 17.6 → sem dependências | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
-Fase 3: 17.8 bloqueada por D1/D2 (+ ADR015-F2) | 17.9 parcialmente bloqueada por D4
+Fase 3: 17.8 concluída | 17.9 parcialmente bloqueada por D4
 Fase 4: 17.10 independente | 17.11 precisa de migração própria
 ```
 
