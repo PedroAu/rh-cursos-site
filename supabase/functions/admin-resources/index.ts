@@ -56,6 +56,8 @@ type ResourceKey =
   | "coursePublicContent"
   | "blog";
 
+const BLOG_ADMIN_SELECT = "id,titulo,slug,resumo,conteudo,categoria,tags,autor,publicado_em,tempo_leitura,status,imagem_url,imagem_alt,curso_id,created_at,agendado_em,conteudo_formato,seo_titulo,seo_descricao,canonical_url,og_image_url,revisao_atual,destaque,ordem_curadoria";
+
 type AdminMutation =
   | { resource: ResourceKey; action: "list" }
   | { resource: ResourceKey; action: "create"; payload: Record<string, unknown> }
@@ -271,7 +273,7 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
     if (mutation.resource === "blog") {
       const { data, error } = await supabase
         .from("post_blog")
-        .select("*")
+        .select(BLOG_ADMIN_SELECT)
         .is("deleted_at", null)
         .order("created_at", { ascending: false });
       if (error) throw error;

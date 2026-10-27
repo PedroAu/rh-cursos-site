@@ -1,9 +1,33 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  blogPostToUpsert,
   courseToUpsert,
   resolveUniqueCourseSlug,
 } from "../../../supabase/functions/_shared/admin-mappers";
+
+describe("blogPostToUpsert", () => {
+  it("persists explicit curation controls and preserves null as a deliberate reset [Story 17.11]", () => {
+    expect(blogPostToUpsert({
+      title: "Post curado",
+      featured: true,
+      curationOrder: 2,
+    })).toMatchObject({ destaque: true, ordem_curadoria: 2 });
+
+    expect(blogPostToUpsert({
+      title: "Post sem ordem",
+      featured: false,
+      curationOrder: null,
+    })).toMatchObject({ destaque: false, ordem_curadoria: null });
+  });
+
+  it("omits curation fields for legacy callers instead of clearing stored choices", () => {
+    const payload = blogPostToUpsert({ title: "Cliente legado" });
+
+    expect(payload.destaque).toBeUndefined();
+    expect(payload.ordem_curadoria).toBeUndefined();
+  });
+});
 
 describe("courseToUpsert", () => {
   it("persists every selected modality while keeping the primary legacy field coherent", () => {

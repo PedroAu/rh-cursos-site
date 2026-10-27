@@ -55,7 +55,7 @@ describe("SEO indexability contract", () => {
     expect(blog).toContain("const visibleCount = filteredPosts.length;");
     expect(blog).not.toContain("curatedFeaturedSlug");
     expect(blog).not.toContain("curatedGridSlugs");
-    expect(blog).toContain("publishedPosts\n        .slice(0, 4)");
+    expect(blog).toContain("[...publishedPosts]\n        .sort(compareBlogRecency)\n        .slice(0, 4)");
     expect(blog).not.toContain("14.133");
   });
 

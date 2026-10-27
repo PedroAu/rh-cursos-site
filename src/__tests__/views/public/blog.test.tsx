@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { act, fireEvent, render, screen, waitFor } from "@/__tests__/utils";
-import { BlogPage } from "@/views/public/Blog";
+import { BlogPage, compareBlogCuration, compareBlogRecency } from "@/views/public/Blog";
 import { mapBlogPost } from "@/lib/supabase/mappers";
 import type { BlogPost } from "@/types";
 
@@ -92,6 +92,55 @@ afterEach(() => {
 });
 
 describe("BlogPage 'Em alta esta semana'", () => {
+  it("prioriza destaque e ordem editorial, com data como fallback [Story 17.11]", () => {
+    const posts = [
+      buildPost({ id: "recent", slug: "recent", date: "2026-10-27T12:00:00Z" }),
+      buildPost({ id: "ordered-2", slug: "ordered-2", date: "2026-01-01T00:00:00Z", curationOrder: 2 }),
+      buildPost({ id: "ordered-1", slug: "ordered-1", date: "2025-01-01T00:00:00Z", curationOrder: 1 }),
+      buildPost({ id: "featured", slug: "featured-curated", date: "2024-01-01T00:00:00Z", featured: true }),
+    ];
+
+    expect(posts.sort(compareBlogCuration).map((item) => item.id)).toEqual([
+      "featured", "ordered-1", "ordered-2", "recent"
+    ]);
+  });
+
+  it("ordena publicações sem curadoria pela data mais recente", () => {
+    const older = buildPost({ id: "older", slug: "older", date: "2026-01-01T00:00:00Z" });
+    const newer = buildPost({ id: "newer", slug: "newer", date: "2026-10-27T12:00:00Z" });
+
+    expect([older, newer].sort(compareBlogCuration).map((item) => item.id)).toEqual(["newer", "older"]);
+  });
+
+  it("mantém Publicações recentes por data, sem herdar a curadoria do destaque", () => {
+    const olderFeatured = buildPost({
+      id: "older-featured", slug: "older-featured", date: "2025-01-01T00:00:00Z", featured: true
+    });
+    const newer = buildPost({ id: "newer", slug: "newer", date: "2026-10-27T12:00:00Z" });
+
+    expect([olderFeatured, newer].sort(compareBlogRecency).map((item) => item.id)).toEqual(["newer", "older-featured"]);
+  });
+
+  it("mantém acessíveis posts publicados além das dez primeiras posições", () => {
+    const previousPosts = mockStore.blogPosts;
+    mockStore.blogPosts = [
+      buildPost({ id: "featured-all", slug: "featured-all", title: "Destaque editorial", featured: true }),
+      ...Array.from({ length: 11 }, (_, index) => buildPost({
+        id: `curated-${index + 1}`,
+        slug: `curated-${index + 1}`,
+        title: `Artigo curado ${index + 1}`,
+        curationOrder: index + 1,
+      })),
+    ];
+
+    try {
+      render(<BlogPage />);
+      expect(screen.getByRole("heading", { name: "Artigo curado 11" })).toBeVisible();
+      expect(screen.getByRole("link", { name: /Artigo curado 11/ })).toHaveAttribute("href", "/blog/curated-11");
+    } finally {
+      mockStore.blogPosts = previousPosts;
+    }
+  });
   it("preserva Folha de Pagamento recebida do banco", () => {
     const post = mapBlogPost({
       id: "folha-1",

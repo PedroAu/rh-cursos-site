@@ -5,6 +5,8 @@
 | Dimensão | Estado | Evidência |
 | --- | ---: | --- |
 | Código/checklist do release | 100% | pipeline, testes, build, migrations, deploy e smoke verdes |
+| Candidato local pós-release | 100% dos gates executados | Story 17.11 implementada; lint, typecheck, unit, DB, build e E2E do blog verdes |
+| Prontidão de produção do candidato | bloqueada | commits locais, migration `20261027130000` e frontend ainda não promovidos |
 | Disposição formal | 100% | 176 de 176 histórias classificadas |
 | Histórias `Done`/`Approved` | 85,8% | 151 de 176 |
 | Decisões de produto diferidas | 4 histórias | dependem de escolhas que alteram schema, comportamento ou operação |
@@ -31,7 +33,7 @@ Arquivo: [`2026-07-14-epica17-coerencia-dados-admin-publico.md`](../stories/2026
 | D4 — imagem do blog | usar nos cards; ou remover do admin | usar nos cards com fallback acessível e política de dimensão |
 | duas turmas com preço zero | herdar preço-base; ou gravar preço explícito na turma | confirmar que zero significa herança; nenhuma alteração automática |
 
-D1 foi encerrada por remoção de `featuredCourseIds`; D2 foi implementada pelo ADR015-F3 com `text[]`. A auditoria remota somente leitura encontrou zero leads/rating elegíveis para limpeza e duas turmas com preço zero, preservadas para revisão no relatório [`epic17-production-data-audit-2026-10-27.md`](epic17-production-data-audit-2026-10-27.md). Após as decisões restantes ainda haverá implementação de CRUD de conteúdo público, depoimentos, imagem/categorias do blog, números reais da Home e curadoria do blog.
+D1 foi encerrada por remoção de `featuredCourseIds`; D2 foi implementada pelo ADR015-F3 com `text[]`. A auditoria remota somente leitura encontrou zero leads/rating elegíveis para limpeza e duas turmas com preço zero, preservadas para revisão no relatório [`epic17-production-data-audit-2026-10-27.md`](epic17-production-data-audit-2026-10-27.md). CRUD de conteúdo público, números reais da Home e curadoria do blog já estão concluídos no candidato local. Restam a decisão/implementação de depoimentos (D3), a conclusão de categorias/imagem do blog (D4 para a parte visual) e a decisão comercial sobre os dois preços zero. Esses avanços locais ainda não estão em produção.
 
 ### 2. Conteúdo de consultoria no admin
 

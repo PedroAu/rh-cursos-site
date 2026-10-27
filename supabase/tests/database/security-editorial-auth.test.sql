@@ -16,7 +16,9 @@ select throws_ok($$select public.admin_save_blog_post_content('security-regressi
 select throws_ok($$select public.admin_transition_blog_post('security-regression-draft','publish','99999999-0000-4000-8000-000000000001')$$,'42501','permission denied for function admin_transition_blog_post','anonymous publication rejected');
 reset role;
 set local role service_role;
-select is((public.admin_save_blog_post_content('security-regression-draft','99999999-0000-4000-8000-000000000001','{"titulo":"Legitimate"}')).titulo::text,'Legitimate','trusted editorial consumer still edits');
+select is((public.admin_save_blog_post_content('security-regression-draft','99999999-0000-4000-8000-000000000001','{"titulo":"Legitimate","destaque":true,"ordem_curadoria":2}')).titulo::text,'Legitimate','trusted editorial consumer still edits');
+select is((select destaque from public.post_blog where id='security-regression-draft'),true,'trusted editorial save persists highlight');
+select is((select ordem_curadoria from public.post_blog where id='security-regression-draft'),2,'trusted editorial save persists curation order');
 select is((public.admin_transition_blog_post('security-regression-draft','publish','99999999-0000-4000-8000-000000000001')).status::text,'Publicado','trusted editorial consumer still publishes');
 reset role;
 set local role authenticated;

@@ -451,6 +451,8 @@ export function mapBlogPost(row: BlogPostRow): BlogPost {
   if (row.canonical_url !== undefined) mapped.canonicalUrl = row.canonical_url ?? null;
   if (row.og_image_url !== undefined) mapped.ogImageUrl = row.og_image_url ?? null;
   if (row.revisao_atual !== undefined) mapped.revision = row.revisao_atual ?? 1;
+  if (row.destaque !== undefined) mapped.featured = row.destaque;
+  if (row.ordem_curadoria !== undefined) mapped.curationOrder = row.ordem_curadoria ?? null;
 
   return mapped;
 }

@@ -106,7 +106,7 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
 
   deploy-functions:
-    needs: [changes, ci, migrate-database, deploy-frontend]
+    needs: [changes, ci, migrate-database]
     if: >-
       github.event_name == 'workflow_dispatch' &&
       (always() &&
@@ -115,10 +115,6 @@ jobs:
        (needs.migrate-database.result == 'success' ||
         (needs.migrate-database.result == 'skipped' &&
          needs.changes.outputs.database == 'false')) &&
-       ((needs.changes.outputs.frontend == 'true' &&
-         needs.deploy-frontend.result == 'success') ||
-        (needs.changes.outputs.frontend == 'false' &&
-         needs.deploy-frontend.result == 'skipped')) &&
        needs.changes.outputs.functions == 'true')
     uses: ./.github/workflows/deploy-functions.yml
     secrets:
@@ -129,7 +125,7 @@ jobs:
       EXTRA_ALLOWED_ORIGINS: ${{ secrets.EXTRA_ALLOWED_ORIGINS }}
 
   deploy-frontend:
-    needs: [changes, ci, migrate-database]
+    needs: [changes, ci, migrate-database, deploy-functions]
     if: >-
       github.event_name == 'workflow_dispatch' &&
       (always() &&
@@ -138,6 +134,10 @@ jobs:
        (needs.migrate-database.result == 'success' ||
         (needs.migrate-database.result == 'skipped' &&
          needs.changes.outputs.database == 'false')) &&
+       ((needs.changes.outputs.functions == 'true' &&
+         needs.deploy-functions.result == 'success') ||
+        (needs.changes.outputs.functions == 'false' &&
+         needs.deploy-functions.result == 'skipped')) &&
        needs.changes.outputs.frontend == 'true')
     uses: ./.github/workflows/deploy-frontend.yml
     secrets:

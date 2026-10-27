@@ -259,6 +259,8 @@ export const blogPostSchema = z.object({
   seoDescription: z.string().max(320, "Descrição SEO não pode ter mais de 320 caracteres").optional(),
   canonicalUrl: z.union([z.literal(""), z.string().url("URL canônica inválida")]).optional(),
   ogImageUrl: z.union([z.literal(""), z.string().url("URL Open Graph inválida")]).optional(),
+  featured: z.boolean().optional(),
+  curationOrder: z.number().int().min(1).max(999).nullable().optional(),
 }).strict();
 
 // Autosave accepts incomplete editorial content. Database defaults keep the

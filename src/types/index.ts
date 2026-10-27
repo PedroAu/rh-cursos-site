@@ -245,6 +245,8 @@ export type BlogPost = {
   canonicalUrl?: string | null;
   ogImageUrl?: string | null;
   revision?: number;
+  featured?: boolean;
+  curationOrder?: number | null;
 };
 
 export type Enrollment = {

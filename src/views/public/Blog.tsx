@@ -102,6 +102,21 @@ function getPresentation(post: BlogPost) {
   };
 }
 
+export function compareBlogCuration(left: BlogPost, right: BlogPost) {
+  if (Boolean(left.featured) !== Boolean(right.featured)) return left.featured ? -1 : 1;
+  const leftHasOrder = left.curationOrder != null;
+  const rightHasOrder = right.curationOrder != null;
+  if (leftHasOrder !== rightHasOrder) return leftHasOrder ? -1 : 1;
+  if (leftHasOrder && rightHasOrder && left.curationOrder !== right.curationOrder) {
+    return left.curationOrder! - right.curationOrder!;
+  }
+  return right.date.localeCompare(left.date);
+}
+
+export function compareBlogRecency(left: BlogPost, right: BlogPost) {
+  return right.date.localeCompare(left.date);
+}
+
 function SectionEyebrow({ children }: { children: string }) {
   return (
     <Badge tone="accent" className="w-fit px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">{children}</Badge>
@@ -185,7 +200,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
     () =>
       [...effectiveBlogPosts]
         .filter((post) => post.status === "Publicado")
-        .sort((left, right) => right.date.localeCompare(left.date)),
+        .sort(compareBlogCuration),
     [effectiveBlogPosts]
   );
 
@@ -203,10 +218,11 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
   }, [category, debouncedQuery, publishedPosts]);
 
   const featuredPost = filteredPosts[0];
-  const gridPosts = filteredPosts.filter((post) => post.slug !== featuredPost?.slug).slice(0, 9);
+  const gridPosts = filteredPosts.filter((post) => post.slug !== featuredPost?.slug);
   const trendingItems = useMemo(
     () =>
-      publishedPosts
+      [...publishedPosts]
+        .sort(compareBlogRecency)
         .slice(0, 4)
         .map((post) => ({
           slug: post.slug,

@@ -1815,6 +1815,8 @@ export function AppStoreProvider({
           readingTime: post.readingTime ?? "5 min",
           status: post.status ?? "Rascunho",
           image: post.image ?? "https://images.unsplash.com/photo-1516321318423",
+          featured: post.featured ?? false,
+          curationOrder: post.curationOrder ?? null,
           relatedCourseId: post.relatedCourseId ?? ""
         } as BlogPost);
 
@@ -1830,6 +1832,8 @@ export function AppStoreProvider({
         readingTime: nextPost.readingTime,
         status: nextPost.status,
         image: nextPost.image,
+        featured: nextPost.featured,
+        curationOrder: nextPost.curationOrder,
         relatedCourseId: nextPost.relatedCourseId,
       } },
       post.id ? "Post atualizado." : "Post publicado."
@@ -1888,6 +1892,8 @@ export function AppStoreProvider({
           seoDescription: nextPost.seoDescription,
           canonicalUrl: nextPost.canonicalUrl,
           ogImageUrl: nextPost.ogImageUrl,
+          featured: nextPost.featured,
+          curationOrder: nextPost.curationOrder,
           relatedCourseId: nextPost.relatedCourseId,
         }
       },

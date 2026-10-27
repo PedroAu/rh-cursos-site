@@ -1,10 +1,10 @@
 # Épica 17 — Coerência de dados: Banco → Admin → Páginas Públicas
 
-**Status:** Deferred — D3/D4 e as expansões das fases 2/4 permanecem diferidas.
+**Status:** Deferred — D3/D4 e as expansões restantes das fases 2/3 permanecem diferidas.
 **Origem:** Auditoria de 2026-07-14 (análise completa schema/migrations × `admin-resource-configs.tsx` × páginas públicas)
 **Objetivo:** Eliminar copy hardcoded que contradiz os dados reais, dar ao admin controle sobre todo conteúdo exibido ao público e remover campos de formulário sem efeito.
 
-A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.6, 17.8 e 17.10 estão concluídas no código atual e D1/D2 foram resolvidas.
+A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.6, 17.8, 17.10 e 17.11 estão concluídas no candidato local e D1/D2 foram resolvidas.
 
 ---
 
@@ -166,11 +166,43 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 - **AC:** cada número da Home tem fonte de verdade única; teste falha se algum literal divergir da fonte.
 - **Evidência atual:** `Home.tsx` deriva anos com `getCompanyYears()`, conta cursos/trilhas do store e lê turmas realizadas/recomendação exclusivamente de `company.reportedMetrics`. `company.test.ts`, `home.test.tsx` e `seo-indexability-contract.test.ts` cobrem origem única, catálogo vazio e ausência dos literais antigos.
 
-### Story 17.11 — 🟡 Parcial — Blog: curadoria via dados
+### Story 17.11 — ✅ Done no candidato local — Blog: curadoria via dados
 - Substituir `curatedFeaturedSlug`/`curatedGridSlugs` fixos por flag `destaque`/`ordem_curadoria` em `post_blog` (migração + campo no form) com fallback para "mais recentes".
 - Remover o "14.133" decorativo fixo do card de destaque (ou derivar da categoria).
 - **AC:** post novo publicado no admin aparece no blog sem deploy.
-- **Estado atual:** os slugs curados e o número decorativo foram removidos; posts publicados são ordenados por data e o mais recente vira destaque, portanto conteúdo novo aparece sem deploy. Ainda falta persistir `destaque`/`ordem_curadoria` para permitir ordenação editorial explícita no admin.
+- **Implementação:** a migration aditiva `20261027130000_blog_curation_fields.sql` cria `destaque` e `ordem_curadoria` (1–999), constraint, índice parcial para posts publicados e atualiza o RPC atômico sem ampliar privilégios. O editor administrativo persiste ambos os campos, rejeita ordem inválida antes da rede e mantém o fallback por data. A página pública ordena por destaque, depois ordem editorial e, na ausência de curadoria, pela publicação mais recente.
+- **Compatibilidade de rollout:** a leitura mantém allowlist explícita de colunas e recua apenas para a projeção anterior quando Postgres/PostgREST informa que uma das duas colunas aditivas ainda não existe. Isso permite build antes da migration sem expor `select *`; após a migration, os campos entram automaticamente.
+- **Ordem de promoção:** o pipeline foi travado em migration → Edge Functions → frontend. Assim o editor só começa a enviar `featured`/`curationOrder` depois que o RPC e as colunas já estão disponíveis; deploy apenas de frontend continua possível quando Functions não mudam.
+- **Evidência:** 1.337 testes unitários em 149 arquivos; `npm run test:db` com 30 arquivos/548 testes pgTAP e quatro cenários concorrentes; lint/typecheck/build verdes; `epic15-blog-pages.spec.ts` 3/3. A primeira tentativa de build falhou de forma útil contra o schema remoto anterior (`42703`) e a compatibilidade foi corrigida antes do candidato final.
+- **Gate remoto:** migration, Edge Function e frontend deste candidato ainda não foram publicados. Produção permanece sincronizada somente até `20261027112000`; aplicar a migration depende da promoção autorizada do mesmo commit validado.
+
+#### File List — Story 17.11
+
+- `supabase/migrations/20261027130000_blog_curation_fields.sql`
+- `supabase/functions/_shared/admin-validation.ts`
+- `supabase/functions/_shared/admin-mappers.ts`
+- `supabase/functions/admin-resources/index.ts`
+- `src/features/admin/blog/admin-blog-editor.tsx`
+- `src/lib/app-store.tsx`
+- `src/lib/supabase/database.types.ts`
+- `src/lib/supabase/mappers.ts`
+- `src/lib/supabase/rh-cursos-api.ts`
+- `src/lib/supabase/schemas.ts`
+- `src/types/index.ts`
+- `src/views/public/Blog.tsx`
+- `.github/workflows/production-pipeline.yml`
+- `src/__tests__/features/admin-blog.test.tsx`
+- `src/__tests__/lib/admin-mappers.test.ts`
+- `src/__tests__/lib/mappers.test.ts`
+- `src/__tests__/lib/rh-cursos-api.test.ts`
+- `src/__tests__/lib/schemas.test.ts`
+- `src/__tests__/views/public/blog.test.tsx`
+- `src/__tests__/supabase/blog-curation-migration.test.ts`
+- `src/__tests__/ci/production-migrations-workflow.test.ts`
+- `src/__tests__/ci/production-workflow.test.ts`
+- `src/__tests__/lib/seo-indexability-contract.test.ts`
+- `supabase/tests/database/blog-editorial-architecture.test.sql`
+- `supabase/tests/database/security-editorial-auth.test.sql`
 
 ---
 
@@ -182,7 +214,7 @@ Fase 1: 17.1–17.5 independentes (1 PR cada) → auditoria 17.12 concluída; 2 
         17.2 requer decisão sobre R1 (schema de 17.7 definido OU janela aceita no PR)
 Fase 2: 17.6 concluída | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
 Fase 3: 17.8 concluída | 17.9 parcialmente bloqueada por D4
-Fase 4: 17.10 concluída | 17.11 precisa de migração própria para ordenação editorial explícita
+Fase 4: 17.10 e 17.11 concluídas no candidato local; promoção remota ainda gated
 ```
 
 ## Gates de qualidade (todas as stories)

@@ -63,6 +63,16 @@ type CatalogRows = {
 };
 
 const PUBLIC_COURSE_STATUSES = new Set(["Ativo", "Destaque", "EmBreve"]);
+const BLOG_POST_BASE_SELECT = "id,titulo,slug,resumo,conteudo,categoria,tags,autor,publicado_em,tempo_leitura,status,imagem_url,imagem_alt,curso_id,created_at,agendado_em,conteudo_formato,seo_titulo,seo_descricao,canonical_url,og_image_url,revisao_atual";
+const BLOG_POST_CURATION_SELECT = `${BLOG_POST_BASE_SELECT},destaque,ordem_curadoria`;
+
+export function isMissingBlogCurationColumns(error: unknown) {
+  if (!error || typeof error !== "object") return false;
+  const { code, message } = error as { code?: unknown; message?: unknown };
+  return (code === "42703" || code === "PGRST204")
+    && typeof message === "string"
+    && /\b(destaque|ordem_curadoria)\b/i.test(message);
+}
 
 export class PublicCatalogUnavailableError extends Error {
   constructor(message: string, options?: ErrorOptions) {
@@ -411,24 +421,37 @@ export async function fetchPublicClassesFromSupabase() {
   return rows.map(mapClass);
 }
 
-async function fetchPublicBlogPosts(client: RhCursosClient | null, forcePublicTestBaseline = false) {
-  if (forcePublicTestBaseline || shouldUsePublicTestBaseline()) {
-    return publicTestBaselineBlogPosts;
-  }
-
+export async function fetchPublicBlogPostsWithClient(client: RhCursosClient | null) {
   if (!client) return null;
 
-  const result = await withRetry(
+  const currentResult = await withRetry(
     () =>
       client
         .from("post_blog")
-        .select("id,titulo,slug,resumo,conteudo,categoria,tags,autor,publicado_em,tempo_leitura,status,imagem_url,imagem_alt,curso_id,created_at,agendado_em,conteudo_formato,seo_titulo,seo_descricao,canonical_url,og_image_url,revisao_atual")
+        .select(BLOG_POST_CURATION_SELECT)
         .is("deleted_at", null)
         .eq("status", "Publicado")
         .lte("publicado_em", new Date().toISOString())
         .order("publicado_em", { ascending: false }),
     { label: "fetchPublicBlogPosts:post_blog" }
   );
+
+  // Rollout compatibility: the application can be built/deployed immediately
+  // before the additive migration. After the migration, the first query wins
+  // and the editorial controls become available without another code change.
+  const result = isMissingBlogCurationColumns(currentResult.error)
+    ? await withRetry(
+      () =>
+        client
+          .from("post_blog")
+          .select(BLOG_POST_BASE_SELECT)
+          .is("deleted_at", null)
+          .eq("status", "Publicado")
+          .lte("publicado_em", new Date().toISOString())
+          .order("publicado_em", { ascending: false }),
+      { label: "fetchPublicBlogPosts:post_blog:legacy-schema" }
+    )
+    : currentResult;
 
   if (result.error) throw result.error;
 
@@ -439,6 +462,14 @@ async function fetchPublicBlogPosts(client: RhCursosClient | null, forcePublicTe
   }) as BlogPostRow[];
 
   return rows.map(mapBlogPost);
+}
+
+async function fetchPublicBlogPosts(client: RhCursosClient | null, forcePublicTestBaseline = false) {
+  if (forcePublicTestBaseline || shouldUsePublicTestBaseline()) {
+    return publicTestBaselineBlogPosts;
+  }
+
+  return fetchPublicBlogPostsWithClient(client);
 }
 
 export function fetchPublicCatalogFromSupabase() {
@@ -503,19 +534,30 @@ export function fetchPublicBlogPostsFromSupabaseServer(usePublicTestBaseline = f
   return fetchPublicBlogPosts(createSupabasePublicServerClient(), usePublicTestBaseline);
 }
 
-export async function fetchAdminBlogPostsFromSupabaseServer() {
-  const client = createSupabaseServerClient();
+export async function fetchAdminBlogPosts(client: RhCursosClient | null) {
   if (!client) return null;
 
-  const result = await withRetry(
+  const currentResult = await withRetry(
     () =>
       client
         .from("post_blog")
-        .select("id,titulo,slug,resumo,conteudo,categoria,tags,autor,publicado_em,tempo_leitura,status,imagem_url,imagem_alt,curso_id,created_at,agendado_em,conteudo_formato,seo_titulo,seo_descricao,canonical_url,og_image_url,revisao_atual")
+        .select(BLOG_POST_CURATION_SELECT)
         .is("deleted_at", null)
         .order("created_at", { ascending: false }),
     { label: "fetchAdminBlogPosts:post_blog" }
   );
+
+  const result = isMissingBlogCurationColumns(currentResult.error)
+    ? await withRetry(
+      () =>
+        client
+          .from("post_blog")
+          .select(BLOG_POST_BASE_SELECT)
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false }),
+      { label: "fetchAdminBlogPosts:post_blog:legacy-schema" }
+    )
+    : currentResult;
 
   if (result.error) throw result.error;
 
@@ -526,6 +568,10 @@ export async function fetchAdminBlogPostsFromSupabaseServer() {
   }) as BlogPostRow[];
 
   return rows.map(mapBlogPost);
+}
+
+export function fetchAdminBlogPostsFromSupabaseServer() {
+  return fetchAdminBlogPosts(createSupabaseServerClient());
 }
 
 export async function fetchPublicTestimonialsWithClient(client: RhCursosClient) {

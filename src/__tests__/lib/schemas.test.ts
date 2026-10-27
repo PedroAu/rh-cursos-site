@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { publicCourseSchema } from "@/lib/supabase/schemas";
+import { blogPostSchema, publicCourseSchema } from "@/lib/supabase/schemas";
 
 const validCourseRow = {
   id: "course-1",
@@ -40,5 +40,30 @@ describe("publicCourseSchema", () => {
     const parsed = publicCourseSchema.parse(legacyRow);
 
     expect(parsed.categorias).toEqual([]);
+  });
+});
+
+describe("blogPostSchema", () => {
+  it("keeps curation fields and supplies safe defaults for legacy projections [Story 17.11]", () => {
+    const base = {
+      id: "post-1",
+      titulo: "Post",
+      slug: "post",
+      resumo: "Resumo",
+      conteudo: "Conteúdo",
+      categoria: "Tecnologia",
+      tags: [],
+      autor: "Equipe",
+      publicado_em: null,
+      tempo_leitura: null,
+      status: "Rascunho" as const,
+      imagem_url: null,
+      curso_id: null,
+      created_at: "2026-10-27T00:00:00Z",
+    };
+
+    expect(blogPostSchema.parse(base)).toMatchObject({ destaque: false, ordem_curadoria: null });
+    expect(blogPostSchema.parse({ ...base, destaque: true, ordem_curadoria: 4 }))
+      .toMatchObject({ destaque: true, ordem_curadoria: 4 });
   });
 });

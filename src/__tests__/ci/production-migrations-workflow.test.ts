@@ -230,21 +230,21 @@ describe("REC-402 mandatory production migrations", () => {
     const functions = readNestedBlock(production, "deploy-functions", 2);
     const frontend = readNestedBlock(production, "deploy-frontend", 2);
 
-    expect(functions).toContain("needs: [changes, ci, migrate-database, deploy-frontend]");
+    expect(functions).toContain("needs: [changes, ci, migrate-database]");
     expect(functions).toContain("github.event_name == 'workflow_dispatch'");
     expect(functions).toContain("needs.migrate-database.result == 'success'");
     expect(functions).toContain("needs.migrate-database.result == 'skipped'");
     expect(functions).toContain("always()");
     expect(functions).toContain("needs.changes.outputs.database == 'false'");
 
-    expect(frontend).toContain("needs: [changes, ci, migrate-database]");
+    expect(frontend).toContain("needs: [changes, ci, migrate-database, deploy-functions]");
     expect(frontend).toContain("github.event_name == 'workflow_dispatch'");
     expect(frontend).toContain("needs.migrate-database.result == 'success'");
     expect(frontend).toContain("needs.migrate-database.result == 'skipped'");
     expect(frontend).toContain("needs.changes.outputs.frontend == 'true'");
-    expect(functions).toContain("needs.deploy-frontend.result == 'success'");
-    expect(functions).toContain("needs.changes.outputs.frontend == 'false'");
-    expect(functions).toContain("needs.deploy-frontend.result == 'skipped'");
+    expect(frontend).toContain("needs.deploy-functions.result == 'success'");
+    expect(frontend).toContain("needs.changes.outputs.functions == 'false'");
+    expect(frontend).toContain("needs.deploy-functions.result == 'skipped'");
     expect(frontend).toContain("needs.changes.outputs.database == 'false'");
     expect(production).not.toContain("continue-on-error");
   });
