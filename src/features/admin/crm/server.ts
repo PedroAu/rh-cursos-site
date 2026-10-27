@@ -14,7 +14,7 @@ export function crmDatabaseError(error: DbError): CrmServiceError {
   if (["42P01", "42883", "PGRST202", "PGRST205"].includes(error.code ?? "")) {
     return new CrmServiceError(503, "CRM indisponível: a configuração ou migração do banco ainda está pendente.");
   }
-  if (error.code === "40001") return new CrmServiceError(409, "A oportunidade foi alterada por outra pessoa. Atualize os dados antes de salvar novamente.");
+  if (["PT409", "40001"].includes(error.code ?? "")) return new CrmServiceError(409, "A oportunidade foi alterada por outra pessoa. Atualize os dados antes de salvar novamente.");
   if (error.code === "23505") return new CrmServiceError(409, "Este identificador já foi usado com outros dados.");
   if (error.code === "P0002") return new CrmServiceError(404, "Registro do CRM não encontrado.");
   if (error.code === "42501") return new CrmServiceError(403, "Acesso não autorizado.");

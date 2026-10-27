@@ -59,7 +59,7 @@ describe("CRM API boundaries", () => {
   it("preserves migration-unavailable 503 and version-conflict 409", async () => {
     const route = await import("../../../../app/api/admin/crm/deals/[dealId]/route");
     const ctx = { params: Promise.resolve({ dealId: id }) };
-    mocks.rpc.mockResolvedValue({ data: null, error: { code: "40001", message: "private" } });
+    mocks.rpc.mockResolvedValue({ data: null, error: { code: "PT409", message: "private" } });
     const conflict = await route.PATCH(request({ version: 1, title: "Atualizado" }, {}, "PATCH"), ctx);
     expect(conflict.status).toBe(409);
     expect(await conflict.text()).not.toContain("private");

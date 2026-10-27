@@ -9,7 +9,7 @@ function query(result: unknown) {
   return builder;
 }
 describe("CRM server", () => {
-  it.each([["40001", 409], ["23505", 409], ["P0002", 404], ["42501", 403], ["23503", 400], ["23514", 400], ["PGRST202", 503], ["42P01", 503], ["unexpected", 500]])("maps DB error %s without exposing DB payload", (code, status) => {
+  it.each([["PT409", 409], ["40001", 409], ["23505", 409], ["P0002", 404], ["42501", 403], ["23503", 400], ["23514", 400], ["PGRST202", 503], ["42P01", 503], ["unexpected", 500]])("maps DB error %s without exposing DB payload", (code, status) => {
     const error = crmDatabaseError({ code: String(code), message: "private contact/token" });
     expect(error.status).toBe(status);
     expect(error.message).not.toContain("private");

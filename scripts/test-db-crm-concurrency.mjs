@@ -93,7 +93,7 @@ select pg_sleep(1);`
   ), { allowFailure: true });
   const firstStatus = await firstDone;
   if (firstStatus !== 0) throw new Error(firstError || "First writer failed.");
-  if (second.status === 0 || !second.stderr.includes("40001") || !second.stderr.includes("CRM deal version conflict")) {
+  if (second.status === 0 || !second.stderr.includes("PT409") || !second.stderr.includes("CRM deal version conflict")) {
     throw new Error("Second writer did not reject the stale version.");
   }
 
@@ -105,7 +105,7 @@ select pg_sleep(1);`
     throw new Error(`Unexpected final state: ${state.join(", ")}`);
   }
 
-  console.log("✅ CRM concurrency passou: um commit, um conflito 40001, versão 2 e dois eventos.");
+  console.log("✅ CRM concurrency passou: um commit, um conflito PT409, versão 2 e dois eventos.");
 } finally {
   cleanup();
 }

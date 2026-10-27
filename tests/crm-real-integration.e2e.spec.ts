@@ -66,8 +66,6 @@ async function cleanupDatabaseFixture() {
 }
 
 test.describe.serial("CRM com SSR, API e Supabase reais", () => {
-  test.describe.configure({ timeout: 90_000 });
-
   test.beforeAll(async () => {
     assertSafeWritableIntegrationEnv();
     await cleanupDatabaseFixture();

@@ -48,7 +48,7 @@ select throws_ok($$select public.crm_update_deal('30000000-0000-4000-8000-000000
 select lives_ok($$select public.crm_update_deal('30000000-0000-4000-8000-000000000001',1,'{"stage":"won","probability":25}')$$,'stage transition succeeds');
 select is((select probability::integer from public.crm_deals where id='30000000-0000-4000-8000-000000000001'),100,'won probability forced to 100');
 select is((select version from public.crm_deals where id='30000000-0000-4000-8000-000000000001'),2,'version increments');
-select throws_ok($$select public.crm_update_deal('30000000-0000-4000-8000-000000000001',1,'{"title":"stale"}')$$,'40001','CRM deal version conflict','stale version cannot overwrite newer change');
+select throws_ok($$select public.crm_update_deal('30000000-0000-4000-8000-000000000001',1,'{"title":"stale"}')$$,'PT409','CRM deal version conflict','stale version cannot overwrite newer change without triggering a hosted transaction retry');
 select throws_ok($$select public.crm_update_deal('30000000-0000-4000-8000-000000000001',2,'{"stage":"lost"}')$$,'23514',null,'lost requires reason in database');
 select is((select version from public.crm_deals where id='30000000-0000-4000-8000-000000000001'),2,'failed outcome preserves version');
 select is((select count(*)::integer from public.crm_deal_events where deal_id='30000000-0000-4000-8000-000000000001'),2,'failed mutations do not create audit events');
