@@ -199,13 +199,32 @@ async function proxyRequest(request: Request, context: RouteContext) {
       method: request.method,
       headers,
       body,
-      // Never follow an upstream redirect carrying the private apikey header.
-      redirect: "error",
+      // Workerd rejects `redirect: "error"` before exposing the response.
+      // Keep the private apikey on this single request and reject any 3xx below.
+      redirect: "manual",
     });
   } catch {
     logger.error("functions_proxy_transport_error", {
       method: request.method,
       functionName: name,
+    });
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: "Não foi possível conectar ao serviço do Supabase.",
+      }),
+      {
+        status: 502,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  }
+
+  if (upstream.status >= 300 && upstream.status < 400) {
+    logger.error("functions_proxy_upstream_redirect_rejected", {
+      method: request.method,
+      functionName: name,
+      status: upstream.status,
     });
     return new Response(
       JSON.stringify({
