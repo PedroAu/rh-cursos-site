@@ -185,6 +185,10 @@ jobs:
       group: e2e-supabase-isolated
       cancel-in-progress: false
     env:
+      # The integration app runs on the local Playwright server. Do not inherit
+      # the production public URL from the workflow-level environment, because
+      # same-origin auth mutations must match this harness origin exactly.
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
       SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_FUNCTIONS_URL: ${{ secrets.E2E_SUPABASE_FUNCTIONS_URL }}
