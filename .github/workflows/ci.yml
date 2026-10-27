@@ -347,4 +347,4 @@ jobs:
           version: 2.105.0
       - run: npm run test:db
         env:
-          SUPABASE_INTERNAL_IMAGE_REGISTRY: public.ecr.aws
+          SUPABASE_INTERNAL_IMAGE_REGISTRY: docker.io
