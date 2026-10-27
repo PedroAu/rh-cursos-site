@@ -9,7 +9,7 @@ title: "Readiness local e rollback; release sob autorização futura"
 
 ## Status
 
-**Ready for Review local.** Candidato, manifesto, runbook e ensaio local de rollback concluídos. **G4 e G5 permanecem NOT RUN** e dependem de autorização futura.
+**Ready for Review local no escopo original.** Candidato, manifesto, runbook e ensaio local de rollback concluídos. Em 27/10/2026, após autorização direta posterior do usuário, G4 foi executado e a release técnica passou; o review gate humano desta story não é promovido automaticamente a `Done`.
 
 ## Executor Assignment
 
@@ -172,7 +172,7 @@ G3 comprova o conjunto integrado no ambiente validado, mas não autoriza release
 - `app/lp/departamento-pessoal-do-zero/**`
 - Runtime de negócio, APIs/schemas/RLS, credenciais, workflows, produção, deploy e publicação.
 
-## Definition of Done
+## Definition of Done da story original
 
 - [x] Story 22.19 concluída com G3 aprovado e referenciado.
 - [x] AC1–AC10 evidenciados localmente.
@@ -196,7 +196,7 @@ GPT-6 (Codex) — readiness e rollback local.
 - Retirada local de `data-rh-ui="v3"` restaurou tokens/fonte do baseline e manteve o conteúdo principal.
 - Evidência: `docs/qa/epic22-readiness-local.md` e `docs/guides/release-identidade-rh.md`.
 
-### Completion Notes
+### Completion Notes da story original (08/10/2026)
 
 - O checkout sujo é identificado por HEAD base mais manifesto de arquivos e hashes; nenhum diff alheio é atribuído ao candidato.
 - O rollback de escopo visual e a mecânica de arquivar/restaurar o mesmo candidato foram comprovados localmente.
@@ -212,9 +212,25 @@ GPT-6 (Codex) — readiness e rollback local.
 - `docs/qa/epic22-g3-identidade-rh.md`
 - `docs/stories/2026-10-08-epic22-story20-readiness-rollback-release.md`
 
-## QA Results
+## QA Results (veredito original de 08/10/2026)
 
 **PASS para readiness local / Ready for Review.** O candidato, hashes, build, runbook e ensaio de rollback são revisáveis. O ensaio restaurou o mesmo candidato local, não um artefato anterior de produção. G4/G5 continuam `NOT RUN`; release exige autorização direta futura.
+
+## Registro pós-story — release autorizada de 27/10/2026
+
+Este registro não altera retroativamente os acceptance criteria nem o veredito da story original. A autorização futura prevista pela story foi concedida depois de seu encerramento local e executada por `@devops`.
+
+- commit publicado: `91ec57653f0c27a713e86d584a7dd0d0c011d11a`;
+- Git tree publicado e candidato local: `c4c7c23e99e69ac4f344c07a926dd8bd73bdd473`;
+- pipeline: [40532481861](https://github.com/PedroAu/rh-cursos-site/actions/runs/40532481861), `success`;
+- migrations remotas sincronizadas até `20261027112000`;
+- Worker ativo: `d76f8304-286f-4ff1-bc68-b17d02d82ecb`;
+- Edge Functions `admin-resources`, `leads` e `enrollments` ativas nas versões 109, 86 e 88;
+- smoke seguro pós-release aprovado;
+- rollback de frontend agora possui versão anterior identificada: `22023b9b-e845-4b98-af45-a36f64478005`;
+- nenhuma cobrança ou mensagem real foi criada.
+
+Evidência completa: [registro consolidado da release](../qa/release-production-2026-10-27.md).
 
 ## Change Log
 
@@ -222,3 +238,4 @@ GPT-6 (Codex) — readiness e rollback local.
 |---|---:|---|---|
 | 2026-10-08 | 0.1 | Story formal criada para candidato local, runbook e rollback ensaiado, mantendo G4/G5 e publicação fora do escopo atual. | @sm (River) |
 | 2026-10-08 | 1.0 | Readiness local concluída com manifesto, runbook e rollback ensaiado; G4/G5 mantidos NOT RUN. | @devops / @qa (Codex) |
+| 2026-10-27 | 1.1 | Registro factual pós-story: G4 autorizado, release técnica executada e G5 técnico imediato aprovado; review gate humano e homologação comercial permanecem abertos. | @devops (Codex) |

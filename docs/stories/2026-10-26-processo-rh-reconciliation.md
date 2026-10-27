@@ -1,6 +1,6 @@
 # Reconciliação do guia Processo da RH
 
-Status: Done localmente. A funcionalidade é informativa e não executa ações operacionais.
+Status: Done e publicada em produção em 27/10/2026. A funcionalidade é informativa e não executa ações operacionais.
 
 ## Escopo confirmado
 
@@ -15,4 +15,4 @@ Status: Done localmente. A funcionalidade é informativa e não executa ações 
 
 ## Limites
 
-A seleção indica apenas consulta ao guia; não representa progresso de turma, aprovação, recebimento ou execução. A story histórica de 2026-10-07 continua preservada no checkout original como evidência de origem, mas suas limitações antigas de lint/build foram superadas pelos gates verdes do candidato atual. Nenhum deploy ou ação externa foi realizado.
+A seleção indica apenas consulta ao guia; não representa progresso de turma, aprovação, recebimento ou execução. A story histórica de 2026-10-07 continua preservada no checkout original como evidência de origem, mas suas limitações antigas de lint/build foram superadas pelos gates verdes do candidato atual. O mesmo Git tree foi publicado posteriormente pelo [pipeline 40532481861](https://github.com/PedroAu/rh-cursos-site/actions/runs/40532481861); a publicação não transforma a superfície informativa em execução operacional.

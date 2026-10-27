@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review
+Done — E2E administrativo isolado, handoff e publicação técnica concluídos
 
 ## Executor Assignment
 
@@ -78,8 +78,8 @@ assignment_basis: "executor-assignment: frontend_ui_without_api_or_data_changes"
   - [x] Adicionar/ajustar testes de renderização para título, navegação, status e tipo.
   - [x] Adicionar/ajustar teste E2E da rota, incluindo reload e viewport móvel.
   - [x] Executar lint, typecheck, build e suíte de testes aplicável; registrar evidências no Dev Agent Record.
-- [ ] Preparar handoff operacional (AC: 9)
-  - [ ] Entregar a story e o SHA candidato ao `@devops` sem executar push, merge ou deploy neste escopo.
+- [x] Preparar handoff operacional (AC: 9)
+  - [x] Entregar a story e o SHA candidato ao `@devops` sem executar push, merge ou deploy neste escopo.
   - [x] Registrar que o run `32285049727` teve deploy pulado e que o `workflow_dispatch` posterior é obrigatório quando o run automático não promover frontend.
 
 ## Dev Notes
@@ -171,14 +171,14 @@ GPT-5 Codex (Dex/@dev)
  - @architect: PASS WITH CONCERNS, sem bloqueadores; testes de contrato/read model 18/18 e validação de limites do diff aprovados.
  - E2E `tests/admin-crud.spec.ts` atualizado, mas não executado nesta sessão: exige ambiente Supabase isolado com sessão administrativa e escrita autorizada.
 
-### Completion Notes List
+### Completion Notes List (estado original de 19/08/2026)
 
  - A navegação desktop/mobile e o título do recurso agora usam exatamente `Pré-inscrições e matrículas` na rota canônica `/admin/inscricoes`.
  - A descrição contextualiza o ciclo completo; a tabela exibe `Tipo de inscrição` com badge textual, fallback para ausência e valor preservado no CSV.
  - Status permanece textual, com os cinco valores de domínio preservados e nome acessível `Status: <valor>`; handlers de CRUD, exportação, hidratação e contratos não foram alterados.
  - Nenhum arquivo de API, read model, banco, RLS, auth/permissões ou workflow foi modificado.
- - A story está `Ready for Review`; o concern não bloqueante é a execução do E2E administrativo, que depende de ambiente Supabase isolado com sessão administrativa e escrita autorizada.
- - O SHA candidato e o handoff final de publicação permanecem para `@devops`; não foram executados push, merge ou deploy neste escopo.
+ - Naquele momento, a story permaneceu `Ready for Review`; o concern não bloqueante era a execução do E2E administrativo em ambiente Supabase isolado.
+ - Naquele escopo, o SHA candidato e o handoff final de publicação permaneceram para `@devops`; a reconciliação de 27/10/2026 abaixo registra a conclusão posterior.
 
 ### File List
 
@@ -191,6 +191,14 @@ GPT-5 Codex (Dex/@dev)
 Não foram incluídos arquivos de API, banco, permissões ou `.aiox/project-status.yaml`.
 
 ## QA Results
+
+### Reconciliação operacional — 27/10/2026
+
+- o E2E administrativo antes pendente passou na suíte completa local (199 aprovados, zero falhas) e no job remoto isolado [122280268686](https://github.com/PedroAu/rh-cursos-site/actions/runs/40530109259/job/122280268686);
+- o handoff foi absorvido pelo `main` publicado no commit `91ec57653f0c27a713e86d584a7dd0d0c011d11a`;
+- o pipeline de produção [40532481861](https://github.com/PedroAu/rh-cursos-site/actions/runs/40532481861) concluiu com sucesso.
+
+Isso resolve o concern E2E e o AC9 sem alterar contratos, permissões ou dados.
 
 ### @architect (Aria) — 2026-08-19
 

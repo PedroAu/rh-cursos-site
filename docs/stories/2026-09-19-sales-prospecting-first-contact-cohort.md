@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review
+Done — QA aprovado, merge e piloto autorizado concluídos; expansão comercial permanece separada
 
 ## Executor Assignment
 
@@ -377,6 +377,10 @@ Codex (GPT-5)
 - `supabase/tests/database/sales-reactivation-orchestrator.test.sql`
 
 ## QA Results
+
+### Reconciliação de fechamento — 27/10/2026
+
+O veredito QA abaixo recomendava `Ready for Done` após merge. A própria trilha de mudanças registra PRs integradas, piloto manual autorizado, telemetria, correção EventBridge e rollback seguro. A regressão atual do pacote de reativação/prospecção passou no pipeline [40530109259](https://github.com/PedroAu/rh-cursos-site/actions/runs/40530109259). Marcar esta story como `Done` não autoriza expansão da coorte, novo lote ou mensagem adicional.
 
 ### Revisão final de QA — 2026-09-21
 

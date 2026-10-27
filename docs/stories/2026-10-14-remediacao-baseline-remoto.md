@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review
+Done — baseline remoto estabilizado, integrado e revalidado no release de 27/10/2026
 
 ## Contexto
 
@@ -37,6 +37,8 @@ O baseline de `origin/main` apresenta falhas de ambiente E2E, fixtures/baselines
 - Um advisory mitigado por patch continua visível no `npm audit`; a evidência deve distinguir atualização oficial de mitigação local.
 
 ## Evidências
+
+- Fechamento atual: o pipeline integral [40530109259](https://github.com/PedroAu/rh-cursos-site/actions/runs/40530109259) passou no mesmo conteúdo publicado; a revalidação local de 27/10 registrou 1.281 unitários, 538 testes de banco, 199 Playwright aprovados e build verde. Executado sobre o `package-lock.json` atual, `npm audit --audit-level=high` retornou `found 0 vulnerabilities`. Os advisories descritos abaixo pertencem ao baseline histórico anterior e não ao lockfile publicado atual.
 
 - Instalação reproduzível: `npm ci` aplicou com sucesso os patches de `@opennextjs/cloudflare@1.20.11` e `braces@3.0.3`.
 - Compatibilidade Linux: o primeiro pipeline remoto (`38665790952`) revelou erro de parsing no patch manual de `braces`; o patch foi regenerado pelo `patch-package@8.0.1` e validado em instalação limpa com Node 24/Debian, seguida de 47/47 regressões aprovadas.

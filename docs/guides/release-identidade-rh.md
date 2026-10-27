@@ -1,6 +1,6 @@
 # Runbook de release — identidade RH Cursos
 
-Este runbook prepara uma publicação futura da Épica 22. Ele não autoriza nem registra deploy. O candidato atual está em **Ready for Review local**; G4 e G5 permanecem abertos.
+Este runbook preserva o procedimento de release da Épica 22 e agora registra a primeira execução autorizada. A release técnica de 27/10/2026 está documentada em [`release-production-2026-10-27.md`](../qa/release-production-2026-10-27.md). O procedimento abaixo continua sendo o contrato para novas publicações e rollbacks; não autoriza automaticamente uma release futura.
 
 ## Responsabilidades
 
@@ -52,7 +52,7 @@ Conferir presença e escopo sem copiar valores para logs ou documentos:
 
 Para E2E isolado, conferir também os nomes `E2E_SUPABASE_URL`, `E2E_SUPABASE_FUNCTIONS_URL`, `E2E_SUPABASE_PUBLISHABLE_KEY`, `E2E_SUPABASE_SERVICE_ROLE_KEY`, `E2E_AUTH_SESSION_SECRET`, `E2E_SUPABASE_PROJECT_REF` e `PRODUCTION_SUPABASE_PROJECT_REF`.
 
-## Sequência futura de publicação
+## Sequência padrão de publicação
 
 1. Fixar commit, build ID, manifesto e hash do artefato candidato.
 2. Reexecutar CI sobre o commit imutável, mantendo os prefixos protegidos fora dos testes da Épica 22.
@@ -92,7 +92,8 @@ Como contenção local da apresentação, a remoção de `data-rh-ui="v3"` do wr
 ## Estado atual
 
 - G3: **PASS local**.
-- Readiness: **Ready for Review local**.
-- G4: **NOT RUN / AWAITING USER AUTHORIZATION**.
-- G5: **NOT RUN / REQUIRES RELEASE**.
-- Deploy e publicação: **não executados**.
+- Readiness do candidato: **PASS**, com Git tree local idêntico ao publicado.
+- G4: **AUTHORIZED AND EXECUTED** em 27/10/2026 para `91ec57653f0c27a713e86d584a7dd0d0c011d11a`.
+- G5 técnico imediato: **PASS** para pipeline, migrations, deploy, Edge Functions e smoke seguro.
+- G5 comercial/humano: **OPEN** para cobrança e envio reais parametrizados, janela de observação e sign-off humano.
+- Deploy e publicação: **executados** no [run 40532481861](https://github.com/PedroAu/rh-cursos-site/actions/runs/40532481861).

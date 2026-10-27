@@ -1,6 +1,6 @@
 # Blog: separar acervo e editor
 
-Status: Ready for Review
+Status: Done — critérios, regressão integral e publicação técnica confirmados
 
 ## Solicitação
 
@@ -22,6 +22,12 @@ Refinar a gestão do blog para que o acervo e o formulário de edição ocupem p
 - Navegação acervo → edição → prévia → acervo verificada no navegador local.
 - Campos de conteúdo e título ajustados para ocupar a largura do editor.
 - Nenhuma migration ou alteração de banco necessária para este refinamento.
+
+## Reconciliação pós-publicação — 27/10/2026
+
+- testes focados históricos permaneceram cobertos pela suíte atual de 1.281 unitários e pelo Playwright completo com 199 aprovados e zero falhas;
+- rotas `/admin/blog`, `/admin/blog/novo` e `/admin/blog/[id]/editar` foram compiladas no build de produção;
+- pipeline de produção [40532481861](https://github.com/PedroAu/rh-cursos-site/actions/runs/40532481861) concluído com sucesso no conteúdo publicado.
 
 ## File List
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review
+Done — gate arquitetural aprovado, hotfix integrado e smoke público de produção revalidado em 27/10/2026
 
 ## Executor Assignment
 
@@ -33,7 +33,7 @@ assignment_basis: "executor-assignment: code_general"
 
 ## Contexto
 
-- A REC-409 AC4 exige que o smoke do pipeline de produção permaneça no Environment `production`, limitado a rotas públicas e sem habilitar escritas no banco.
+- A REC-412 AC4 exige que o smoke do pipeline de produção permaneça no Environment `production`, limitado a rotas públicas e sem habilitar escritas no banco.
 - O Production Pipeline run `32264880709` falhou no smoke porque o slug de curso codificado em `tests/smoke-crawl.spec.ts` ficou obsoleto e retornou `404`.
 - O diff `85161c8` substitui o slug mutável pela descoberta de uma rota canônica publicada a partir de `/cursos`, preserva os slugs controlados pelo baseline determinístico e adiciona falha explícita quando o catálogo não oferece um curso publicado.
 - O hotfix emergencial `85161c8` já existe em `HEAD`, motivado pelo incidente do pipeline. Este Draft realiza sua adoção e revisão constitucional posterior, com foco em Story-Driven Development, No Invention e Quality First; não autoriza nova implementação de código.
@@ -44,7 +44,7 @@ assignment_basis: "executor-assignment: code_general"
 1. O smoke conectado ao catálogo real não contém slug mutável de curso como caminho fixo.
 2. O smoke acessa `/cursos`, descobre um link canônico no formato `/cursos/{slug}` para um curso publicado e valida essa rota com o crawler público existente.
 3. Se o catálogo publicado estiver vazio ou não expuser uma rota canônica de detalhe, o teste falha explicitamente com mensagem diagnóstica; o cenário não é pulado silenciosamente.
-4. A descoberta e a validação permanecem públicas e estritamente read-only: sem autenticação, flags de escrita ou mutação de dados, preservando a REC-409 AC4.
+4. A descoberta e a validação permanecem públicas e estritamente read-only: sem autenticação, flags de escrita ou mutação de dados, preservando a REC-412 AC4.
 5. No baseline determinístico, os slugs controlados de curso e blog permanecem inalterados e continuam sendo validados diretamente; a descoberta dinâmica não substitui esse baseline.
 6. A adoção fecha somente se test com 184 cenários, lint, typecheck, build, smoke 12/12, audit e secretlint estiverem verdes. O smoke 12/12 comprova o caminho positivo com curso descoberto; os casos de catálogo vazio e link inadequado são comprovados por inspeção dos dois asserts diagnósticos do diff `85161c8`, sem alegar cobertura automatizada negativa inexistente.
 
@@ -100,8 +100,8 @@ assignment_basis: "executor-assignment: code_general"
   - [x] Documentar a inspeção dos dois asserts diagnósticos como evidência dos caminhos negativos; não registrar catálogo vazio ou link inadequado como cenários automatizados executados.
   - [x] Confirmar audit e secretlint sem bloqueadores.
 - [x] Submeter o diff e as evidências ao quality gate independente `@architect` (AC: 1-6)
-  - [x] Demonstrar que o único arquivo de código do commit é o smoke e que a segunda alteração é a documentação da REC-409.
-  - [x] Obter veredito arquitetural independente, mantendo a story em `Ready for Review` para o gate pré-push.
+  - [x] Demonstrar que o único arquivo de código do commit é o smoke e que a segunda alteração é a documentação da REC-412.
+  - [x] Obter veredito arquitetural independente, mantendo a story naquele ciclo em `Ready for Review` para o gate pré-push.
 - [x] Realizar handoff documental após aprovação (AC: 6)
   - [x] Encaminhar o SHA aprovado e as evidências dos gates para a story [Hotfix: desbloquear deploy da correção de pré-inscrições](./2026-08-19-hotfix-desbloquear-deploy-pre-inscricoes.md).
   - [x] Não executar nenhuma atividade de deploy dentro desta story.
@@ -110,10 +110,10 @@ assignment_basis: "executor-assignment: code_general"
 
 ### Evidências de entrada
 
-- **REC-409 AC4:** smoke de produção limitado a rotas públicas e sem escrita no banco. [Fonte: `docs/stories/2026-08-03-rec-409-isolar-e2e-supabase-ci.md#acceptance-criteria`]
+- **REC-412 AC4:** smoke de produção limitado a rotas públicas e sem escrita no banco. [Fonte: `docs/stories/2026-08-03-rec-409-isolar-e2e-supabase-ci.md#acceptance-criteria`]
 - **Run que revelou a regressão:** Production Pipeline `32264880709`, com `404` causado pelo slug obsoleto em `tests/smoke-crawl.spec.ts`.
 - **Hotfix existente em HEAD:** `85161c8`, criado em resposta ao incidente do pipeline e submetido nesta story à adoção/revisão constitucional posterior.
-- **Composição real do commit:** `85161c8` altera `tests/smoke-crawl.spec.ts` (único arquivo de código) e `docs/stories/2026-08-03-rec-409-isolar-e2e-supabase-ci.md` (documentação REC-409). Não é um commit exclusivo de um único arquivo.
+- **Composição real do commit:** `85161c8` altera `tests/smoke-crawl.spec.ts` (único arquivo de código) e `docs/stories/2026-08-03-rec-409-isolar-e2e-supabase-ci.md` (documentação REC-412). Não é um commit exclusivo de um único arquivo.
 - **Comportamento do código:** o diff adiciona descoberta via `/cursos`, dois asserts diagnósticos e preserva o baseline determinístico.
 
 ### Contrato derivado do diff `85161c8`
@@ -130,7 +130,7 @@ assignment_basis: "executor-assignment: code_general"
 ### Adoção constitucional
 
 - O código emergencial antecedeu esta story por causa do incidente no Production Pipeline run `32264880709`.
-- Esta story não transforma a exceção em fluxo padrão: ela registra a motivação, valida o escopo contra REC-409 AC4, reexecuta os gates Quality First e exige revisão independente de `@architect`.
+- Esta story não transforma a exceção em fluxo padrão: ela registra a motivação, valida o escopo contra REC-412 AC4, reexecuta os gates Quality First e exige revisão independente de `@architect`.
 - Nenhuma nova implementação de código é autorizada. Uma divergência encontrada na validação deve gerar trabalho separado, sem ampliar este hotfix.
 
 ### Project Structure Notes
@@ -152,10 +152,10 @@ assignment_basis: "executor-assignment: code_general"
 5. **Segurança por inspeção:** confirmar que o diff não autentica, habilita escrita ou modifica dados.
 6. **Regressão automatizada:** test 184, lint, typecheck, build, smoke 12/12, audit e secretlint verdes.
 
-## Handoff
+## Handoff original de 19/08/2026
 
 - **Próxima story:** [Hotfix: desbloquear deploy da correção de pré-inscrições](./2026-08-19-hotfix-desbloquear-deploy-pre-inscricoes.md).
-- **Condição:** esta story está `Ready for Review`, o gate de `@architect` aprovou o diff e todas as evidências técnicas estão registradas.
+- **Condição naquele ciclo:** a story ficou `Ready for Review`, o gate de `@architect` aprovou o diff e todas as evidências técnicas foram registradas. A promoção posterior a `Done` está reconciliada no QA Results.
 - **Limite:** o handoff transfere somente SHA e evidências; toda atividade remota ou operacional pertence à story companheira.
 
 ## Story Draft Checklist Result
@@ -166,9 +166,9 @@ assignment_basis: "executor-assignment: code_general"
 
 | Category | Status | Issues |
 |---|---|---|
-| 1. Goal & Context Clarity | PASS | Objetivo de adoção constitucional, emergência do run `32264880709`, REC-409 AC4 e handoff estão explícitos. |
-| 2. Technical Implementation Guidance | PASS | O hotfix já existe em HEAD; validação separa o único arquivo de código da alteração documental REC-409 e não autoriza novo código. |
-| 3. Reference Effectiveness | PASS | REC-409 AC4, run e composição real do diff `85161c8` são identificados e resumidos no contexto relevante. |
+| 1. Goal & Context Clarity | PASS | Objetivo de adoção constitucional, emergência do run `32264880709`, REC-412 AC4 e handoff estão explícitos. |
+| 2. Technical Implementation Guidance | PASS | O hotfix já existe em HEAD; validação separa o único arquivo de código da alteração documental REC-412 e não autoriza novo código. |
+| 3. Reference Effectiveness | PASS | REC-412 AC4, run e composição real do diff `85161c8` são identificados e resumidos no contexto relevante. |
 | 4. Self-Containment Assessment | PASS | A story contém slugs determinísticos, descoberta canônica, limites read-only, dois asserts diagnósticos e justificativa constitucional. |
 | 5. Testing Guidance | PASS | Smoke 12/12 está limitado ao caminho positivo; os dois caminhos negativos estão corretamente classificados como inspeção, além dos demais gates mensuráveis. |
 | 6. CodeRabbit Integration (conditional) | N/A | Integração não habilitada no `core-config.yaml`; gate independente `@architect` definido. |
@@ -184,7 +184,7 @@ assignment_basis: "executor-assignment: code_general"
 |---|---:|---|---|
 | 2026-08-19 | 0.1 | Draft local da implementação do smoke dinâmico; checklist executado. | River (@sm) |
 | 2026-08-19 | 0.2 | NO-GO do PO sanado: adoção constitucional do hotfix em HEAD, composição real do commit e evidência negativa por inspeção; checklist reexecutado. | River (@sm) |
-| 2026-08-19 | 0.3 | Validação PO estrita: GO. Aprovada a adoção/revisão do hotfix emergencial após confirmar a composição real de `85161c8`, aderência à REC-409 AC4, rastreabilidade do run `32264880709` e distinção entre smoke positivo automatizado e caminhos negativos por inspeção. | Pax (@po) |
+| 2026-08-19 | 0.3 | Validação PO estrita: GO. Aprovada a adoção/revisão do hotfix emergencial após confirmar a composição real de `85161c8`, aderência à REC-412 AC4, rastreabilidade do run `32264880709` e distinção entre smoke positivo automatizado e caminhos negativos por inspeção. | Pax (@po) |
 | 2026-08-19 | 0.4 | Adoção documental concluída e movida para Ready for Review; diff, asserts diagnósticos, contrato read-only e gates verdes registrados. Gate independente de `@architect` e handoff operacional permanecem pendentes. | Dex (@dev) |
 | 2026-08-19 | 0.5 | Gate arquitetural independente aprovado com concern não bloqueante: os ramos negativos têm asserts explícitos, mas ainda não possuem cenários automatizados isolados. | Aria (@architect) |
 
@@ -222,10 +222,14 @@ GPT-5 (Codex), persona Dex (`@dev`).
 
 ## QA Results
 
+### Reconciliação pós-publicação — 27/10/2026
+
+O gate arquitetural abaixo já não possui pendência operacional: o mesmo comportamento está em `main`, o pipeline de produção [40532481861](https://github.com/PedroAu/rh-cursos-site/actions/runs/40532481861) passou e o catálogo/curso publicado foram exercitados pelo smoke público somente leitura. Nenhuma escrita de produção foi habilitada.
+
 ### Gate arquitetural independente — 2026-08-19
 
 **Veredito:** PASS, com 1 concern não bloqueante.
-**Escopo revisado:** commit `85161c8027d6161d653afa7aceca0578137204f7`, diff de `tests/smoke-crawl.spec.ts`, REC-409 AC4 e evidências técnicas desta story.
+**Escopo revisado:** commit `85161c8027d6161d653afa7aceca0578137204f7`, diff de `tests/smoke-crawl.spec.ts`, REC-412 AC4 e evidências técnicas desta story.
 **Bloqueadores:** nenhum.
 
 #### Decisão arquitetural
@@ -236,10 +240,10 @@ A descoberta dinâmica é adequada exclusivamente para o smoke conectado ao cat�
 
 | Dimensão | Resultado | Evidência |
 |---|---|---|
-| Arquitetura e escopo | PASS | O único código alterado é o smoke; a aplicação, o modelo de dados e o pipeline não mudam. A segunda alteração de `85161c8` é somente a File List da REC-409. |
+| Arquitetura e escopo | PASS | O único código alterado é o smoke; a aplicação, o modelo de dados e o pipeline não mudam. A segunda alteração de `85161c8` é somente a File List da REC-412. |
 | Determinismo | PASS | `deterministicDynamicPaths` preserva os slugs controlados sob `PLAYWRIGHT_TEST_BUILD === "1"`; produção descobre somente uma rota `/cursos/{slug}` do catálogo real. |
 | Falha explícita | PASS | Resposta de `/cursos` abaixo de `400`, existência de link de curso e existência de rota canônica possuem asserts diagnósticos; nenhum caminho vazio é ignorado. |
-| Segurança read-only | PASS | O bloco público adiciona apenas navegação GET e leitura de DOM. Não há autenticação, segredo, flag de escrita, chamada de mutação ou alteração de dados. A REC-409 AC4 é preservada. |
+| Segurança read-only | PASS | O bloco público adiciona apenas navegação GET e leitura de DOM. Não há autenticação, segredo, flag de escrita, chamada de mutação ou alteração de dados. A REC-412 AC4 é preservada. |
 | Risco operacional | PASS | A rota descoberta reutiliza `crawl`, incluindo status HTTP, error boundary, `pageerror` e `console.error`. A página `/cursos` também permanece na lista pública regular. |
 | Quality First | PASS | Reexecução independente: `npm test` = 184 passados e 1 skip esperado; `npm run test:e2e:public` = 12/12; `git diff --check` no worktree e em `85161c8^..85161c8` = PASS. Evidências registradas de lint, typecheck, build, audit e secretlint também estão verdes; nenhum finding CRITICAL do CodeRabbit. |
 
@@ -247,4 +251,4 @@ A descoberta dinâmica é adequada exclusivamente para o smoke conectado ao cat�
 
 **ARQ-01 — cobertura automatizada dos ramos negativos (MEDIUM / CONCERNS).** O finding `major` do CodeRabbit é procedente quanto à ausência de cenários isolados que materializem catálogo vazio e links inadequados. O risco é de regressão futura das mensagens/condições sem detecção local específica; não é um defeito funcional ou de segurança comprovado no hotfix atual. Os dois asserts foram inspecionados, o caminho positivo passou em produção conectada e a AC6 declara explicitamente o limite dessa evidência. Recomenda-se abrir trabalho separado para extrair a seleção canônica para uma unidade testável ou adicionar fixtures Playwright negativas, sem ampliar este hotfix.
 
-**Conclusão:** o diff está arquiteturalmente aprovado para o handoff documental à story de deploy. A story deve permanecer `Ready for Review`; promoção para `Done` pertence ao gate de ciclo posterior.
+**Conclusão original de 19/08/2026:** o diff foi aprovado para o handoff documental e permaneceu `Ready for Review` até o ciclo posterior. A reconciliação pós-publicação de 27/10/2026, registrada acima, satisfez esse gate e promoveu a story a `Done`.

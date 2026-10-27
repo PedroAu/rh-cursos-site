@@ -1,10 +1,12 @@
 # Épica 22 — readiness local do candidato
 
+> **Atualização pós-release (27/10/2026):** o usuário autorizou G4 e a publicação foi executada sobre `main` no commit `91ec57653f0c27a713e86d584a7dd0d0c011d11a`. Deploy, migrations remotas, secrets por nome, Edge Functions e smoke técnico passaram. O registro auditável atual está em [`release-production-2026-10-27.md`](release-production-2026-10-27.md). O conteúdo abaixo preserva a evidência histórica do candidato local de 08/10/2026.
+
 **Data:** 08/10/2026
 **Estado:** **Ready for Review local**
 **G3:** PASS local, conforme [`epic22-g3-identidade-rh.md`](epic22-g3-identidade-rh.md)
-**G4:** `NOT RUN / AWAITING USER AUTHORIZATION`
-**G5:** `NOT RUN / REQUIRES RELEASE`
+**G4:** `AUTHORIZED AND EXECUTED` em 27/10/2026
+**G5:** `TECHNICAL PASS / COMMERCIAL AND HUMAN SIGN-OFF OPEN`
 
 ## Identificação do candidato
 
@@ -39,15 +41,15 @@ O arquivo em `/tmp` é uma evidência local efêmera, não um artefato publicado
 - Runbook futuro: [`release-identidade-rh.md`](../guides/release-identidade-rh.md)
 - Candidato e hashes: [`epic22-candidate-manifest.json`](epic22-candidate-manifest.json)
 
-## Pendências para uma decisão futura de publicação
+## Pendências registradas antes da publicação — estado atualizado
 
-- Revisão humana final das evidências visuais e do candidato manifestado.
-- Sessão manual com leitor de tela e zoom nativo a 200%, ou decisão explícita sobre a evidência equivalente já produzida.
-- Aceite da divergência de LCP simulado versus observado e definição de monitoramento de campo após release; INP permanece sem aprovação de campo.
-- Identificação e disponibilidade do artefato estável anterior, com seu hash e owner operacional.
-- Conferência das variáveis do ambiente de produção, sem imprimir valores.
-- Autorização direta do usuário para G4, workflows, deploy e publicação.
+- **Aberta:** revisão humana final das evidências visuais e do candidato manifestado.
+- **Aberta:** sessão manual com leitor de tela e zoom nativo a 200%, ou decisão explícita sobre a evidência equivalente já produzida.
+- **Aberta:** aceite da divergência de LCP simulado versus observado e definição de monitoramento de campo após release; INP permanece sem aprovação de campo.
+- **Resolvida em 27/10/2026:** versão anterior do Worker identificada como `22023b9b-e845-4b98-af45-a36f64478005`; owner operacional continua sendo `@devops`.
+- **Resolvida em 27/10/2026:** presença das variáveis do ambiente de produção conferida por nome, sem imprimir valores.
+- **Resolvida em 27/10/2026:** autorização direta do usuário para G4, workflows, deploy e publicação recebida e executada.
 
 ## Decisão atual
 
-O candidato está pronto para revisão local. Nenhum push, PR, workflow remoto, deploy, migração, publicação, `verify:workers` ou smoke de produção foi executado.
+O candidato histórico foi promovido e a release técnica está publicada. O pipeline oficial, as migrations remotas, o frontend, as Edge Functions e os smokes seguros passaram. Pagamento e envio reais não foram executados sem parâmetros explícitos, e os review gates humanos continuam abertos; por isso G5 não está encerrado como homologação comercial/humana.

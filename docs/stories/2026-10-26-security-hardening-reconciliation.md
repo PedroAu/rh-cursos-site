@@ -1,6 +1,6 @@
 # Reconciliação do hardening de segurança
 
-Status: Done localmente em 2026-10-26. Nenhum deploy, migration remota ou alteração de ambiente externo faz parte desta entrega.
+Status: Done localmente em 2026-10-26 e publicado em produção em 27/10/2026; medição longitudinal de produção permanece aberta.
 
 ## Escopo reconciliado
 
@@ -30,4 +30,6 @@ A story antiga `2026-10-13-auditoria-seguranca-ecc.md` permanece preservada no c
 
 ## Limites
 
-Este estado prova implementação e testes locais no código corrente. Não prova que o commit foi enviado, implantado, que migrations foram executadas remotamente, nem que o comportamento de produção foi medido após deploy.
+O estado original prova implementação e testes locais no código corrente. A release posterior prova que o commit foi publicado, as migrations ficaram sincronizadas até `20261027112000`, o frontend e as Edge Functions foram implantados e os smokes negativos seguros passaram. Ela não prova ausência longitudinal de incidentes, cobertura manual completa, pagamento real nem entrega real de mensagens.
+
+Evidência pós-publicação: [`docs/qa/release-production-2026-10-27.md`](../qa/release-production-2026-10-27.md).
