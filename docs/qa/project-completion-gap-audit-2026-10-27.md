@@ -77,6 +77,8 @@ As stories 22.0 a 22.20 estão implementadas, testadas e publicadas, mas permane
 
 Nenhum teste automatizado substitui esse aceite editorial, visual e operacional.
 
+O pacote revisável, com 22 capturas persistentes, hashes e opções de decisão, está em [`epic22-human-signoff-2026-10-27.md`](epic22-human-signoff-2026-10-27.md).
+
 ## Gates comerciais externos
 
 | Gate | Parâmetros mínimos | Estado |

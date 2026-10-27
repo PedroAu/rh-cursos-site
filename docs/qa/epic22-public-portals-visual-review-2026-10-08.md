@@ -23,7 +23,7 @@ Todas as stories foram verificadas em **375, 768 e 1440 CSS px**, além de **720
 
 Revisão humana das capturas: identidade, hierarquia, densidade, legibilidade, cartões, navegação, feedback e reflow. Foram verificadas as capturas dos viewports e feitas capturas adicionais dos elementos corrigidos, para evitar a redução de páginas muito longas.
 
-Evidências: [pasta de capturas e logs](../../../outputs/epic22-public-portals-visual-2026-10-08/), [catálogo mobile](../../../outputs/epic22-public-portals-visual-2026-10-08/human-courses-375.png), [destaque editorial](../../../outputs/epic22-public-portals-visual-2026-10-08/human-blog-375.png), [artigo mobile](../../../outputs/epic22-public-portals-visual-2026-10-08/human-post-375.png), [modal de orçamento](../../../outputs/epic22-public-portals-visual-2026-10-08/human-in-company-375.png), [login mobile](../../../outputs/epic22-public-portals-visual-2026-10-08/login-375.png), [confirmação mobile](../../../outputs/epic22-public-portals-visual-2026-10-08/confirmation-375.png), [portal do aluno](../../../outputs/epic22-public-portals-visual-2026-10-08/portal-student-768.png), [portal do instrutor](../../../outputs/epic22-public-portals-visual-2026-10-08/portal-instructor-1440.png).
+As capturas efêmeras originais não permaneceram disponíveis no checkout. O conjunto representativo foi reconstruído e versionado em 27/10/2026 sobre o candidato publicado: [pasta persistente](evidence/epic22-signoff-2026-10-27/public-portals/), [catálogo mobile](evidence/epic22-signoff-2026-10-27/public-portals/courses-375.png), [destaque editorial](evidence/epic22-signoff-2026-10-27/public-portals/blog-375.png), [artigo mobile](evidence/epic22-signoff-2026-10-27/public-portals/post-375.png), [modal de orçamento](evidence/epic22-signoff-2026-10-27/public-portals/quote-invalid-375.png), [login mobile](evidence/epic22-signoff-2026-10-27/public-portals/login-375.png), [confirmação mobile](evidence/epic22-signoff-2026-10-27/public-portals/confirmation-375.png), [portal do aluno desktop](evidence/epic22-signoff-2026-10-27/public-portals/portal-student-1440.png) e [portal do instrutor](evidence/epic22-signoff-2026-10-27/public-portals/portal-instructor-1440.png). A decisão humana consolidada está em [`epic22-human-signoff-2026-10-27.md`](epic22-human-signoff-2026-10-27.md).
 
 ## Correções concluídas
 
@@ -59,7 +59,7 @@ O runner allowlisted inclui `tests/storybook-public-integrated-v3.spec.ts` e a s
 
 ## Pendência não bloqueadora
 
-**P3 — concordância editorial com um registro:** os KPIs de Sobre mantêm “Cursos publicados”/“Trilhas de conhecimento”, e o contador do blog mantém “1 publicações”. São rótulos legíveis, sem impacto nos gates; falta ajustar sua concordância singular. Registrada ao congelar o lote, sem ampliar a rodada de alterações finais.
+**P3 histórico — concordância editorial com um registro:** o lote original registrou “1 publicações”. A captura persistente atual [`blog-375.png`](evidence/epic22-signoff-2026-10-27/public-portals/blog-375.png) mostra `1 publicação`; a pendência editorial foi resolvida no estado publicado.
 
 ## Limites do parecer
 
@@ -91,4 +91,4 @@ Harness:
 - `tests/storybook-portals-v3.spec.ts`
 - `scripts/run-storybook-a11y.mjs`
 
-Proveniência e hashes destes arquivos: [manifest da revisão](../../../outputs/epic22-public-portals-visual-2026-10-08/review-manifest.json).
+O manifesto efêmero original não permaneceu no checkout. A reconstrução persistente atual possui [manifesto SHA-256 versionado](evidence/epic22-signoff-2026-10-27/manifest.sha256).
