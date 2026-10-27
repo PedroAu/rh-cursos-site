@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
   deploy-functions:
@@ -35,11 +34,6 @@ jobs:
         uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
         with:
           version: 2.105.0
-
-      - name: Authenticate GHCR image pulls
-        env:
-          GHCR_TOKEN: ${{ github.token }}
-        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
 
       - name: Link project
         run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
@@ -80,6 +74,7 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_INTERNAL_IMAGE_REGISTRY: public.ecr.aws
 
       - name: Summary
         run: |

@@ -181,9 +181,6 @@ jobs:
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     environment: e2e
-    permissions:
-      contents: read
-      packages: read
     concurrency:
       group: e2e-supabase-isolated
       cancel-in-progress: false
@@ -213,10 +210,6 @@ jobs:
       - uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
         with:
           version: 2.105.0
-      - name: Authenticate GHCR image pulls
-        env:
-          GHCR_TOKEN: ${{ github.token }}
-        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
       - run: npm ci
       - name: Synchronize isolated Edge Functions
         run: |
@@ -239,6 +232,8 @@ jobs:
           retry_supabase supabase functions deploy leads --project-ref "$E2E_SUPABASE_PROJECT_REF"
           retry_supabase supabase functions deploy enrollments --project-ref "$E2E_SUPABASE_PROJECT_REF"
           retry_supabase supabase functions deploy admin-resources --project-ref "$E2E_SUPABASE_PROJECT_REF"
+        env:
+          SUPABASE_INTERNAL_IMAGE_REGISTRY: public.ecr.aws
       - name: Install Playwright browsers
         run: npx playwright install chromium
       - run: npm run build
@@ -340,9 +335,6 @@ jobs:
   db-tests:
     name: DB Tests
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -353,8 +345,6 @@ jobs:
       - uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
         with:
           version: 2.105.0
-      - name: Authenticate GHCR image pulls
-        env:
-          GHCR_TOKEN: ${{ github.token }}
-        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
       - run: npm run test:db
+        env:
+          SUPABASE_INTERNAL_IMAGE_REGISTRY: public.ecr.aws
