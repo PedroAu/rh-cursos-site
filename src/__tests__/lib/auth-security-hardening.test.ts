@@ -45,19 +45,22 @@ describe("SEC-003 authorization requires current assurance", () => {
   });
 });
 describe("SEC-010 production cookies", () => {
-  it("relaxes Secure only for explicitly isolated E2E with three actual loopback URLs", () => {
-    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("E2E_LOCAL_SUPABASE", "1");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321"); vi.stubEnv("PLAYWRIGHT_BASE_URL", "http://127.0.0.1:3000");
+  it("relaxes Secure only for an explicitly isolated E2E app with three actual loopback URLs", () => {
+    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("E2E_ALLOW_INSECURE_LOOPBACK_COOKIES", "1");
+    vi.stubEnv("E2E_TARGET_KIND", "isolated-test"); vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://127.0.0.1:3000");
+    vi.stubEnv("PLAYWRIGHT_BASE_URL", "http://127.0.0.1:3000");
     expect(buildSsrCookieOptions("http://127.0.0.1:3000/api/auth/session").secure).toBe(false);
     expect(buildSsrCookieOptions("https://site.test/api/auth/session").secure).toBe(true);
     expect(buildSsrCookieOptions().secure).toBe(true);
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://localhost.attacker.test");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://localhost.attacker.test");
     expect(buildSsrCookieOptions("http://127.0.0.1:3000").secure).toBe(true);
   });
-  it.each(["E2E_LOCAL_SUPABASE", "PLAYWRIGHT_EXTERNAL_SERVER"])("a %s flag cannot weaken production cookies", (flag) => {
+  it.each(["E2E_ALLOW_INSECURE_LOOPBACK_COOKIES", "PLAYWRIGHT_EXTERNAL_SERVER"])("a %s flag cannot weaken production cookies", (flag) => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv(flag, "1");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
+    vi.stubEnv("E2E_TARGET_KIND", "isolated-test");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://www.rhcursos.com.br");
+    vi.stubEnv("PLAYWRIGHT_BASE_URL", "https://www.rhcursos.com.br");
     expect(buildSsrCookieOptions().secure).toBe(true);
   });
 });

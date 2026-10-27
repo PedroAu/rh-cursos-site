@@ -84,7 +84,7 @@ function isProductionAppOrigin(value) {
 }
 
 const issues = [];
-for (const name of ["E2E_LOCAL_SUPABASE", "PLAYWRIGHT_EXTERNAL_SERVER", "PLAYWRIGHT_TEST_BUILD", "NEXT_PUBLIC_PLAYWRIGHT_TEST_BASELINE"]) {
+for (const name of ["E2E_LOCAL_SUPABASE", "E2E_ALLOW_INSECURE_LOOPBACK_COOKIES", "PLAYWRIGHT_EXTERNAL_SERVER", "PLAYWRIGHT_TEST_BUILD", "NEXT_PUBLIC_PLAYWRIGHT_TEST_BASELINE"]) {
   if (["1", "true"].includes((process.env[name] ?? "").trim().toLowerCase())) {
     issues.push(`- ${name}: flag de teste proibida no deployment de produção`);
   }

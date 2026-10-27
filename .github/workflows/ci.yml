@@ -189,11 +189,13 @@ jobs:
       # the production public URL from the workflow-level environment, because
       # same-origin auth mutations must match this harness origin exactly.
       NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+      E2E_ALLOW_INSECURE_LOOPBACK_COOKIES: '1'
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
       SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_FUNCTIONS_URL: ${{ secrets.E2E_SUPABASE_FUNCTIONS_URL }}
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_SUPABASE_PUBLISHABLE_KEY }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.E2E_SUPABASE_ACCESS_TOKEN }}
       AUTH_SESSION_SECRET: ${{ secrets.E2E_AUTH_SESSION_SECRET }}
       E2E_ALLOW_DATABASE_WRITES: '1'
       E2E_TARGET_KIND: isolated-test
@@ -205,7 +207,20 @@ jobs:
         with:
           node-version: '24'
           cache: 'npm'
+      - uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
+        with:
+          version: 2.105.0
       - run: npm ci
+      - name: Synchronize isolated Edge Functions
+        run: |
+          supabase secrets set \
+            AUTH_SESSION_SECRET="$AUTH_SESSION_SECRET" \
+            PUBLIC_APP_URL="$NEXT_PUBLIC_APP_URL" \
+            EXTRA_ALLOWED_ORIGINS="$NEXT_PUBLIC_APP_URL" \
+            --project-ref "$E2E_SUPABASE_PROJECT_REF"
+          supabase functions deploy leads --project-ref "$E2E_SUPABASE_PROJECT_REF"
+          supabase functions deploy enrollments --project-ref "$E2E_SUPABASE_PROJECT_REF"
+          supabase functions deploy admin-resources --project-ref "$E2E_SUPABASE_PROJECT_REF"
       - name: Install Playwright browsers
         run: npx playwright install chromium
       - run: npm run build

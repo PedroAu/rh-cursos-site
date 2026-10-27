@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { spawnSync } from "node:child_process";
 
 import { expect, test } from "@playwright/test";
 
@@ -36,45 +35,24 @@ async function sameOriginJson(
   }, { path, method, body });
 }
 
-function cleanupDatabaseFixture() {
-  const result = spawnSync(
-    "docker",
-    [
-      "exec",
-      "-i",
-      "supabase_db_site-rh-cursos",
-      "psql",
-      "-U",
-      "postgres",
-      "-d",
-      "postgres",
-      "-v",
-      "ON_ERROR_STOP=1",
-    ],
-    {
-      input: `
-        begin;
-        set local session_replication_role = replica;
-        delete from public.crm_deal_events where deal_id = '${dealId}';
-        delete from public.crm_activities where deal_id = '${dealId}';
-        delete from public.crm_deals where id = '${dealId}';
-        delete from public.lead where id = '${leadId}';
-        commit;
-      `,
-      encoding: "utf8",
-      timeout: 15_000,
-    }
-  );
-
-  if (result.status !== 0) {
-    throw new Error(result.stderr || "Falha ao limpar a fixture local do CRM.");
+async function cleanupDatabaseFixture() {
+  const supabase = createServiceRoleClient();
+  const cleanup = [
+    supabase.from("crm_deal_events").delete().eq("deal_id", dealId),
+    supabase.from("crm_activities").delete().eq("deal_id", dealId),
+    supabase.from("crm_deals").delete().eq("id", dealId),
+    supabase.from("lead").delete().eq("id", leadId),
+  ];
+  for (const operation of cleanup) {
+    const { error } = await operation;
+    if (error) throw error;
   }
 }
 
 test.describe.serial("CRM com SSR, API e Supabase reais", () => {
   test.beforeAll(async () => {
     assertSafeWritableIntegrationEnv();
-    cleanupDatabaseFixture();
+    await cleanupDatabaseFixture();
     const { error } = await createServiceRoleClient().from("lead").insert({
       id: leadId,
       nome: "Contato CRM E2E",
@@ -85,8 +63,8 @@ test.describe.serial("CRM com SSR, API e Supabase reais", () => {
     if (error) throw error;
   });
 
-  test.afterAll(() => {
-    cleanupDatabaseFixture();
+  test.afterAll(async () => {
+    await cleanupDatabaseFixture();
   });
 
   test("persiste oportunidade, atividade, conflito e histórico antes de renderizar a UI", async ({

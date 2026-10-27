@@ -174,6 +174,9 @@ describe("REC-401 production delivery graph", () => {
       .toBe("e2e");
     expect(asRecord(isolatedE2eJob.env, "jobs.e2e-integration.env").NEXT_PUBLIC_APP_URL)
       .toBe("http://127.0.0.1:3100");
+    expect(asRecord(isolatedE2eJob.env, "jobs.e2e-integration.env").E2E_ALLOW_INSECURE_LOOPBACK_COOKIES)
+      .toBe("1");
+    expect(JSON.stringify(isolatedE2eJob)).toContain("Synchronize isolated Edge Functions");
     expect(normalizeExpression(requiredString(productionSmokeJob.if, "jobs.e2e-production-smoke.if")))
       .toBe("inputs.production_safe_smoke == true");
     expect(requiredString(productionSmokeJob.environment, "jobs.e2e-production-smoke.environment"))
