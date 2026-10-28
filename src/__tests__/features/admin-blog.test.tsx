@@ -56,6 +56,19 @@ describe("Gestão do blog em páginas separadas", () => {
     expect(mocks.saveBlogDraft).not.toHaveBeenCalled();
   });
 
+  it("oferece padrões de SEO e preserva personalizações ao salvar", async () => {
+    render(<AdminBlogEditor initialPost={post} />);
+    expect(screen.getByLabelText("Título SEO")).toHaveAttribute("placeholder", post.title);
+    expect(screen.getByLabelText("Descrição SEO")).toHaveAttribute("placeholder", post.summary);
+    expect(screen.getByLabelText(/^URL canônica/)).toHaveValue("");
+    fireEvent.change(screen.getByLabelText("Título SEO"), { target: { value: "Título personalizado" } });
+    fireEvent.change(screen.getByLabelText(/^URL canônica/), { target: { value: "  https://example.com/artigo  " } });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+    await waitFor(() => expect(mocks.saveBlogDraft).toHaveBeenCalledWith(expect.objectContaining({
+      seoTitle: "Título personalizado", canonicalUrl: "https://example.com/artigo", seoDescription: ""
+    }), { silent: false }));
+  });
+
   it("salva as alterações antes de voltar ao acervo", async () => {
     let resolveSave!: (id: string) => void;
     mocks.saveBlogDraft.mockReturnValueOnce(new Promise<string>((resolve) => { resolveSave = resolve; }));
