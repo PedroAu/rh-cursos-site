@@ -39,35 +39,29 @@ test.describe("mensagens de erro do login", () => {
     await page.goto("/login?next=/cursos");
     await page.getByLabel("E-mail").fill(adminEmail);
     await page.getByLabel("Senha").fill(adminPassword);
+    const loginResponsePromise = page.waitForResponse((response) =>
+      response.url().includes("/api/auth/session") && response.request().method() === "POST"
+    );
     await clickEntrar(page);
+    const loginResponse = await loginResponsePromise;
+    expect(loginResponse.status()).toBe(200);
 
     await expect(page).toHaveURL(/\/cursos$/);
-    await expect
-      .poll(async () =>
-        page.evaluate(async () => {
-          const response = await fetch("/api/auth/session", {
-            method: "GET",
-            headers: { Accept: "application/json" },
-            credentials: "include",
-          });
-
-          return {
-            status: response.status,
-            body: await response.json(),
-          };
-        })
-      )
-      .toMatchObject({
-        status: 200,
-        body: {
-          ok: true,
-          authMode: "ssr",
-          session: {
-            role: "admin",
-            email: adminEmail,
-          },
-        },
-      });
+    // O contexto HTTP compartilha o cookie jar do navegador e permanece
+    // estavel enquanto o App Router conclui a transicao da pagina.
+    const sessionUrl = new URL("/api/auth/session", page.url()).toString();
+    const sessionResponse = await page.context().request.get(sessionUrl, {
+      headers: { Accept: "application/json" },
+    });
+    expect(sessionResponse.status()).toBe(200);
+    await expect(sessionResponse.json()).resolves.toMatchObject({
+      ok: true,
+      authMode: "ssr",
+      session: {
+        role: "admin",
+        email: adminEmail,
+      },
+    });
   });
 
   test("logout encerra a sessão e volta a bloquear /admin", async ({ page, baseURL }, testInfo) => {
