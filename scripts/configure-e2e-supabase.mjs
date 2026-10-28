@@ -103,9 +103,14 @@ const values = {
   SUPABASE_FUNCTIONS_URL: `${targetUrl}/functions/v1`,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: publishableKey,
   SUPABASE_SERVICE_ROLE_KEY: serviceRoleKey,
+  // `supabase functions serve` reserva/ignora variáveis `SUPABASE_*` do
+  // env-file. O alias explícito mantém o canal BFF → Edge verificável com a
+  // mesma chave de serviço também no runtime E2E local.
+  EDGE_SERVICE_ROLE_KEY: serviceRoleKey,
   E2E_ALLOW_DATABASE_WRITES: "1",
   E2E_TARGET_KIND: "isolated-test",
   E2E_LOCAL_SUPABASE: localTarget ? "1" : "0",
+  E2E_ALLOW_INSECURE_LOOPBACK_COOKIES: localTarget ? "1" : "0",
   E2E_SUPABASE_PROJECT_REF: targetRef,
   E2E_PRODUCTION_PROJECT_REF: productionRef,
   ...(localTarget

@@ -1,6 +1,6 @@
 # Reconciliação da copy pública aprovada
 
-Status: concluída no candidato local; publicação não autorizada
+Status: concluída no candidato local e publicada em produção em 27/10/2026; aprovação editorial humana permanece separada
 
 ## Decisão de escopo
 
@@ -31,4 +31,15 @@ O primeiro teste da jornada de contato recebeu `503` porque o runtime local das 
 
 ## Limites e rollback
 
-Nenhum deploy, push, publicação, migração remota, pagamento ou envio real foi executado. Os testes de integração usam o ambiente local isolado e não comprovam comportamento no provedor ou em produção. O rollback é o revert do commit desta tranche, incluindo os quatro PNGs de baseline.
+No escopo original desta reconciliação, nenhum deploy, push, publicação, migração remota, pagamento ou envio real foi executado. Posteriormente, a autorização de 27/10/2026 promoveu o mesmo Git tree validado à produção. Pagamento e envio reais continuam não executados. O rollback operacional de produção promove a versão anterior imutável `22023b9b-e845-4b98-af45-a36f64478005` pelo fluxo oficial. O revert deste commit, incluindo os quatro PNGs de baseline, é somente a estratégia de correção do repositório.
+
+## Evidência pós-publicação
+
+- commit publicado: `91ec57653f0c27a713e86d584a7dd0d0c011d11a`;
+- pipeline oficial: [40532481861](https://github.com/PedroAu/rh-cursos-site/actions/runs/40532481861), `success`;
+- home pública: HTTP 200;
+- conteúdo da home conferido no HTML servido: `Cursos de eSocial, Departamento Pessoal e Folha`, `Formação em eSocial, Departamento Pessoal e folha` e `eSocial, DP e folha` presentes;
+- domínio apex: HTTP 308 para `https://www.rhcursos.com.br/`;
+- registro consolidado: [`docs/qa/release-production-2026-10-27.md`](../qa/release-production-2026-10-27.md).
+
+Esses sinais provam publicação do bundle, disponibilidade imediata das rotas e presença dos três trechos estáveis conferidos no HTML da home. Os testes locais do mesmo Git tree ampliam a cobertura da copy; o smoke remoto isoladamente não prova aprovação editorial adicional, indexação, tráfego ou conversão.

@@ -128,7 +128,6 @@ export const publicTestBaselineCourses: Course[] = [
     studentsCount: 24,
     status: "Destaque",
     featured: true,
-    featuredCourseIds: [],
     nextClassId: "class-public-licitacoes-1"
   },
   {
@@ -164,7 +163,6 @@ export const publicTestBaselineCourses: Course[] = [
     studentsCount: 18,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: "class-public-esocial-1"
   },
   {
@@ -193,7 +191,6 @@ export const publicTestBaselineCourses: Course[] = [
     studentsCount: 112,
     status: "Ativo",
     featured: false,
-    featuredCourseIds: [],
     nextClassId: ""
   }
 ];

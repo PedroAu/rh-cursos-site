@@ -39,6 +39,8 @@ type EditorDraft = {
   ogImageUrl: string;
   status: BlogStatus;
   scheduledAt: string;
+  featured: boolean;
+  curationOrder: string;
 };
 
 const emptyDraft: EditorDraft = {
@@ -58,7 +60,9 @@ const emptyDraft: EditorDraft = {
   canonicalUrl: "",
   ogImageUrl: "",
   status: "Rascunho",
-  scheduledAt: ""
+  scheduledAt: "",
+  featured: false,
+  curationOrder: ""
 };
 
 function draftFromPost(post: BlogPost): EditorDraft {
@@ -79,7 +83,9 @@ function draftFromPost(post: BlogPost): EditorDraft {
     canonicalUrl: post.canonicalUrl ?? "",
     ogImageUrl: post.ogImageUrl ?? "",
     status: post.status,
-    scheduledAt: post.scheduledAt ? post.scheduledAt.slice(0, 16) : ""
+    scheduledAt: post.scheduledAt ? post.scheduledAt.slice(0, 16) : "",
+    featured: post.featured ?? false,
+    curationOrder: post.curationOrder?.toString() ?? ""
   };
 }
 
@@ -90,7 +96,19 @@ function statusTone(status: BlogStatus): "success" | "warning" | "muted" | "dang
   return "muted";
 }
 
+function getCurationOrderError(value: string) {
+  const normalized = value.trim();
+  if (!normalized) return null;
+  const parsed = Number(normalized);
+  return /^\d+$/.test(normalized) && Number.isInteger(parsed) && parsed >= 1 && parsed <= 999
+    ? null
+    : "Use um número inteiro entre 1 e 999.";
+}
+
 function toPayload(form: EditorDraft, id?: string): Partial<BlogPost> {
+  const curationOrderError = getCurationOrderError(form.curationOrder);
+  if (curationOrderError) throw new Error(curationOrderError);
+
   return {
     id,
     title: form.title,
@@ -109,7 +127,9 @@ function toPayload(form: EditorDraft, id?: string): Partial<BlogPost> {
     canonicalUrl: form.canonicalUrl,
     ogImageUrl: form.ogImageUrl,
     status: form.status,
-    scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null
+    scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null,
+    featured: form.featured,
+    curationOrder: form.curationOrder.trim() ? Number(form.curationOrder) : null
   };
 }
 
@@ -200,7 +220,7 @@ export function AdminBlogEditor({ initialPost }: { initialPost?: BlogPost }) {
   }, [router, saveBlogDraft, saveBlogContent]);
 
   useEffect(() => {
-    if (!isDirty || isSaving || !form.title.trim() || !form.author.trim()) return;
+    if (!isDirty || isSaving || !form.title.trim() || !form.author.trim() || getCurationOrderError(form.curationOrder)) return;
     const timer = setTimeout(() => {
       void persistCurrent(true).catch(() => setFeedback("Não foi possível salvar automaticamente. Tente salvar novamente."));
     }, 1400);
@@ -345,6 +365,26 @@ export function AdminBlogEditor({ initialPost }: { initialPost?: BlogPost }) {
                 <div className="md:col-span-2"><Input label="Título" value={form.title} maxLength={240} onChange={(event) => updateField("title", event.target.value)} /></div>
                 <label className="grid gap-2 text-sm font-medium text-tk-ink">Categoria<select className="h-11 rounded-tk-input border border-tk-line bg-tk-surface px-4 text-sm" value={form.category} onChange={(event) => updateField("category", event.target.value as BlogPost["category"])}>{categories.map((category) => <option key={category}>{category}</option>)}</select></label>
                 <Input label="Autor" value={form.author} onChange={(event) => updateField("author", event.target.value)} />
+                <label className="flex min-h-11 items-center gap-3 rounded-tk-input border border-tk-line bg-tk-surface px-4 text-sm font-medium text-tk-ink">
+                  <input
+                    type="checkbox"
+                    aria-label="Destacar este artigo no blog"
+                    checked={form.featured}
+                    onChange={(event) => updateField("featured", event.target.checked)}
+                  />
+                  Destacar este artigo no blog
+                </label>
+                <Input
+                  label="Ordem de curadoria"
+                  type="number"
+                  min={1}
+                  max={999}
+                  step={1}
+                  value={form.curationOrder}
+                  onChange={(event) => updateField("curationOrder", event.target.value)}
+                  hint="Opcional: 1 aparece antes de 2. Sem ordem, vale a data de publicação."
+                  error={getCurationOrderError(form.curationOrder) ?? undefined}
+                />
                 <div className="md:col-span-2"><Textarea label="Resumo" value={form.summary} onChange={(event) => updateField("summary", event.target.value)} hint="Use ao menos 20 caracteres para enviar à revisão." /></div>
                 <div className="md:col-span-2">
                   <p className="mb-2 text-sm font-medium text-tk-ink">Conteúdo</p>

@@ -1,15 +1,85 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  fetchAdminBlogPosts,
   fetchCourseCategories,
   fetchLeadsWithClient,
+  fetchPublicBlogPostsWithClient,
   fetchPublicTestimonialsWithClient,
   isExplicitPublicTestBaselineEnabled,
+  isMissingBlogCurationColumns,
   isPublicTestBaselineBuildEnabled,
   isServerPublicTestBaselineEnabled,
   PUBLIC_TEST_BASELINE_STORAGE_KEY,
   selectCatalogRowsForVisibility,
 } from "@/lib/supabase/rh-cursos-api";
+
+describe("blog curation rollout compatibility", () => {
+  it("falls back only when the additive curation columns are missing", () => {
+    expect(isMissingBlogCurationColumns({ code: "42703", message: "column post_blog.destaque does not exist" })).toBe(true);
+    expect(isMissingBlogCurationColumns({ code: "PGRST204", message: "Could not find the 'ordem_curadoria' column" })).toBe(true);
+    expect(isMissingBlogCurationColumns({ code: "42703", message: "column post_blog.slug does not exist" })).toBe(false);
+    expect(isMissingBlogCurationColumns({ code: "42501", message: "permission denied" })).toBe(false);
+  });
+
+  it("repeats the public read with the legacy projection and preserves publication filters", async () => {
+    const order = vi.fn()
+      .mockResolvedValueOnce({ data: null, error: { code: "42703", message: "column post_blog.destaque does not exist" } })
+      .mockResolvedValueOnce({ data: [], error: null });
+    const lte = vi.fn(() => ({ order }));
+    const eq = vi.fn(() => ({ lte }));
+    const is = vi.fn(() => ({ eq }));
+    const select = vi.fn(() => ({ is }));
+    const from = vi.fn(() => ({ select }));
+    const client = { from } as unknown as NonNullable<Parameters<typeof fetchPublicBlogPostsWithClient>[0]>;
+
+    await expect(fetchPublicBlogPostsWithClient(client)).resolves.toEqual([]);
+
+    expect(select).toHaveBeenCalledTimes(2);
+    expect(select).toHaveBeenNthCalledWith(1, expect.stringContaining("destaque,ordem_curadoria"));
+    expect(select).toHaveBeenNthCalledWith(2, expect.not.stringContaining("destaque"));
+    expect(is).toHaveBeenCalledTimes(2);
+    expect(eq).toHaveBeenCalledTimes(2);
+    expect(lte).toHaveBeenCalledTimes(2);
+    expect(order).toHaveBeenNthCalledWith(1, "publicado_em", { ascending: false });
+    expect(order).toHaveBeenNthCalledWith(2, "publicado_em", { ascending: false });
+  });
+
+  it("repeats the admin read with the legacy projection and preserves its filters", async () => {
+    const order = vi.fn()
+      .mockResolvedValueOnce({ data: null, error: { code: "PGRST204", message: "Could not find the 'ordem_curadoria' column" } })
+      .mockResolvedValueOnce({ data: [], error: null });
+    const is = vi.fn(() => ({ order }));
+    const select = vi.fn(() => ({ is }));
+    const from = vi.fn(() => ({ select }));
+    const client = { from } as unknown as NonNullable<Parameters<typeof fetchAdminBlogPosts>[0]>;
+
+    await expect(fetchAdminBlogPosts(client)).resolves.toEqual([]);
+
+    expect(select).toHaveBeenCalledTimes(2);
+    expect(select).toHaveBeenNthCalledWith(1, expect.stringContaining("destaque,ordem_curadoria"));
+    expect(select).toHaveBeenNthCalledWith(2, expect.not.stringContaining("ordem_curadoria"));
+    expect(is).toHaveBeenNthCalledWith(1, "deleted_at", null);
+    expect(is).toHaveBeenNthCalledWith(2, "deleted_at", null);
+    expect(order).toHaveBeenNthCalledWith(1, "created_at", { ascending: false });
+    expect(order).toHaveBeenNthCalledWith(2, "created_at", { ascending: false });
+  });
+
+  it("propagates an error returned by the legacy fallback query", async () => {
+    const fallbackError = { code: "42501", message: "permission denied" };
+    const order = vi.fn()
+      .mockResolvedValueOnce({ data: null, error: { code: "42703", message: "column post_blog.destaque does not exist" } })
+      .mockResolvedValueOnce({ data: null, error: fallbackError });
+    const lte = vi.fn(() => ({ order }));
+    const eq = vi.fn(() => ({ lte }));
+    const is = vi.fn(() => ({ eq }));
+    const select = vi.fn(() => ({ is }));
+    const from = vi.fn(() => ({ select }));
+    const client = { from } as unknown as NonNullable<Parameters<typeof fetchPublicBlogPostsWithClient>[0]>;
+
+    await expect(fetchPublicBlogPostsWithClient(client)).rejects.toEqual(fallbackError);
+  });
+});
 
 beforeEach(() => {
   const values = new Map<string, string>();

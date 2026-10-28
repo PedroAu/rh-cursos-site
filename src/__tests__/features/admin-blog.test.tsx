@@ -139,4 +139,28 @@ describe("Gestão do blog em páginas separadas", () => {
     expect(screen.queryByDisplayValue("**texto literal**\n# título literal")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Conteúdo")).toHaveValue("\\*\\*texto literal\\*\\*\n\\# título literal");
   });
+
+  it("salva destaque e ordem de curadoria no mesmo fluxo editorial [Story 17.11]", async () => {
+    render(<AdminBlogEditor initialPost={post} />);
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Destacar este artigo no blog" }));
+    fireEvent.change(screen.getByRole("spinbutton", { name: /Ordem de curadoria/ }), { target: { value: "2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+
+    await waitFor(() => expect(mocks.saveBlogDraft).toHaveBeenCalledWith(
+      expect.objectContaining({ id: post.id, featured: true, curationOrder: 2 }),
+      { silent: false }
+    ));
+  });
+
+  it("bloqueia ordem de curadoria inválida antes da persistência", async () => {
+    render(<AdminBlogEditor initialPost={post} />);
+
+    fireEvent.change(screen.getByRole("spinbutton", { name: /Ordem de curadoria/ }), { target: { value: "1000" } });
+    expect(screen.getByText("Use um número inteiro entre 1 e 999.")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Use um número inteiro entre 1 e 999."));
+    expect(mocks.saveBlogDraft).not.toHaveBeenCalled();
+  });
 });

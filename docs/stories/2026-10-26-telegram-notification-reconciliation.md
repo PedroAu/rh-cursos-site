@@ -1,6 +1,6 @@
 # Reconciliação dos avisos de formulários no Telegram
 
-Status: Done no código local. Publicação das Edge Functions e validação real do chat não foram executadas nesta reconciliação.
+Status: Done no código e Edge Functions publicadas em 27/10/2026. Validação real do chat não executada sem destinatário/conteúdo explícitos.
 
 ## Critérios concluídos
 
@@ -20,4 +20,6 @@ Status: Done no código local. Publicação das Edge Functions e validação rea
 
 ## Limites operacionais
 
-O código lê `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` somente no runtime da Edge Function. Este commit não lê nem altera esses valores, não envia mensagem e não implanta funções. A story histórica de 2026-09-28 contém alegações de deploy de versões antigas e permanece apenas no checkout preservado; ela não é usada como prova do estado atual.
+O código lê `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` somente no runtime da Edge Function. A reconciliação original não leu nem alterou esses valores e não enviou mensagem. Na release posterior, a presença dos nomes foi conferida sem revelar valores e as funções foram implantadas: `leads` versão 86 e `enrollments` versão 88, ambas `ACTIVE`.
+
+Nenhuma mensagem real foi enviada. Deploy, secret configurado e testes não provam entrega, recebimento ou leitura no chat. Evidência consolidada: [`docs/qa/release-production-2026-10-27.md`](../qa/release-production-2026-10-27.md).

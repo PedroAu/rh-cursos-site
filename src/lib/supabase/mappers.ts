@@ -345,7 +345,6 @@ export function mapCourse(row: CourseRow, joins: CourseInstructorRow[], classes:
     studentsCount: row.total_alunos,
     status: fromDbCourseStatus(row.status),
     featured: row.destaque || row.status === "Destaque",
-    featuredCourseIds: [],
     nextClassId: nextClass?.id ?? ""
   };
 }
@@ -354,6 +353,7 @@ export function mapCoursePublicContent(row: CoursePublicContentRow): CoursePubli
   return {
     id: row.id,
     courseId: row.curso_id,
+    updatedAt: row.updated_at,
     heroSubtitle: row.hero_subtitle,
     highlights: mapCoursePublicHighlights(row.highlights),
     faqItems: mapCoursePublicFaqItems(row.faq_items),
@@ -451,6 +451,8 @@ export function mapBlogPost(row: BlogPostRow): BlogPost {
   if (row.canonical_url !== undefined) mapped.canonicalUrl = row.canonical_url ?? null;
   if (row.og_image_url !== undefined) mapped.ogImageUrl = row.og_image_url ?? null;
   if (row.revisao_atual !== undefined) mapped.revision = row.revisao_atual ?? 1;
+  if (row.destaque !== undefined) mapped.featured = row.destaque;
+  if (row.ordem_curadoria !== undefined) mapped.curationOrder = row.ordem_curadoria ?? null;
 
   return mapped;
 }

@@ -21,12 +21,15 @@ test.describe("epic 15.8 — Blog e Páginas", () => {
     await expect(page.getByRole("textbox", { name: "Buscar registros" })).toBeVisible();
   });
 
-  test("Páginas lista rotas reais sem oferecer edição falsa", async ({ page }) => {
+  test("Páginas lista rotas reais e oferece edição persistida de conteúdo de curso", async ({ page }) => {
     await page.goto("/admin/paginas");
 
     await expect(page.getByRole("heading", { name: "Páginas do site", level: 1 })).toBeVisible();
     await expect(page.getByRole("table", { name: "Páginas públicas do site" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Abrir Cursos" })).toHaveAttribute("href", "/cursos");
+    await expect(page.getByRole("heading", { name: "Conteúdo público dos cursos" })).toBeVisible();
+    await expect(page.locator("#public-content-course")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Salvar conteúdo" })).toBeVisible();
     await expect(page.getByRole("button", { name: /editar|excluir|nova página/i })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /editar|excluir|nova página/i })).toHaveCount(0);
   });

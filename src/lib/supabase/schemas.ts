@@ -147,7 +147,9 @@ export const blogPostSchema = z.object({
   seo_descricao: z.string().nullable().optional(),
   canonical_url: z.string().nullable().optional(),
   og_image_url: z.string().nullable().optional(),
-  revisao_atual: z.number().optional()
+  revisao_atual: z.number().optional(),
+  destaque: z.boolean().optional().default(false),
+  ordem_curadoria: z.number().int().min(1).max(999).nullable().optional().default(null)
 });
 
 export const blogPostListSchema = z.array(blogPostSchema);

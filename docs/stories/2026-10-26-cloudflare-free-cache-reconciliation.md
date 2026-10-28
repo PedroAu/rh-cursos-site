@@ -1,12 +1,12 @@
 # Reconciliação do cache e do orçamento Cloudflare Free
 
-Status: concluída no candidato local; produção não revalidada
+Status: reconciliação concluída localmente; o mesmo Git tree foi publicado e revalidado posteriormente, em 27/10/2026
 
 ## Contexto e decisão
 
 A correção publicada em 05/10/2026 estabeleceu cache incremental em Workers KV, revalidação por Durable Object, interceptação de cache, ISR público de uma hora e bloqueio de prefetch automático nas superfícies autenticadas. O branch remoto atual ainda continha os bindings KV/DO e o runtime de origem em Durable Object, mas havia perdido a configuração OpenNext que os usa; o detalhe de curso também tinha voltado a ler searchParams no servidor, tornando a rota dinâmica.
 
-Esta reconciliação restaura o contrato de cache sobre o runtime mais novo, sem alterar o plano, criar recursos, publicar Worker ou medir produção.
+No escopo original, esta reconciliação restaurou o contrato de cache sobre o runtime mais novo, sem alterar o plano, criar recursos, publicar Worker ou medir produção. A publicação e a medição imediata registradas ao fim do documento ocorreram depois, mediante autorização direta do usuário.
 
 ## Implementação
 
@@ -33,4 +33,6 @@ O preview exigiu Host: www.rhcursos.com.br e X-Forwarded-Proto: https para repre
 
 ## Limites e rollback
 
-Os resultados comprovam configuração, bundle e comportamento local em workerd. Não comprovam CPU fria/quente, cotas compartilhadas, billing ou cache global da conta Cloudflare. Nenhum deploy ou alteração remota foi executado. O rollback é o revert do commit desta tranche; a remoção da configuração volta a deixar os bindings sem consumidor e não é recomendada.
+Os resultados locais comprovam configuração, bundle e comportamento em workerd. A publicação posterior comprovou deploy pelo pipeline oficial e três leituras consecutivas da home com HTTP 200, `x-opennext-cache: HIT` e `cache-control` de ISR/revalidação. Isso não comprova CPU fria/quente, cotas compartilhadas, billing ou cache global em todas as regiões.
+
+O Worker ativo após o deploy é `d76f8304-286f-4ff1-bc68-b17d02d82ecb`; a versão anterior identificada para rollback é `22023b9b-e845-4b98-af45-a36f64478005`. A remoção da configuração volta a deixar os bindings sem consumidor e não é recomendada. Evidência consolidada: [`docs/qa/release-production-2026-10-27.md`](../qa/release-production-2026-10-27.md).

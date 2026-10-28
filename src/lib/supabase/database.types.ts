@@ -518,6 +518,8 @@ export type Database = {
           criado_por?: string | null;
           atualizado_por?: string | null;
           publicado_por?: string | null;
+          destaque?: boolean;
+          ordem_curadoria?: number | null;
         };
         Insert: {
           id?: string;
@@ -546,6 +548,8 @@ export type Database = {
           criado_por?: string | null;
           atualizado_por?: string | null;
           publicado_por?: string | null;
+          destaque?: boolean;
+          ordem_curadoria?: number | null;
         };
         Update: Partial<Database["public"]["Tables"]["post_blog"]["Insert"]>;
       };

@@ -2,7 +2,7 @@
 
 ## Status
 
-Ready for Review
+Done — QA aprovado, merge/deploy reconciliados e controles produtivos mantidos fail-closed
 
 ## Executor Assignment
 
@@ -322,6 +322,10 @@ Codex / GPT-5
 - `tests/public-journeys.spec.ts`
 
 ## QA Results
+
+### Reconciliação de fechamento — 27/10/2026
+
+O veredito QA abaixo recomendava `Ready for Done` após merge e reconciliação da fonte oficial. Essas condições foram atendidas pelas entregas produtivas já registradas nesta story e revalidadas pelo job `AWS — Sales Reactivation` do pipeline [40530109259](https://github.com/PedroAu/rh-cursos-site/actions/runs/40530109259). A conclusão da story não autoriza nova campanha, ampliação de lote ou novo envio; esses efeitos continuam sujeitos a gate comercial explícito.
 
 ### Validação do Product Owner (Pax/@po — 2026-09-18)
 

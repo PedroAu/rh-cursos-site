@@ -42,7 +42,7 @@ assignment_basis: "executor-assignment: infra_ci_cd_deploy"
 - O run `32264880709` do Production Pipeline falhou porque `tests/smoke-crawl.spec.ts` usava um slug obsoleto que retornou `404`; por consequência, `deploy-frontend` foi pulado.
 - O hotfix local `85161c8` remove a dependência desse slug por meio de descoberta dinâmica de curso publicado.
 - O hotfix local já passou por `test` (184 cenários), lint, typecheck, build, smoke (12/12), audit e secretlint.
-- A REC-409 AC4 determina que o smoke do pipeline de produção permaneça no ambiente `production`, limitado a rotas públicas e sem habilitar escritas no banco.
+- A REC-412 AC4 determina que o smoke do pipeline de produção permaneça no ambiente `production`, limitado a rotas públicas e sem habilitar escritas no banco.
 - O push/merge de alterações restritas a `tests/` e `docs/` dispara o Production Pipeline automático, mas a detecção de escopo existente não marca `frontend=true`; portanto, esse run executa CI sem publicar o frontend.
 - Para efetivar o deploy, `@devops` deve acionar `workflow_dispatch` em `.github/workflows/production-pipeline.yml` no SHA final. Esse comportamento já existe no workflow: o dispatch força `database=true`, `functions=true` e `frontend=true`, preservando, sem bypass, a ordem CI → migrations convergentes → functions → frontend. A reexecução completa é um risco controlado pelos gates e dependências existentes.
 - O rollback de frontend deve usar o deployment/version ID do Cloudflare e o procedimento verificado em `docs/DEPLOYMENT.md`: `wrangler deployments list` seguido de `wrangler rollback`. Restaurar apenas um SHA Git não é o procedimento de rollback desta story.
@@ -50,7 +50,7 @@ assignment_basis: "executor-assignment: infra_ci_cd_deploy"
 ## Acceptance Criteria
 
 1. O smoke de produção descobre dinamicamente um curso publicado sem depender de slug mutável e falha com mensagem explícita quando o catálogo publicado está vazio.
-2. O smoke permanece público e estritamente read-only: não autentica, não habilita flags de escrita e não cria, altera ou remove dados, preservando a REC-409 AC4.
+2. O smoke permanece público e estritamente read-only: não autentica, não habilita flags de escrita e não cria, altera ou remove dados, preservando a REC-412 AC4.
 3. Os gates técnicos ficam verdes para o SHA candidato final: test com 184 cenários, lint, typecheck, build, smoke 12/12, audit e secretlint.
 4. O push/merge do conjunto `tests/` + `docs/` gera o run automático esperado com CI e sem deploy de frontend; esse run não é tratado como a promoção final.
 5. Depois do run automático, `@devops` executa `workflow_dispatch` de `.github/workflows/production-pipeline.yml` no SHA candidato final. O dispatch força `database/functions/frontend=true` e conclui, sem bypass, a ordem CI → migrations convergentes → functions → frontend; URL/ID do run, SHA e resultado de cada etapa ficam registrados.
@@ -106,7 +106,7 @@ assignment_basis: "executor-assignment: infra_ci_cd_deploy"
 ### Evidências de entrada
 
 - **REC-303:** status `Done`; o fix funcional relevante está em `8ea1e82`. [Fonte: `docs/stories/2026-07-17-rec-303-read-models-alunos-inscricoes.md#status`]
-- **REC-409 AC4:** smoke de produção no ambiente `production`, limitado a rotas públicas e sem escritas no banco. [Fonte: `docs/stories/2026-08-03-rec-409-isolar-e2e-supabase-ci.md#acceptance-criteria`]
+- **REC-412 AC4:** smoke de produção no ambiente `production`, limitado a rotas públicas e sem escritas no banco. [Fonte: `docs/stories/2026-08-03-rec-409-isolar-e2e-supabase-ci.md#acceptance-criteria`]
 - **Falha operacional:** Production Pipeline run `32264880709`; `tests/smoke-crawl.spec.ts` encontrou `404` em slug obsoleto e `deploy-frontend` foi pulado.
 - **Fix do bloqueio:** `85161c8` implementa descoberta dinâmica de curso publicado em `tests/smoke-crawl.spec.ts`.
 - **Baseline funcional em produção:** três inscrições com status `Pendente` devem ser observadas após reload quando `8ea1e82` estiver implantado.
@@ -159,7 +159,7 @@ assignment_basis: "executor-assignment: infra_ci_cd_deploy"
 |---|---|---|
 | 1. Goal & Context Clarity | PASS | Objetivo, valor, dependências e evidência da falha estão explícitos. |
 | 2. Technical Implementation Guidance | PASS | Run automático sem frontend, dispatch completo, ordem dos estágios, relatório sanitizado e rollback Cloudflare estão delimitados. |
-| 3. Reference Effectiveness | PASS | REC-303, REC-409 AC4, workflow de produção e procedimento de rollback apontam para fontes específicas; fatos críticos foram resumidos. |
+| 3. Reference Effectiveness | PASS | REC-303, REC-412 AC4, workflow de produção e procedimento de rollback apontam para fontes específicas; fatos críticos foram resumidos. |
 | 4. Self-Containment Assessment | PASS | A story contém baseline, limites read-only, erro de catálogo vazio, semântica do SHA final, dispatch e rollback por deployment/version ID. |
 | 5. Testing Guidance | PASS | Cenários locais, run automático, dispatch, evidência agregada, pós-deploy e rollback são mensuráveis. |
 | 6. CodeRabbit Integration (conditional) | N/A | Integração não habilitada no `core-config.yaml`; gate independente `@architect` definido para Infra/CI/CD/Deploy. |

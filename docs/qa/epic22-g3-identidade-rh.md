@@ -6,6 +6,8 @@
 **Ambiente:** macOS, Node `v25.8.1`, npm `11.16.0`, Supabase local isolado
 **Publicação:** não executada
 
+> **Atualização pós-release:** este documento preserva o G3 local histórico de 08/10/2026. A release técnica foi executada em 27/10/2026 e está registrada em [`release-production-2026-10-27.md`](release-production-2026-10-27.md). O pacote persistente para decisão humana está em [`epic22-human-signoff-2026-10-27.md`](epic22-human-signoff-2026-10-27.md).
+
 O gate foi executado numa cópia segura do checkout que exclui os dois prefixos da campanha Departamento Pessoal do Zero. O candidato é um working tree local ainda não commitado; por isso o HEAD sozinho não identifica o conjunto e o manifesto com hashes é parte obrigatória desta evidência.
 
 ## Cobertura do produto

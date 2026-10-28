@@ -32,6 +32,7 @@ import {
 import {
   blogPostSchema,
   classSchema,
+  coursePublicContentSchema,
   courseSchema,
   deleteIdSchema,
   enrollmentCreateSchema,
@@ -52,7 +53,10 @@ type ResourceKey =
   | "leads"
   | "enrollments"
   | "instructors"
+  | "coursePublicContent"
   | "blog";
+
+const BLOG_ADMIN_SELECT = "id,titulo,slug,resumo,conteudo,categoria,tags,autor,publicado_em,tempo_leitura,status,imagem_url,imagem_alt,curso_id,created_at,agendado_em,conteudo_formato,seo_titulo,seo_descricao,canonical_url,og_image_url,revisao_atual,destaque,ordem_curadoria";
 
 type AdminMutation =
   | { resource: ResourceKey; action: "list" }
@@ -171,6 +175,9 @@ async function resolveCourseSlugForUpsert(
 
 function validateMutation(mutation: AdminMutation): string | null {
   try {
+    if (mutation.resource === "coursePublicContent" && !["list", "upsert"].includes(mutation.action)) {
+      return "coursePublicContent aceita apenas as ações list e upsert.";
+    }
     if (mutation.action === "list") return null;
 
     if (mutation.action === "create") {
@@ -216,6 +223,7 @@ function validateMutation(mutation: AdminMutation): string | null {
     const p = mutation.payload;
     if (mutation.resource === "courses") mutation.payload = courseSchema.parse(p);
     else if (mutation.resource === "classes") mutation.payload = classSchema.parse(p);
+    else if (mutation.resource === "coursePublicContent") mutation.payload = coursePublicContentSchema.parse(p);
     else if (mutation.resource === "students") mutation.payload = studentSchema.parse(p);
     else if (mutation.resource === "leads") mutation.payload = leadSchema.parse(p);
     else if (mutation.resource === "enrollments") enrollmentStatusSchema.parse(p);
@@ -244,6 +252,15 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
   const supabase = adminClient();
 
   if (mutation.action === "list") {
+    if (mutation.resource === "coursePublicContent") {
+      const { data, error } = await supabase
+        .from("curso_public_content")
+        .select("*")
+        .is("deleted_at", null)
+        .order("updated_at", { ascending: false });
+      if (error) throw error;
+      return { skipped: false, data };
+    }
     if (mutation.resource === "leads") {
       const { data, error } = await supabase
         .from("lead")
@@ -256,7 +273,7 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
     if (mutation.resource === "blog") {
       const { data, error } = await supabase
         .from("post_blog")
-        .select("*")
+        .select(BLOG_ADMIN_SELECT)
         .is("deleted_at", null)
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -523,6 +540,65 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
     ).select("*").single();
     if (error) throw error;
     return { skipped: false, data };
+  } else if (mutation.resource === "coursePublicContent") {
+    const resolvedCourseId = await resolveCourseIdOrThrow(supabase, String(p.courseId));
+    const { data: existing, error: lookupError } = await supabase
+      .from("curso_public_content")
+      .select("id,updated_at,deleted_at")
+      .eq("curso_id", resolvedCourseId)
+      .maybeSingle();
+    if (lookupError) throw lookupError;
+    const row = {
+      curso_id: resolvedCourseId,
+      hero_subtitle: p.heroSubtitle ?? null,
+      highlights: p.highlights,
+      faq_items: p.faqItems,
+      sidebar: p.sidebar,
+      corporate_cta: p.corporateCta,
+      testimonial_override: p.testimonialOverride ?? {},
+      published: p.published,
+      deleted_at: null,
+    };
+    if (existing) {
+      if (
+        !existing.deleted_at &&
+        (typeof p.updatedAt !== "string" || p.updatedAt !== existing.updated_at)
+      ) {
+        throw new AdminResourceError(
+          "O conteúdo foi alterado em outra sessão. Recarregue antes de salvar.",
+          409
+        );
+      }
+      const { data, error } = await supabase
+        .from("curso_public_content")
+        .update(row)
+        .eq("id", existing.id)
+        .eq("updated_at", existing.deleted_at ? existing.updated_at : p.updatedAt)
+        .select("*")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        throw new AdminResourceError(
+          "O conteúdo foi alterado em outra sessão. Recarregue antes de salvar.",
+          409
+        );
+      }
+      return { skipped: false, data };
+    }
+
+    const { data, error } = await supabase
+      .from("curso_public_content")
+      .insert(row)
+      .select("*")
+      .single();
+    if (error?.code === "23505") {
+      throw new AdminResourceError(
+        "O conteúdo foi criado em outra sessão. Recarregue antes de salvar.",
+        409
+      );
+    }
+    if (error) throw error;
+    return { skipped: false, data };
   } else if (mutation.resource === "students") {
     const id = String(p.id ?? "");
     if (!id) throw new AdminResourceError("ID do aluno é obrigatório.", 422);
@@ -644,7 +720,11 @@ Deno.serve(async (request) => {
 
   const validationError = validateMutation(mutation);
   if (validationError) {
-    return jsonResponse({ ok: false, error: validationError }, 422, request);
+    return jsonResponse(
+      { ok: false, error: validationError },
+      mutation.resource === "coursePublicContent" ? 400 : 422,
+      request
+    );
   }
 
   try {
@@ -654,7 +734,8 @@ Deno.serve(async (request) => {
     const resourceId =
       mutation.action === "delete" || mutation.action === "update-status"
         ? mutation.id
-        : (mutation.payload as Record<string, unknown>)?.id as string | undefined;
+        : ((mutation.payload as Record<string, unknown>)?.id as string | undefined) ??
+          ((result.data as Record<string, unknown> | undefined)?.id as string | undefined);
 
     const safePayload =
       mutation.action === "upsert" || mutation.action === "save-draft" || mutation.action === "save-content"

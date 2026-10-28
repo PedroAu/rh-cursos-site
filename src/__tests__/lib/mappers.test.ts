@@ -256,6 +256,7 @@ describe("Supabase mappers", () => {
     expect(mapCoursePublicContent(coursePublicContentRow)).toEqual({
       id: "content-1",
       courseId: "course-1",
+      updatedAt: "2026-06-01T10:00:00Z",
       heroSubtitle: "Subtitulo do curso",
       highlights: [
         { title: "Destaque 1", description: "Descricao 1" },
@@ -264,13 +265,25 @@ describe("Supabase mappers", () => {
       faqItems: [{ question: "Pergunta?", answer: "Resposta." }],
       sidebar: {
         investmentLabel: "Investimento",
+        installmentText: undefined,
+        nextClassesLabel: undefined,
+        nextClassesEmptyLabel: undefined,
+        guaranteeTitle: undefined,
+        guaranteeText: undefined,
         supportTitle: "Suporte",
-        supportText: "Fale conosco"
+        supportText: "Fale conosco",
+        supportCtaLabel: undefined,
+        programPdfLabel: undefined,
+        preEnrollmentLabel: undefined
       },
       corporateCta: {
+        badge: undefined,
         title: "CTA corporativo",
+        description: undefined,
         primaryLabel: "Primario",
-        primaryHref: "/in-company"
+        primaryHref: "/in-company",
+        secondaryLabel: undefined,
+        secondaryHref: undefined
       },
       testimonialOverride: {
         name: "Cliente",
@@ -305,6 +318,31 @@ describe("Supabase mappers", () => {
 
     expect(mapBlogPost(row).category).toBe("Tecnologia");
     expect(mapBlogPost(row).date).toBe("2026-06-01T10:00:00Z");
+  });
+
+  it("maps persisted blog curation controls [Story 17.11]", () => {
+    const row = {
+      id: "post-curado",
+      titulo: "Post curado",
+      slug: "post-curado",
+      resumo: "Resumo",
+      conteudo: "Conteudo",
+      categoria: "Tecnologia",
+      tags: [],
+      autor: "Equipe",
+      publicado_em: "2026-06-01T10:00:00Z",
+      tempo_leitura: "3 min",
+      status: "Publicado",
+      imagem_url: null,
+      curso_id: null,
+      created_at: "2026-06-01T10:00:00Z",
+      updated_at: "2026-06-01T10:00:00Z",
+      deleted_at: null,
+      destaque: true,
+      ordem_curadoria: 3,
+    } satisfies BlogPostRow;
+
+    expect(mapBlogPost(row)).toMatchObject({ featured: true, curationOrder: 3 });
   });
 
   it("maps public assessment rows to testimonials from available schema fields", () => {

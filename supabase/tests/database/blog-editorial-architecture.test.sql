@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(13);
+select plan(22);
 
 insert into public.post_blog (
   id, titulo, slug, resumo, conteudo, categoria, autor, status,
@@ -23,10 +23,22 @@ select ok(to_regprocedure('public.admin_save_blog_post_content(character varying
 select ok(to_regprocedure('public.publish_due_blog_posts()') is not null, 'RPC de publicação agendada existe');
 select ok(exists(select 1 from information_schema.columns where table_schema = 'public' and table_name = 'post_blog' and column_name = 'seo_titulo'), 'post_blog possui título SEO');
 select ok(exists(select 1 from information_schema.columns where table_schema = 'public' and table_name = 'post_blog' and column_name = 'agendado_em'), 'post_blog possui data de agendamento');
+select ok(exists(select 1 from information_schema.columns where table_schema = 'public' and table_name = 'post_blog' and column_name = 'destaque'), 'post_blog possui flag de destaque');
+select ok(exists(select 1 from information_schema.columns where table_schema = 'public' and table_name = 'post_blog' and column_name = 'ordem_curadoria'), 'post_blog possui ordem de curadoria');
+select ok(to_regclass('public.post_blog_public_curation_idx') is not null, 'post_blog possui índice parcial de curadoria pública');
+select lives_ok($$update public.post_blog set ordem_curadoria = null where id = 'blog-editorial-rascunho'$$, 'ordem de curadoria aceita null');
+select lives_ok($$update public.post_blog set ordem_curadoria = 1 where id = 'blog-editorial-rascunho'$$, 'ordem de curadoria aceita limite inferior');
+select lives_ok($$update public.post_blog set ordem_curadoria = 999 where id = 'blog-editorial-rascunho'$$, 'ordem de curadoria aceita limite superior');
+select throws_ok($$update public.post_blog set ordem_curadoria = 0 where id = 'blog-editorial-rascunho'$$, '23514', null, 'ordem de curadoria rejeita zero');
+select throws_ok($$update public.post_blog set ordem_curadoria = 1000 where id = 'blog-editorial-rascunho'$$, '23514', null, 'ordem de curadoria rejeita valor acima do limite');
 
 set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
 
+select lives_ok(
+  $$select destaque, ordem_curadoria from public.post_blog where id = 'blog-editorial-publicado'$$,
+  'anon pode ler as colunas públicas de curadoria'
+);
 select ok(exists(select 1 from public.post_blog where id = 'blog-editorial-publicado'), 'anon vê publicação já disponível');
 select ok(not exists(select 1 from public.post_blog where id = 'blog-editorial-futuro'), 'anon não vê publicação futura');
 select ok(not exists(select 1 from public.post_blog where id = 'blog-editorial-agendado'), 'anon não vê post agendado');

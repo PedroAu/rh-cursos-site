@@ -1,21 +1,23 @@
 # Épica 17 — Coerência de dados: Banco → Admin → Páginas Públicas
 
-**Status:** Partially Done; restante Deferred. Fase 1 implementada em 17.1/17.2/17.3/17.4/17.5. A 17.12 depende de autorização humana para produção, e as fases 2/3/4 ficam formalmente diferidas até as decisões de produto D1–D4.
+**Status:** Deferred — D3/D4 e as expansões restantes das fases 2/3 permanecem diferidas.
 **Origem:** Auditoria de 2026-07-14 (análise completa schema/migrations × `admin-resource-configs.tsx` × páginas públicas)
 **Objetivo:** Eliminar copy hardcoded que contradiz os dados reais, dar ao admin controle sobre todo conteúdo exibido ao público e remover campos de formulário sem efeito.
 
+A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.6, 17.8, 17.10 e 17.11 estão concluídas no candidato local e D1/D2 foram resolvidas.
+
 ---
 
-## Decisões de produto pendentes (elicitação prévia — bloqueiam as stories indicadas)
+## Decisões de produto e disposição atual
 
 > Constitution Art. IV (No Invention): estas decisões devem ser tomadas por @po/@architect **antes** do sprint, não pelo @dev durante a implementação.
 
-| # | Decisão | Responsável | Bloqueia |
+| # | Decisão | Disposição | Estado |
 |---|---|---|---|
-| D1 | `featuredCourseIds`: remover do form ou persistir + exibir "Cursos relacionados"? | @po | 17.8 |
-| D2 | Categorias múltiplas: banco vira jsonb ou form vira select único? (acoplado ao ADR015-F2) | @po + @architect | 17.8 |
-| D3 | Depoimentos: alterar `avaliacao` ou criar tabela `depoimento` dedicada? | @architect + @data-engineer | 17.7 |
-| D4 | Imagem do blog: usar nos cards públicos ou remover do form? | @po + @ux-design-expert | 17.9 |
+| D1 | `featuredCourseIds`: remover do form ou persistir + exibir "Cursos relacionados"? | removido do formulário, tipo, mappers e fixtures; pode voltar como feature futura | ✅ Resolvida |
+| D2 | Categorias múltiplas: banco vira jsonb ou form vira select único? | `text[]` autoritativo, com `categoria` legada sincronizada por trigger e formulário multi-valor | ✅ Resolvida pelo ADR015-F3 |
+| D3 | Depoimentos: alterar `avaliacao` ou criar tabela `depoimento` dedicada? | recomendada tabela dedicada com consentimento e auditoria | 🔒 Pendente |
+| D4 | Imagem do blog: usar nos cards públicos ou remover do form? | recomendada exibição nos cards com fallback acessível | 🔒 Pendente |
 
 ---
 
@@ -54,9 +56,9 @@
 - **Solução:** permitir telefone vazio (coluna `lead.telefone` é nullable); exibir "—" nas listagens.
 - **AC:** nenhum dado fabricado gravado no CRM.
 
-### Story 17.12 — ⏸ Pendente (fora do escopo desta sessão) — Remediação de dados já gravados em produção *(nova — gate QA C1)*
+### Story 17.12 — 🟡 Auditoria remota concluída; revisão comercial de preço pendente — Remediação de dados já gravados em produção *(gate QA C1)*
 
-> Não executada nesta sessão: depende de rodar contra o banco de **produção** (RLS/service role em `hwpsrujkxjhmmwphqdlz`), uma ação com efeito direto em dados reais que requer autorização humana explícita antes de qualquer migration de limpeza. Além disso, o gate QA exige que 17.2/17.3/17.5 estejam mergeadas primeiro — pré-condição agora satisfeita (todas `Done` acima).
+> A auditoria somente leitura foi executada em produção em 27/10/2026, dentro de transação `READ ONLY`, e está registrada em [`epic17-production-data-audit-2026-10-27.md`](../qa/epic17-production-data-audit-2026-10-27.md). Nenhuma migration de limpeza ou outra mutação foi executada.
 - **Problema:** corrigir o código não conserta o que já foi persistido desde o go-live: leads com telefone `(61) 90000-0000`, cursos com `rating = 4.8` fabricado sem nenhuma avaliação real, turmas com `preco_turma = 0` sem intenção.
 - **Solução:** migração de limpeza idempotente, com critérios **conservadores**:
   - `lead.telefone = '(61) 90000-0000'` → `null`;
@@ -64,26 +66,57 @@
   - `preco_turma = 0`: **não alterar automaticamente** — gerar relatório para revisão manual do admin (pode ser intencional após 17.3).
 - **Dependências:** executar **depois** de 17.2/17.3/17.5 mergeadas (senão o código regrava os valores).
 - **AC:** migração idempotente (re-execução não altera nada); relatório de linhas afetadas anexado ao PR; nenhum dado legítimo alterado (amostragem validada por @data-engineer).
+- **Resultado atual:** 0 leads com telefone placeholder; 0 cursos com `rating = 4.8` sem avaliação; 2 turmas com preço zero e preço-base positivo; 0 turmas com preço da turma e do curso iguais a zero. Como não há linha elegível para as correções automáticas, uma migration seria no-op. As duas turmas foram relatadas sem PII e preservadas para decisão comercial.
 
 ---
 
 ## Fase 2 — Admin para conteúdo público hoje inacessível
 
-### Story 17.6 — ⏸ Bloqueada (fora do escopo desta sessão) — CRUD de `curso_public_content`
+### Story 17.6 — ✅ Done — CRUD de `curso_public_content`
 
-> Requer migration + Edge Function + gate de segurança dedicado (payload jsonb, allowlist de hrefs, audit log) — trabalho de `@data-engineer`/`@architect`, não uma correção pontual.
+> A tabela, RLS e leitura pública já existiam na migration `20260710000000`; não foi necessária nova alteração de schema. A implementação completa o caminho de escrita autenticado sobre o contrato existente.
 - **Problema:** hero subtitle, highlights, FAQ, sidebar, CTA corporativo e depoimento override do detalhe do curso não têm tela — só editáveis via SQL (seed da migration `20260710`).
-- **Solução:** novo `ResourceKey: "coursePublicContent"` em `admin-resource-configs.tsx` + rota no `admin-resources` edge function + mappers (`admin-mappers.ts`; `mappers.ts` já cobre leitura). Form com seções: Hero, Destaques (array de título/descrição), FAQ (array pergunta/resposta), Sidebar (labels), CTA corporativo, Depoimento override, Publicado.
+- **Solução implementada:** novo resource `coursePublicContent` no `admin-resources`, ação dedicada no store e editor em `/admin/paginas`. O mapper de leitura existente continua canônico; a escrita converte o payload validado diretamente para as colunas da tabela. O form cobre Hero, Destaques (array de título/descrição), FAQ (array pergunta/resposta), Sidebar (labels), CTA corporativo, Depoimento override e Publicado.
 - **Segurança (gate QA C3 — obrigatório):**
   - Validação de shape e tamanho dos payloads jsonb **no servidor** (não confiar no form): limites de itens e de comprimento por campo;
   - `primaryHref`/`secondaryHref` restritos a paths relativos ou allowlist de domínios — conteúdo é renderizado no site público;
   - Novo resource coberto pelo `admin_audit_log`;
-  - Cobertura em `tests/route-auth.spec.ts` (anon/authenticated/admin).
+  - Cobertura de autorização para o resource em `functions-auth-rollout-route.test.ts` (anônimo, autenticado sem role admin e admin).
 - **AC:**
   - Admin edita a copy do detalhe de qualquer curso sem SQL;
   - Conteúdo com `published = false` reproduz **exatamente** o comportamento atual de fallback (teste de regressão explícito comparando com snapshot pré-mudança);
   - Payload jsonb malformado ou href externo fora da allowlist é rejeitado com 400 (teste de integração);
-  - Testes em `admin-resource-configs.test.ts` e `admin-mappers.test.ts` atualizados.
+  - Testes do editor dedicado, store, autorização, allowlist e contrato HTTP atualizados.
+- **Implementação atual:** editor dedicado em `/admin/paginas` (em vez de encaixar JSON editorial no formulário genérico), ações administrativas de listagem/upsert no store e resource `coursePublicContent` na Edge Function. A leitura admin inclui rascunhos com `published = false`; rascunhos locais são preservados e conflitos remotos exigem descarte explícito. O servidor aplica concorrência otimista por `updated_at` e responde 409 a gravações obsoletas. A validação server-side limita shape, itens, comprimentos e payload total a 7.500 bytes; links aceitam apenas paths relativos ou HTTPS em `rhcursos.com.br`; toda escrita entra em `admin_audit_log`.
+- **Evidência:**
+  - `admin-pages-page.test.tsx`: edição, persistência e bloqueio de JSON inválido;
+  - `app-store.test.ts`: payload e ID canônico retornado pelo banco;
+  - `course-public-content-validation.test.ts`: allowlist de hrefs seguros e bloqueio de destinos externos/protocolos perigosos;
+  - `functions-auth-rollout-route.test.ts`: anon 401, role não-admin 403 e admin encaminhado com identidade SSR;
+  - `api-contract.spec.ts`: payload com href externo rejeitado com HTTP 400 no ambiente integrado;
+  - `rh-cursos-api.test.ts`: conteúdo `published = false` é excluído do catálogo público, preservando o fallback anterior do detalhe.
+- **Adaptação arquitetural:** o editor não usa `admin-resource-configs.tsx` nem mapper client-side novo; por isso a cobertura foi colocada no componente dedicado, store e validação Edge, sem testes artificiais em módulos que não participam do fluxo. O teste existente em `rh-cursos-api.test.ts` já cobre explicitamente o filtro de `published = false` e permaneceu verde na suíte integral.
+
+#### File List — Story 17.6
+
+- `src/features/admin/pages/admin-pages-page.tsx`
+- `src/lib/app-store.tsx`
+- `src/lib/contexts/course-context.tsx`
+- `src/lib/supabase/mappers.ts`
+- `src/lib/validation.ts`
+- `src/types/index.ts`
+- `tsconfig.json`
+- `vitest.config.ts`
+- `supabase/functions/admin-resources/index.ts`
+- `supabase/functions/_shared/admin-validation.ts`
+- `supabase/functions/_shared/course-public-content-validation.ts`
+- `src/__tests__/features/admin-pages/admin-pages-page.test.tsx`
+- `src/__tests__/lib/app-store.test.ts`
+- `src/__tests__/lib/mappers.test.ts`
+- `src/__tests__/supabase/course-public-content-validation.test.ts`
+- `src/__tests__/app/api/functions-auth-rollout-route.test.ts`
+- `tests/api-contract.spec.ts`
+- `tests/epic15-blog-pages.spec.ts`
 
 ### Story 17.7 — 🔒 Bloqueada por D3 (decisão de produto pendente) — Depoimentos gerenciáveis
 - **Problema:** `avaliacao` não guarda nome/cargo/órgão (`mapAssessmentToTestimonial` anonimiza tudo para "Aluno RH Cursos"); Home usa 3 depoimentos hardcoded; matching por título de curso é frágil.
@@ -100,15 +133,15 @@
 
 ## Fase 3 — Campos mortos ou enganosos no admin
 
-### Story 17.8 — Curso: campos sem efeito *(bloqueada por D1 e D2)*
+### Story 17.8 — ✅ Done — Curso: campos sem efeito
 Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 
 | Campo | Situação atual | Decisão | Efeito observável | Teste |
 |---|---|---|---|---|
-| `featuredCourseIds` | Form salva, nada persiste (`admin-mappers.ts` ignora; `mappers.ts:330` devolve `[]`) | D1: remover **ou** persistir + seção "Cursos relacionados" | Form sem o campo, ou seção no detalhe | `admin-resource-configs.test.ts` + `course-detail.test.tsx` |
-| `categories` (array) | Só a 1ª persiste (`categoria` varchar); demais descartadas em silêncio | D2 (ADR015-F2) | Categorias salvas = categorias exibidas/filtráveis no catálogo | `admin-mappers.test.ts` + e2e catálogo |
-| `featured`/`destaque` | Persiste; nenhuma página pública lê | Usar (ordenação/destaque no catálogo ou Home) ou remover | Curso destacado aparece com tratamento distinto, ou campo some | e2e catálogo |
-| Carga horária | `durationHours` = dígitos concatenados do label ("16h às 18h" → 1618h) | Separar `durationHours` (number) do `durationLabel` (texto) no form | "Certificado de Xh" correto no detalhe | `admin-mappers.test.ts` + `course-detail.test.tsx` |
+| `featuredCourseIds` | Removido do formulário, tipo, mappers e fixtures | D1 concluída por remoção | Nenhum campo capturado e descartado | `admin-polish.spec.ts` + typecheck |
+| `categories` (array) | `curso.categorias text[]` autoritativo; `categoria` acompanha o primeiro item por trigger | D2 concluída pelo ADR015-F3 | Round-trip multi-valor coberto no banco e nos mappers | `adr015-f3-curso-categorias.test.sql` + `mappers.test.ts` |
+| `featured`/`destaque` | Persiste e o `CourseCard` exibe o selo de destaque | Manter | Curso destacado possui tratamento observável | `mappers.test.ts` + jornadas administrativas |
+| Carga horária | `durationHours` numérico é separado de `durationLabel` | Manter contrato separado | Formulário e detalhe usam horas sem concatenar intervalos textuais | `admin-resource-configs.test.ts` + typecheck |
 
 ### Story 17.9 — Blog: categorias e imagem *(imagem bloqueada por D4)*
 - Alinhar filtro público (4 categorias) com as 9 do admin — gerar chips dinamicamente das categorias com post publicado.
@@ -120,7 +153,7 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 
 ## Fase 4 — Copy dinâmica nas páginas institucionais
 
-### Story 17.10 — ⏸ Pendente (fora do escopo desta sessão) — Home: números e curadoria reais
+### Story 17.10 — ✅ Done — Home: números e curadoria reais
 - Stats "+18 anos / +320 turmas / 96%" e "Quase 80 cursos em 6 trilhas": derivar do banco o que for derivável e centralizar o restante em `src/lib/company.ts`.
 - **Fonte de verdade por número (AC reescrito — gate QA):**
 
@@ -131,23 +164,57 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 | Turmas realizadas, % recomendação | Constante revisada em `company.ts` (não derivável hoje) | Valor único referenciado; sem literal duplicado em views |
 
 - **AC:** cada número da Home tem fonte de verdade única; teste falha se algum literal divergir da fonte.
+- **Evidência atual:** `Home.tsx` deriva anos com `getCompanyYears()`, conta cursos/trilhas do store e lê turmas realizadas/recomendação exclusivamente de `company.reportedMetrics`. `company.test.ts`, `home.test.tsx` e `seo-indexability-contract.test.ts` cobrem origem única, catálogo vazio e ausência dos literais antigos.
 
-### Story 17.11 — ⏸ Pendente (fora do escopo desta sessão) — Blog: curadoria via dados
+### Story 17.11 — ✅ Done no candidato local — Blog: curadoria via dados
 - Substituir `curatedFeaturedSlug`/`curatedGridSlugs` fixos por flag `destaque`/`ordem_curadoria` em `post_blog` (migração + campo no form) com fallback para "mais recentes".
 - Remover o "14.133" decorativo fixo do card de destaque (ou derivar da categoria).
 - **AC:** post novo publicado no admin aparece no blog sem deploy.
+- **Implementação:** a migration aditiva `20261027130000_blog_curation_fields.sql` cria `destaque` e `ordem_curadoria` (1–999), constraint, índice parcial para posts publicados e atualiza o RPC atômico sem ampliar privilégios. O editor administrativo persiste ambos os campos, rejeita ordem inválida antes da rede e mantém o fallback por data. A página pública ordena por destaque, depois ordem editorial e, na ausência de curadoria, pela publicação mais recente.
+- **Compatibilidade de rollout:** a leitura mantém allowlist explícita de colunas e recua apenas para a projeção anterior quando Postgres/PostgREST informa que uma das duas colunas aditivas ainda não existe. Isso permite build antes da migration sem expor `select *`; após a migration, os campos entram automaticamente.
+- **Ordem de promoção:** o pipeline foi travado em migration → Edge Functions → frontend. Assim o editor só começa a enviar `featured`/`curationOrder` depois que o RPC e as colunas já estão disponíveis; deploy apenas de frontend continua possível quando Functions não mudam.
+- **Evidência:** 1.337 testes unitários em 149 arquivos; `npm run test:db` com 30 arquivos/548 testes pgTAP e quatro cenários concorrentes; lint/typecheck/build verdes; `epic15-blog-pages.spec.ts` 3/3. A primeira tentativa de build falhou de forma útil contra o schema remoto anterior (`42703`) e a compatibilidade foi corrigida antes do candidato final.
+- **Gate remoto:** migration, Edge Function e frontend deste candidato ainda não foram publicados. Produção permanece sincronizada somente até `20261027112000`; aplicar a migration depende da promoção autorizada do mesmo commit validado.
+
+#### File List — Story 17.11
+
+- `supabase/migrations/20261027130000_blog_curation_fields.sql`
+- `supabase/functions/_shared/admin-validation.ts`
+- `supabase/functions/_shared/admin-mappers.ts`
+- `supabase/functions/admin-resources/index.ts`
+- `src/features/admin/blog/admin-blog-editor.tsx`
+- `src/lib/app-store.tsx`
+- `src/lib/supabase/database.types.ts`
+- `src/lib/supabase/mappers.ts`
+- `src/lib/supabase/rh-cursos-api.ts`
+- `src/lib/supabase/schemas.ts`
+- `src/types/index.ts`
+- `src/views/public/Blog.tsx`
+- `.github/workflows/production-pipeline.yml`
+- `src/__tests__/features/admin-blog.test.tsx`
+- `src/__tests__/lib/admin-mappers.test.ts`
+- `src/__tests__/lib/mappers.test.ts`
+- `src/__tests__/lib/rh-cursos-api.test.ts`
+- `src/__tests__/lib/schemas.test.ts`
+- `src/__tests__/views/public/blog.test.tsx`
+- `src/__tests__/supabase/blog-curation-migration.test.ts`
+- `src/__tests__/ci/production-migrations-workflow.test.ts`
+- `src/__tests__/ci/production-workflow.test.ts`
+- `src/__tests__/lib/seo-indexability-contract.test.ts`
+- `supabase/tests/database/blog-editorial-architecture.test.sql`
+- `supabase/tests/database/security-editorial-auth.test.sql`
 
 ---
 
 ## Sequência e dependências
 
 ```
-Elicitação D1–D4 (@po/@architect) ─── antes do sprint
-Fase 1: 17.1–17.5 independentes (1 PR cada) → 17.12 por último (após 17.2/17.3/17.5)
+Elicitação D3–D4 (@po/@architect) ─── antes do sprint restante; D1–D2 já resolvidas
+Fase 1: 17.1–17.5 independentes (1 PR cada) → auditoria 17.12 concluída; 2 preços aguardam revisão
         17.2 requer decisão sobre R1 (schema de 17.7 definido OU janela aceita no PR)
-Fase 2: 17.6 → sem dependências | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
-Fase 3: 17.8 bloqueada por D1/D2 (+ ADR015-F2) | 17.9 parcialmente bloqueada por D4
-Fase 4: 17.10 independente | 17.11 precisa de migração própria
+Fase 2: 17.6 concluída | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
+Fase 3: 17.8 concluída | 17.9 parcialmente bloqueada por D4
+Fase 4: 17.10 e 17.11 concluídas no candidato local; promoção remota ainda gated
 ```
 
 ## Gates de qualidade (todas as stories)

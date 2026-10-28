@@ -57,6 +57,25 @@ export const asaasCheckoutFormSchema = z
 
 export type AsaasCheckoutFormInput = z.infer<typeof asaasCheckoutFormSchema>;
 
+export const coursePublicContentRowSchema = z.object({
+  id: z.string(),
+  curso_id: z.string(),
+  hero_subtitle: z.string().nullable(),
+  highlights: z.json(),
+  faq_items: z.json(),
+  sidebar: z.json(),
+  corporate_cta: z.json(),
+  testimonial_override: z.json(),
+  published: z.boolean(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  deleted_at: z.string().nullable(),
+});
+
+export const coursePublicContentRowsResponseSchema = z.object({
+  data: z.array(coursePublicContentRowSchema),
+});
+
 // IDs de recurso (curso/turma): allowlist estrita de caracteres — defesa em
 // profundidade contra injeção em paths/queries antes de chegar ao Supabase.
 const resourceIdSchema = z

@@ -234,6 +234,8 @@ export function blogPostToUpsert(p: AnyPayload): AnyPayload {
     canonical_url: p.canonicalUrl || null,
     og_image_url: p.ogImageUrl || null,
     curso_id: p.relatedCourseId || null,
+    destaque: typeof p.featured === "boolean" ? p.featured : undefined,
+    ordem_curadoria: "curationOrder" in p ? p.curationOrder : undefined,
     atualizado_por: p.atualizadoPor ?? null,
     criado_por: p.criadoPor ?? null,
   };

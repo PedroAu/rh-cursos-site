@@ -95,6 +95,7 @@ export type CoursePublicTestimonialOverride = {
 export type CoursePublicContent = {
   id: string;
   courseId: string;
+  updatedAt?: string;
   heroSubtitle?: string | null;
   highlights: CoursePublicHighlight[];
   faqItems: CoursePublicFaqItem[];
@@ -130,7 +131,6 @@ export type Course = {
   studentsCount: number;
   status: CourseStatus;
   featured: boolean;
-  featuredCourseIds?: string[];
   nextClassId: string;
 };
 
@@ -245,6 +245,8 @@ export type BlogPost = {
   canonicalUrl?: string | null;
   ogImageUrl?: string | null;
   revision?: number;
+  featured?: boolean;
+  curationOrder?: number | null;
 };
 
 export type Enrollment = {

@@ -60,7 +60,6 @@ export const mockCourse: Course = {
   studentsCount: 1,
   status: "Ativo",
   featured: true,
-  featuredCourseIds: [],
   nextClassId: "class-esocial-jul",
 };
 

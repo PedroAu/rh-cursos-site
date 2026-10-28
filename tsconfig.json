@@ -25,6 +25,9 @@
       ],
       "@tests/*": [
         "./tests/*"
+      ],
+      "@edge/*": [
+        "./supabase/functions/*"
       ]
     },
     "plugins": [

@@ -29,6 +29,10 @@ on:
         required: false
       E2E_SUPABASE_SERVICE_ROLE_KEY:
         required: false
+      E2E_SUPABASE_ACCESS_TOKEN:
+        required: false
+      E2E_SUPABASE_DB_PASSWORD:
+        required: false
       E2E_AUTH_SESSION_SECRET:
         required: false
 
@@ -211,6 +215,20 @@ jobs:
         with:
           version: 2.105.0
       - run: npm ci
+      - name: Synchronize isolated database migrations
+        env:
+          SUPABASE_DB_PASSWORD: ${{ secrets.E2E_SUPABASE_DB_PASSWORD }}
+        run: |
+          if [ -z "$E2E_SUPABASE_PROJECT_REF" ] || [ -z "$E2E_PRODUCTION_PROJECT_REF" ]; then
+            echo "::error::Supabase project refs must be configured before migrations can run."
+            exit 1
+          fi
+          if [ "$E2E_SUPABASE_PROJECT_REF" = "$E2E_PRODUCTION_PROJECT_REF" ]; then
+            echo "::error::The isolated E2E project must differ from production."
+            exit 1
+          fi
+          supabase link --project-ref "$E2E_SUPABASE_PROJECT_REF"
+          supabase db push --linked --yes
       - name: Synchronize isolated Edge Functions
         run: |
           retry_supabase() {

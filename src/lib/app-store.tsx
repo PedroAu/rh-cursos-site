@@ -22,11 +22,18 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import { invokeFunction, isFunctionsConfigured } from "@/lib/supabase/functions-client";
 import { SESSION_REFRESH_THRESHOLD_MS } from "@/lib/auth-session";
 import * as rhCursosApi from "@/lib/supabase/rh-cursos-api";
-import { mapBlogPost, mapLead, type BlogPostRow, type LeadRow } from "@/lib/supabase/mappers";
-import { enrollmentReceiptSchema } from "@/lib/validation";
+import {
+  mapBlogPost,
+  mapCoursePublicContent,
+  mapLead,
+  type BlogPostRow,
+  type LeadRow,
+} from "@/lib/supabase/mappers";
+import { coursePublicContentRowsResponseSchema, enrollmentReceiptSchema } from "@/lib/validation";
 import type {
   BlogPost,
   Course,
+  CoursePublicContent,
   CurrentSession,
   Enrollment,
   Instructor,
@@ -71,8 +78,9 @@ function deriveCourseCategoriesFromCourses(courses: Course[]): string[] {
 }
 
 type AdminMutation =
+  | { resource: "coursePublicContent"; action: "list" }
   | {
-      resource: "courses" | "classes" | "students" | "instructors" | "blog" | "leads" | "enrollments";
+      resource: "courses" | "classes" | "students" | "instructors" | "coursePublicContent" | "blog" | "leads" | "enrollments";
       action: "upsert";
       payload: unknown;
     }
@@ -369,7 +377,7 @@ function buildEnrollmentRecord(
 function persistAdminMutation(
   mutation: AdminMutation,
   successMessage?: string
-): Promise<{ id?: string } | undefined> {
+): Promise<{ id?: string; updated_at?: string } | undefined> {
   if (!isFunctionsConfigured) {
     if (successMessage) toast.success(successMessage);
     return Promise.resolve(undefined);
@@ -402,6 +410,23 @@ function persistAdminMutation(
       const message = error instanceof Error ? error.message : "Não foi possível sincronizar a alteração com o Supabase.";
       throw new Error(message);
     });
+}
+
+async function fetchAdminCoursePublicContents(): Promise<CoursePublicContent[] | null> {
+  if (!isFunctionsConfigured) return null;
+
+  const response = await invokeFunction("admin-resources", {
+    body: { resource: "coursePublicContent", action: "list" },
+  });
+  if (!response.ok) {
+    throw new Error(await getFunctionErrorMessage(response, "Não foi possível carregar o conteúdo público dos cursos."));
+  }
+  const payload = await response.json().catch(() => null);
+  const parsed = coursePublicContentRowsResponseSchema.safeParse(payload);
+  if (!parsed.success) {
+    throw new Error("Resposta inválida ao carregar o conteúdo público dos cursos.");
+  }
+  return parsed.data.data.map(mapCoursePublicContent);
 }
 
 async function getFunctionErrorMessage(response: Response, fallback: string) {
@@ -791,7 +816,12 @@ export function AppStoreProvider({
             classes: updated.classes,
             instructors: updated.instructors,
             trainingPaths: updated.trainingPaths,
-            coursePublicContents: updated.coursePublicContents,
+            // O read model administrativo inclui rascunhos não publicados e
+            // nunca pode ser substituído pela projeção pública filtrada.
+            coursePublicContents:
+              current.currentSession?.role === "admin" && !bootstrapPublicData
+                ? current.coursePublicContents
+                : updated.coursePublicContents,
             courseCategories: updated.courseCategories.length ? updated.courseCategories : current.courseCategories
           }));
         })
@@ -840,6 +870,9 @@ export function AppStoreProvider({
         });
     }, 300);
 
+    // O layout admin define bootstrapPublicData=false e hidrata o catálogo
+    // administrativo no servidor. Assim nenhum fetch público abaixo pode
+    // apagar curso_public_content com published=false.
     if (bootstrapPublicData) {
       Promise.all([
         rhCursosApi.fetchPublicCatalogFromSupabase(),
@@ -1398,6 +1431,59 @@ export function AppStoreProvider({
     }, "Lead atualizado.").then(() => undefined);
   }, []);
 
+  const refreshCoursePublicContents = useCallback<AppStoreValue["refreshCoursePublicContents"]>(async () => {
+    const contents = await fetchAdminCoursePublicContents();
+    if (!contents) return;
+    setState((current) => ({ ...current, coursePublicContents: contents }));
+  }, []);
+
+  const upsertCoursePublicContent = useCallback<AppStoreValue["upsertCoursePublicContent"]>(async (content) => {
+    const snapshot = stateRef.current.coursePublicContents;
+    const existing = snapshot.find((item) => item.courseId === content.courseId);
+    const nextContent: CoursePublicContent = {
+      ...content,
+      id: content.id ?? existing?.id ?? `course-content-${Date.now()}`,
+    };
+
+    const persisted = await persistAdminMutation(
+      {
+        resource: "coursePublicContent",
+        action: "upsert",
+        payload: {
+          courseId: nextContent.courseId,
+          ...(existing?.updatedAt || content.updatedAt
+            ? { updatedAt: existing?.updatedAt ?? content.updatedAt }
+            : {}),
+          heroSubtitle: nextContent.heroSubtitle ?? null,
+          highlights: nextContent.highlights,
+          faqItems: nextContent.faqItems,
+          sidebar: nextContent.sidebar,
+          corporateCta: nextContent.corporateCta,
+          testimonialOverride: nextContent.testimonialOverride ?? null,
+          published: nextContent.published,
+        },
+      },
+      undefined
+    );
+
+    const persistedId = typeof persisted?.id === "string" ? persisted.id.trim() : "";
+    if (isFunctionsConfigured && !persistedId) {
+      throw new Error("Resposta inválida ao salvar o conteúdo público do curso.");
+    }
+    const canonicalContent = persistedId
+      ? { ...nextContent, id: persistedId, updatedAt: persisted?.updated_at ?? nextContent.updatedAt }
+      : nextContent;
+    setState((current) => ({
+      ...current,
+      coursePublicContents: upsertCollection(
+        current.coursePublicContents,
+        current.coursePublicContents.some((item) => item.courseId === canonicalContent.courseId),
+        canonicalContent
+      ),
+    }));
+    toast.success("Conteúdo público do curso salvo.");
+  }, []);
+
   const upsertCourse = useCallback<AppStoreValue["upsertCourse"]>(async (course) => {
     const snapshot = stateRef.current;
     const trainingPaths = snapshot.trainingPaths;
@@ -1452,7 +1538,6 @@ export function AppStoreProvider({
           studentsCount: course.studentsCount ?? 0,
           status: course.status ?? "Ativo",
           featured: course.featured ?? false,
-          featuredCourseIds: course.featuredCourseIds ?? [],
           nextClassId: course.nextClassId ?? snapshot.classes[0]?.id ?? ""
         } as Course);
 
@@ -1730,6 +1815,8 @@ export function AppStoreProvider({
           readingTime: post.readingTime ?? "5 min",
           status: post.status ?? "Rascunho",
           image: post.image ?? "https://images.unsplash.com/photo-1516321318423",
+          featured: post.featured ?? false,
+          curationOrder: post.curationOrder ?? null,
           relatedCourseId: post.relatedCourseId ?? ""
         } as BlogPost);
 
@@ -1745,6 +1832,8 @@ export function AppStoreProvider({
         readingTime: nextPost.readingTime,
         status: nextPost.status,
         image: nextPost.image,
+        featured: nextPost.featured,
+        curationOrder: nextPost.curationOrder,
         relatedCourseId: nextPost.relatedCourseId,
       } },
       post.id ? "Post atualizado." : "Post publicado."
@@ -1803,6 +1892,8 @@ export function AppStoreProvider({
           seoDescription: nextPost.seoDescription,
           canonicalUrl: nextPost.canonicalUrl,
           ogImageUrl: nextPost.ogImageUrl,
+          featured: nextPost.featured,
+          curationOrder: nextPost.curationOrder,
           relatedCourseId: nextPost.relatedCourseId,
         }
       },
@@ -1905,6 +1996,8 @@ export function AppStoreProvider({
       courseCategories: state.courseCategories,
       coursePublicContents: state.coursePublicContents,
       testimonials: state.testimonials,
+      refreshCoursePublicContents,
+      upsertCoursePublicContent,
       upsertCourse,
       deleteCourse,
       duplicateCourse,
@@ -1921,6 +2014,8 @@ export function AppStoreProvider({
       state.courseCategories,
       state.coursePublicContents,
       state.testimonials,
+      refreshCoursePublicContents,
+      upsertCoursePublicContent,
       upsertCourse,
       deleteCourse,
       duplicateCourse,
