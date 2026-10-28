@@ -4,7 +4,7 @@
 **Origem:** Auditoria de 2026-07-14 (análise completa schema/migrations × `admin-resource-configs.tsx` × páginas públicas)
 **Objetivo:** Eliminar copy hardcoded que contradiz os dados reais, dar ao admin controle sobre todo conteúdo exibido ao público e remover campos de formulário sem efeito.
 
-A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.6, 17.8, 17.10 e 17.11 estão concluídas no candidato local e D1/D2 foram resolvidas.
+A Fase 1 foi implementada em 17.1/17.2/17.3/17.4/17.5; a auditoria remota somente leitura de 17.12 foi concluída. As 17.6, 17.8, 17.10 e 17.11 foram promovidas a produção em 28/10/2026 e D1/D2 foram resolvidas. O incremento independente de categorias da 17.9 está concluído no candidato posterior à release; a imagem permanece bloqueada por D4.
 
 ---
 
@@ -143,11 +143,22 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 | `featured`/`destaque` | Persiste e o `CourseCard` exibe o selo de destaque | Manter | Curso destacado possui tratamento observável | `mappers.test.ts` + jornadas administrativas |
 | Carga horária | `durationHours` numérico é separado de `durationLabel` | Manter contrato separado | Formulário e detalhe usam horas sem concatenar intervalos textuais | `admin-resource-configs.test.ts` + typecheck |
 
-### Story 17.9 — Blog: categorias e imagem *(imagem bloqueada por D4)*
-- Alinhar filtro público (4 categorias) com as 9 do admin — gerar chips dinamicamente das categorias com post publicado.
-- Remover fallback silencioso `fromDbBlogCategory → "Tecnologia"` (preservar/exibir categoria original; logar valor desconhecido).
+### Story 17.9 — Categorias concluídas no candidato; imagem bloqueada por D4
+- ✅ Filtro público derivado dinamicamente das categorias que possuem post publicado.
+- ✅ Categoria recebida do banco preservada literalmente e filtrável; removido o fallback silencioso para `Tecnologia`.
 - Imagem do post: aplicar decisão D4.
 - **AC:** categoria escolhida no admin é a exibida e filtrável no blog; categoria desconhecida nunca é reclassificada silenciosamente.
+- **Evidência do candidato posterior à release de 28/10:** `Blog.tsx` deriva chips dos posts publicados e compara a categoria exata; `mapBlogPost` preserva valores editoriais novos. `blog.test.tsx` cobre ausência de chips sem post, categoria nova e filtro exato; `mappers.test.ts` cobre a remoção da reclassificação. Testes focados, typecheck, lint e build verdes. A release de 28/10 concluiu a Story 17.11; este incremento posterior de categorias ainda depende de seu próprio fluxo de release. D4 continua pendente.
+
+#### File List — Story 17.9 (incremento de categorias)
+
+- `src/views/public/Blog.tsx`
+- `src/lib/supabase/mappers.ts`
+- `src/types/index.ts`
+- `src/__tests__/views/public/blog.test.tsx`
+- `src/__tests__/lib/mappers.test.ts`
+- `docs/stories/2026-07-14-epica17-coerencia-dados-admin-publico.md`
+- `docs/stories/index.md`
 
 ---
 
@@ -166,7 +177,7 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 - **AC:** cada número da Home tem fonte de verdade única; teste falha se algum literal divergir da fonte.
 - **Evidência atual:** `Home.tsx` deriva anos com `getCompanyYears()`, conta cursos/trilhas do store e lê turmas realizadas/recomendação exclusivamente de `company.reportedMetrics`. `company.test.ts`, `home.test.tsx` e `seo-indexability-contract.test.ts` cobrem origem única, catálogo vazio e ausência dos literais antigos.
 
-### Story 17.11 — ✅ Done no candidato local — Blog: curadoria via dados
+### Story 17.11 — ✅ Done e publicada — Blog: curadoria via dados
 - Substituir `curatedFeaturedSlug`/`curatedGridSlugs` fixos por flag `destaque`/`ordem_curadoria` em `post_blog` (migração + campo no form) com fallback para "mais recentes".
 - Remover o "14.133" decorativo fixo do card de destaque (ou derivar da categoria).
 - **AC:** post novo publicado no admin aparece no blog sem deploy.
@@ -174,7 +185,7 @@ Tabela de decisão por campo (AC = cada linha verificada por teste indicado):
 - **Compatibilidade de rollout:** a leitura mantém allowlist explícita de colunas e recua apenas para a projeção anterior quando Postgres/PostgREST informa que uma das duas colunas aditivas ainda não existe. Isso permite build antes da migration sem expor `select *`; após a migration, os campos entram automaticamente.
 - **Ordem de promoção:** o pipeline foi travado em migration → Edge Functions → frontend. Assim o editor só começa a enviar `featured`/`curationOrder` depois que o RPC e as colunas já estão disponíveis; deploy apenas de frontend continua possível quando Functions não mudam.
 - **Evidência:** 1.337 testes unitários em 149 arquivos; `npm run test:db` com 30 arquivos/548 testes pgTAP e quatro cenários concorrentes; lint/typecheck/build verdes; `epic15-blog-pages.spec.ts` 3/3. A primeira tentativa de build falhou de forma útil contra o schema remoto anterior (`42703`) e a compatibilidade foi corrigida antes do candidato final.
-- **Gate remoto:** migration, Edge Function e frontend deste candidato ainda não foram publicados. Produção permanece sincronizada somente até `20261027112000`; aplicar a migration depende da promoção autorizada do mesmo commit validado.
+- **Gate remoto concluído em 28/10/2026:** migration `20261027130000`, Edge Function e frontend publicados pelo [run 40705294978](https://github.com/PedroAu/rh-cursos-site/actions/runs/40705294978). O estado pós-deploy está em [`../qa/release-production-2026-10-28.md`](../qa/release-production-2026-10-28.md).
 
 #### File List — Story 17.11
 
@@ -214,7 +225,7 @@ Fase 1: 17.1–17.5 independentes (1 PR cada) → auditoria 17.12 concluída; 2 
         17.2 requer decisão sobre R1 (schema de 17.7 definido OU janela aceita no PR)
 Fase 2: 17.6 concluída | 17.7 → decisão D3 + migração antes do CRUD; Home depende de 17.7
 Fase 3: 17.8 concluída | 17.9 parcialmente bloqueada por D4
-Fase 4: 17.10 e 17.11 concluídas no candidato local; promoção remota ainda gated
+Fase 4: 17.10 e 17.11 concluídas e promovidas em 28/10/2026
 ```
 
 ## Gates de qualidade (todas as stories)

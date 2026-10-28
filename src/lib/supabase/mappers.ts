@@ -283,25 +283,6 @@ function toDbLeadType(value: Lead["type"]): LeadRow["tipo"] {
   return map[value];
 }
 
-function fromDbBlogCategory(value: string): BlogPost["category"] {
-  const validCategories: BlogPost["category"][] = [
-    "Licitações",
-    "LGPD",
-    "Compliance",
-    "Departamento Pessoal",
-    "eSocial",
-    "Folha de Pagamento",
-    "Gestão Pública",
-    "Liderança",
-    "Tecnologia",
-    "Assédio e Compliance"
-  ];
-
-  return validCategories.includes(value as BlogPost["category"])
-    ? (value as BlogPost["category"])
-    : "Tecnologia";
-}
-
 export function mapCourse(row: CourseRow, joins: CourseInstructorRow[], classes: ClassRow[]): Course {
   const courseInstructorRelations = joins
     .filter((item) => item.curso_id === row.id)
@@ -430,7 +411,7 @@ export function mapBlogPost(row: BlogPostRow): BlogPost {
     slug: row.slug,
     summary: row.resumo,
     content: row.conteudo,
-    category: fromDbBlogCategory(row.categoria),
+    category: row.categoria,
     tags: asStringArray(row.tags),
     author: row.autor,
     date: row.publicado_em ?? row.created_at,

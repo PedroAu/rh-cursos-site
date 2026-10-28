@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { act, fireEvent, render, screen, waitFor } from "@/__tests__/utils";
-import { BlogPage, compareBlogCuration, compareBlogRecency } from "@/views/public/Blog";
+import {
+  BlogPage,
+  compareBlogCuration,
+  compareBlogRecency,
+  getBlogCategoryPresentation,
+  getPublishedBlogCategories,
+  resolveRequestedBlogCategory
+} from "@/views/public/Blog";
 import { mapBlogPost } from "@/lib/supabase/mappers";
 import type { BlogPost } from "@/types";
 
@@ -92,6 +99,18 @@ afterEach(() => {
 });
 
 describe("BlogPage 'Em alta esta semana'", () => {
+  it("usa apresentação segura para categorias que colidem com propriedades herdadas", () => {
+    expect(getBlogCategoryPresentation("constructor")).toEqual({
+      glyph: "•",
+      tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-brand) 76%,var(--tk-accent)))"
+    });
+  });
+
+  it("preserva o alias legado de Compliance sem reclassificar o rótulo editorial", () => {
+    expect(resolveRequestedBlogCategory("Compliance", ["Assédio e Compliance"])).toBe("Assédio e Compliance");
+    expect(resolveRequestedBlogCategory("Compliance", ["Compliance", "Assédio e Compliance"])).toBe("Compliance");
+  });
+
   it("prioriza destaque e ordem editorial, com data como fallback [Story 17.11]", () => {
     const posts = [
       buildPost({ id: "recent", slug: "recent", date: "2026-10-27T12:00:00Z" }),
@@ -164,18 +183,107 @@ describe("BlogPage 'Em alta esta semana'", () => {
     expect(post.category).toBe("Folha de Pagamento");
   });
 
-  it("oferece as categorias editoriais prioritárias", () => {
+  it("oferece somente categorias que possuem post publicado [Story 17.9]", () => {
     render(<BlogPage />);
 
-    expect(screen.getByRole("button", { name: "eSocial" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Licitações" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "LGPD" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Folha de Pagamento" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Departamento Pessoal" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "eSocial" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Departamento Pessoal" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Folha de Pagamento" }));
 
     expect(screen.getByRole("button", { name: "Folha de Pagamento" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("heading", { name: "Auditoria da folha em órgãos públicos" })).toBeVisible();
     expect(screen.queryByRole("heading", { name: "7 erros que travam pregões em 2026" })).not.toBeInTheDocument();
+  });
+
+  it("preserva e torna filtrável uma categoria editorial nova [Story 17.9]", () => {
+    const posts = [
+      buildPost({ category: "Categoria externa", status: "Publicado" }),
+      buildPost({ category: "Rascunho externo", status: "Rascunho" })
+    ];
+
+    expect(getPublishedBlogCategories(posts)).toEqual(["Categoria externa"]);
+  });
+
+  it("mantém a categoria editorial 'Todos' distinta do filtro geral [Story 17.9]", () => {
+    const previousPosts = mockStore.blogPosts;
+    mockStore.blogPosts = [
+      buildPost({ id: "editorial-todos", slug: "editorial-todos", title: "Post da categoria Todos", category: "Todos" }),
+      buildPost({ id: "editorial-lgpd", slug: "editorial-lgpd", title: "Post da categoria LGPD", category: "LGPD" })
+    ];
+
+    expect(getPublishedBlogCategories(mockStore.blogPosts)).toEqual(["LGPD", "Todos"]);
+
+    const view = render(<BlogPage />);
+    try {
+      expect(screen.getByRole("button", { name: "Todas as categorias" })).toHaveAttribute("aria-pressed", "true");
+      fireEvent.click(screen.getByRole("button", { name: "Todos" }));
+
+      expect(screen.getByRole("button", { name: "Todos" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("heading", { name: "Post da categoria Todos" })).toBeVisible();
+      expect(screen.queryByRole("heading", { name: "Post da categoria LGPD" })).not.toBeInTheDocument();
+    } finally {
+      view.unmount();
+      mockStore.blogPosts = previousPosts;
+    }
+  });
+
+  it("filtra pelo nome exato de uma categoria nova sem reclassificá-la [Story 17.9]", () => {
+    const previousPosts = mockStore.blogPosts;
+    mockStore.blogPosts = [
+      buildPost({
+        id: "external-category",
+        slug: "external-category",
+        title: "Conteúdo de categoria externa",
+        category: "  Categoria externa  "
+      }),
+      buildPost({
+        id: "known-category",
+        slug: "known-category",
+        title: "Conteúdo de licitações",
+        category: "Licitações"
+      })
+    ];
+
+    const view = render(<BlogPage />);
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Categoria externa" }));
+
+      expect(screen.getByRole("button", { name: "Categoria externa" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("heading", { name: "Conteúdo de categoria externa" })).toBeVisible();
+      expect(screen.queryByRole("heading", { name: "Conteúdo de licitações" })).not.toBeInTheDocument();
+    } finally {
+      view.unmount();
+      mockStore.blogPosts = previousPosts;
+    }
+  });
+
+  it("preserva a categoria da URL enquanto os posts ainda carregam [Story 17.9]", () => {
+    vi.useFakeTimers();
+    const previousPosts = mockStore.blogPosts;
+    mocks.params = new URLSearchParams("category=LGPD");
+    mockStore.blogPosts = [];
+
+    const view = render(<BlogPage />);
+    try {
+      act(() => vi.advanceTimersByTime(500));
+      expect(mocks.setSearchParams).not.toHaveBeenCalled();
+
+      mockStore.blogPosts = [
+        buildPost({ id: "loaded-lgpd", slug: "loaded-lgpd", title: "Post carregado de LGPD", category: "LGPD" })
+      ];
+      view.rerender(<BlogPage />);
+
+      expect(screen.getByRole("button", { name: "LGPD" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("heading", { name: "Post carregado de LGPD" })).toBeVisible();
+      expect(mocks.setSearchParams).not.toHaveBeenCalled();
+    } finally {
+      view.unmount();
+      mockStore.blogPosts = previousPosts;
+    }
   });
 
   it("mostra o título real do post de destino, nunca um título hardcoded divergente", () => {

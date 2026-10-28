@@ -219,17 +219,7 @@ export type BlogPost = {
   slug: string;
   summary: string;
   content: string;
-  category:
-    | "Licitações"
-    | "LGPD"
-    | "Compliance"
-    | "Departamento Pessoal"
-    | "eSocial"
-    | "Folha de Pagamento"
-    | "Gestão Pública"
-    | "Liderança"
-    | "Tecnologia"
-    | "Assédio e Compliance";
+  category: string;
   tags: string[];
   author: string;
   date: string;

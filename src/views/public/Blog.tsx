@@ -22,17 +22,6 @@ import { normalizeSearchText } from "@/lib/search-normalization";
 import type { BlogPost } from "@/types";
 import { cn, formatDate } from "@/lib/utils";
 
-const canvasCategories = [
-  "Todos",
-  "eSocial",
-  "Folha de Pagamento",
-  "Departamento Pessoal",
-  "Gestão Pública",
-  "Licitações",
-  "LGPD",
-  "Compliance"
-] as const;
-
 const categoryPresentation: Record<string, { glyph: string; tint: string }> = {
   Compliance: {
     glyph: "✓",
@@ -72,34 +61,47 @@ const categoryPresentation: Record<string, { glyph: string; tint: string }> = {
   }
 };
 
-function normalizeBlogCategory(category: BlogPost["category"]) {
-  const aliases: Partial<Record<BlogPost["category"], (typeof canvasCategories)[number]>> = {
-    "Departamento Pessoal": "Departamento Pessoal",
-    eSocial: "eSocial",
-    "Folha de Pagamento": "Folha de Pagamento",
-    Liderança: "Todos",
-    Tecnologia: "Todos",
-    "Assédio e Compliance": "Compliance",
-    Compliance: "Compliance",
-    "Gestão Pública": "Gestão Pública",
-    LGPD: "LGPD",
-    Licitações: "Licitações"
-  };
+export function getPublishedBlogCategories(posts: BlogPost[]) {
+  const categories = new Set(
+    posts
+      .filter((post) => post.status === "Publicado")
+      .map((post) => post.category.trim())
+      .filter(Boolean)
+  );
 
-  return aliases[category] ?? "Todos";
+  return Array.from(categories).sort((left, right) => left.localeCompare(right, "pt-BR"));
 }
 
-function normalizeCategoryParam(value: string | null): (typeof canvasCategories)[number] {
-  return canvasCategories.includes(value as (typeof canvasCategories)[number])
-    ? value as (typeof canvasCategories)[number]
-    : "Todos";
+export function resolveRequestedBlogCategory(requestedCategory: string, availableCategories: string[]) {
+  if (availableCategories.includes(requestedCategory)) return requestedCategory;
+
+  // O filtro público antigo agrupava "Assédio e Compliance" sob o parâmetro
+  // `category=Compliance`. Mantemos bookmarks antigos, mas a UI passa a usar
+  // e a canonicalizar o nome editorial exato cadastrado no admin.
+  if (
+    requestedCategory === "Compliance" &&
+    availableCategories.includes("Assédio e Compliance")
+  ) {
+    return "Assédio e Compliance";
+  }
+
+  return null;
 }
 
-function getPresentation(post: BlogPost) {
-  return categoryPresentation[post.category] ?? {
+export function getBlogCategoryPresentation(category: string) {
+  const normalizedCategory = category.trim();
+  if (Object.prototype.hasOwnProperty.call(categoryPresentation, normalizedCategory)) {
+    return categoryPresentation[normalizedCategory]!;
+  }
+
+  return {
     glyph: "•",
     tint: "linear-gradient(135deg,var(--tk-brand),color-mix(in srgb,var(--tk-brand) 76%,var(--tk-accent)))"
   };
+}
+
+function getPresentation(post: BlogPost) {
+  return getBlogCategoryPresentation(post.category);
 }
 
 export function compareBlogCuration(left: BlogPost, right: BlogPost) {
@@ -125,24 +127,42 @@ function SectionEyebrow({ children }: { children: string }) {
 
 export function BlogPage({ availability = "available" }: { availability?: "available" | "unavailable" }) {
   const { blogPosts, createLead } = useAppStore();
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const publicBaselineEnabled =
     isExplicitPublicTestBaselineEnabled() ||
     isClientPublicTestBaselineEnabled();
   const effectiveBlogPosts = blogPosts.length || !publicBaselineEnabled ? blogPosts : publicTestBaselineBlogPosts;
+  const publishedPosts = useMemo(
+    () =>
+      [...effectiveBlogPosts]
+        .filter((post) => post.status === "Publicado")
+        .sort(compareBlogCuration),
+    [effectiveBlogPosts]
+  );
+  const availableCategories = useMemo(
+    () => getPublishedBlogCategories(publishedPosts),
+    [publishedPosts]
+  );
   const [searchParams, setSearchParams] = useSearchParams();
   const searchParamsKey = searchParams.toString();
   const urlQuery = searchParams.get("q") ?? "";
-  const urlCategory = normalizeCategoryParam(searchParams.get("category"));
+  const requestedCategory = searchParams.get("category") ?? "";
+  const categoriesResolved = publishedPosts.length > 0;
+  const resolvedRequestedCategory = resolveRequestedBlogCategory(requestedCategory, availableCategories);
+  const urlCategory = requestedCategory === ""
+    ? null
+    : resolvedRequestedCategory ?? (!categoriesResolved
+      ? requestedCategory
+      : null);
   // Keep the server and first client render deterministic; URL state is
   // applied by the synchronization effect immediately after hydration.
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<(typeof canvasCategories)[number]>("Todos");
+  const [category, setCategory] = useState<string | null>(null);
   const [newsletterName, setNewsletterName] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterConsent, setNewsletterConsent] = useState(false);
   const [newsletterFeedback, setNewsletterFeedback] = useState<{ tone: "error" | "success"; message: string } | null>(null);
   const [isSubmittingNewsletter, setIsSubmittingNewsletter] = useState(false);
-  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const searchRef = useRef<HTMLInputElement>(null);
   const syncingFromUrlRef = useRef(false);
   const debouncedQuery = useDebouncedValue(query);
@@ -179,14 +199,14 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
 
     const params: Record<string, string> = {};
     if (debouncedQuery) params.q = debouncedQuery;
-    if (category !== "Todos") params.category = category;
+    if (category !== null) params.category = category;
 
-    if (urlQuery === (params.q ?? "") && (urlCategory === "Todos" ? "" : urlCategory) === (params.category ?? "")) {
+    if (urlQuery === (params.q ?? "") && requestedCategory === (params.category ?? "")) {
       return;
     }
 
     setSearchParams(params);
-  }, [category, debouncedQuery, setSearchParams, urlCategory, urlQuery]);
+  }, [category, debouncedQuery, requestedCategory, setSearchParams, urlCategory, urlQuery]);
 
   useHotkey(
     (event) => event.key === "/" && !["INPUT", "TEXTAREA"].includes((event.target as HTMLElement).tagName),
@@ -196,20 +216,11 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
     }
   );
 
-  const publishedPosts = useMemo(
-    () =>
-      [...effectiveBlogPosts]
-        .filter((post) => post.status === "Publicado")
-        .sort(compareBlogCuration),
-    [effectiveBlogPosts]
-  );
-
   const filteredPosts = useMemo(() => {
     const normalizedQuery = normalizeSearchText(debouncedQuery);
 
     return publishedPosts.filter((post) => {
-      const displayCategory = normalizeBlogCategory(post.category);
-      const matchesCategory = category === "Todos" || displayCategory === category;
+      const matchesCategory = category === null || post.category.trim() === category;
       const haystack = normalizeSearchText([post.title, post.summary, post.author, post.category, ...post.tags].join(" "));
       const matchesQuery = !normalizedQuery || haystack.includes(normalizedQuery);
 
@@ -227,7 +238,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
         .map((post) => ({
           slug: post.slug,
           title: post.title,
-          category: normalizeBlogCategory(post.category),
+          category: post.category.trim(),
           read: `${post.readingTime} de leitura`
         })),
     [publishedPosts]
@@ -307,7 +318,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                 >
                   <span className="inline-flex items-center gap-2 rounded-full bg-tk-brand-hover px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
                     <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden />
-                    Em destaque · {featuredPost.category}
+                    Em destaque · {featuredPost.category.trim()}
                   </span>
                   <span aria-hidden="true" className="absolute bottom-3 right-4 font-tk-display text-[96px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/25">
                     {getPresentation(featuredPost).glyph}
@@ -398,7 +409,20 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
           </div>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {canvasCategories.map((item) => (
+            <button
+              type="button"
+              aria-pressed={category === null}
+              onClick={() => setCategory(null)}
+              className={cn(
+                "rounded-full border px-4 py-2 text-sm font-semibold transition",
+                category === null
+                  ? "border-tk-brand bg-tk-brand text-tk-surface"
+                  : "border-tk-line bg-tk-surface text-tk-ink-muted hover:border-[var(--rh-paper-line)] hover:text-tk-ink"
+              )}
+            >
+              Todas as categorias
+            </button>
+            {availableCategories.map((item) => (
               <button
                 key={item}
                 type="button"
@@ -437,7 +461,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                     <Card interactive className="h-full overflow-hidden rounded-tk-card border-tk-line bg-tk-surface transition hover:-translate-y-1">
                       <div className="relative h-[158px] px-5 py-4 text-white" style={{ background: presentation.tint }}>
                         <span className="inline-flex rounded-full bg-tk-brand-hover px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
-                          {post.category}
+                          {post.category.trim()}
                         </span>
                         <span aria-hidden="true" className="absolute bottom-2 right-4 font-tk-display text-[56px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/30">
                           {presentation.glyph}
@@ -462,10 +486,10 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
             <Card className="rounded-tk-card border-tk-line bg-tk-surface">
               <CardContent className="p-10 text-center">
                 <h3 className="font-tk-display text-[1.5rem] font-bold text-tk-ink">
-                  {query || category !== "Todos" ? "Nenhum artigo encontrado" : "Nenhum artigo publicado"}
+                  {query || category !== null ? "Nenhum artigo encontrado" : "Nenhum artigo publicado"}
                 </h3>
                 <p className="mt-3 text-sm text-tk-ink-muted">
-                  {query || category !== "Todos"
+                  {query || category !== null
                     ? "Tente outra palavra-chave ou categoria."
                     : "Novas publicações aparecerão aqui quando estiverem disponíveis."}
                 </p>
