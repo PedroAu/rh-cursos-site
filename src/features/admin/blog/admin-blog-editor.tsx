@@ -124,8 +124,8 @@ function toPayload(form: EditorDraft, id?: string): Partial<BlogPost> {
     relatedCourseId: form.relatedCourseId,
     seoTitle: form.seoTitle,
     seoDescription: form.seoDescription,
-    canonicalUrl: form.canonicalUrl,
-    ogImageUrl: form.ogImageUrl,
+    canonicalUrl: form.canonicalUrl.trim(),
+    ogImageUrl: form.ogImageUrl.trim(),
     status: form.status,
     scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null,
     featured: form.featured,
@@ -423,11 +423,11 @@ export function AdminBlogEditor({ initialPost }: { initialPost?: BlogPost }) {
                 <Input label="Imagem (URL)" value={form.image} onChange={(event) => updateField("image", event.target.value)} />
                 <Input label="Texto alternativo da imagem" value={form.imageAlt} onChange={(event) => updateField("imageAlt", event.target.value)} />
                 <div className="md:col-span-2"><Input label="Tags (separadas por vírgula)" value={form.tags} onChange={(event) => updateField("tags", event.target.value)} /></div>
-                <div className="md:col-span-2 border-t border-tk-line pt-5"><p className="font-bold text-tk-brand">SEO e distribuição</p><p className="mt-1 text-sm text-tk-ink-muted">Personalize como o artigo aparece nas buscas e ao compartilhar o link.</p></div>
-                <Input label="Título SEO" value={form.seoTitle} maxLength={240} onChange={(event) => updateField("seoTitle", event.target.value)} />
-                <Input label="URL canônica" value={form.canonicalUrl} onChange={(event) => updateField("canonicalUrl", event.target.value)} />
-                <div className="md:col-span-2"><Textarea label="Descrição SEO" value={form.seoDescription} maxLength={320} onChange={(event) => updateField("seoDescription", event.target.value)} /></div>
-                <Input label="Imagem Open Graph (URL)" value={form.ogImageUrl} onChange={(event) => updateField("ogImageUrl", event.target.value)} />
+                <div className="md:col-span-2 border-t border-tk-line pt-5"><p className="font-bold text-tk-brand">SEO e distribuição</p><p className="mt-1 text-sm text-tk-ink-muted">Os campos vazios usam automaticamente os dados do artigo. Preencha apenas os que quiser personalizar.</p></div>
+                <Input label="Título SEO" value={form.seoTitle} placeholder={form.title || "Usa o título do artigo"} maxLength={240} onChange={(event) => updateField("seoTitle", event.target.value)} />
+                <Input label="URL canônica" value={form.canonicalUrl} placeholder="Usa o endereço deste artigo" hint="Automática quando vazia. Para personalizar, informe a URL completa, incluindo https://." onChange={(event) => updateField("canonicalUrl", event.target.value)} />
+                <div className="md:col-span-2"><Textarea label="Descrição SEO" value={form.seoDescription} placeholder={form.summary || "Usa o resumo do artigo"} maxLength={320} onChange={(event) => updateField("seoDescription", event.target.value)} /></div>
+                <Input label="Imagem Open Graph (URL)" value={form.ogImageUrl} placeholder={form.image || "Usa a imagem do artigo"} hint="Opcional. Para personalizar, informe a URL completa." onChange={(event) => updateField("ogImageUrl", event.target.value)} />
                 <Input label="Data de agendamento" type="datetime-local" value={form.scheduledAt} onChange={(event) => updateField("scheduledAt", event.target.value)} />
               </div>
             )}

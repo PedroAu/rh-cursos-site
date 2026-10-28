@@ -42,17 +42,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${post.seoTitle ?? post.title} | RH Cursos`,
-    description: post.seoDescription ?? post.summary,
-    alternates: { canonical: post.canonicalUrl ?? `/blog/${post.slug}` },
+    title: `${post.seoTitle?.trim() || post.title} | RH Cursos`,
+    description: post.seoDescription?.trim() || post.summary,
+    alternates: { canonical: post.canonicalUrl?.trim() || `/blog/${post.slug}` },
     openGraph: {
-      title: `${post.seoTitle ?? post.title} | RH Cursos`,
-      description: post.seoDescription ?? post.summary,
-      url: post.canonicalUrl ?? `${SITE_URL}/blog/${post.slug}/`,
+      title: `${post.seoTitle?.trim() || post.title} | RH Cursos`,
+      description: post.seoDescription?.trim() || post.summary,
+      url: post.canonicalUrl?.trim() || `${SITE_URL}/blog/${post.slug}/`,
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
-      ...(post.ogImageUrl || post.image ? { images: [post.ogImageUrl ?? post.image] } : {})
+      ...(post.ogImageUrl?.trim() || post.image ? { images: [post.ogImageUrl?.trim() || post.image] } : {})
     }
   };
 }
