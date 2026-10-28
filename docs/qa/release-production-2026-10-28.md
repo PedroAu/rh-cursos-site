@@ -2,18 +2,19 @@
 
 ## Resultado
 
-**Release técnica publicada e validada.** O conteúdo do PR [#61](https://github.com/PedroAu/rh-cursos-site/pull/61) foi mesclado em `main`, a migration pendente foi aplicada no Supabase de produção, as três Edge Functions foram atualizadas e o frontend foi publicado no Cloudflare Workers. Nenhuma cobrança nem mensagem real foi solicitada: a homologação usou apenas requisições negativas sem dados válidos.
+**Release técnica publicada e validada.** O conteúdo do PR [#61](https://github.com/PedroAu/rh-cursos-site/pull/61) e o incremento de categorias do blog do PR [#63](https://github.com/PedroAu/rh-cursos-site/pull/63) foram mesclados em `main`. A migration pendente foi aplicada no Supabase de produção, as três Edge Functions foram atualizadas e o frontend foi publicado no Cloudflare Workers. Nenhuma cobrança nem mensagem real foi solicitada: a homologação usou apenas requisições negativas sem dados válidos.
 
 ## Identidade imutável
 
 | Item | Evidência |
 | --- | --- |
-| Commit de produção | `8b8d00580afb6d70e483065bcfcde2725297ab42` |
-| PR de release | [#61](https://github.com/PedroAu/rh-cursos-site/pull/61), `MERGED` |
-| CI do PR | [run 40703174671](https://github.com/PedroAu/rh-cursos-site/actions/runs/40703174671), `success` |
-| Automação/revisão do PR | [run 40703174778](https://github.com/PedroAu/rh-cursos-site/actions/runs/40703174778), `success` |
-| CI production-safe após merge | [run 40704636332](https://github.com/PedroAu/rh-cursos-site/actions/runs/40704636332), `success` |
-| Pipeline de produção autorizada | [run 40705294978](https://github.com/PedroAu/rh-cursos-site/actions/runs/40705294978), `success` |
+| Commit técnico inicial | `8b8d00580afb6d70e483065bcfcde2725297ab42` |
+| Commit de produção atual | `8d7e8662f7726fd083beded29e1954a8daa50b37` |
+| PRs de release | [#61](https://github.com/PedroAu/rh-cursos-site/pull/61) e [#63](https://github.com/PedroAu/rh-cursos-site/pull/63), `MERGED` |
+| CI do incremento atual | [run 40716184473](https://github.com/PedroAu/rh-cursos-site/actions/runs/40716184473), `success` |
+| Automação/revisão do incremento | [run 40716184773](https://github.com/PedroAu/rh-cursos-site/actions/runs/40716184773), `success` |
+| CI production-safe após merge | [run 40717565880](https://github.com/PedroAu/rh-cursos-site/actions/runs/40717565880), `success` |
+| Pipeline de produção autorizada atual | [run 40718240553](https://github.com/PedroAu/rh-cursos-site/actions/runs/40718240553), `success` |
 
 Os links do GitHub exigem uma sessão autenticada com acesso ao repositório privado. Os IDs e o commit acima preservam a identidade auditável mesmo quando o leitor não possui essa permissão.
 
@@ -34,16 +35,18 @@ Os links do GitHub exigem uma sessão autenticada com acesso ao repositório pri
 ### Banco e Edge Functions
 
 - migrations locais e remotas sincronizadas até `20261027130000`;
-- `admin-resources`: `ACTIVE`, versão 112;
-- `leads`: `ACTIVE`, versão 89;
-- `enrollments`: `ACTIVE`, versão 91.
+- `admin-resources`: `ACTIVE`, versão 115;
+- `leads`: `ACTIVE`, versão 92;
+- `enrollments`: `ACTIVE`, versão 94.
 
 ### Cloudflare Workers
 
-- versão ativa: `e797f318-8d80-45a1-83db-801be1360b95`, com 100% do tráfego;
-- deployment: `49e1d5d3-0c13-465c-9da1-b586980af502`;
-- versão anterior para rollback visual: `d76f8304-286f-4ff1-bc68-b17d02d82ecb`;
+- versão ativa: `1c09218e-7c38-43f9-8302-a2a9de5bd629`, com 100% do tráfego;
+- deployment: `f74fc81e-3373-49f1-9e1e-b8e21ba5917a`;
+- versão anterior para rollback visual: `e797f318-8d80-45a1-83db-801be1360b95`;
 - verificador pós-deploy: homepage 200 com headers de segurança, cache incremental reutilizado, `/admin` protegido com 307 e apex redirecionando com 308.
+
+O incremento atual faz o filtro público do blog derivar categorias somente de posts publicados, preserva categorias editoriais novas sem reclassificá-las silenciosamente e mantém compatibilidade com o parâmetro legado `category=Compliance`.
 
 ### Secrets
 
@@ -56,7 +59,7 @@ A presença foi conferida sem copiar valores para o repositório.
 
 ### Integrações de envio
 
-No [run 40705294978](https://github.com/PedroAu/rh-cursos-site/actions/runs/40705294978), os jobs `AWS — IMAP Collector`, `AWS — Sales Reactivation` e `AWS — SAM/CloudFormation Templates` concluíram com `success`. O estado remoto também manteve `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` entre os secrets do Supabase. Isso prova configuração, build, testes e load smoke dos componentes; não prova entrega, recebimento ou leitura de uma mensagem real.
+No [run 40718240553](https://github.com/PedroAu/rh-cursos-site/actions/runs/40718240553), os jobs `AWS — IMAP Collector`, `AWS — Sales Reactivation` e `AWS — SAM/CloudFormation Templates` concluíram com `success`. O estado remoto também manteve `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` entre os secrets do Supabase. Isso prova configuração, build, testes e load smoke dos componentes; não prova entrega, recebimento ou leitura de uma mensagem real.
 
 ## Smoke seguro pós-publicação
 
@@ -86,4 +89,4 @@ O pacote único de autorização necessário para avançar das lacunas formais a
 
 ## Rollback
 
-Em regressão exclusivamente visual/runtime, promover a versão anterior `d76f8304-286f-4ff1-bc68-b17d02d82ecb` pelo fluxo oficial e repetir os smokes. A migration `20261027130000` não deve ser revertida junto com o frontend; correção de banco deve ser forward-only.
+Em regressão exclusivamente visual/runtime, promover a versão anterior `e797f318-8d80-45a1-83db-801be1360b95` pelo fluxo oficial e repetir os smokes. A migration `20261027130000` não deve ser revertida junto com o frontend; correção de banco deve ser forward-only.
