@@ -82,6 +82,8 @@ No [run 40705294978](https://github.com/PedroAu/rh-cursos-site/actions/runs/4070
 
 O site está **100% implementado e publicado para o escopo técnico deste release**. O projeto completo permanece em **85,8% de conclusão formal** até as decisões e aprovações descritas em [`project-completion-gap-audit-2026-10-27.md`](project-completion-gap-audit-2026-10-27.md). Os 0% comerciais não reduzem a prontidão técnica, mas impedem afirmar homologação real de pagamento e entrega de mensagens.
 
+O pacote único de autorização necessário para avançar das lacunas formais até 100% está em [`project-100-percent-decision-gate-2026-10-28.md`](project-100-percent-decision-gate-2026-10-28.md).
+
 ## Rollback
 
 Em regressão exclusivamente visual/runtime, promover a versão anterior `d76f8304-286f-4ff1-bc68-b17d02d82ecb` pelo fluxo oficial e repetir os smokes. A migration `20261027130000` não deve ser revertida junto com o frontend; correção de banco deve ser forward-only.

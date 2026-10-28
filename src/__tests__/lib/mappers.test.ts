@@ -296,7 +296,7 @@ describe("Supabase mappers", () => {
     });
   });
 
-  it("falls back unsupported blog categories to Tecnologia", () => {
+  it("preserves unsupported blog categories instead of silently reclassifying them [Story 17.9]", () => {
     const row = {
       id: "post-2",
       titulo: "Post",
@@ -316,7 +316,7 @@ describe("Supabase mappers", () => {
       deleted_at: null
     } satisfies BlogPostRow;
 
-    expect(mapBlogPost(row).category).toBe("Tecnologia");
+    expect(mapBlogPost(row).category).toBe("Categoria externa");
     expect(mapBlogPost(row).date).toBe("2026-06-01T10:00:00Z");
   });
 
