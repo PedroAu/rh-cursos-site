@@ -129,6 +129,27 @@ describe("AdminResourcePage — instrutores e leads", () => {
     expect(window.location.search).toContain("timelineTypes=OPENED");
   });
 
+  test("mostra os dados recebidos do formulário nos detalhes do lead", async () => {
+    const store = createStore();
+    store.leads[0] = {
+      ...store.leads[0], organization: "Órgão Exemplo", teamSize: 25,
+      preferredModality: "Presencial", trainingObjective: "Capacitar a equipe",
+      trainingTheme: "Folha de pagamento", mainChallenges: "Revisar processos",
+      message: "Precisamos de uma proposta.\nInício no próximo mês.",
+    };
+    window.history.replaceState(null, "", `/admin/leads?leadId=${store.leads[0].id}`);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true, data: [] }), { status: 200 })));
+    mocks.useAppStore.mockReturnValue(store);
+
+    render(<AdminResourcePage resource="leads" />);
+    const heading = await screen.findByRole("heading", { name: "Leads · Detalhes do registro" });
+    const detail = heading.closest("section") ?? heading.parentElement?.parentElement?.parentElement;
+    expect(detail).toBeTruthy();
+    for (const value of ["Órgão Exemplo", "25", "Presencial", "Capacitar a equipe", "Folha de pagamento", "Revisar processos", "Precisamos de uma proposta. Início no próximo mês."]) {
+      expect(within(detail as HTMLElement).getByText(value)).toBeInTheDocument();
+    }
+  });
+
   test("pagina recursos, abre detalhe real e exige confirmação antes de excluir", () => {
     const store = createStore();
     store.instructors = Array.from({ length: 6 }, (_, index) => ({
