@@ -144,7 +144,7 @@ jobs:
   e2e-public:
     name: Build & A11y
     if: inputs.production_safe_smoke != true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder_key
@@ -183,7 +183,7 @@ jobs:
       inputs.production_safe_smoke != true &&
       (github.event_name != 'pull_request' ||
        github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: e2e
     concurrency:
       group: e2e-supabase-isolated
@@ -263,7 +263,7 @@ jobs:
   e2e-production-smoke:
     name: Production-safe smoke
     if: inputs.production_safe_smoke == true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: production
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -306,7 +306,7 @@ jobs:
   # Lane 5 — Performance: bundle size budgets + Lighthouse CI per-route budgets.
   performance:
     name: Performance Budgets
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
