@@ -472,7 +472,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
       {detailRow ? (
         <ResourceDetail
           title={`${pageTitle} · Detalhes do registro`}
-          columns={config.columns as Array<{ key: string; label: string; render: (row: unknown) => ReactNode }>}
+          columns={resource === "leads" ? leadDetailColumns : config.columns as Array<{ key: string; label: string; render: (row: unknown) => ReactNode }>}
           row={detailRow}
           onBack={() => updateDetailSelection(null)}
           onEdit={capabilities.edit ? () => config.onEdit(detailRow) : undefined}
@@ -770,6 +770,24 @@ function Panel({ children, className }: { children: ReactNode; className?: strin
   return <section className={cn("rounded-3xl border border-tk-line bg-tk-surface shadow-tk-card", className)}>{children}</section>;
 }
 
+const leadDetailColumns: Array<{ key: string; label: string; render: (row: unknown) => ReactNode }> = [
+  { key: "name", label: "Nome", render: (row) => (row as Lead).name },
+  { key: "email", label: "E-mail", render: (row) => (row as Lead).email || "Não informado" },
+  { key: "phone", label: "Telefone", render: (row) => (row as Lead).phone || "Não informado" },
+  { key: "organization", label: "Empresa/Órgão", render: (row) => (row as Lead).organization || "Não informado" },
+  { key: "type", label: "Jornada comercial", render: (row) => (row as Lead).type },
+  { key: "courseInterest", label: "Interesse", render: (row) => (row as Lead).courseInterest || "Não informado" },
+  { key: "teamSize", label: "Tamanho da equipe", render: (row) => (row as Lead).teamSize ?? "Não informado" },
+  { key: "preferredModality", label: "Modalidade preferida", render: (row) => (row as Lead).preferredModality || "Não informado" },
+  { key: "trainingObjective", label: "Objetivo do treinamento", render: (row) => (row as Lead).trainingObjective || "Não informado" },
+  { key: "trainingTheme", label: "Tema do treinamento", render: (row) => (row as Lead).trainingTheme || "Não informado" },
+  { key: "mainChallenges", label: "Desafios principais", render: (row) => (row as Lead).mainChallenges || "Não informado" },
+  { key: "message", label: "Mensagem", render: (row) => (row as Lead).message || "Não informado" },
+  { key: "origin", label: "Origem", render: (row) => (row as Lead).origin },
+  { key: "status", label: "Status", render: (row) => (row as Lead).status },
+  { key: "createdAt", label: "Recebido", render: (row) => new Date((row as Lead).createdAt).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) },
+];
+
 function ResourceDetail({
   title,
   columns,
@@ -806,7 +824,7 @@ function ResourceDetail({
         {columns.map((column) => (
           <div key={column.key} className="rounded-2xl bg-tk-surface-2 p-4">
             <dt className="text-xs font-bold uppercase tracking-[0.12em] text-tk-ink-muted">{column.label}</dt>
-            <dd className="mt-2 text-sm font-semibold text-tk-ink">{column.render(row)}</dd>
+            <dd className="mt-2 whitespace-pre-wrap break-words text-sm font-semibold text-tk-ink">{column.render(row)}</dd>
           </div>
         ))}
       </dl>
