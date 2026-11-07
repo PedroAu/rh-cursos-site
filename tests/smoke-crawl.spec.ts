@@ -145,6 +145,14 @@ test.describe("smoke crawl — páginas públicas", () => {
 });
 
 test.describe("smoke crawl — admin", () => {
+  test.beforeAll(async () => {
+    // O token de realtime é limitado pelo IP, compartilhado pelos testes
+    // anteriores mesmo quando cada página usa um usuário diferente. Aguarda
+    // a janela inteira (inclusive o fallback em memória) antes deste grupo.
+    test.setTimeout(75_000);
+    await new Promise((resolve) => setTimeout(resolve, 61_000));
+  });
+
   test.beforeEach(async ({ context, baseURL }, testInfo) => {
     await loginWithSsrSession({
       baseURL: baseURL ?? "http://127.0.0.1:3100",
