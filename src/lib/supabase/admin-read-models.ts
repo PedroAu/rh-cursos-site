@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { CAMPAIGN_EXPORT_BATCH_SIZE, parseEnrollmentAttribution } from "@edge/_shared/enrollment-attribution";
+
 import type { Enrollment, EnrollmentStatus, PaymentStatus, Student } from "@/types";
 
 /**
@@ -24,7 +26,7 @@ export const MAX_PAGE_SIZE = 100;
 
 /** Colunas de `inscricao` + embeds `aluno`/`turma` necessários ao domínio. */
 const ENROLLMENT_SELECT =
-  "id,aluno_id,turma_id,status_inscricao,status_pagamento,valor_pago,forma_pagamento,tipo_inscricao,observacoes,certificado_emitido,created_at," +
+  "id,codigo_confirmacao,aluno_id,turma_id,status_inscricao,status_pagamento,valor_pago,forma_pagamento,tipo_inscricao,observacoes,origem_campanha,certificado_emitido,created_at," +
   "aluno:aluno_id!inner(nome_completo,email,cpf,telefone,cargo,orgao,tipo_aluno)," +
   "turma:turma_id!inner(curso_id)";
 
@@ -46,6 +48,7 @@ type TurmaEmbed = { curso_id: string | null };
  */
 type EnrollmentJoinedRow = {
   id: string;
+  codigo_confirmacao?: string;
   aluno_id: string;
   turma_id: string;
   status_inscricao: string;
@@ -54,6 +57,7 @@ type EnrollmentJoinedRow = {
   forma_pagamento: string | null;
   tipo_inscricao: string | null;
   observacoes: string | null;
+  origem_campanha?: unknown;
   certificado_emitido: boolean | null;
   created_at: string;
   aluno: AlunoEmbed | AlunoEmbed[] | null;
@@ -105,7 +109,10 @@ export function fromDbPaymentStatus(value: string | null): PaymentStatus {
 export function mapDbEnrollment(row: EnrollmentJoinedRow): Enrollment {
   const aluno = firstOf(row.aluno);
   const turma = firstOf(row.turma);
+  const attribution = parseEnrollmentAttribution(row.origem_campanha, row.turma_id, Date.parse(row.created_at));
   return {
+    ...(attribution ? { attribution } : {}),
+    ...(row.codigo_confirmacao ? { confirmationCode: row.codigo_confirmacao } : {}),
     id: row.id,
     studentName: aluno?.nome_completo ?? "",
     email: aluno?.email ?? "",
@@ -243,6 +250,90 @@ export async function listEnrollments(
     page: params.page,
     pageSize: params.pageSize,
     total,
+  };
+}
+
+const CAMPAIGN_SALES_STATUSES = {
+  Pendente: "pre_inscricao",
+  AguardandoPagamento: "pre_inscricao",
+  Confirmada: "confirmada",
+  Concluida: "confirmada",
+  Cancelada: "cancelada",
+} as const;
+
+/** Conta somente situações aceitas pelo painel de Resultados, sem carregar dados pessoais. */
+export async function countCampaignEnrollments(client: SupabaseClient, classId: string) {
+  const { count, error } = await client
+    .from("inscricao")
+    .select("id", { count: "exact", head: true })
+    .eq("turma_id", classId)
+    .in("status_inscricao", Object.keys(CAMPAIGN_SALES_STATUSES))
+    .range(0, 0);
+  if (error) throw error;
+  return count ?? 0;
+}
+
+type CampaignSalesRow = {
+  codigo_confirmacao: string;
+  status_inscricao: keyof typeof CAMPAIGN_SALES_STATUSES;
+  created_at: string;
+  cancelled_at: string | null;
+  origem_campanha: unknown;
+};
+
+const businessDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Sao_Paulo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function toBrasiliaDate(date: Date) {
+  const values = Object.fromEntries(businessDay.formatToParts(date).map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+/** Exporta somente a referência opaca e os campos necessários à conciliação. */
+export async function exportCampaignEnrollments(
+  client: SupabaseClient,
+  classId: string,
+  page = 1,
+  observedAt = new Date(),
+) {
+  const from = (page - 1) * CAMPAIGN_EXPORT_BATCH_SIZE;
+  const { data, error } = await client
+    .from("inscricao")
+    .select("codigo_confirmacao,status_inscricao,created_at,cancelled_at,origem_campanha")
+    .eq("turma_id", classId)
+    .in("status_inscricao", Object.keys(CAMPAIGN_SALES_STATUSES))
+    .order("created_at", { ascending: true })
+    .order("id", { ascending: true })
+    .range(from, from + CAMPAIGN_EXPORT_BATCH_SIZE - 1);
+  if (error) throw error;
+
+  const salesRows = (data ?? []) as CampaignSalesRow[];
+  const observedOn = toBrasiliaDate(observedAt);
+  return {
+    class_id: classId,
+    rows: salesRows.map((row) => {
+      const status = CAMPAIGN_SALES_STATUSES[row.status_inscricao];
+      const createdAt = new Date(row.created_at);
+      const startedOn = toBrasiliaDate(createdAt);
+      const origin = parseEnrollmentAttribution(row.origem_campanha, classId, createdAt.getTime());
+      const cancelledAt = row.cancelled_at ? new Date(row.cancelled_at) : null;
+      const validCancellation = cancelledAt && cancelledAt >= createdAt && cancelledAt <= observedAt;
+      const changedOn = status === "pre_inscricao" ? startedOn
+        : status === "cancelada" && validCancellation ? toBrasiliaDate(cancelledAt)
+        : observedOn;
+      return {
+        reference: row.codigo_confirmacao,
+        status,
+        started_on: startedOn,
+        changed_on: changedOn,
+        origin: origin ?? null,
+        ...(origin ? { preregistered_on: startedOn } : {}),
+      };
+    }),
   };
 }
 

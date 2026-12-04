@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseEnrollmentAttribution } from "@edge/_shared/enrollment-attribution";
 
 /**
  * Schemas Zod de entrada do app (formulários e payloads de API).
@@ -109,6 +110,7 @@ export const enrollmentSchema = z.object({
     .default("")
     .transform((val) => val.trim()),
   enrollmentType: z.enum(["Pessoa física", "Empresa", "Órgão público"]).default("Pessoa física"),
+  attribution: z.unknown().transform((value) => parseEnrollmentAttribution(value)).optional(),
   notes: z
     .string()
     .max(500, "Notas não podem ter mais de 500 caracteres")

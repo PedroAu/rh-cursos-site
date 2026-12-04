@@ -5,6 +5,7 @@ import { fireEvent, render, screen, waitFor } from "@/__tests__/utils";
 import { CourseCheckoutPage } from "@/views/public/CourseCheckout";
 
 const mocks = vi.hoisted(() => ({
+  search: "classId=class-1",
   createEnrollment: vi.fn(),
   fetchClasses: vi.fn(),
   navigate: vi.fn(),
@@ -47,7 +48,7 @@ vi.mock("@/lib/router-compat", () => ({
   ),
   useNavigate: () => mocks.navigate,
   useParams: () => ({ slug: "curso-teste" }),
-  useSearchParams: () => [new URLSearchParams("classId=class-1"), mocks.setSearchParams],
+  useSearchParams: () => [new URLSearchParams(mocks.search), mocks.setSearchParams],
 }));
 
 vi.mock("@/lib/app-store", () => ({
@@ -78,6 +79,7 @@ function fillValidPersonForm() {
 
 describe("CourseCheckoutPage as pre-enrollment", () => {
   beforeEach(() => {
+    mocks.search = "classId=class-1";
     mocks.createEnrollment.mockReset();
     mocks.fetchClasses.mockReset().mockResolvedValue([trainingClass]);
     mocks.navigate.mockReset();
@@ -160,6 +162,28 @@ describe("CourseCheckoutPage as pre-enrollment", () => {
     });
     expect(JSON.parse(window.sessionStorage.getItem("__latest_pre_enrollment_receipt__") ?? "null"))
       .toEqual({ enrollmentId: "receipt-public-1", courseId: "course-1", classId: "class-1" });
+  });
+
+  it("includes the tracked origin in the pre-enrollment payload", async () => {
+    mocks.search += "&utm_campaign=D2026-05&utm_source=linkedin&utm_medium=organic_social&utm_content=linkedin-01";
+    mocks.createEnrollment.mockResolvedValue({ enrollmentId: "receipt-public-1", classId: "class-1" });
+
+    render(<CourseCheckoutPage />);
+    fillValidPersonForm();
+    fireEvent.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
+
+    await waitFor(() => expect(mocks.createEnrollment).toHaveBeenCalledOnce());
+    expect(mocks.createEnrollment.mock.calls[0]?.[0]).toMatchObject({
+      classId: "class-1",
+      attribution: {
+        classId: "class-1",
+        utm_campaign: "D2026-05",
+        utm_source: "linkedin",
+        utm_medium: "organic_social",
+        utm_content: "linkedin-01",
+        capturedAt: expect.any(String),
+      },
+    });
   });
 
   it("submits an organization request without collecting or discarding CNPJ", async () => {

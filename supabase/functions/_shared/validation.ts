@@ -1,6 +1,7 @@
 // Schema de validação de inscrição para Edge Functions.
 // Portado de src/lib/validation.ts (enrollmentSchema).
 import { z } from "https://esm.sh/zod@4.4.3";
+import { parseEnrollmentAttribution } from "./enrollment-attribution.ts";
 
 const emailSchema = z.string().email("Email inválido").toLowerCase();
 
@@ -48,6 +49,7 @@ export const enrollmentSchema = z.object({
   enrollmentType: z
     .enum(["Pessoa física", "Empresa", "Órgão público"])
     .default("Pessoa física"),
+  attribution: z.unknown().transform((value) => parseEnrollmentAttribution(value)).optional(),
   notes: z
     .string()
     .max(500, "Notas não podem ter mais de 500 caracteres")

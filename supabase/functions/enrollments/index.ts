@@ -3,6 +3,7 @@
 // Valida com Zod e delega a lógica de negócio à RPC registrar_inscricao_publica
 // (SECURITY DEFINER — valida turma, vagas e cria aluno + inscrição atomicamente).
 
+import { parseEnrollmentAttribution } from "../_shared/enrollment-attribution.ts";
 import { readLimitedBody } from "../_shared/read-limited-body.ts";
 import { handleOptions, jsonResponse, isOriginAllowed } from "../_shared/cors.ts";
 import {
@@ -119,7 +120,7 @@ Deno.serve(async (request) => {
     // nova de grant é necessária). As leituras de `turma` acima permanecem em
     // `anonClient()` porque já são publicamente legíveis via RLS/grants de
     // REC-103/REC-104 e não precisam de privilégio elevado (least privilege).
-    const { data: enrollmentId, error } = await adminClient().rpc("registrar_inscricao_publica", {
+    const rpcInput = {
       p_nome_completo: data.studentName,
       p_email: data.email,
       p_cpf: data.cpf,
@@ -131,7 +132,11 @@ Deno.serve(async (request) => {
       p_tipo_inscricao: data.enrollmentType,
       p_forma_pagamento: null,
       p_observacoes: data.notes,
-    });
+    };
+    const attribution = parseEnrollmentAttribution(data.attribution, resolvedClassId);
+    const { data: enrollmentId, error } = attribution
+      ? await adminClient().rpc("registrar_inscricao_publica_com_origem", { ...rpcInput, p_atribuicao: attribution })
+      : await adminClient().rpc("registrar_inscricao_publica", rpcInput);
 
     if (error) throw error;
 

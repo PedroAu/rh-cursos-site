@@ -280,6 +280,7 @@ export type Database = {
           codigo_confirmacao: string;
           tipo_inscricao: string | null;
           observacoes: string | null;
+          origem_campanha: Json | null;
           certificado_emitido: boolean;
           created_at: string;
           updated_at: string;
@@ -296,6 +297,7 @@ export type Database = {
           codigo_confirmacao?: string;
           tipo_inscricao?: string | null;
           observacoes?: string | null;
+          origem_campanha?: Json | null;
           certificado_emitido?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["inscricao"]["Insert"]>;
@@ -738,6 +740,23 @@ export type Database = {
           p_tipo_inscricao: string;
           p_forma_pagamento: "Pix" | "Cartao" | "Boleto" | "Empenho";
           p_observacoes?: string | null;
+        };
+        Returns: string;
+      };
+      registrar_inscricao_publica_com_origem: {
+        Args: {
+          p_nome_completo: string;
+          p_email: string;
+          p_cpf: string;
+          p_telefone: string;
+          p_cargo: string;
+          p_orgao: string;
+          p_tipo_aluno: "PF" | "PJ" | "Servidor";
+          p_turma_id: string;
+          p_tipo_inscricao: string;
+          p_forma_pagamento: "Pix" | "Cartao" | "Boleto" | "Empenho";
+          p_observacoes: string | null;
+          p_atribuicao: Json;
         };
         Returns: string;
       };
