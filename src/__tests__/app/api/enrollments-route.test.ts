@@ -122,6 +122,61 @@ describe("app/api/enrollments POST", () => {
     );
   });
 
+  it.each(["class-1", "different-class"])("persists attribution only for the actual class (%s)", async (classId) => {
+    const { POST } = await import("../../../../app/api/enrollments/route");
+    const attribution = {
+      classId,
+      utm_campaign: "D2026-05",
+      utm_source: "linkedin",
+      utm_medium: "organic_social",
+      utm_content: "linkedin-01",
+      capturedAt: new Date(Date.now() - 60_000).toISOString(),
+    };
+    const response = await POST(
+      new Request("http://localhost/api/enrollments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...validPayload(), attribution }),
+      }),
+    );
+
+    expect(response.status).toBe(201);
+    if (classId === "class-1") {
+      expect(mocks.adminRpc).toHaveBeenCalledWith(
+        "registrar_inscricao_publica_com_origem",
+        expect.objectContaining({ p_turma_id: "class-1", p_atribuicao: attribution }),
+      );
+    } else {
+      expect(mocks.adminRpc).toHaveBeenCalledWith(
+        "registrar_inscricao_publica",
+        expect.not.objectContaining({ p_atribuicao: expect.anything() }),
+      );
+    }
+  });
+
+  it.each([
+    { label: "numeric campaign", attribution: { classId: "class-1", utm_campaign: 42, utm_source: "linkedin", utm_medium: "organic_social", utm_content: "L01" } },
+    { label: "null", attribution: null },
+    { label: "array", attribution: ["invalid"] },
+  ])("ignores malformed attribution ($label) and still creates the pre-enrollment", async ({ attribution }) => {
+    const { POST } = await import("../../../../app/api/enrollments/route");
+    const response = await POST(new Request("http://localhost/api/enrollments", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...validPayload(), attribution }),
+    }));
+
+    expect(response.status).toBe(201);
+    expect(mocks.adminRpc).toHaveBeenCalledOnce();
+    expect(mocks.adminRpc).toHaveBeenCalledWith(
+      "registrar_inscricao_publica",
+      expect.not.objectContaining({ p_atribuicao: expect.anything() }),
+    );
+    await expect(response.json()).resolves.toEqual(
+      expect.objectContaining({ ok: true, enrollmentId: "abcd1234abcd1234" }),
+    );
+  });
+
   it("only reports success after the RPC confirms persistence (no optimistic success)", async () => {
     mocks.adminRpc.mockResolvedValue({
       data: null,

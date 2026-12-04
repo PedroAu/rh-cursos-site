@@ -183,6 +183,21 @@ describe("CourseDetailPage", () => {
     expect(mocks.navigate).toHaveBeenCalledWith("/cursos/curso-teste/checkout?classId=class-1");
   });
 
+  it("captures the timestamp before a fast CTA navigation when the page effect has not supplied it", async () => {
+    const user = userEvent.setup();
+    const attribution = {
+      classId: "class-1", utm_campaign: "D2026-05", utm_source: "linkedin",
+      utm_medium: "organic_social", utm_content: "L01",
+    };
+    render(<CourseDetailPage attribution={attribution} />);
+    await user.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
+
+    const href = mocks.navigate.mock.calls[0]?.[0] as string;
+    const query = new URL(href, "https://rhcursos.test").searchParams;
+    for (const [key, value] of Object.entries(attribution)) expect(query.get(key)).toBe(value);
+    expect(query.get("rh_attribution_at")).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+  });
+
   it("classifica a solicitação do programa PDF como CTA, não como lead persistido", async () => {
     const user = userEvent.setup();
     mocks.params = new URLSearchParams("");

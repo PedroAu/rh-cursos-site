@@ -16,6 +16,7 @@ import {
 } from "@/lib/enrollment-class-resolution";
 import { formatCPF, formatPhone } from "@/lib/format";
 import { Link, useNavigate, useParams, useSearchParams } from "@/lib/router-compat";
+import { attributionFromQuery, replaceCheckoutClass } from "@edge/_shared/enrollment-attribution";
 import { fetchPublicClassesFromSupabase } from "@/lib/supabase/rh-cursos-api";
 import { cn, parseDate } from "@/lib/utils";
 import type { TrainingClass } from "@/types";
@@ -122,7 +123,13 @@ export function CourseCheckoutPage() {
   const navigate = useNavigate();
   const { slug } = useParams();
   const [params, setParams] = useSearchParams();
+  const [queryReady, setQueryReady] = useState(false);
+  const [firstAccess] = useState(() => new Date().toISOString());
   const { courses, classes, createEnrollment } = useAppStore();
+
+  // O router compat sincroniza a query em um efeito. Aguarde essa primeira
+  // leitura antes de normalizar a turma, para não substituir os UTMs por vazio.
+  useEffect(() => setQueryReady(true), []);
 
   const [form, setForm] = useState<PreEnrollmentFormState>(initialForm);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -155,7 +162,7 @@ export function CourseCheckoutPage() {
   }, [availableClasses, course]);
 
   useEffect(() => {
-    if (!courseClasses.length) return;
+    if (!queryReady || !courseClasses.length) return;
 
     const defaultClassId = resolveOpenEnrollmentClassId({
       classes: courseClasses,
@@ -177,11 +184,9 @@ export function CourseCheckoutPage() {
     );
 
     if (defaultClassId !== queryClassId) {
-      const nextParams = new URLSearchParams(paramsString);
-      nextParams.set("classId", defaultClassId);
-      setParams(nextParams);
+      setParams(replaceCheckoutClass(new URLSearchParams(paramsString), defaultClassId));
     }
-  }, [course?.nextClassId, courseClasses, paramsString, queryClassId, setParams]);
+  }, [course?.nextClassId, courseClasses, paramsString, queryClassId, queryReady, setParams]);
 
   const explicitQueryClassIsUnavailable = Boolean(queryClassId)
     && !courseClasses.some((item) => item.id === queryClassId);
@@ -248,9 +253,7 @@ export function CourseCheckoutPage() {
 
   const selectClass = (classId: string) => {
     updateField("classId", classId);
-    const nextParams = new URLSearchParams(params.toString());
-    nextParams.set("classId", classId);
-    setParams(nextParams);
+    setParams(replaceCheckoutClass(params, classId));
   };
 
   const handleClassKeyDown = (event: KeyboardEvent<HTMLButtonElement>, classId: string) => {
@@ -306,6 +309,7 @@ export function CourseCheckoutPage() {
         throw new Error("A turma selecionada não está mais disponível. Escolha outra turma.");
       }
 
+      const attribution = attributionFromQuery(params, firstAccess);
       const receipt = await createEnrollment({
         studentName: applicantName,
         email: form.email,
@@ -316,6 +320,7 @@ export function CourseCheckoutPage() {
         enrollmentType,
         courseId: course.id,
         classId: enrollmentClassId,
+        ...(attribution?.classId === enrollmentClassId ? { attribution } : {}),
         notes: "Pré-inscrição enviada pela rota pública.",
       });
       const receiptState = {

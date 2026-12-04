@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { applyNoStore } from "@/lib/security-headers";
 import { requireAdminApi } from "@/lib/supabase/admin-api-auth";
-import { listEnrollments, normalizeListParams } from "@/lib/supabase/admin-read-models";
+import { countCampaignEnrollments, exportCampaignEnrollments, listEnrollments, normalizeListParams } from "@/lib/supabase/admin-read-models";
 
 /**
  * Read model administrativo de INSCRIÇÕES (REC-303 — fecha FND-08).
@@ -26,9 +26,28 @@ async function handleGet(request: Request) {
   }
 
   try {
-    const params = normalizeListParams(new URL(request.url).searchParams);
-    const result = await listEnrollments(guard.adminClient, params);
-    return NextResponse.json({ ok: true, ...result });
+    const search = new URL(request.url).searchParams;
+    if (search.get("export") === "campaign") {
+      const classId = search.get("classId") ?? "";
+      if (!/^[A-Za-z0-9_-]{1,80}$/.test(classId)) {
+        return NextResponse.json({ ok: false, error: "Informe uma turma para exportar." }, { status: 400 });
+      }
+      const rawPage = search.get("page") ?? "1";
+      if (!/^[1-9][0-9]{0,4}$/.test(rawPage)) {
+        return NextResponse.json({ ok: false, error: "Lote inválido." }, { status: 400 });
+      }
+      const result = await exportCampaignEnrollments(guard.adminClient, classId, Number(rawPage));
+      return NextResponse.json(result, {
+        headers: { "Content-Disposition": `attachment; filename="inscricoes-${classId}-lote-${rawPage}.json"` },
+      });
+    }
+
+    const params = normalizeListParams(search);
+    const [result, campaignTotal] = await Promise.all([
+      listEnrollments(guard.adminClient, params),
+      params.classId ? countCampaignEnrollments(guard.adminClient, params.classId) : undefined,
+    ]);
+    return NextResponse.json({ ok: true, ...result, ...(campaignTotal !== undefined ? { campaignTotal } : {}) });
   } catch (error) {
     logger.error("api/admin/enrollments.list error", {
       err: error,

@@ -71,6 +71,7 @@ function recordingChain(result: { data: unknown[]; count: number }) {
   chain.order = vi.fn((...a) => rec("order", a));
   chain.eq = vi.fn((...a) => rec("eq", a));
   chain.or = vi.fn((...a) => rec("or", a));
+  chain.in = vi.fn((...a) => rec("in", a));
   chain.range = vi.fn(async (...a) => (rec("range", a), { data: result.data, count: result.count, error: null }));
   return { chain, calls };
 }
@@ -112,6 +113,52 @@ describe("app/api/admin read model routes — fail-closed", () => {
     const { students } = await importRoutes();
     const res = await students.GET(new Request("https://x/api/admin/students"));
     expect(res.status).toBe(403);
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("exports class origin as a PII-free attachment and keeps the admin boundary", async () => {
+    const { enrollments } = await importRoutes();
+    const url = "https://x/api/admin/enrollments?export=campaign&classId=turma-1&page=2";
+    mocks.getUser.mockResolvedValue({ data: null, error: { message: "no session" } });
+    const rejected = await enrollments.GET(new Request(url));
+    expect(rejected.status).toBe(401);
+    expect(mocks.from).not.toHaveBeenCalled();
+
+    mocks.getUser.mockResolvedValue({ data: { user: adminUser }, error: null });
+    const { chain, calls } = recordingChain({ data: [{ ...joinedRow(), codigo_confirmacao: "public-fixture" }], count: 1 });
+    mocks.from.mockReturnValue(chain);
+    const response = await enrollments.GET(new Request(url));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toContain("no-store");
+    expect(response.headers.get("content-disposition")).toBe('attachment; filename="inscricoes-turma-1-lote-2.json"');
+    expect(calls.select?.[0]).toEqual(["codigo_confirmacao,status_inscricao,created_at,cancelled_at,origem_campanha"]);
+    expect(calls.range?.[0]).toEqual([75, 149]);
+    expect(await response.json()).toEqual({
+      class_id: "turma-1",
+      rows: [{ reference: "public-fixture", status: "confirmada", started_on: "2026-07-17", changed_on: expect.any(String), origin: null }],
+    });
+  });
+
+  it("returns the export count for the selected class instead of counting waitlist rows", async () => {
+    mocks.getUser.mockResolvedValue({ data: { user: adminUser }, error: null });
+    const listed = recordingChain({ data: [joinedRow()], count: 151 });
+    const exportable = recordingChain({ data: [], count: 75 });
+    mocks.from.mockReturnValueOnce(listed.chain).mockReturnValueOnce(exportable.chain);
+
+    const { enrollments } = await importRoutes();
+    const res = await enrollments.GET(new Request("https://x/api/admin/enrollments?classId=turma-1"));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ total: 151, campaignTotal: 75 });
+    expect(exportable.calls.select?.[0]).toEqual(["id", { count: "exact", head: true }]);
+    expect(exportable.calls.eq?.[0]).toEqual(["turma_id", "turma-1"]);
+    expect(exportable.calls.in?.[0]?.[1]).not.toContain("ListaEspera");
+  });
+
+  it.each(["", "a/b", "turma-1&page=0", "turma-1&page=100000"])("rejects an invalid campaign export parameter: %s", async (query) => {
+    mocks.getUser.mockResolvedValue({ data: { user: adminUser }, error: null });
+    const { enrollments } = await importRoutes();
+    const res = await enrollments.GET(new Request(`https://x/api/admin/enrollments?export=campaign&classId=${query}`));
+    expect(res.status).toBe(400);
     expect(mocks.from).not.toHaveBeenCalled();
   });
 

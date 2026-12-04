@@ -24,6 +24,7 @@ import {
   type EnrollmentInput,
 } from "@/lib/validation";
 import { resolveEnrollmentClassIdOrThrow } from "../../../supabase/functions/_shared/enrollment-class-resolution";
+import { parseEnrollmentAttribution } from "@edge/_shared/enrollment-attribution";
 import { isAdminResourceError } from "../../../supabase/functions/_shared/admin-resource-errors";
 import {
   getEnrollmentErrorMessage,
@@ -197,7 +198,7 @@ export async function POST(request: Request) {
             : null,
     });
 
-    const { data: enrollmentId, error } = await adminSupabase.rpc("registrar_inscricao_publica", {
+    const rpcInput = {
       p_nome_completo: data.studentName,
       p_email: data.email,
       p_cpf: data.cpf,
@@ -209,7 +210,11 @@ export async function POST(request: Request) {
       p_tipo_inscricao: data.enrollmentType,
       p_forma_pagamento: null,
       p_observacoes: data.notes,
-    });
+    };
+    const attribution = parseEnrollmentAttribution(data.attribution, resolvedClassId);
+    const { data: enrollmentId, error } = attribution
+      ? await adminSupabase.rpc("registrar_inscricao_publica_com_origem", { ...rpcInput, p_atribuicao: attribution })
+      : await adminSupabase.rpc("registrar_inscricao_publica", rpcInput);
 
     if (error) throw error;
 

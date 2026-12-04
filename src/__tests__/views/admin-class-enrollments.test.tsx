@@ -98,3 +98,28 @@ test("requests the next enrollment page when the operator advances pagination", 
     expect.objectContaining({ cache: "no-store" }),
   ));
 });
+
+
+test.each([
+  { total: 151, campaignTotal: 75, names: ["Exportar origem das inscrições"] },
+  { total: 200, campaignTotal: 76, names: ["Exportar origem · Lote 1", "Exportar origem · Lote 2"] },
+  { total: 80, campaignTotal: 0, names: [] },
+  { total: 0, campaignTotal: 0, names: [] },
+])("offers only nonempty campaign batches ($total listed, $campaignTotal exportable)", async ({ total, campaignTotal, names }) => {
+  const store = createAdminStoreFixture();
+  mocks.useAppStore.mockReturnValue(store);
+  const classId = store.classes[0].id;
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({
+    ok: true, total, campaignTotal, data: [],
+  }), { status: 200, headers: { "Content-Type": "application/json" } })));
+
+  render(<AdminResourcePage resource="classes" />);
+  fireEvent.click(screen.getAllByRole("button", { name: /Ver detalhes do item/ })[0]);
+  await screen.findByText("Nenhuma inscrição nesta turma.");
+  const links = screen.queryAllByRole("link", { name: /Exportar origem/ });
+  expect(links).toHaveLength(names.length);
+  for (const [index, name] of names.entries()) {
+    expect(links[index]).toHaveAccessibleName(name);
+    expect(links[index]).toHaveAttribute("href", `/api/admin/enrollments?classId=${classId}&export=campaign&page=${index + 1}`);
+  }
+});

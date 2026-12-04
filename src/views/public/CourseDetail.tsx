@@ -20,6 +20,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
+import { checkoutQuery, type EnrollmentAttribution } from "@edge/_shared/enrollment-attribution";
 import { getPublicCourseName } from "@/lib/seo";
 import { useAppStore } from "@/lib/app-store";
 import {
@@ -249,10 +250,12 @@ function buildTestimonial(course: Course, testimonials: Testimonial[], content?:
 }
 
 export function CourseDetailPage({
+  attribution,
   initialClassId = "",
   initialCheckout = false,
   initialQuerySlug = ""
 }: {
+  attribution?: EnrollmentAttribution;
   initialClassId?: string;
   initialCheckout?: boolean;
   initialQuerySlug?: string;
@@ -315,16 +318,21 @@ export function CourseDetailPage({
     });
   }, [course?.nextClassId, courseClasses, firstOpenClass]);
 
-  const startCheckoutHref = selectedClass?.id
-    ? `/cursos/${course?.slug}/checkout?classId=${selectedClass.id}`
-    : `/cursos/${course?.slug}/checkout`;
+  const checkoutParams = checkoutQuery(selectedClass?.id, attribution).toString();
+  const startCheckoutHref = `/cursos/${course?.slug}/checkout${checkoutParams ? `?${checkoutParams}` : ""}`;
 
   const startCheckout = () => {
     trackEvent("inscricao_cta", {
       course: course?.slug ?? "",
       origin: "hero_cta"
     });
-    navigate(startCheckoutHref);
+    // Um clique imediatamente após a hidratação pode preceder o efeito que
+    // registra o acesso; complete a captura na ação antes de navegar.
+    const capturedAttribution = attribution && !attribution.capturedAt
+      ? { ...attribution, capturedAt: new Date().toISOString() }
+      : attribution;
+    const nextParams = checkoutQuery(selectedClass?.id, capturedAttribution).toString();
+    navigate(`/cursos/${course?.slug}/checkout${nextParams ? `?${nextParams}` : ""}`);
   };
 
   const handleProgramPdfRequest = () => {
@@ -337,20 +345,14 @@ export function CourseDetailPage({
   };
 
   useEffect(() => {
-    if (!initialCheckout || !course || redirectedInitialCheckout.current) {
+    if (!initialCheckout || !course || redirectedInitialCheckout.current || (attribution && !attribution.capturedAt)) {
       return;
     }
 
     redirectedInitialCheckout.current = true;
 
-    const nextParams = new URLSearchParams();
-    if (selectedClass?.id) {
-      nextParams.set("classId", selectedClass.id);
-    }
-    navigate(`/cursos/${course.slug}/checkout${nextParams.toString() ? `?${nextParams.toString()}` : ""}`, {
-      replace: true,
-    });
-  }, [course, initialCheckout, navigate, selectedClass?.id]);
+    navigate(startCheckoutHref, { replace: true });
+  }, [attribution, course, initialCheckout, navigate, startCheckoutHref]);
 
   if (!course) {
     return (

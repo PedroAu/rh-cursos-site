@@ -3,6 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import {
   DEFAULT_PAGE_SIZE,
+  countCampaignEnrollments,
+  exportCampaignEnrollments,
   MAX_PAGE_SIZE,
   fromDbEnrollmentStatus,
   fromDbPaymentMethod,
@@ -210,5 +212,75 @@ describe("listEnrollments / listStudents — query paginada e filtrada", () => {
     await expect(
       listEnrollments(client, { page: 1, pageSize: 20, classId: null, status: null, search: null })
     ).rejects.toEqual({ message: "db down" });
+  });
+});
+
+
+describe("exportCampaignEnrollments", () => {
+  it("reconciles the actual status, PII-free origin and Brasília dates", async () => {
+    const tracked = {
+      classId: "turma-1", utm_campaign: "D2026-05", utm_source: "linkedin",
+      utm_medium: "organic_social", utm_content: "linkedin-01",
+      capturedAt: "2026-12-02T23:40:00.000Z",
+    };
+    const query = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      in: vi.fn().mockReturnThis(),
+      order: vi.fn().mockReturnThis(),
+      range: vi.fn().mockResolvedValue({
+        data: [
+          joinedRow({ id: "insc-1", codigo_confirmacao: "public-1", status_inscricao: "Concluida", created_at: "2026-12-03T01:00:00.000Z", origem_campanha: tracked }),
+          joinedRow({ id: "insc-2", codigo_confirmacao: "public-2", status_inscricao: "AguardandoPagamento", created_at: "2026-12-03T10:00:00.000Z" }),
+          joinedRow({ id: "insc-3", codigo_confirmacao: "public-3", status_inscricao: "Cancelada", created_at: "2026-11-28T10:00:00.000Z", cancelled_at: "2026-12-02T00:10:00.000Z" }),
+        ],
+        error: null,
+      }),
+    };
+    const client = { from: () => query } as unknown as SupabaseClient;
+    const result = await exportCampaignEnrollments(client, "turma-1", 2, new Date("2026-12-04T01:00:00.000Z"));
+
+    expect(query.select).toHaveBeenCalledWith("codigo_confirmacao,status_inscricao,created_at,cancelled_at,origem_campanha");
+    expect(query.range).toHaveBeenCalledWith(75, 149);
+    expect(query.in.mock.calls[0]?.[1]).not.toContain("ListaEspera");
+    expect(query.eq).toHaveBeenCalledWith("turma_id", "turma-1");
+    expect(result).toEqual({
+      class_id: "turma-1",
+      rows: [
+        { reference: "public-1", status: "confirmada", started_on: "2026-12-02", changed_on: "2026-12-03", origin: tracked, preregistered_on: "2026-12-02" },
+        { reference: "public-2", status: "pre_inscricao", started_on: "2026-12-03", changed_on: "2026-12-03", origin: null },
+        { reference: "public-3", status: "cancelada", started_on: "2026-11-28", changed_on: "2026-12-01", origin: null },
+      ],
+    });
+  });
+});
+
+
+describe("countCampaignEnrollments", () => {
+  it("counts the exportable class rows separately from the admin list including waitlist", async () => {
+    const query = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      in: vi.fn().mockReturnThis(),
+      range: vi.fn().mockResolvedValue({ data: null, count: 76, error: null }),
+    };
+    const client = { from: vi.fn().mockReturnValue(query) } as unknown as SupabaseClient;
+    expect(await countCampaignEnrollments(client, "turma-1")).toBe(76);
+    expect(query.select).toHaveBeenCalledWith("id", { count: "exact", head: true });
+    expect(query.eq).toHaveBeenCalledWith("turma_id", "turma-1");
+    expect(query.in).toHaveBeenCalledWith("status_inscricao", [
+      "Pendente", "AguardandoPagamento", "Confirmada", "Concluida", "Cancelada",
+    ]);
+    expect(query.in.mock.calls[0]?.[1]).not.toContain("ListaEspera");
+  });
+
+  it("does not report a successful count when the database failed", async () => {
+    const error = { message: "db unavailable" };
+    const query = {
+      select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), in: vi.fn().mockReturnThis(),
+      range: vi.fn().mockResolvedValue({ count: null, error }),
+    };
+    await expect(countCampaignEnrollments({ from: () => query } as unknown as SupabaseClient, "turma-1"))
+      .rejects.toEqual(error);
   });
 });

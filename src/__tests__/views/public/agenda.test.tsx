@@ -51,6 +51,10 @@ vi.mock("@/lib/app-store", () => ({ useAppStore: () => store }));
 
 describe("AgendaPage", () => {
   beforeEach(() => {
+    // As turmas da fixture são de novembro/2026. Fixe o relógio antes delas
+    // para testar busca/calendário sem depender da data de execução da suíte.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-01T12:00:00.000Z"));
     mocks.params = new URLSearchParams();
     mocks.setSearchParams.mockReset();
   });
@@ -66,7 +70,6 @@ describe("AgendaPage", () => {
   });
 
   it("adota a URL quando o histórico muda sem regravar o filtro anterior", () => {
-    vi.useFakeTimers();
     mocks.params = new URLSearchParams("q=licitacoes");
     const { rerender } = render(<AgendaPage />);
     const search = screen.getByRole("searchbox", { name: /Buscar por curso/i });

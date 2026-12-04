@@ -240,6 +240,8 @@ export type BlogPost = {
 };
 
 export type Enrollment = {
+  attribution?: import("@edge/_shared/enrollment-attribution").EnrollmentAttribution;
+  confirmationCode?: string;
   id: string;
   studentName: string;
   email: string;

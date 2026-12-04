@@ -1280,6 +1280,11 @@ export function buildResourceConfig(
               ? `${formatAdminDate(selectedClass.startDate)} • ${selectedClass.modality}`
               : "Turma não localizada",
             createdAtLabel: formatAdminDate(row.createdAt),
+            confirmationCode: row.confirmationCode ?? "Informação indisponível",
+            attributionLabel: row.attribution
+              ? [row.attribution.utm_campaign, row.attribution.utm_source,
+                 row.attribution.utm_medium, row.attribution.utm_content].join(" · ")
+              : "Origem desconhecida",
             paymentMethod: row.paymentMethod,
             paymentStatus: row.paymentStatus,
             amountPaidLabel: row.paymentStatus === "Isento"
@@ -1334,6 +1339,8 @@ export function buildResourceConfig(
               { key: "courseTitle", label: "Curso", type: "readonly", section: "Contexto da inscrição" },
               { key: "classLabel", label: "Turma", type: "readonly", section: "Contexto da inscrição" },
               { key: "createdAtLabel", label: "Data da inscrição", type: "readonly", section: "Contexto da inscrição" },
+              { key: "confirmationCode", label: "Código da pré-inscrição", type: "readonly", section: "Contexto da inscrição" },
+              { key: "attributionLabel", label: "Origem da campanha", type: "readonly", section: "Contexto da inscrição" },
               { key: "paymentStatus", label: "Status do pagamento", type: "readonly", section: "Contexto financeiro" },
               { key: "paymentMethod", label: "Forma de pagamento", type: "readonly", section: "Contexto financeiro" },
               { key: "amountPaidLabel", label: "Valor pago", type: "readonly", section: "Contexto financeiro" },

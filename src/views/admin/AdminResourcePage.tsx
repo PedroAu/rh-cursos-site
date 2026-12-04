@@ -1,5 +1,6 @@
 "use client";
 
+import { CAMPAIGN_EXPORT_BATCH_SIZE } from "@edge/_shared/enrollment-attribution";
 import Image from "next/image";
 import { ArrowLeft, Download, Eye, Pencil, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import { isValidElement, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type ReactNode } from "react";
@@ -837,6 +838,7 @@ type EnrollmentListResponse = {
   ok?: boolean;
   data?: Enrollment[];
   total?: number;
+  campaignTotal?: number;
 };
 
 function formatEnrollmentDate(value: string) {
@@ -849,6 +851,7 @@ function formatEnrollmentDate(value: string) {
 function ClassEnrollments({ classId }: { classId: string }) {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
   const [total, setTotal] = useState(0);
+  const [campaignTotal, setCampaignTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
 
@@ -873,6 +876,7 @@ function ClassEnrollments({ classId }: { classId: string }) {
         if (!active) return;
         setEnrollments(payload.data);
         setTotal(typeof payload.total === "number" ? payload.total : payload.data.length);
+        setCampaignTotal(typeof payload.campaignTotal === "number" ? payload.campaignTotal : 0);
         setState("ready");
       } catch (error) {
         if (!active || (error instanceof DOMException && error.name === "AbortError")) return;
@@ -890,13 +894,28 @@ function ClassEnrollments({ classId }: { classId: string }) {
   const pageCount = Math.max(1, Math.ceil(total / 20));
   const from = total === 0 ? 0 : (page - 1) * 20 + 1;
   const to = Math.min(page * 20, total);
+  const exportPages = Math.ceil(campaignTotal / CAMPAIGN_EXPORT_BATCH_SIZE);
 
   return (
     <section className="border-t border-tk-line p-6" aria-labelledby="class-enrollments-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id="class-enrollments-title" className="text-lg font-bold text-tk-ink">Inscrições desta turma</h3>
         {state === "ready" ? <span className="text-sm text-tk-ink-muted">{total} registro{total === 1 ? "" : "s"}</span> : null}
+        <div className="flex flex-wrap gap-2">
+          {state === "ready" && Array.from({ length: exportPages }, (_, index) => {
+            const batch = String(index + 1);
+            const exportParams = new URLSearchParams({ classId, export: "campaign", page: batch });
+            return (
+              <Button key={batch} variant="outline" size="sm" asChild>
+                <a href={`/api/admin/enrollments?${exportParams}`}>
+                  {exportPages === 1 ? "Exportar origem das inscrições" : `Exportar origem · Lote ${batch}`}
+                </a>
+              </Button>
+            );
+          })}
+        </div>
       </div>
+      <p className="mt-2 text-xs text-tk-ink-muted">O arquivo contém referências, situação e origem. Cada lote traz até 75 inscrições. Registros em lista de espera ficam de fora.</p>
       {state === "loading" ? <p className="mt-4 text-sm text-tk-ink-muted">Carregando inscrições…</p> : null}
       {state === "error" ? <p className="mt-4 text-sm text-tk-danger">Não foi possível carregar as inscrições desta turma.</p> : null}
       {state === "ready" && enrollments.length === 0 ? <p className="mt-4 text-sm text-tk-ink-muted">Nenhuma inscrição nesta turma.</p> : null}
@@ -910,16 +929,30 @@ function ClassEnrollments({ classId }: { classId: string }) {
                 <TableHead>Tipo</TableHead>
                 <TableHead>Pagamento</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead>Origem</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {enrollments.map((enrollment) => (
                 <TableRow key={enrollment.id}>
                   <TableCell><UserCell name={enrollment.studentName} email={enrollment.email} /></TableCell>
-                  <TableCell>{formatEnrollmentDate(enrollment.createdAt)}</TableCell>
+                  <TableCell>
+                    {formatEnrollmentDate(enrollment.createdAt)}
+                    {enrollment.confirmationCode && <div className="text-xs text-tk-ink-muted">{enrollment.confirmationCode}</div>}
+                  </TableCell>
                   <TableCell>{enrollment.enrollmentType}</TableCell>
                   <TableCell>{enrollment.paymentMethod ?? "Não informado"}</TableCell>
                   <TableCell><Badge variant="muted">{enrollment.status}</Badge></TableCell>
+                  <TableCell>
+                    {enrollment.attribution ? (
+                      <>
+                        {enrollment.attribution.utm_source} · {enrollment.attribution.utm_content}
+                        <div className="text-xs text-tk-ink-muted">
+                          {enrollment.attribution.utm_campaign} · {enrollment.attribution.utm_medium}
+                        </div>
+                      </>
+                    ) : "Origem desconhecida"}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
