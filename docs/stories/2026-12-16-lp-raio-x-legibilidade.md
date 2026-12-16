@@ -1,6 +1,6 @@
 # LP Raio-X — contraste e legibilidade
 
-**Status:** In Review  
+**Status:** In Review
 **Responsáveis:** @po/@sm (story), @dev (implementação), @qa (validação)
 
 ## História
