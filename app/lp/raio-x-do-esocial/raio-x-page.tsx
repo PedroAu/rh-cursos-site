@@ -22,8 +22,16 @@ const faqs = [
 export default function RaioXPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [faqVisible, setFaqVisible] = useState(false);
   useEffect(() => { setReady(true); }, []);
-  return <div className="raiox"><div className="site" data-ready={ready}>
+  useEffect(() => {
+    const section = document.getElementById("duvidas");
+    if (!section || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setFaqVisible(entry.isIntersecting));
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+  return <div className="raiox" data-faq-visible={faqVisible}><div className="site" data-ready={ready}>
     <header className="header">
       <a className="brand" href="#inicio" aria-label="RH Cursos & Soluções — início"><img className="brand-logo" src="/images/brand/logo-horizontal.png" width={781} height={186} alt="" /></a>
       <nav className="desktop-nav" aria-label="Navegação principal"><a href="#diagnostico">O diagnóstico</a><a href="#como-funciona">Como funciona</a><a href="#especialista">A especialista</a><a href="#duvidas">Dúvidas</a></nav>
