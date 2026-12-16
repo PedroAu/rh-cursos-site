@@ -1,0 +1,227 @@
+@font-face { font-family: "RaioX DM Sans"; src: url("/fonts/raio-x/dm-sans.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "RaioX Manrope"; src: url("/fonts/raio-x/manrope.ttf") format("truetype"); font-style: normal; font-weight: 200 800; font-display: swap; }
+.raiox { --font-sans: "RaioX DM Sans", sans-serif; --font-heading: "RaioX Manrope", sans-serif; background: var(--background); color: var(--foreground); }
+
+
+.raiox {
+  --gold: oklch(0.731 0.074 83);
+  --navy: oklch(0.277 0.055 248);
+  --navy-foreground: oklch(0.975 0.007 248);
+  --scan: oklch(0.78 0.094 222);
+  --radius: 0.625rem;
+  --background: oklch(0.978 0.003 260);
+  --foreground: oklch(0.277 0.055 248);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.452 0.076 178);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.51 0.024 248);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+
+.raiox .site { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.raiox button, .raiox a, .raiox summary { -webkit-tap-highlight-color: transparent; }
+.raiox a { text-decoration: none; }
+.raiox button, .raiox summary { cursor: pointer; }
+.raiox :focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.raiox ::selection { background: var(--primary); color: var(--primary-foreground); }
+.raiox h1,.raiox h2,.raiox h3,.raiox p { margin: 0; }
+.raiox h1,.raiox h2,.raiox h3 { font-family: var(--font-heading); }
+.raiox .section-wrap { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+.raiox .header { height: 96px; max-width: 1168px; padding: 0 24px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 28px; position: relative; }
+.raiox .brand { color: var(--foreground); display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.raiox .brand-rh { font-family: var(--font-heading); font-weight: 800; font-size: 41px; letter-spacing: -3px; line-height: 1; }
+.raiox .brand-dot { color: var(--gold); }
+.raiox .brand-name { font-size: 9px; line-height: 1.55; font-weight: 700; letter-spacing: 1.7px; border-left: 1px solid var(--border); padding-left: 10px; }
+.raiox .desktop-nav { display: flex; gap: 27px; }
+.raiox .desktop-nav a { font-size: 12px; color: var(--muted-foreground); transition: color .2s; }
+.raiox .desktop-nav a:hover { color: var(--primary); }
+.raiox .booking { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--primary); color: var(--primary-foreground); padding: 19px 24px; border-radius: 5px; font-size: 13px; font-weight: 650; box-shadow: 0 5px 15px color-mix(in oklab, var(--primary) 12%, transparent); transition: transform .2s, background .2s; }
+.raiox .booking:hover { background: color-mix(in oklab, var(--primary) 87%, var(--navy)); transform: translateY(-2px); }
+.raiox .booking-compact { padding: 13px 16px; font-size: 11px; gap: 9px; }
+.raiox .booking-compact > svg:first-child { display: none; }
+.raiox .header-actions { display: flex; align-items: center; gap: 14px; }
+.raiox .menu-button { display: none; background: none; border: 0; color: var(--foreground); padding: 5px; }
+.raiox .mobile-nav { position: absolute; top: 80px; left: 18px; right: 18px; z-index: 10; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; box-shadow: 0 10px 30px color-mix(in oklab, var(--navy) 10%, transparent); }
+.raiox .mobile-nav a { display: flex; justify-content: space-between; color: var(--foreground); padding: 14px 0; font-size: 14px; }
+.raiox .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; padding-top: 64px; padding-bottom: 70px; }
+.raiox .section-label { display: flex; align-items: center; gap: 9px; color: var(--primary); font-size: 9px; font-weight: 700; letter-spacing: 1.85px; line-height: 1.7; }
+.raiox .section-label > span { width: 6px; height: 6px; background: var(--gold); }
+.raiox h1 { font-size: clamp(42px, 4.6vw, 59px); line-height: 1.13; font-weight: 750; letter-spacing: -2.7px; margin-top: 25px; }
+.raiox h1 > span { color: var(--primary); }
+.raiox .hero-description { margin-top: 26px; color: var(--muted-foreground); font-size: 14px; line-height: 1.85; }
+.raiox .hero-sub { font-size: 14px; font-weight: 600; margin: 12px 0 27px; }
+.raiox .hero-meta { display: flex; gap: 20px; margin-top: 18px; color: var(--muted-foreground); font-size: 10px; }
+.raiox .hero-meta > span { display: flex; gap: 6px; align-items: center; }
+.raiox .exam-panel { background: var(--navy); color: var(--navy-foreground); border-radius: 8px; overflow: hidden; box-shadow: 0 20px 42px color-mix(in oklab, var(--navy) 16%, transparent); transform: rotate(1deg); border: 1px solid color-mix(in oklab, var(--scan) 25%, var(--navy)); }
+.raiox .exam-top { display: flex; justify-content: space-between; align-items: center; padding: 19px 22px; border-bottom: 1px solid color-mix(in oklab, var(--scan) 15%, transparent); font-size: 9px; letter-spacing: 1.8px; }
+.raiox .exam-top > span:first-child { display: flex; align-items: center; gap: 8px; }
+.raiox .exam-tag { color: var(--scan); font-size: 7px; padding: 5px 7px; border: 1px solid color-mix(in oklab, var(--scan) 25%, transparent); border-radius: 2px; letter-spacing: 1px; }
+.raiox .exam-image { position: relative; height: 334px; overflow: hidden; }
+.raiox .exam-image img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.raiox .image-caption { position: absolute; top: 33px; left: 24px; display: flex; gap: 10px; font-size: 11px; line-height: 1.8; text-shadow: 0 1px 10px var(--navy); }
+.raiox .cross-mark { color: var(--gold); font-size: 23px; font-weight: 400; line-height: 1; }
+.raiox .image-caption strong { font-weight: 550; }
+.raiox .image-index { position: absolute; bottom: 18px; left: 24px; font-size: 8px; letter-spacing: 2px; color: var(--scan); }
+.raiox .exam-chain { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px 32px; border-top: 1px solid color-mix(in oklab, var(--scan) 15%, transparent); background-image: linear-gradient(color-mix(in oklab, var(--scan) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg,color-mix(in oklab, var(--scan) 4%, transparent) 1px, transparent 1px); background-size: 20px 20px; }
+.raiox .exam-chain > div { display: flex; align-items: center; gap: 7px; font-size: 12px; position: relative; }
+.raiox .chain-dot { width: 6px; height: 6px; border: 1px solid var(--scan); border-radius: 50%; }
+.raiox .chain-line { height: 1px; flex: 1; margin: 0 13px; background: color-mix(in oklab, var(--scan) 40%, transparent); }
+.raiox .exam-chain > .fracture { border: 1px solid var(--gold); padding: 10px 13px; border-radius: 4px; color: var(--gold); }
+.raiox .fracture-caption { position: absolute; top: calc(100% + 9px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 6px; letter-spacing: 1.3px; }
+.raiox .exam-bottom { display: flex; justify-content: space-between; padding: 15px 23px; color: color-mix(in oklab, var(--navy-foreground) 55%, transparent); font-size: 6px; letter-spacing: 1.7px; border-top: 1px solid color-mix(in oklab, var(--scan) 15%, transparent); }
+.raiox .exam-bottom > span:last-child { display: flex; align-items: center; gap: 7px; }
+.raiox .audience-strip { border-block: 1px solid var(--border); min-height: 85px; display: flex; align-items: center; justify-content: center; gap: 70px; background: var(--card); }
+.raiox .audience-strip > span { font-size: 8px; letter-spacing: 1.8px; color: var(--muted-foreground); }
+.raiox .audience-strip > div { display: flex; gap: 30px; align-items: center; font-size: 12px; font-weight: 500; }
+.raiox .audience-strip > div > span { color: var(--gold); font-size: 15px; }
+.raiox h2 { font-size: 38px; letter-spacing: -1.5px; line-height: 1.22; font-weight: 700; margin-top: 20px; }
+.raiox .section-heading { text-align: center; }
+.raiox .section-heading > .section-label { justify-content: center; }
+.raiox .section-heading > p { font-size: 13px; color: var(--muted-foreground); line-height: 1.85; margin-top: 20px; }
+.raiox .pain-section { padding-top: 83px; padding-bottom: 65px; }
+.raiox .pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px; }
+.raiox .pain-card { background: var(--card); border: 1px solid var(--border); padding: 28px 26px; border-radius: 5px; }
+.raiox .card-number { font-family: var(--font-heading); color: var(--gold); font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.raiox .card-number > span { font-family: var(--font-sans); font-size: 7px; letter-spacing: 1.4px; color: var(--muted-foreground); }
+.raiox .pain-card h3 { font-size: 17px; letter-spacing: -.5px; margin-top: 24px; }
+.raiox .pain-card p { font-size: 12px; line-height: 1.9; color: var(--muted-foreground); margin-top: 12px; }
+.raiox .pain-note { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 30px; color: var(--primary); }
+.raiox .pain-note p { color: var(--muted-foreground); font-size: 12px; }
+.raiox .pain-note strong { color: var(--foreground); font-weight: 600; }
+.raiox .origin-section { background: var(--navy); color: var(--navy-foreground); position: relative; overflow: hidden; }
+.raiox .origin-section::after { content: "+"; position: absolute; right: -30px; top: -65px; font-size: 350px; font-weight: 300; color: color-mix(in oklab, var(--scan) 4%, transparent); pointer-events: none; }
+.raiox .origin-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 90px; padding-top: 70px; padding-bottom: 70px; align-items: center; }
+.raiox .label-light { color: var(--scan); }
+.raiox .origin-inner h2 { font-size: 37px; }
+.raiox .origin-inner h2 > span { color: var(--scan); }
+.raiox .origin-inner > div > p { color: color-mix(in oklab, var(--navy-foreground) 68%, transparent); font-size: 12px; line-height: 1.9; margin-top: 20px; max-width: 360px; }
+.raiox .origin-inner > div > p strong { color: var(--navy-foreground); font-weight: 500; }
+.raiox .origin-path { position: relative; }
+.raiox .path-item { display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; align-items: center; padding: 21px 22px; border: 1px solid color-mix(in oklab,var(--scan) 17%,transparent); border-radius: 4px; margin-bottom: 15px; background: color-mix(in oklab,var(--scan) 4%,transparent); position: relative; }
+.raiox .path-item + .path-item::before { content: ""; position: absolute; top: -16px; left: 45px; width: 1px; height: 15px; background: var(--gold); }
+.raiox .path-icon { width: 45px; height: 45px; display: grid; place-items: center; color: var(--scan); border: 1px solid color-mix(in oklab,var(--scan) 20%,transparent); border-radius: 3px; }
+.raiox .path-item h3 { font-size: 16px; font-weight: 550; }
+.raiox .path-item p { font-size: 10px; margin-top: 5px; color: color-mix(in oklab,var(--navy-foreground) 60%,transparent); }
+.raiox .path-number { font-size: 10px; color: var(--gold); }
+.raiox .path-result { display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: 10px; padding: 7px 0 0 20px; }
+.raiox .process-section { padding-top: 85px; padding-bottom: 75px; }
+.raiox .process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 46px; }
+.raiox .process-card { border-top: 1px solid var(--border); padding: 25px 7px 0; }
+.raiox .process-top { display: flex; align-items: center; justify-content: space-between; color: var(--primary); }
+.raiox .process-top > span { font-family: var(--font-heading); font-size: 34px; font-weight: 400; color: color-mix(in oklab,var(--foreground) 20%,transparent); }
+.raiox .process-card h3 { font-size: 23px; letter-spacing: -.8px; margin-top: 23px; }
+.raiox .process-tag { display: block; font-size: 8px; font-weight: 650; letter-spacing: 1.5px; color: var(--primary); margin-top: 10px; }
+.raiox .process-card > p { font-size: 12px; color: var(--muted-foreground); line-height: 1.9; margin-top: 14px; }
+.raiox .section-cta { text-align: center; margin-top: 42px; }
+.raiox .section-cta > span { display: block; font-size: 10px; color: var(--muted-foreground); margin-top: 13px; }
+.raiox .report-section { background: color-mix(in oklab,var(--primary) 4%,var(--background)); border-block: 1px solid var(--border); }
+.raiox .report-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 90px; padding-top: 80px; padding-bottom: 80px; }
+.raiox .report-paper { padding: 30px 32px 40px; background: var(--card); box-shadow: 0 12px 25px color-mix(in oklab,var(--navy) 6%,transparent); border: 1px solid var(--border); position: relative; transform: rotate(-2deg); }
+.raiox .paper-top { display: flex; align-items: center; justify-content: space-between; font-size: 8px; font-weight: 600; letter-spacing: 1.5px; color: var(--muted-foreground); padding-bottom: 24px; }
+.raiox .paper-top > svg { color: var(--primary); }
+.raiox .paper-label { font-size: 7px; letter-spacing: 1.8px; color: var(--primary); margin-top: 10px; }
+.raiox .report-paper h3 { font-size: 25px; font-weight: 650; margin-top: 10px; letter-spacing: -1px; }
+.raiox .paper-rule { width: 42px; height: 2px; background: var(--gold); margin-top: 20px; }
+.raiox .paper-item { display: grid; grid-template-columns: 24px 1fr 16px; gap: 10px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.raiox .paper-item > span { color: var(--gold); font-size: 11px; }
+.raiox .paper-item strong { font-size: 12px; font-weight: 600; }
+.raiox .paper-item p { font-size: 9px; color: var(--muted-foreground); margin-top: 7px; line-height: 1.7; }
+.raiox .paper-item > svg { color: var(--primary); }
+.raiox .paper-footer { display: flex; align-items: center; gap: 7px; font-size: 6px; letter-spacing: 1px; margin-top: 30px; color: var(--muted-foreground); }
+.raiox .paper-stamp { border: 1px solid var(--primary); color: var(--primary); font-size: 7px; text-align: center; line-height: 1.8; padding: 9px 12px; transform: rotate(-8deg); position: absolute; right: 25px; bottom: 27px; opacity: .8; }
+.raiox .report-copy h2 > span { color: var(--primary); }
+.raiox .report-copy > p { color: var(--muted-foreground); line-height: 1.9; font-size: 12px; margin-top: 20px; }
+.raiox .report-copy ul { list-style: none; padding: 0; margin: 23px 0; }
+.raiox .report-copy li { display: flex; align-items: flex-start; gap: 12px; margin-top: 19px; }
+.raiox .report-copy li > svg { color: var(--primary); width: 16px; height: 16px; margin-top: 1px; flex-shrink: 0; }
+.raiox .report-copy li strong { font-size: 12px; font-weight: 600; }
+.raiox .report-copy li p { font-size: 10px; color: var(--muted-foreground); margin-top: 6px; line-height: 1.6; }
+.raiox .guarantee { border-top: 1px solid color-mix(in oklab,var(--primary) 20%,var(--border)); padding-top: 20px; display: flex; gap: 12px; color: var(--primary); align-items: center; }
+.raiox .guarantee p { font-size: 11px; line-height: 1.8; }
+.raiox .specialist-section { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; align-items: center; padding-top: 85px; padding-bottom: 85px; }
+.raiox .specialist-photo { background: color-mix(in oklab,var(--navy) 4%,var(--background)); border: 1px solid var(--border); padding: 28px; border-radius: 4px; }
+.raiox .portrait-frame { aspect-ratio: 4/5; display: grid; place-items: center; position: relative; background: radial-gradient(circle, color-mix(in oklab,var(--primary) 6%,transparent),transparent 65%); }
+.raiox .portrait-frame > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+.raiox .portrait-cross { position: absolute; color: var(--gold); font-size: 20px; }
+.raiox .top-cross { top: 0; left: 0; }
+.raiox .bottom-cross { bottom: 0; right: 0; }
+.raiox .specialist-copy h3 { font-size: 23px; color: var(--primary); margin-top: 25px; }
+.raiox .specialist-title { display: block; color: var(--muted-foreground); font-size: 7px; letter-spacing: 1.5px; margin-top: 7px; }
+.raiox .specialist-copy > p { font-size: 12px; color: var(--muted-foreground); line-height: 1.9; margin-top: 20px; }
+.raiox .specialist-credentials { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 24px; }
+.raiox .specialist-credentials > div { display: flex; flex-direction: column; gap: 6px; }
+.raiox .specialist-credentials strong { font-family: var(--font-heading); color: var(--primary); font-size: 30px; line-height: 1; }
+.raiox .specialist-credentials span { color: var(--muted-foreground); font-size: 11px; }
+.raiox .specialist-brand { border-top: 1px solid var(--border); padding-top: 22px; margin-top: 23px; font-family: var(--font-heading); font-weight: 800; font-size: 22px; display: flex; align-items: center; gap: 12px; }
+.raiox .specialist-brand > span { font-family: var(--font-sans); font-size: 7px; letter-spacing: 1.5px; font-weight: 600; }
+.raiox .scope-section { background: var(--card); border-block: 1px solid var(--border); }
+.raiox .scope-inner { padding-top: 55px; padding-bottom: 55px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 45px; align-items: center; }
+.raiox .scope-inner h2 { font-size: 29px; }
+.raiox .scope-inner > div > p { font-size: 11px; color: var(--muted-foreground); line-height: 1.9; margin-top: 17px; }
+.raiox .scope-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.raiox .scope-cards > div { background: var(--background); border: 1px solid var(--border); border-radius: 4px; padding: 23px 20px; }
+.raiox .scope-cards svg { color: var(--primary); }
+.raiox .scope-cards h3 { font-size: 12px; font-weight: 650; margin-top: 15px; }
+.raiox .scope-cards p { font-size: 10px; color: var(--muted-foreground); line-height: 1.8; margin-top: 9px; }
+.raiox .faq-section { display: grid; grid-template-columns: .7fr 1.3fr; gap: 90px; padding-top: 80px; padding-bottom: 80px; }
+.raiox .faq-section > div > p { font-size: 12px; color: var(--muted-foreground); line-height: 1.9; margin-top: 19px; }
+.raiox .text-link { display: inline-flex; align-items: center; gap: 25px; font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 24px; border-bottom: 1px solid color-mix(in oklab,var(--primary) 30%,transparent); padding-bottom: 8px; }
+.raiox .faq-item { border-bottom: 1px solid var(--border); }
+.raiox .faq-item:first-child { border-top: 1px solid var(--border); }
+.raiox .faq-item summary { display: grid; grid-template-columns: 22px 1fr 19px; gap: 15px; align-items: center; list-style: none; padding: 22px 0; font-size: 12px; font-weight: 500; }
+.raiox .faq-item summary::-webkit-details-marker { display: none; }
+.raiox .faq-num { font-size: 8px; color: var(--gold); }
+.raiox .faq-item summary svg { color: var(--muted-foreground); transition: transform .2s; }
+.raiox .faq-item[open] summary svg { transform: rotate(180deg); }
+.raiox .faq-item[open] summary { color: var(--primary); }
+.raiox .faq-item > p { padding: 0 30px 23px 37px; font-size: 12px; color: var(--muted-foreground); line-height: 1.9; }
+.raiox .final-section { background: var(--navy); color: var(--navy-foreground); overflow: hidden; }
+.raiox .final-inner { text-align: center; position: relative; padding-top: 68px; padding-bottom: 65px; isolation: isolate; }
+.raiox .final-inner .section-label { justify-content: center; }
+.raiox .final-inner h2 { font-size: 44px; letter-spacing: -1.9px; }
+.raiox .final-inner h2 > span { color: var(--scan); }
+.raiox .final-inner > p { font-size: 12px; line-height: 1.9; margin: 23px 0 25px; color: color-mix(in oklab,var(--navy-foreground) 72%,transparent); }
+.raiox .booking-light { background: var(--primary-foreground); color: var(--primary); }
+.raiox .booking-light:hover { background: color-mix(in oklab,var(--primary-foreground) 90%,var(--gold)); }
+.raiox .final-meta { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 9px; color: color-mix(in oklab,var(--navy-foreground) 62%,transparent); margin-top: 20px; }
+.raiox .final-meta > span:first-of-type { padding-inline: 5px; }
+.raiox .final-watermark { position: absolute; right: -40px; top: 100px; z-index: -1; color: color-mix(in oklab,var(--scan) 5%,transparent); transform: rotate(15deg); }
+.raiox .final-watermark svg { width: 360px; height: 360px; stroke-width: .5; }
+.raiox .footer { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding-top: 35px; padding-bottom: 35px; }
+.raiox .footer > p { color: var(--muted-foreground); font-size: 10px; }
+.raiox .footer > div { display: flex; flex-direction: column; align-items: flex-end; gap: 9px; }
+.raiox .footer > div > a { color: var(--foreground); display: flex; align-items: center; gap: 8px; font-size: 11px; }
+.raiox .footer > div > span { font-size: 8px; color: var(--muted-foreground); }
+.raiox .floating-whatsapp { position: fixed; right: 25px; bottom: 25px; z-index: 20; display: grid; place-items: center; width: 51px; height: 51px; background: var(--primary); color: var(--primary-foreground); border-radius: 50%; box-shadow: 0 5px 18px color-mix(in oklab,var(--navy) 20%,transparent); transition: transform .2s; border: 3px solid var(--background); }
+.raiox .floating-whatsapp:hover { transform: translateY(-3px); }
+@media (min-width:1440px) { .raiox .hero { padding-top: 85px; padding-bottom: 90px; } }
+@media (max-width:1000px) { .raiox .desktop-nav { gap: 16px; } .raiox .desktop-nav a { font-size: 10px; } .raiox .header { gap: 18px; } .raiox .hero { gap: 25px; } .raiox h1 { font-size: 47px; } .raiox .hero-description { font-size: 12px; } .raiox .hero-meta { gap: 12px; font-size: 9px; } .raiox .exam-top { padding-inline: 15px; } .raiox .exam-tag { font-size: 6px; } .raiox .origin-inner,.raiox .report-inner,.raiox .specialist-section,.raiox .faq-section { gap: 50px; } .raiox .exam-image { height: 310px; } .raiox .audience-strip { gap: 35px; } }
+@media (max-width:760px) {  .raiox .section-wrap { padding-inline: 24px; } .raiox .header { height: 80px; padding-inline: 24px; } .raiox .brand-rh { font-size: 35px; } .raiox .brand-name { font-size: 7px; } .raiox .desktop-nav { display: none; } .raiox .menu-button { display: block; } .raiox .header .booking { display: none; } .raiox .hero { grid-template-columns: 1fr; padding-top: 32px; padding-bottom: 42px; gap: 40px; } .raiox h1 { font-size: clamp(42px,8.7vw,61px); letter-spacing: -2px; } .raiox .hero-description { font-size: 14px; } .raiox .hero-sub { font-size: 13px; } .raiox .hero-meta { font-size: 10px; gap: 19px; } .raiox .section-label { font-size: 8px; letter-spacing: 1.4px; } .raiox .exam-panel { transform: none; max-width: 530px; width: 100%; } .raiox .exam-image { height: auto; aspect-ratio: 1.5; } .raiox .exam-top { padding: 17px 18px; } .raiox .exam-tag { font-size: 6px; } .raiox .exam-chain { padding-inline: 20px; } .raiox .exam-chain > div { font-size: 11px; } .raiox .exam-bottom { font-size: 5px; } .raiox .image-caption { font-size: 10px; top: 22px; left: 20px; } .raiox .audience-strip { flex-direction: column; gap: 15px; padding: 25px 18px; } .raiox .audience-strip > div { font-size: 10px; gap: 13px; } .raiox h2 { font-size: 31px; letter-spacing: -1.2px; } .raiox .pain-section,.raiox .process-section { padding-block: 58px; } .raiox .pain-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 30px; } .raiox .pain-card { padding: 24px; } .raiox .pain-card h3 { margin-top: 16px; } .raiox .pain-note { align-items: flex-start; padding-inline: 10px; } .raiox .pain-note svg { flex-shrink: 0; } .raiox .pain-note p { line-height: 1.8; } .raiox .origin-inner { grid-template-columns: 1fr; gap: 33px; padding-block: 53px; } .raiox .origin-inner h2 { font-size: 32px; } .raiox .origin-inner > div > p { max-width: none; font-size: 13px; } .raiox .process-grid { grid-template-columns: 1fr; gap: 27px; margin-top: 30px; } .raiox .process-card { padding-inline: 3px; } .raiox .process-card h3 { margin-top: 10px; } .raiox .process-card > p { font-size: 13px; margin-top: 10px; } .raiox .report-inner { grid-template-columns: 1fr; gap: 40px; padding-block: 57px; } .raiox .report-copy { grid-row: 1; } .raiox .report-copy h2 br:nth-of-type(2) { display: none; } .raiox .report-copy > p { font-size: 13px; } .raiox .report-copy li p { font-size: 11px; } .raiox .report-paper { margin: 8px 10px; max-width: 430px; } .raiox .specialist-section { grid-template-columns: 1fr; gap: 32px; padding-block: 57px; } .raiox .specialist-photo { max-width: 310px; width: 100%; margin: auto; } .raiox .portrait-frame { aspect-ratio: 4/5; } .raiox .specialist-copy > p { font-size: 13px; } .raiox .scope-inner { grid-template-columns: 1fr; gap: 27px; padding-block: 45px; } .raiox .scope-inner h2 { font-size: 28px; } .raiox .scope-inner > div > p { font-size: 12px; } .raiox .scope-cards { gap: 12px; } .raiox .scope-cards > div { padding: 20px 15px; } .raiox .faq-section { grid-template-columns: 1fr; gap: 30px; padding-block: 55px; } .raiox .faq-section h2 br { display: none; } .raiox .faq-section > div > p br { display: none; } .raiox .faq-item summary { font-size: 12px; gap: 9px; } .raiox .faq-item > p { padding-left: 31px; padding-right: 10px; } .raiox .final-inner { padding-block: 55px; } .raiox .final-inner h2 { font-size: 34px; letter-spacing: -1px; } .raiox .final-meta { font-size: 8px; } .raiox .footer { flex-direction: column; align-items: flex-start; gap: 21px; padding-block: 30px 85px; } .raiox .footer > div { align-items: flex-start; } .raiox .floating-whatsapp { bottom: 18px; right: 18px; } }
+@media (prefers-reduced-motion:reduce) {  .raiox *,.raiox *::before,.raiox *::after { transition: none !important; animation: none !important; } }
+.raiox .exam-placeholder { height: 100%; display: grid; place-items: center; color: var(--scan); background: radial-gradient(ellipse at center, #245c75, #0a2233 75%); }

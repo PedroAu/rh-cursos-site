@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { render, screen } from "@/__tests__/utils";
 import { HomePage } from "@/views/public/Home";
@@ -71,6 +71,7 @@ const trainingClass = {
 };
 
 describe("HomePage", () => {
+  afterEach(() => vi.useRealTimers());
   beforeEach(() => {
     mocks.store.courses = [];
     mocks.store.classes = [];
@@ -98,6 +99,8 @@ describe("HomePage", () => {
   });
 
   it("exibe modalidade gravada e ignora turma órfã do catálogo", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-01T12:00:00.000Z"));
     mocks.store.courses = [course];
     mocks.store.classes = [
       trainingClass,
