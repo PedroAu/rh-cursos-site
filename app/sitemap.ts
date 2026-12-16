@@ -15,7 +15,8 @@ export const staticRoutes = [
   "/blog",
   "/contato",
   "/falar-com-especialista"
-  ,"/lp/departamento-pessoal-do-zero"
+  ,"/lp/departamento-pessoal-do-zero",
+  "/lp/raio-x-do-esocial"
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

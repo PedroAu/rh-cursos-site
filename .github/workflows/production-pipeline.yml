@@ -4,6 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Escopo de implantação'
+        type: choice
+        options:
+          - full
+          - frontend-only
+        default: full
+        required: true
 
 permissions:
   contents: read
@@ -34,6 +43,7 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           CURRENT_SHA: ${{ github.sha }}
           EVENT_NAME: ${{ github.event_name }}
+          DEPLOY_SCOPE: ${{ inputs.scope || 'full' }}
         run: |
           set -euo pipefail
 
@@ -42,9 +52,11 @@ jobs:
           frontend=false
 
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            database=true
-            functions=true
-            frontend=true
+            case "$DEPLOY_SCOPE" in
+              full) database=true; functions=true; frontend=true ;;
+              frontend-only) frontend=true ;;
+              *) echo "Invalid deployment scope" >&2; exit 1 ;;
+            esac
           elif [[ -z "$BEFORE_SHA" || "$BEFORE_SHA" =~ ^0+$ ]] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
             # Unknown comparison base must never suppress a required deployment.
             database=true

@@ -78,10 +78,12 @@ function readScopeScript(source: string) {
 function runScopeDetection({
   changedFiles = [],
   eventName = "push",
+  deployScope = "full",
   unknownBase = false,
 }: {
   changedFiles?: string[];
   eventName?: string;
+  deployScope?: string;
   unknownBase?: boolean;
 }) {
   const directory = mkdtempSync(resolve(tmpdir(), "rec-402-scope-"));
@@ -116,6 +118,7 @@ function runScopeDetection({
         BEFORE_SHA: unknownBase ? "0".repeat(40) : before,
         CURRENT_SHA: current,
         EVENT_NAME: eventName,
+        DEPLOY_SCOPE: deployScope,
         GITHUB_OUTPUT: output,
       },
       encoding: "utf8",
@@ -216,6 +219,13 @@ describe("REC-402 mandatory production migrations", () => {
         functions: "true",
         frontend: "true",
       });
+
+      expect(runScopeDetection({ eventName: "workflow_dispatch", deployScope: "frontend-only" })).toEqual({
+        database: "false",
+        functions: "false",
+        frontend: "true",
+      });
+      expect(() => runScopeDetection({ eventName: "workflow_dispatch", deployScope: "invalid" })).toThrow();
 
       expect(runScopeDetection({ unknownBase: true })).toEqual({
         database: "true",
