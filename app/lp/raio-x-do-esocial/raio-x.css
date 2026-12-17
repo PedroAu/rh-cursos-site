@@ -235,3 +235,103 @@
 
 /* The full privacy notice occupies the lower viewport until a choice is made. */
 body:has(aside[aria-label="Preferências de privacidade"]) .raiox .floating-whatsapp { visibility: hidden; }
+
+/* A lista de dúvidas usa toda a largura e fica livre do atalho ao rolar. */
+@media (max-width: 1000px) {
+  .raiox[data-faq-visible="true"] .floating-whatsapp { visibility: hidden; }
+}
+@media (max-width: 760px) {
+  .raiox .report-copy h2 br:nth-of-type(2),
+  .raiox .faq-section h2 br,
+  .raiox .faq-section > div > p br { display: revert; }
+}
+
+/* Legibilidade da campanha: escalas aplicadas somente à LP. */
+.raiox { --muted-foreground: oklch(0.42 0.024 248); }
+.raiox .origin-section h2,
+.raiox .origin-section h3,
+.raiox .final-section h2 { color: #fff; }
+.raiox .origin-inner h2 > span,
+.raiox .final-inner h2 > span { color: #fff; }
+.raiox .origin-inner > div > p,
+.raiox .path-item p,
+.raiox .final-inner > p,
+.raiox .final-meta { color: #fff; }
+.raiox .path-number,
+.raiox .path-result,
+.raiox .exam-chain > .fracture { color: #fff; }
+.raiox .desktop-nav a,
+.raiox .mobile-nav a,
+.raiox .booking,
+.raiox .booking-compact,
+.raiox .text-link,
+.raiox .footer > div > a,
+.raiox .faq-item summary { font-size: 16px; }
+.raiox .hero-description,
+.raiox .hero-sub,
+.raiox .section-heading > p,
+.raiox .pain-card p,
+.raiox .pain-note p,
+.raiox .origin-inner > div > p,
+.raiox .process-card > p,
+.raiox .report-copy > p,
+.raiox .report-copy li strong,
+.raiox .report-copy li p,
+.raiox .guarantee p,
+.raiox .specialist-copy > p,
+.raiox .scope-inner > div > p,
+.raiox .scope-cards h3,
+.raiox .scope-cards p,
+.raiox .faq-section > div > p,
+.raiox .faq-item > p,
+.raiox .final-inner > p { font-size: 16px; line-height: 1.6; }
+.raiox .section-label,
+.raiox .hero-meta,
+.raiox .audience-strip > span,
+.raiox .audience-strip > div,
+.raiox .path-item p,
+.raiox .path-result,
+.raiox .process-tag,
+.raiox .section-cta > span,
+.raiox .specialist-title,
+.raiox .specialist-credentials span,
+.raiox .final-meta,
+.raiox .footer > p,
+.raiox .footer > div > span { font-size: 14px; line-height: 1.5; }
+.raiox .exam-top,
+.raiox .exam-tag,
+.raiox .image-caption,
+.raiox .exam-chain > div,
+.raiox .fracture-caption,
+.raiox .exam-bottom,
+.raiox .paper-top,
+.raiox .paper-label,
+.raiox .paper-item strong,
+.raiox .paper-item p,
+.raiox .paper-footer,
+.raiox .paper-stamp { font-size: 14px; letter-spacing: normal; }
+.raiox .exam-chain { padding-bottom: 70px; }
+.raiox .paper-stamp { position: static; transform: none; display: inline-block; margin-top: 20px; }
+.raiox .card-number,
+.raiox .process-top > span,
+.raiox .paper-item > span,
+.raiox .faq-num { color: var(--primary); }
+.raiox .paper-stamp { opacity: 1; }
+.raiox .fracture-caption { white-space: normal; width: 120px; text-align: center; }
+.raiox .exam-bottom { gap: 12px; }
+@media (max-width: 1000px) {
+  .raiox .desktop-nav { display: none; }
+  .raiox .menu-button { display: block; min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .raiox h1 { font-size: clamp(34px, 9vw, 42px); letter-spacing: -1px; }
+  .raiox .hero-meta, .raiox .audience-strip > div, .raiox .final-meta { flex-wrap: wrap; }
+  .raiox .exam-top { gap: 10px; }
+  .raiox .exam-tag { font-size: 14px; }
+  .raiox .exam-chain { padding-inline: 12px; gap: 4px; }
+  .raiox .chain-line { margin: 0 3px; }
+  .raiox .exam-chain > .fracture { padding: 8px; }
+  .raiox .scope-cards { grid-template-columns: 1fr; }
+  .raiox .origin-inner > div > p { max-width: none; }
+  .raiox .report-paper { transform: none; }
+}

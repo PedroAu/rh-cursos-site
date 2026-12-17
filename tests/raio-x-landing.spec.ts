@@ -28,6 +28,20 @@ test("navegação da LP não altera a página institucional", async ({ page }) =
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
+test("atalho não encobre dúvidas e reaparece ao sair da seção", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem("rhcursos_analytics_consent", "denied"));
+  await page.goto("/lp/raio-x-do-esocial/");
+  const shortcut = page.locator(".raiox .floating-whatsapp");
+  const faq = page.locator("#duvidas");
+  await expect(shortcut).toBeVisible();
+  await faq.scrollIntoViewIfNeeded();
+  await expect(shortcut).toBeHidden();
+  await expect(faq.locator("summary").first()).toBeVisible();
+  await page.locator("#inicio").scrollIntoViewIfNeeded();
+  await expect(shortcut).toBeVisible();
+});
+
 test("atalho WhatsApp respeita aviso e preferências de métricas no celular", async ({ page }) => {
   // The server must be started with NEXT_PUBLIC_GA_MEASUREMENT_ID for this integration test.
   test.skip(!process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, "Requer GA habilitado no servidor de teste");
