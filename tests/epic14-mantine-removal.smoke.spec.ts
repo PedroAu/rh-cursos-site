@@ -54,7 +54,7 @@ test.describe("epic 14 smoke — mantine removal", () => {
     await page.getByLabel("Objetivo do treinamento").fill("Atualizar a equipe para nova legislação.");
     await page.getByLabel("Tema a ser abordado").fill("eSocial e departamento pessoal.");
     await page.getByLabel("Desafios principais").fill("Reduzir retrabalho e padronizar execução.");
-    await page.getByRole("button", { name: /enviar solicitação de proposta/i }).click();
+    await page.getByRole("button", { name: /solicitar proposta: enviar formulário/i }).click();
 
     await expect(page.getByText(/Recebemos os seus dados\./)).toBeVisible();
   });

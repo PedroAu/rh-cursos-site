@@ -1570,31 +1570,40 @@ function ModulesBuilderLite({
             <Input
               placeholder="Ex.: Introdução à legislação"
               value={module.title}
-              onChange={(event) => onChange((current) => {
-                const next = [...current];
-                next[moduleIndex] = { ...next[moduleIndex], title: event.currentTarget.value };
-                return next;
-              })}
+              onChange={(event) => {
+                const { value } = event.currentTarget;
+                onChange((current) => {
+                  const next = [...current];
+                  next[moduleIndex] = { ...next[moduleIndex], title: value };
+                  return next;
+                });
+              }}
             />
 
             <Textarea
               placeholder="Resumo do conteúdo e objetivo do módulo"
               value={module.description}
-              onChange={(event) => onChange((current) => {
-                const next = [...current];
-                next[moduleIndex] = { ...next[moduleIndex], description: event.currentTarget.value };
-                return next;
-              })}
+              onChange={(event) => {
+                const { value } = event.currentTarget;
+                onChange((current) => {
+                  const next = [...current];
+                  next[moduleIndex] = { ...next[moduleIndex], description: value };
+                  return next;
+                });
+              }}
             />
 
             <Input
               placeholder="Ex.: 8 horas"
               value={module.duration}
-              onChange={(event) => onChange((current) => {
-                const next = [...current];
-                next[moduleIndex] = { ...next[moduleIndex], duration: event.currentTarget.value };
-                return next;
-              })}
+              onChange={(event) => {
+                const { value } = event.currentTarget;
+                onChange((current) => {
+                  const next = [...current];
+                  next[moduleIndex] = { ...next[moduleIndex], duration: value };
+                  return next;
+                });
+              }}
             />
 
             <div className="border-t border-tk-line pt-3">
@@ -1605,13 +1614,16 @@ function ModulesBuilderLite({
                     <Input
                       placeholder="Ex.: Casos reais, checklist e boas práticas"
                       value={topic}
-                      onChange={(event) => onChange((current) => {
-                        const next = [...current];
-                        const nextTopics = [...(next[moduleIndex]?.topics ?? [])];
-                        nextTopics[topicIndex] = event.currentTarget.value;
-                        next[moduleIndex] = { ...next[moduleIndex], topics: nextTopics };
-                        return next;
-                      })}
+                      onChange={(event) => {
+                        const { value } = event.currentTarget;
+                        onChange((current) => {
+                          const next = [...current];
+                          const nextTopics = [...(next[moduleIndex]?.topics ?? [])];
+                          nextTopics[topicIndex] = value;
+                          next[moduleIndex] = { ...next[moduleIndex], topics: nextTopics };
+                          return next;
+                        });
+                      }}
                     />
                     <IconButton
                       label={`Remover tópico ${topicIndex + 1} do módulo ${moduleIndex + 1}`}
