@@ -218,7 +218,7 @@ export function AdminPagesPage() {
     <div className="min-w-0 space-y-8">
       <header className="max-w-3xl space-y-3">
         <h1 className="text-3xl font-extrabold tracking-tight text-tk-brand">Páginas do site</h1>
-        <p className="text-base leading-7 text-tk-ink-muted md:text-lg">
+        <p className="text-base leading-7 text-tk-ink-muted md:text-lg md:leading-7">
           Consulte as páginas públicas existentes e abra cada endereço para revisar o conteúdo publicado.
         </p>
       </header>

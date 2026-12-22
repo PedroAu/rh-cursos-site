@@ -240,12 +240,12 @@ export function InCompanyPage() {
 
   return (
     <div className="bg-white text-tk-ink">
-      <section className="border-b border-outline-variant bg-[image:var(--tk-gradient-soft)]">
+      <section className="border-b border-outline-variant bg-(image:--tk-gradient-soft)">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] py-14 md:w-[min(var(--tk-container),calc(100%-40px))] md:py-16">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div>
               <SectionEyebrow>Treinamento in-company · Para organizações</SectionEyebrow>
-              <h1 className="mt-5 max-w-[11ch] font-tk-display text-[2.85rem] font-bold leading-[0.98] tracking-[var(--tk-tracking-display)] text-tk-ink md:text-[3.75rem]">
+              <h1 className="mt-5 max-w-[11ch] font-tk-display text-[2.85rem] font-bold leading-[0.98] tracking-(--tk-tracking-display) text-tk-ink md:text-[3.75rem]">
                 Capacite sua equipe nos desafios da organização
               </h1>
               <p className="mt-5 max-w-[48ch] font-tk-serif text-[1.22rem] font-normal leading-[1.45] text-tk-ink-muted">
@@ -288,7 +288,7 @@ export function InCompanyPage() {
 
             <Card variant="elevated" className="border-outline-variant bg-tk-surface">
               <CardContent className="p-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-rh-gray">Por que in-company</p>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-rh-gray">Por que in-company</p>
                 <div className="mt-5 space-y-5">
                   {heroPoints.map((item, index) => {
                     const Icon = item.icon;
@@ -300,7 +300,7 @@ export function InCompanyPage() {
                             <Icon className="h-5 w-5" />
                           </div>
                           <div>
-                            <h2 className="font-tk-display text-base font-semibold tracking-[var(--tk-tracking-display)] text-tk-ink">{item.title}</h2>
+                            <h2 className="font-tk-display text-base font-semibold tracking-(--tk-tracking-display) text-tk-ink">{item.title}</h2>
                             <p className="mt-1 text-sm leading-6 text-tk-ink-muted">{item.description}</p>
                           </div>
                         </div>
@@ -318,7 +318,7 @@ export function InCompanyPage() {
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]">
           <div className="max-w-[620px]">
             <SectionEyebrow>Feito para a sua operação</SectionEyebrow>
-            <h2 className="mt-5 max-w-[13ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[var(--tk-tracking-display)] text-tk-ink md:text-[3rem]">
+            <h2 className="mt-5 max-w-[13ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-(--tk-tracking-display) text-tk-ink md:text-[3rem]">
               Conteúdo definido com a sua organização
             </h2>
             <p className="mt-4 max-w-[40ch] font-tk-serif text-[1.16rem] font-normal leading-[1.45] text-tk-ink-muted">
@@ -341,7 +341,7 @@ export function InCompanyPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-tk-field-lg bg-tk-accent-soft text-tk-brand">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="font-tk-display text-[1.55rem] font-bold leading-[1.18] tracking-[var(--tk-tracking-display)] text-tk-ink">
+                    <h3 className="font-tk-display text-[1.55rem] font-bold leading-[1.18] tracking-(--tk-tracking-display) text-tk-ink">
                       {item.title}
                     </h3>
                     <p className="text-[15px] leading-7 text-tk-ink-muted">{item.description}</p>
@@ -355,7 +355,7 @@ export function InCompanyPage() {
 
       <section className="pb-20">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]">
-          <h2 className="font-tk-display text-[2rem] font-bold leading-[1.08] tracking-[var(--tk-tracking-display)] text-tk-ink">
+          <h2 className="font-tk-display text-[2rem] font-bold leading-[1.08] tracking-(--tk-tracking-display) text-tk-ink">
             Como montamos o seu programa
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
@@ -364,7 +364,7 @@ export function InCompanyPage() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-tk-brand font-tk-display text-lg font-bold text-white">
                   {item.number}
                 </div>
-                <h3 className="mt-4 font-tk-display text-[1.38rem] font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">{item.title}</h3>
+                <h3 className="mt-4 font-tk-display text-[1.38rem] font-bold tracking-(--tk-tracking-display) text-tk-ink">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-tk-ink-muted">{item.description}</p>
               </div>
             ))}
@@ -376,7 +376,7 @@ export function InCompanyPage() {
         <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] gap-14 md:w-[min(var(--tk-container),calc(100%-40px))] lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <SectionEyebrow tone="brand">Temas disponíveis</SectionEyebrow>
-            <h2 className="mt-5 max-w-[12ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[var(--tk-tracking-display)] text-tk-ink md:text-[3rem]">
+            <h2 className="mt-5 max-w-[12ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-(--tk-tracking-display) text-tk-ink md:text-[3rem]">
               Temas que podem compor o programa da sua organização
             </h2>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -400,7 +400,7 @@ export function InCompanyPage() {
 
           <Card variant="elevated" className="border-outline-variant bg-tk-surface">
             <CardContent className="flex h-full flex-col justify-between p-8">
-              <h3 className="font-tk-display text-[2rem] font-bold leading-[1.06] tracking-[var(--tk-tracking-display)] text-tk-ink">
+              <h3 className="font-tk-display text-[2rem] font-bold leading-[1.06] tracking-(--tk-tracking-display) text-tk-ink">
                 Precisa de outro recorte?
               </h3>
               <p className="mt-5 text-sm leading-7 text-tk-ink-muted">
@@ -424,7 +424,7 @@ export function InCompanyPage() {
           >
             <CardContent className="grid p-0 lg:grid-cols-[0.9fr_1.1fr]">
               <div className="bg-tk-brand p-8 text-white md:p-10">
-                <h2 className="max-w-[10ch] font-tk-display text-[2.25rem] font-bold leading-[1.08] tracking-[var(--tk-tracking-display)] text-white">
+                <h2 className="max-w-[10ch] font-tk-display text-[2.25rem] font-bold leading-[1.08] tracking-(--tk-tracking-display) text-white">
                   Solicite uma proposta para sua equipe
                 </h2>
                 <p className="mt-4 max-w-[26ch] font-tk-serif text-[1.08rem] font-normal leading-[1.55] text-white/86">

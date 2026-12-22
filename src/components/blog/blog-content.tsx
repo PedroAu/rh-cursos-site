@@ -58,7 +58,7 @@ function renderInline(value: string, keyPrefix: string): ReactNode[] {
           alt={node.value}
           width={1200}
           height={630}
-          className="my-5 max-h-[30rem] w-full rounded-2xl object-cover"
+          className="my-5 max-h-120 w-full rounded-2xl object-cover"
           unoptimized
         />
       );

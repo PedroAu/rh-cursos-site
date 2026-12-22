@@ -142,7 +142,7 @@ export function LeadTimeline({ leadId }: { leadId: string }) {
                 aria-pressed={selected}
                 onClick={() => toggleType(type)}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-accent",
+                  "rounded-full border px-3 py-1.5 text-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-accent",
                   selected ? "border-tk-brand bg-tk-brand text-white" : "border-tk-line bg-tk-surface text-tk-ink",
                 )}
               >

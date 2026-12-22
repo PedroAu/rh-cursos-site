@@ -156,7 +156,7 @@ export const ComponentExamples: StoryObj = {
             Surface, line, glass radius and dark-tinted elevation.
           </p>
         </article>
-        <article className="rounded-tk-card border border-rh-paper-line bg-[var(--tk-gradient-paper)] p-tk-8 shadow-tk-card">
+        <article className="rounded-tk-card border border-rh-paper-line bg-(--tk-gradient-paper) p-tk-8 shadow-tk-card">
           <h3 className="font-tk-display text-subheading text-tk-ink">Paper card</h3>
           <p className="mt-tk-2 font-tk-serif text-body text-tk-ink-muted">
             RH paper gradient with Trust Keith typography.
@@ -174,7 +174,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'Trust Keith RH token documentation. Final RH remap values live in src/design-tokens/tokens.css and Tailwind references CSS variables from src/design-tokens/tokens.tailwind.js.',
+          'Trust Keith RH token documentation. Final RH remap values live in src/design-tokens/tokens.css and the Tailwind theme in src/styles/globals.css (@theme) references those CSS variables.',
       },
     },
   },

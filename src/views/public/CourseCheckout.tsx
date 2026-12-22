@@ -365,10 +365,10 @@ export function CourseCheckoutPage() {
   }
 
   return (
-    <section className="bg-[var(--tk-surface-2)] py-8 sm:py-10">
+    <section className="bg-(--tk-surface-2) py-8 sm:py-10">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-8 lg:px-10">
         <div className="overflow-hidden rounded-tk-panel border border-tk-line bg-white shadow-tk-panel">
-          <header className="border-b border-tk-line bg-[var(--tk-gradient-soft)] px-6 py-8 md:px-10">
+          <header className="border-b border-tk-line bg-(--tk-gradient-soft) px-6 py-8 md:px-10">
             <div className="mx-auto max-w-[1100px]">
               <div className="mb-5 flex flex-wrap items-center gap-2 text-caption text-tk-ink-muted">
                 <Link to="/">Home</Link>
@@ -454,7 +454,7 @@ export function CourseCheckoutPage() {
                   description="Não solicitamos dados financeiros nesta etapa."
                 />
 
-                <div className="mb-5 grid gap-1 rounded-tk-icon border border-tk-line bg-[var(--tk-surface-2)] p-1 sm:grid-cols-3">
+                <div className="mb-5 grid gap-1 rounded-tk-icon border border-tk-line bg-(--tk-surface-2) p-1 sm:grid-cols-3">
                   {APPLICANT_OPTIONS.map(({ value, label }) => (
                     <button
                       key={value}
@@ -464,7 +464,7 @@ export function CourseCheckoutPage() {
                       className={cn(
                         "rounded-tk-segment px-3 py-2.5 text-sm font-semibold transition",
                         form.applicantType === value
-                          ? "bg-white text-tk-brand shadow-sm"
+                          ? "bg-white text-tk-brand shadow-xs"
                           : "text-tk-ink-muted",
                       )}
                     >
@@ -580,7 +580,7 @@ export function CourseCheckoutPage() {
                   </div>
                 ) : null}
 
-                <div className="mt-6 rounded-tk-card border border-tk-line bg-[var(--tk-surface-2)] p-5 md:hidden">
+                <div className="mt-6 rounded-tk-card border border-tk-line bg-(--tk-surface-2) p-5 md:hidden">
                   <p className="text-caption font-semibold uppercase tracking-[0.06em] text-tk-ink-muted">Resumo da pré-inscrição</p>
                   <p className="mt-2 font-display text-lg font-bold text-tk-ink">{course.title}</p>
                   <p className="mt-1 text-sm text-tk-ink-muted">

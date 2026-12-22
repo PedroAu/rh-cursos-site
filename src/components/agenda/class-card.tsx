@@ -36,8 +36,8 @@ export function ClassCard({
     <Card variant="elevated" interactive={false} size="md" className="overflow-hidden">
       <div className="grid lg:grid-cols-[172px_minmax(0,1fr)]">
         <div className="flex min-h-[172px] flex-col items-center justify-center bg-tk-brand-hover px-6 py-8 text-center text-white">
-          <span className="font-tk-display text-5xl font-bold leading-none tracking-[var(--tk-tracking-display)]">{day}</span>
-          <span className="mt-2 font-tk-display text-xl font-bold uppercase tracking-[var(--tk-tracking-display)]">{month}</span>
+          <span className="font-tk-display text-5xl font-bold leading-none tracking-(--tk-tracking-display)">{day}</span>
+          <span className="mt-2 font-tk-display text-xl font-bold uppercase tracking-(--tk-tracking-display)">{month}</span>
           <span className="mt-2 text-base text-white/80">
             {new Intl.DateTimeFormat("pt-BR", { weekday: "long" }).format(startDate)}
           </span>
@@ -52,7 +52,7 @@ export function ClassCard({
                 </span>
                 <StatusBadge status={soldOut ? "Esgotada" : trainingClass.status} />
               </div>
-              <h3 className="max-w-2xl font-tk-display text-[1.45rem] font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink">
+              <h3 className="max-w-2xl font-tk-display text-[1.45rem] font-bold leading-tight tracking-(--tk-tracking-display) text-tk-ink">
                 {course.title}
               </h3>
             </div>

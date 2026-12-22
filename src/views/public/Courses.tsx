@@ -68,14 +68,14 @@ function createSpotMeta(trainingClass?: TrainingClass) {
   if (!trainingClass) {
     return {
       label: "Sem turma aberta",
-      colorClass: "bg-[color:color-mix(in_srgb,var(--tk-brand)_12%,white)] text-tk-brand"
+      colorClass: "bg-[color-mix(in_srgb,var(--tk-brand)_12%,white)] text-tk-brand"
     };
   }
 
   if (trainingClass.status === "Poucas vagas") {
     return {
       label: "Poucas vagas",
-      colorClass: "bg-[color:color-mix(in_srgb,var(--tk-error)_72%,black)] text-white"
+      colorClass: "bg-[color-mix(in_srgb,var(--tk-error)_72%,black)] text-white"
     };
   }
 
@@ -235,8 +235,8 @@ export function CoursesPage() {
   };
 
   return (
-    <div className="bg-[var(--tk-surface-2)]">
-      <section className="border-b border-[var(--rh-paper-line)] bg-[image:var(--tk-gradient-soft)] py-16 md:py-14">
+    <div className="bg-(--tk-surface-2)">
+      <section className="border-b border-(--rh-paper-line) bg-(image:--tk-gradient-soft) py-16 md:py-14">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 xl:px-10">
           <div className="space-y-8">
             <div className="space-y-4">
@@ -271,7 +271,7 @@ export function CoursesPage() {
                     type="button"
                     onClick={clearFilters}
                     aria-label="Limpar busca do catálogo"
-                    className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-tk-ink-muted transition hover:bg-[var(--rh-paper-a)] hover:text-tk-ink"
+                    className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-tk-ink-muted transition hover:bg-(--rh-paper-a) hover:text-tk-ink"
                   >
                     ×
                   </button>
@@ -345,7 +345,7 @@ export function CoursesPage() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--rh-paper-line)] bg-[var(--rh-paper-a)] py-14">
+      <section className="border-y border-(--rh-paper-line) bg-(--rh-paper-a) py-14">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-10 px-4 sm:px-6 xl:px-10">
           <div className="max-w-[50ch]">
             <Badge tone="neutral" className="w-fit border-transparent bg-tk-brand px-4 py-2 text-sm text-tk-surface">
@@ -390,7 +390,7 @@ function CatalogSessionCard({ entry }: { entry: CatalogEntry }) {
         <h3 className="font-tk-display text-[1.25rem] font-bold leading-[1.25] tracking-[-0.01em] text-tk-ink">
           <Link
             to={`/cursos/${entry.course.slug}`}
-            className="transition-colors hover:text-tk-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-accent-strong focus-visible:ring-offset-2"
+            className="transition-colors hover:text-tk-accent-strong focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-accent-strong focus-visible:ring-offset-2"
           >
             {getPublicCourseName(entry.course.title)}
           </Link>
@@ -414,7 +414,7 @@ function CatalogSessionCard({ entry }: { entry: CatalogEntry }) {
           </div>
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-4 border-t border-[var(--tk-line)] pt-[14px]">
+        <div className="mt-auto flex items-end justify-between gap-4 border-t border-(--tk-line) pt-[14px]">
           <div>
             <div className="text-[0.82rem] text-tk-ink-muted">{entry.price === null ? "valor" : "a partir de"}</div>
             <div className="font-tk-display text-xl font-bold text-tk-accent-strong">

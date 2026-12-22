@@ -161,7 +161,7 @@ export function LoginPage() {
         data-testid="ui-login-card"
       >
         <CardContent className="mt-0 p-6 sm:p-9 sm:pb-8">
-          <h1 className="mb-1.5 text-center font-tk-display text-[25px] font-bold leading-[1.15] tracking-[var(--tk-tracking-display)] text-tk-ink">
+          <h1 className="mb-1.5 text-center font-tk-display text-[25px] font-bold leading-[1.15] tracking-(--tk-tracking-display) text-tk-ink">
             Bem-vindo de volta
           </h1>
           <p className="mb-6 text-center text-body-small text-tk-ink-muted">{subtitle}</p>

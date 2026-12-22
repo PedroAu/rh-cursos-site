@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-const cardVariants = cva("border border-tk-line bg-tk-surface text-tk-ink transition duration-200 ease-[var(--tk-ease)]", {
+const cardVariants = cva("border border-tk-line bg-tk-surface text-tk-ink transition duration-200 ease-(--tk-ease)", {
   variants: {
     variant: {
       base: "rounded-tk-card p-8 shadow-tk-card",

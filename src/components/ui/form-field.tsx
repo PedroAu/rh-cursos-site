@@ -72,7 +72,7 @@ export function FormField({
     <div className={cn(formFieldVariants({ size }), className)} {...props}>
       <label
         id={labelId}
-        className="text-sm font-semibold uppercase tracking-[0.05em] text-tk-ink"
+        className="text-sm font-semibold uppercase tracking-wider text-tk-ink"
         htmlFor={fieldId}
       >
         {label}
@@ -299,7 +299,7 @@ export const FormFieldMultiSelect = React.forwardRef<HTMLButtonElement, FormFiel
                 aria-controls={`${fieldId}-options`}
                 aria-describedby={ariaDescribedBy}
                 className={cn(
-                  "group flex min-h-11 w-full items-start justify-between gap-3 rounded-tk-input border border-tk-line bg-tk-surface px-4 py-3 text-left text-sm text-tk-ink outline-none transition duration-200 ease-[var(--tk-ease)] hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                  "group flex min-h-11 w-full items-start justify-between gap-3 rounded-tk-input border border-tk-line bg-tk-surface px-4 py-3 text-left text-sm text-tk-ink outline-hidden transition duration-200 ease-(--tk-ease) hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
                   open && "border-tk-accent",
                   ariaInvalid && "border-tk-error",
                   triggerClassName
@@ -312,7 +312,7 @@ export const FormFieldMultiSelect = React.forwardRef<HTMLButtonElement, FormFiel
                         <span className="truncate">{option.label}</span>
                         <span
                           aria-hidden="true"
-                          className="inline-flex h-5 w-5 items-center justify-center rounded-tk-pill hover:bg-[var(--tk-black-5)]"
+                          className="inline-flex h-5 w-5 items-center justify-center rounded-tk-pill hover:bg-(--tk-black-5)"
                           onClick={(event) => {
                             event.stopPropagation();
                             handleValueChange(selectedValues.filter((item) => item !== option.value));
@@ -344,7 +344,7 @@ export const FormFieldMultiSelect = React.forwardRef<HTMLButtonElement, FormFiel
                     role="dialog"
                     aria-labelledby={labelId}
                     className={cn(
-                      "z-50 w-[var(--radix-popover-trigger-width)] rounded-tk-glass border border-tk-line bg-tk-surface p-2 shadow-tk-card",
+                      "z-50 w-(--radix-popover-trigger-width) rounded-tk-glass border border-tk-line bg-tk-surface p-2 shadow-tk-card",
                       contentClassName
                     )}
                   >
@@ -356,7 +356,7 @@ export const FormFieldMultiSelect = React.forwardRef<HTMLButtonElement, FormFiel
                             <label
                               key={option.value}
                               className={cn(
-                                "flex cursor-pointer items-start gap-3 rounded-tk-md px-3 py-2 text-sm text-tk-ink transition-colors duration-200 ease-[var(--tk-ease)] hover:bg-tk-accent-soft",
+                                "flex cursor-pointer items-start gap-3 rounded-tk-md px-3 py-2 text-sm text-tk-ink transition-colors duration-200 ease-(--tk-ease) hover:bg-tk-accent-soft",
                                 option.disabled && "cursor-not-allowed opacity-50"
                               )}
                             >

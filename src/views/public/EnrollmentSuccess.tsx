@@ -59,19 +59,19 @@ export function EnrollmentSuccessPage() {
 
             <div className="grid gap-4 rounded-lg bg-tk-accent-soft/60 p-4 text-left sm:p-6 md:grid-cols-2">
               <div>
-                <div className="text-xs uppercase tracking-[0.16em] text-tk-brand/70">Curso</div>
+                <div className="text-xs uppercase tracking-[0.16em]">Curso</div>
                 <div className="mt-2 font-semibold text-foreground">
                   {course?.title ?? "Curso selecionado"}
                 </div>
               </div>
               <div>
-                <div className="text-xs uppercase tracking-[0.16em] text-tk-brand/70">Turma solicitada</div>
+                <div className="text-xs uppercase tracking-[0.16em]">Turma solicitada</div>
                 <div className="mt-2 font-semibold text-foreground">
                   {trainingClass ? formatDate(trainingClass.startDate) : "Turma selecionada"}
                 </div>
               </div>
               <div className="md:col-span-2">
-                <div className="text-xs uppercase tracking-[0.16em] text-tk-brand/70">Referência</div>
+                <div className="text-xs uppercase tracking-[0.16em]">Referência</div>
                 <div className="mt-2 break-all font-mono text-sm font-semibold text-foreground">
                   {receipt.enrollmentId}
                 </div>

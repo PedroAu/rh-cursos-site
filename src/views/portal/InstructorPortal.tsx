@@ -25,7 +25,7 @@ export function InstructorPortal({ initialData, initialError, state }: Instructo
 
   if (resolvedState.status === "session-expired") {
     return (
-      <div role="alert" className="rounded-tk-card border border-[color:var(--rh-v3-warning)] bg-tk-surface px-5 py-4 text-sm text-tk-ink">
+      <div role="alert" className="rounded-tk-card border border-(--rh-v3-warning) bg-tk-surface px-5 py-4 text-sm text-tk-ink">
         <p className="font-semibold">Sua sessão expirou</p>
         <p className="mt-1 text-tk-ink-muted">Entre novamente para consultar suas turmas.</p>
         <Button asChild className="mt-4"><a href="/login?status=required&next=/instrutor">Entrar novamente</a></Button>
@@ -36,9 +36,9 @@ export function InstructorPortal({ initialData, initialError, state }: Instructo
   if (resolvedState.status === "unavailable") {
     const message = initialError ?? "Não foi possível carregar o portal do instrutor.";
     return (
-      <div role="alert" className="rounded-tk-card border border-[color:var(--rh-v3-warning)] bg-tk-surface px-5 py-4 text-sm text-tk-ink">
+      <div role="alert" className="rounded-tk-card border border-(--rh-v3-warning) bg-tk-surface px-5 py-4 text-sm text-tk-ink">
         <div className="flex items-start gap-3">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--rh-v3-warning)]" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-(--rh-v3-warning)" aria-hidden="true" />
           <div>
             <p className="font-semibold">Portal do instrutor indisponível</p>
             <p className="mt-1 text-tk-ink-muted">{message}</p>
@@ -67,7 +67,7 @@ export function InstructorPortal({ initialData, initialError, state }: Instructo
         <Card>
           <p className="text-sm text-tk-ink-muted">Instrutor</p>
           <h2 className="mt-1.5 text-xl font-semibold text-tk-ink">{data.profile.name}</h2>
-          <p className="mt-2 break-words text-tk-ink">{data.profile.email || "E-mail não informado"}</p>
+          <p className="mt-2 wrap-break-word text-tk-ink">{data.profile.email || "E-mail não informado"}</p>
           <p className="text-tk-ink">{data.profile.phone || "Telefone não informado"}</p>
         </Card>
         <Card>

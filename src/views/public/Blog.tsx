@@ -289,7 +289,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
 
   return (
     <div className="bg-tk-surface text-tk-ink">
-      <section className="border-b border-tk-line bg-[image:var(--tk-gradient-soft)]">
+      <section className="border-b border-tk-line bg-(image:--tk-gradient-soft)">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] py-14 md:w-[min(var(--tk-container),calc(100%-40px))] md:py-16">
           <SectionEyebrow>Conteúdo · Análises · Prática</SectionEyebrow>
           <h1 className="mt-5 max-w-[12ch] font-tk-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.03em] text-tk-ink md:text-[3rem]">
@@ -320,7 +320,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                     <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden />
                     Em destaque · {featuredPost.category.trim()}
                   </span>
-                  <span aria-hidden="true" className="absolute bottom-3 right-4 font-tk-display text-[96px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/25">
+                  <span aria-hidden="true" className="absolute bottom-3 right-4 font-tk-display text-[96px] font-bold leading-none tracking-(--tk-tracking-display) text-white/25">
                     {getPresentation(featuredPost).glyph}
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                   <p className="text-sm text-tk-ink-muted">
                     {featuredPost.author} · {formatDate(featuredPost.date)} · {featuredPost.readingTime} de leitura
                   </p>
-                  <h2 className="max-w-[18ch] font-tk-display text-[var(--tk-text-display)] font-bold leading-[1.12] tracking-[-0.025em] text-tk-ink">
+                  <h2 className="max-w-[18ch] font-tk-display text-(--tk-text-display) font-bold leading-[1.12] tracking-tight text-tk-ink">
                     {featuredPost.title}
                   </h2>
                   <p className="max-w-[44ch] font-tk-serif text-[1.08rem] font-normal leading-[1.5] text-tk-ink-muted">
@@ -356,7 +356,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                           index < trendingItems.length - 1 && "border-b border-tk-line"
                         )}
                       >
-                        <span className="w-6 font-tk-display text-2xl font-bold text-[var(--rh-paper-line)]">{index + 1}</span>
+                        <span className="w-6 font-tk-display text-2xl font-bold text-(--rh-paper-line)">{index + 1}</span>
                         <div>
                           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-tk-accent-strong">{item.category}</p>
                           <p className="mt-1 font-tk-display text-base font-bold leading-[1.28] tracking-[-0.01em] text-tk-ink">
@@ -399,7 +399,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="rounded-tk-field-lg border border-tk-line px-3 py-3 text-sm font-medium text-tk-ink-muted transition hover:border-[var(--rh-paper-line)] hover:text-tk-ink"
+                  className="rounded-tk-field-lg border border-tk-line px-3 py-3 text-sm font-medium text-tk-ink-muted transition hover:border-(--rh-paper-line) hover:text-tk-ink"
                   aria-label="Limpar busca do blog"
                 >
                   Limpar
@@ -417,7 +417,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                 "rounded-full border px-4 py-2 text-sm font-semibold transition",
                 category === null
                   ? "border-tk-brand bg-tk-brand text-tk-surface"
-                  : "border-tk-line bg-tk-surface text-tk-ink-muted hover:border-[var(--rh-paper-line)] hover:text-tk-ink"
+                  : "border-tk-line bg-tk-surface text-tk-ink-muted hover:border-(--rh-paper-line) hover:text-tk-ink"
               )}
             >
               Todas as categorias
@@ -432,7 +432,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                   "rounded-full border px-4 py-2 text-sm font-semibold transition",
                   category === item
                     ? "border-tk-brand bg-tk-brand text-tk-surface"
-                    : "border-tk-line bg-tk-surface text-tk-ink-muted hover:border-[var(--rh-paper-line)] hover:text-tk-ink"
+                    : "border-tk-line bg-tk-surface text-tk-ink-muted hover:border-(--rh-paper-line) hover:text-tk-ink"
                 )}
               >
                 {item}
@@ -463,7 +463,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
                         <span className="inline-flex rounded-full bg-tk-brand-hover px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
                           {post.category.trim()}
                         </span>
-                        <span aria-hidden="true" className="absolute bottom-2 right-4 font-tk-display text-[56px] font-bold leading-none tracking-[var(--tk-tracking-display)] text-white/30">
+                        <span aria-hidden="true" className="absolute bottom-2 right-4 font-tk-display text-[56px] font-bold leading-none tracking-(--tk-tracking-display) text-white/30">
                           {presentation.glyph}
                         </span>
                       </div>
@@ -499,7 +499,7 @@ export function BlogPage({ availability = "available" }: { availability?: "avail
         </div>
       </section>
 
-      <section className="border-y border-[var(--rh-paper-line)] bg-[var(--rh-paper-a)] py-16">
+      <section className="border-y border-(--rh-paper-line) bg-(--rh-paper-a) py-16">
         <div className="mx-auto grid w-[min(var(--tk-container),calc(100%-24px))] grid-cols-1 gap-10 md:w-[min(var(--tk-container),calc(100%-40px))] lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <Badge tone="neutral" className="w-fit border-transparent bg-tk-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-tk-surface">

@@ -15,7 +15,7 @@ export function CourseCard({ track, title, meta, cta = "Ver detalhes ->", classN
   return (
     <article
       className={cn(
-        "flex flex-col gap-3 rounded-tk-glass border border-tk-line bg-tk-surface p-5 text-tk-ink shadow-tk-glass transition duration-200 ease-[var(--tk-ease)] hover:-translate-y-0.5",
+        "flex flex-col gap-3 rounded-tk-glass border border-tk-line bg-tk-surface p-5 text-tk-ink shadow-tk-glass transition duration-200 ease-(--tk-ease) hover:-translate-y-0.5",
         className
       )}
       {...props}

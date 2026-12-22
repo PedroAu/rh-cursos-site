@@ -289,20 +289,14 @@ function auditArbitraryStyles() {
 function validateBorderRadius() {
   log(COLORS.CYAN, '\n📐 Validating border-radius usage...');
 
-  const tailwindConfigPath = path.join(PROJECT_ROOT, 'tailwind.config.ts');
-  const configContent = fs.readFileSync(tailwindConfigPath, 'utf-8');
-  const usesTokenSpread = configContent.includes('...tokens.borderRadius');
+  // Tailwind 4: o tema vive no CSS (@theme), não mais em tailwind.config.ts.
+  const themeCss = fs.readFileSync(path.join(PROJECT_ROOT, 'src/styles/globals.css'), 'utf-8');
 
   const expectedScales = ['button', 'card', 'glass', 'input', 'pill'];
   let allPresent = true;
 
   expectedScales.forEach(scale => {
-    if (
-      usesTokenSpread ||
-      configContent.includes(`${scale}:`) ||
-      configContent.includes(`'${scale}'`) ||
-      configContent.includes(`"${scale}"`)
-    ) {
+    if (themeCss.includes(`--radius-tk-${scale}:`) || themeCss.includes(`--radius-${scale}:`)) {
       log(COLORS.GREEN, `  ✅ Border-radius scale: ${scale}`);
     } else {
       log(COLORS.RED, `  ❌ Missing border-radius scale: ${scale}`);

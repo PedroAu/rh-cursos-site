@@ -34,7 +34,7 @@ export function PublicFooter() {
             <NextLink
               href="/"
               aria-label="RH Cursos & Soluções"
-              className="inline-flex rounded-tk-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
+              className="inline-flex rounded-tk-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
             >
               <Image
                 src="/images/brand/logo-horizontal.png"
@@ -44,7 +44,7 @@ export function PublicFooter() {
                 className="h-12 w-auto"
               />
             </NextLink>
-            <p className="mt-5 max-w-[34ch] text-[16px] leading-[1.6] text-tk-ink-muted">
+            <p className="mt-5 max-w-[34ch] text-[16px] leading-loose text-tk-ink-muted">
               Formação em eSocial, DP e folha, com cursos e apoio técnico para órgãos públicos e empresas.
             </p>
           </div>
@@ -64,7 +64,7 @@ export function PublicFooter() {
                       href={item.to}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex min-h-11 items-center text-[16px] leading-[1.55] text-tk-ink transition hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
+                        "inline-flex min-h-11 items-center text-[16px] leading-[1.55] text-tk-ink transition hover:text-tk-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
                         active && "font-semibold text-tk-brand"
                       )}
                     >
@@ -84,7 +84,7 @@ export function PublicFooter() {
               href={socialLink.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center text-[14px] font-medium text-tk-ink transition hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center text-[14px] font-medium text-tk-ink transition hover:text-tk-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
             >
               {socialLink.label}
             </a>

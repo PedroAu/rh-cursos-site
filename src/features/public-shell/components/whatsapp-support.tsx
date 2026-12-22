@@ -76,7 +76,7 @@ export function WhatsAppSupport() {
         id="atendimento"
         onClick={open}
         aria-label="Abrir atendimento"
-        className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-tk-accent-soft text-tk-brand-hover shadow-tk-pop transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
+        className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-tk-accent-soft text-tk-brand-hover shadow-tk-pop transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
         type="button"
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function WhatsAppSupport() {
               <button
                 key={option}
                 onClick={() => setMessage(option)}
-                className="rounded-lg border border-border bg-muted px-4 py-3 text-left text-sm font-semibold text-foreground transition-colors hover:border-tk-accent hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
+                className="rounded-lg border border-border bg-muted px-4 py-3 text-left text-sm font-semibold text-foreground transition-colors hover:border-tk-accent hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
                 type="button"
               >
                 {option}

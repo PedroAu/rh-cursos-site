@@ -398,7 +398,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="max-w-3xl space-y-3">
           <h1 className="text-3xl font-extrabold tracking-tight text-tk-brand">{pageTitle}</h1>
-          <p className="text-base leading-7 text-tk-ink-muted md:text-lg">{pageDescription}</p>
+          <p className="text-base leading-7 text-tk-ink-muted md:text-lg md:leading-7">{pageDescription}</p>
         </div>
 
         {canCreate ? (
@@ -439,7 +439,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
                   ) : null}
                 </div>
                 <p className="mt-4 text-3xl font-extrabold text-tk-ink">{stat.value}</p>
-                <p className={cn("mt-1.5 text-xs leading-5 sm:text-sm", accentToneClass)}>
+                <p className={cn("mt-1.5 text-xs leading-5 sm:text-sm sm:leading-5", accentToneClass)}>
                   {stat.helper}
                 </p>
               </Panel>
@@ -499,7 +499,7 @@ export function AdminResourcePage({ resource }: { resource: ResourceKey }) {
                     aria-pressed={pressed}
                     onClick={() => setLeadOrigin(option.value)}
                     className={cn(
-                      "min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-accent focus-visible:ring-offset-2",
+                      "min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-accent focus-visible:ring-offset-2",
                       pressed ? "border-tk-accent bg-tk-accent text-white" : "border-tk-line bg-tk-surface text-tk-ink-muted hover:bg-tk-surface-2 hover:text-tk-ink"
                     )}
                   >
@@ -825,7 +825,7 @@ function ResourceDetail({
         {columns.map((column) => (
           <div key={column.key} className="rounded-2xl bg-tk-surface-2 p-4">
             <dt className="text-xs font-bold uppercase tracking-[0.12em] text-tk-ink-muted">{column.label}</dt>
-            <dd className="mt-2 whitespace-pre-wrap break-words text-sm font-semibold text-tk-ink">{column.render(row)}</dd>
+            <dd className="mt-2 whitespace-pre-wrap wrap-break-word text-sm font-semibold text-tk-ink">{column.render(row)}</dd>
           </div>
         ))}
       </dl>
@@ -1368,7 +1368,7 @@ function NativeSelectField({
         value={value}
         onChange={(event) => onChange(event.currentTarget.value)}
         className={cn(
-          "flex h-11 w-full rounded-tk-input border border-tk-line bg-tk-surface px-4 text-sm text-tk-ink outline-none transition duration-200 ease-[var(--tk-ease)] hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
+          "flex h-11 w-full rounded-tk-input border border-tk-line bg-tk-surface px-4 text-sm text-tk-ink outline-hidden transition duration-200 ease-(--tk-ease) hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
           error && "border-tk-error"
         )}
       >

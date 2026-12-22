@@ -41,7 +41,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         <span
           aria-hidden="true"
           className={cn(
-            "flex h-5 w-5 items-center justify-center rounded-tk-input border border-tk-line bg-tk-surface text-tk-surface transition duration-200 ease-[var(--tk-ease)] ring-offset-tk-surface peer-focus-visible:ring-2 peer-focus-visible:ring-tk-focus peer-focus-visible:ring-offset-2",
+            "flex h-5 w-5 items-center justify-center rounded-tk-input border border-tk-line bg-tk-surface text-tk-surface transition duration-200 ease-(--tk-ease) ring-offset-tk-surface peer-focus-visible:ring-2 peer-focus-visible:ring-tk-focus peer-focus-visible:ring-offset-2",
             (checked || indeterminate) && "border-tk-brand bg-tk-brand",
             className
           )}

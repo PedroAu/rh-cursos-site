@@ -47,11 +47,11 @@ export function DepartmentPersonnelZeroLandingPage() {
     <article className="font-sans overflow-x-hidden bg-[#fff7ea] text-[#111820]">
       <section className="relative isolate overflow-hidden bg-[#fff7ea] pb-14 pt-3 md:pb-24">
         <div
-          className="pointer-events-none absolute -right-40 -top-52 h-[32rem] w-[32rem] rounded-full bg-[#ffd34e] md:-right-24 md:-top-40 md:h-[42rem] md:w-[42rem]"
+          className="pointer-events-none absolute -right-40 -top-52 h-128 w-128 rounded-full bg-[#ffd34e] md:-right-24 md:-top-40 md:h-168 md:w-168"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -left-24 bottom-5 h-20 w-[112%] -rotate-[7deg] bg-[#ff685b] md:bottom-12 md:h-28"
+          className="pointer-events-none absolute -left-24 bottom-5 h-20 w-[112%] rotate-[-7deg] bg-[#ff685b] md:bottom-12 md:h-28"
           aria-hidden="true"
         />
         <div className="container relative grid items-center gap-10 lg:min-h-[680px] lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
@@ -59,7 +59,7 @@ export function DepartmentPersonnelZeroLandingPage() {
             <p className="inline-flex bg-[#3156f5] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-white sm:text-sm">
               # Primeira vaga · DP
             </p>
-            <h1 className="mt-6 max-w-[11ch] !font-sans text-[2.85rem] font-black leading-[0.9] tracking-[-0.065em] text-[#111820] sm:text-[4.7rem] lg:text-[5.55rem]">
+            <h1 className="mt-6 max-w-[11ch] font-sans! text-[2.85rem] font-black leading-[0.9] tracking-[-0.065em] text-[#111820] sm:text-[4.7rem] lg:text-[5.55rem]">
               Comece no Departamento Pessoal com prática.
             </h1>
             <div className="mt-7 h-3 w-28 bg-[#ff685b]" aria-hidden="true" />
@@ -89,18 +89,18 @@ export function DepartmentPersonnelZeroLandingPage() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[500px] lg:ml-auto lg:mr-0">
-            <div className="relative rotate-[3deg] border-[12px] border-[#111820] bg-[#111820] shadow-[16px_16px_0_#3156f5] sm:border-[16px]">
+            <div className="relative rotate-3 border-12 border-[#111820] bg-[#111820] shadow-[16px_16px_0_#3156f5] sm:border-16">
               <Image
                 src="/images/courses/departamento-pessoal-do-zero-key-visual.png"
                 alt="Duas pessoas estudando juntas em uma mesa de trabalho"
                 width={1080}
                 height={1920}
                 priority
-                className="aspect-[4/5] w-full object-cover object-[53%_58%]"
+                className="aspect-4/5 w-full object-cover object-[53%_58%]"
                 sizes="(min-width: 1024px) 40vw, 88vw"
               />
             </div>
-            <div className="absolute -bottom-7 -left-4 -rotate-[4deg] bg-[#ffd34e] px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#111820] shadow-[5px_5px_0_#111820] sm:-left-8 sm:text-base">
+            <div className="absolute -bottom-7 -left-4 rotate-[-4deg] bg-[#ffd34e] px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#111820] shadow-[5px_5px_0_#111820] sm:-left-8 sm:text-base">
               Prática para começar
             </div>
           </div>
@@ -114,11 +114,11 @@ export function DepartmentPersonnelZeroLandingPage() {
               <p className="inline-flex bg-[#ffd34e] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#111820] sm:text-sm">
                 Um novo ponto de partida
               </p>
-              <h2 className="mt-5 max-w-[10ch] !font-sans !text-white text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl">
+              <h2 className="mt-5 max-w-[10ch] font-sans! text-white! text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl sm:leading-none">
                 Aprenda. Pratique. Demonstre.
               </h2>
             </div>
-            <p className="max-w-[52ch] text-lg font-bold leading-8 text-white/90 sm:text-xl">
+            <p className="max-w-[52ch] text-lg font-bold leading-8 text-white/90 sm:text-xl sm:leading-7">
               Você não precisa fingir experiência para começar. Precisa aprender
               as rotinas, praticar com orientação e conseguir explicar o que
               sabe fazer.
@@ -135,7 +135,7 @@ export function DepartmentPersonnelZeroLandingPage() {
                 <span className="text-5xl font-black leading-none tracking-[-0.06em] text-[#b8403c]">
                   {item.index}
                 </span>
-                <h3 className="mt-8 !font-sans text-3xl font-black tracking-[-0.04em]">
+                <h3 className="mt-8 font-sans! text-3xl font-black tracking-[-0.04em]">
                   {item.title}
                 </h3>
                 <p className="mt-4 leading-7 text-[#314255]">{item.description}</p>
@@ -186,7 +186,7 @@ export function DepartmentPersonnelZeroLandingPage() {
             <p className="inline-flex bg-[#111820] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-white">
               O que você vai praticar
             </p>
-            <h2 className="mt-5 max-w-[11ch] !font-sans text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl">
+            <h2 className="mt-5 max-w-[11ch] font-sans! text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl sm:leading-none">
               Do vocabulário à execução simulada.
             </h2>
             <p className="mt-6 max-w-[40ch] text-lg font-bold leading-8 text-[#111820]">
@@ -212,7 +212,7 @@ export function DepartmentPersonnelZeroLandingPage() {
               <p className="inline-flex bg-[#ff685b] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#111820]">
                 Rota Essencial · 36 horas
               </p>
-              <h2 className="mt-5 max-w-[14ch] !font-sans !text-white text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl">
+              <h2 className="mt-5 max-w-[14ch] font-sans! text-white! text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl sm:leading-none">
                 Oito módulos para quem está começando.
               </h2>
             </div>
@@ -223,7 +223,7 @@ export function DepartmentPersonnelZeroLandingPage() {
           </div>
           <ol className="mt-12 grid gap-4 md:grid-cols-2">
             {departmentPersonnelZeroContent.modules.map((module, index) => (
-              <li key={module.title} className="border border-white/30 bg-white/[.05] p-6">
+              <li key={module.title} className="border border-white/30 bg-white/5 p-6">
                 <div className="flex items-start justify-between gap-4">
                   <span className="text-4xl font-black leading-none tracking-[-0.06em] text-[#ffd34e]">
                     {String(index + 1).padStart(2, "0")}
@@ -232,7 +232,7 @@ export function DepartmentPersonnelZeroLandingPage() {
                     {module.duration}
                   </span>
                 </div>
-                <h3 className="mt-6 !font-sans !text-white text-xl font-black tracking-[-0.025em]">{module.title}</h3>
+                <h3 className="mt-6 font-sans! text-white! text-xl font-black tracking-tight">{module.title}</h3>
                 <p className="mt-3 leading-7 text-white/70">{module.description}</p>
               </li>
             ))}
@@ -241,13 +241,13 @@ export function DepartmentPersonnelZeroLandingPage() {
       </section>
 
       <section className="relative overflow-hidden bg-[#fff7ea] py-16 md:py-24">
-        <div className="pointer-events-none absolute -left-32 top-20 h-60 w-[115%] -rotate-[7deg] bg-[#ff685b]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-32 top-20 h-60 w-[115%] rotate-[-7deg] bg-[#ff685b]" aria-hidden="true" />
         <div className="container relative grid items-center gap-10 lg:grid-cols-[1fr_.85fr]">
           <div className="border-[3px] border-[#111820] bg-[#fff7ea] p-7 shadow-[10px_10px_0_#3156f5] md:p-10">
             <p className="inline-flex bg-[#ffd34e] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#111820]">
               Projeto final · 4 horas
             </p>
-            <h2 className="mt-5 max-w-[12ch] !font-sans text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl">
+            <h2 className="mt-5 max-w-[12ch] font-sans! text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl sm:leading-none">
               Sete entregas para mostrar o que você praticou.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#314255]">
@@ -267,7 +267,7 @@ export function DepartmentPersonnelZeroLandingPage() {
           <aside className="border-[3px] border-[#111820] bg-[#ffd34e] p-7 text-[#111820] shadow-[10px_10px_0_#111820] md:p-9 lg:translate-y-12">
             <FileCheck2 className="h-10 w-10" aria-hidden="true" />
             <p className="mt-8 text-xs font-black uppercase tracking-[0.12em]">Conduzido por</p>
-            <h2 className="mt-3 !font-sans text-4xl font-black leading-[0.92] tracking-[-0.05em]">Ester Lima</h2>
+            <h2 className="mt-3 font-sans! text-4xl font-black leading-[0.92] tracking-tighter">Ester Lima</h2>
             <p className="mt-5 leading-7 text-[#314255]">
               A formação combina conteúdo técnico, aplicação prática e preparação
               para processos seletivos. A instrutora conduz a rota para iniciantes
@@ -283,7 +283,7 @@ export function DepartmentPersonnelZeroLandingPage() {
             <p className="inline-flex bg-[#ff685b] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#111820]">
               Tudo o que está incluído
             </p>
-            <h2 className="mt-5 max-w-[13ch] !font-sans !text-white text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl">
+            <h2 className="mt-5 max-w-[13ch] font-sans! text-white! text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl sm:leading-none">
               Uma rota organizada para você começar.
             </h2>
             <ul className="mt-8 space-y-4">
@@ -296,9 +296,9 @@ export function DepartmentPersonnelZeroLandingPage() {
             </ul>
           </div>
 
-          <aside className="border-[4px] border-[#111820] bg-[#fff7ea] p-7 text-[#111820] shadow-[12px_12px_0_#111820] md:p-9">
+          <aside className="border-4 border-[#111820] bg-[#fff7ea] p-7 text-[#111820] shadow-[12px_12px_0_#111820] md:p-9">
             <p className="inline-flex bg-[#05a5a5] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#111820]">Curso avulso</p>
-            <p className="mt-8 text-sm font-bold uppercase tracking-[0.1em] text-[#314255]">Investimento por participante</p>
+            <p className="mt-8 text-sm font-bold uppercase tracking-widest text-[#314255]">Investimento por participante</p>
             <p className="mt-2 text-6xl font-black leading-none tracking-[-0.07em]">R$ 297</p>
             <p className="mt-4 leading-6 text-[#314255]">Parcelamento conforme o meio de pagamento disponível.</p>
             <div className="mt-7 border-y-[3px] border-[#111820] py-5">
@@ -318,7 +318,7 @@ export function DepartmentPersonnelZeroLandingPage() {
         <div className="container grid gap-9 lg:grid-cols-[.75fr_1.25fr]">
           <div>
             <p className="inline-flex bg-[#3156f5] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-white">Perguntas frequentes</p>
-            <h2 className="mt-5 max-w-[10ch] !font-sans text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl">Decida com clareza.</h2>
+            <h2 className="mt-5 max-w-[10ch] font-sans! text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl sm:leading-none">Decida com clareza.</h2>
             <p className="mt-6 max-w-[32ch] text-lg leading-8 text-[#314255]">Respostas diretas sobre a formação, o esforço necessário e o que ela realmente entrega.</p>
           </div>
           <Accordion type="single" collapsible className="border-[3px] border-[#111820] bg-white px-5 shadow-[8px_8px_0_#ffd34e] md:px-7">
@@ -336,7 +336,7 @@ export function DepartmentPersonnelZeroLandingPage() {
         <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#ffd34e]" aria-hidden="true" />
         <div className="container relative text-center">
           <ArrowUpRight className="mx-auto h-11 w-11 text-[#ff685b]" aria-hidden="true" />
-          <h2 className="mx-auto mt-7 max-w-[13ch] !font-sans !text-white text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl">
+          <h2 className="mx-auto mt-7 max-w-[13ch] font-sans! text-white! text-4xl font-black leading-[0.9] tracking-[-0.055em] sm:text-6xl sm:leading-none">
             Sua primeira oportunidade começa com preparo.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg font-bold leading-8 text-white/80">

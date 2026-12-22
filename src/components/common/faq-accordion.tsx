@@ -32,7 +32,7 @@ export function FAQAccordion() {
           value={item.value}
           className="rounded-lg border border-tk-brand/10 bg-white px-5 shadow-soft"
         >
-          <AccordionTrigger className="text-left font-tk-display text-base font-bold tracking-[var(--tk-tracking-display)] text-tk-ink hover:no-underline">
+          <AccordionTrigger className="text-left font-tk-display text-base font-bold tracking-(--tk-tracking-display) text-tk-ink hover:no-underline">
             {item.question}
           </AccordionTrigger>
           <AccordionContent className="text-sm leading-7 text-tk-ink-muted">

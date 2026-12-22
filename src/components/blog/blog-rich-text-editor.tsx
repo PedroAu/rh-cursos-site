@@ -56,7 +56,7 @@ function ToolbarButton({ label, active, disabled = false, onClick, children }: T
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-lg text-tk-ink-muted transition hover:bg-tk-surface hover:text-tk-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex h-9 w-9 items-center justify-center rounded-lg text-tk-ink-muted transition hover:bg-tk-surface hover:text-tk-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus disabled:cursor-not-allowed disabled:opacity-50",
         active && "bg-tk-accent-soft text-tk-accent-strong"
       )}
     >
@@ -100,7 +100,7 @@ export function BlogRichTextEditor({ value, onChange, disabled = false }: RichTe
         role: "textbox",
         "aria-label": "Conteúdo",
         "aria-multiline": "true",
-        class: "tiptap min-h-[360px] px-4 py-3 text-sm leading-7 text-tk-ink outline-none"
+        class: "tiptap min-h-[360px] px-4 py-3 text-sm leading-7 text-tk-ink outline-hidden"
       }
     },
     onUpdate: ({ editor: currentEditor }) => {

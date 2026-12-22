@@ -143,13 +143,13 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
       <section className="bg-tk-brand-hover py-20 text-white">
         <div className="ea-container">
           <div className="max-w-3xl space-y-6">
-            <span className="inline-flex rounded bg-tk-brand px-3 py-1.5 text-label font-bold uppercase tracking-[0.05em] text-white">
+            <span className="inline-flex rounded bg-tk-brand px-3 py-1.5 text-label font-bold uppercase tracking-wider text-white">
               {isConsultoriaJourney ? "Consultoria para órgãos e empresas" : "Atendimento para sua equipe"}
             </span>
-            <h1 className="font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-white md:text-display-hero">
+            <h1 className="font-tk-display text-display-large font-bold leading-tight tracking-(--tk-tracking-display) text-white md:text-display-hero md:tracking-(--tk-tracking-display) md:leading-tight">
               {isConsultoriaJourney ? "Apoio técnico em eSocial, DP e folha." : "Fale com um especialista da RH Cursos."}
             </h1>
-            <p className="max-w-2xl font-tk-serif text-subheading leading-relaxed text-white/80 md:text-subheading-large">
+            <p className="max-w-2xl font-tk-serif text-subheading leading-relaxed text-white/80 md:text-subheading-large md:leading-normal">
               {isConsultoriaJourney
                 ? "Descreva a situação que sua equipe precisa resolver. O atendimento inicial orienta a avaliação da demanda e a definição do escopo."
                 : "Conte sua demanda para orientar o atendimento inicial sobre cursos, treinamento para equipes ou consultoria."}
@@ -175,7 +175,7 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
           <div className="space-y-6 lg:sticky lg:top-24">
             <div className="space-y-4">
               <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">Atendimento inicial</p>
-              <h2 className="font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink">
+              <h2 className="font-tk-display text-display-large font-bold leading-tight tracking-(--tk-tracking-display) text-tk-ink">
                 Apresente a necessidade da sua equipe.
               </h2>
               <p className="max-w-2xl font-tk-serif text-subheading leading-relaxed text-tk-ink-muted">
@@ -197,7 +197,7 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
                         <Icon className="h-5 w-5" />
                       </div>
                       <div className="space-y-1">
-                        <h3 className="font-tk-display text-xl font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">
+                        <h3 className="font-tk-display text-xl font-bold tracking-(--tk-tracking-display) text-tk-ink">
                           {item.title}
                         </h3>
                         <p className="text-sm leading-6 text-tk-ink-muted">{item.description}</p>
@@ -232,7 +232,7 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
               >
               <div className="space-y-2">
                 <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">Formulário</p>
-                <h2 className="font-tk-display text-h2-compact font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">
+                <h2 className="font-tk-display text-h2-compact font-bold tracking-(--tk-tracking-display) text-tk-ink">
                   Solicite o contato
                 </h2>
                 <p className="text-sm leading-7 text-tk-ink-muted">

@@ -13,7 +13,7 @@ import { ACTIVITY_LABELS, formatDate, parseAmountCents, PIPELINE_LABELS, STAGES,
 import type { CrmActivity, CrmDeal, CrmEvent, CrmOwner } from "@/features/admin/crm/types";
 import type { Lead } from "@/types";
 
-export const selectClass = "h-11 w-full min-w-0 rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus";
+export const selectClass = "h-11 w-full min-w-0 rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus";
 const fieldClass = "grid min-w-0 gap-2 text-sm font-semibold text-tk-ink";
 const EVENT_LABELS: Record<CrmEvent["event_type"], string> = { deal_created: "Oportunidade criada", deal_updated: "Oportunidade atualizada", stage_changed: "Etapa alterada", activity_created: "Atividade registrada", activity_completed: "Atividade concluída", activity_reopened: "Atividade reaberta" };
 const CHANGE_LABELS: Record<string, string> = { title: "Nome", pipeline: "Frente", stage: "Etapa", amount_cents: "Valor (centavos)", probability: "Probabilidade (%)", owner_id: "Responsável", expected_close: "Fechamento previsto", lost_reason: "Motivo da perda" };
@@ -106,7 +106,7 @@ export function DealEditor({ deal, leadId, leads, owners, activities, onClose, o
     finally { setActivitySaving(false); }
   }
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
-    <DialogContent triggerRef={triggerRef} className="!inset-y-0 !left-auto !right-0 !top-0 !max-h-screen !w-full !max-w-2xl !translate-x-0 !translate-y-0 !rounded-none !p-0 flex flex-col">
+    <DialogContent triggerRef={triggerRef} className="inset-y-0! left-auto! right-0! top-0! max-h-screen! w-full! max-w-2xl! translate-x-0! translate-y-0! rounded-none! p-0! flex flex-col">
       <div className="border-b border-tk-line p-6 pr-16">
         <DialogTitle>{deal ? "Detalhes da oportunidade" : "Nova oportunidade"}</DialogTitle>
         <DialogDescription>Contato, venda e próximos passos em um só lugar.</DialogDescription>
@@ -153,7 +153,7 @@ export function DealEditor({ deal, leadId, leads, owners, activities, onClose, o
                 {activityError && <p role="alert" className="text-sm text-tk-error">{activityError}</p>}
                 <Button type="submit" loading={activitySaving}>Registrar atividade</Button>
               </form>
-              <ul className="space-y-3" aria-label="Atividades da oportunidade">{activities.filter((a) => a.deal_id === deal.id).map((a) => <li key={a.id} className="rounded-tk-card border border-tk-line p-4"><Badge tone="neutral">{ACTIVITY_LABELS[a.kind]}</Badge><p className="mt-2 font-bold">{a.title}</p><p className="mt-1 text-sm text-tk-ink-muted">{a.completed_at ? `Concluída em ${formatDate(a.completed_at, true)}` : `Prazo: ${formatDate(a.due_at, true)}`}</p>{a.notes && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{a.notes}</p>}</li>)}</ul>
+              <ul className="space-y-3" aria-label="Atividades da oportunidade">{activities.filter((a) => a.deal_id === deal.id).map((a) => <li key={a.id} className="rounded-tk-card border border-tk-line p-4"><Badge tone="neutral">{ACTIVITY_LABELS[a.kind]}</Badge><p className="mt-2 font-bold">{a.title}</p><p className="mt-1 text-sm text-tk-ink-muted">{a.completed_at ? `Concluída em ${formatDate(a.completed_at, true)}` : `Prazo: ${formatDate(a.due_at, true)}`}</p>{a.notes && <p className="mt-2 whitespace-pre-wrap wrap-break-word text-sm">{a.notes}</p>}</li>)}</ul>
             </TabsContent>
             <TabsContent value="history" className="space-y-4 pt-5">
               <h2 className="text-base font-bold">Histórico comercial</h2>
@@ -161,7 +161,7 @@ export function DealEditor({ deal, leadId, leads, owners, activities, onClose, o
               {historyStatus === "error" && <p role="alert" className="text-tk-error">Não foi possível carregar o histórico. Reabra a oportunidade para tentar novamente.</p>}
               {historyStatus === "ready" && !events.length && <p>Nenhuma alteração registrada.</p>}
               {historyMore && <p className="text-sm text-tk-ink-muted">Exibindo as 200 alterações mais recentes.</p>}
-              <ol className="space-y-3">{events.map((e) => <li key={e.id} className="border-l-2 border-tk-brand pl-4"><p className="font-semibold">{EVENT_LABELS[e.event_type] || "Alteração registrada"}</p><p className="text-sm text-tk-ink-muted">{formatDate(e.occurred_at, true)} · {owners.find((o) => o.id === e.actor_id)?.name || "Administrador"}</p><ul className="mt-2 space-y-1 text-sm">{historyChanges(e, owners).map((change) => <li key={change} className="break-words">{change}</li>)}</ul></li>)}</ol>
+              <ol className="space-y-3">{events.map((e) => <li key={e.id} className="border-l-2 border-tk-brand pl-4"><p className="font-semibold">{EVENT_LABELS[e.event_type] || "Alteração registrada"}</p><p className="text-sm text-tk-ink-muted">{formatDate(e.occurred_at, true)} · {owners.find((o) => o.id === e.actor_id)?.name || "Administrador"}</p><ul className="mt-2 space-y-1 text-sm">{historyChanges(e, owners).map((change) => <li key={change} className="wrap-break-word">{change}</li>)}</ul></li>)}</ol>
             </TabsContent>
             <TabsContent value="email" className="pt-5"><LeadTimeline leadId={deal.lead_id} /></TabsContent>
           </>}

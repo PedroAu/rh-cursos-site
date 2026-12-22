@@ -131,7 +131,7 @@ export function AboutPage() {
 
   return (
     <div className="bg-tk-surface text-tk-ink">
-      <section className="border-b border-tk-line bg-[image:var(--tk-gradient-soft)]">
+      <section className="border-b border-tk-line bg-(image:--tk-gradient-soft)">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] py-14 md:w-[min(var(--tk-container),calc(100%-40px))] md:py-16">
           <Badge tone="accent" dot className="w-fit px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
             Documento institucional · Desde 2007
@@ -157,7 +157,7 @@ export function AboutPage() {
                 index >= 2 && "md:border-b-0"
               )}
             >
-              <p className="font-tk-display text-[var(--tk-text-display)] font-bold tracking-[-0.02em] text-tk-brand">{item.value}</p>
+              <p className="font-tk-display text-(--tk-text-display) font-bold tracking-[-0.02em] text-tk-brand">{item.value}</p>
               <p className="mt-1 text-sm text-tk-ink-muted">{item.label}</p>
             </div>
           ))}
@@ -187,7 +187,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--rh-paper-line)] bg-[var(--rh-paper-a)] py-16">
+      <section className="border-y border-(--rh-paper-line) bg-(--rh-paper-a) py-16">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]">
           <SectionEyebrow>Propósito</SectionEyebrow>
           <h2 className="mt-2 font-tk-display text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] text-tk-ink">
@@ -343,7 +343,7 @@ export function AboutPage() {
 
       <section className="bg-tk-brand py-16 text-center text-tk-surface">
         <div className="mx-auto w-[min(var(--tk-container),calc(100%-24px))] md:w-[min(var(--tk-container),calc(100%-40px))]">
-          <h2 className="mt-3 font-tk-display text-[var(--tk-text-display)] font-bold tracking-[-0.03em]">Planeje a formação da sua equipe</h2>
+          <h2 className="mt-3 font-tk-display text-(--tk-text-display) font-bold tracking-[-0.03em]">Planeje a formação da sua equipe</h2>
           <p className="mx-auto mt-4 max-w-[52ch] font-tk-serif text-[1.14rem] font-normal leading-[1.5] text-white/82">
             Informe o tema, o público e o objetivo para avaliar cursos, treinamento para equipes ou consultoria.
           </p>

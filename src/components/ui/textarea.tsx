@@ -23,7 +23,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          "flex min-h-[120px] w-full rounded-tk-input border border-tk-line bg-tk-surface px-4 py-3 text-sm text-tk-ink outline-none transition duration-200 ease-[var(--tk-ease)] placeholder:text-tk-ink-muted hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          "flex min-h-[120px] w-full rounded-tk-input border border-tk-line bg-tk-surface px-4 py-3 text-sm text-tk-ink outline-hidden transition duration-200 ease-(--tk-ease) placeholder:text-tk-ink-muted hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
           error && "border-tk-error",
           className
         )}

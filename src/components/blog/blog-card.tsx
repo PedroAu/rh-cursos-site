@@ -50,7 +50,7 @@ export function BlogCard({ post, featured = false }: { post: BlogPost; featured?
         <Button
           asChild
           variant={featured ? "secondary" : "outline"}
-          className={featured ? "bg-white text-tk-brand hover:bg-white/[0.92]" : ""}
+          className={featured ? "bg-white text-tk-brand hover:bg-white/92" : ""}
         >
           <Link to={`/blog/${post.slug}`}>Ler artigo</Link>
         </Button>
