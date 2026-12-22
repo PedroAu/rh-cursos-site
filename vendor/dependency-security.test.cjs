@@ -87,14 +87,14 @@ test('compatibility: fast-glob still finds Tailwind source patterns', () => {
   assert.ok(files.includes('src/lib/security-headers.ts'));
 });
 
-test('minifier: OpenNext supported v9 API works with fixed glob', async () => {
+test('minifier: OpenNext supported v10 API works with fixed glob', async () => {
   const fs = require('node:fs');
   const os = require('node:os');
   const path = require('node:path');
   const { createRequire } = require('node:module');
   const adapterRequire = createRequire(require.resolve('@opennextjs/aws/minimize-js.js'));
-  const minify = adapterRequire('@node-minify/core');
-  const terser = adapterRequire('@node-minify/terser');
+  const { minify } = adapterRequire('@node-minify/core');
+  const { terser } = adapterRequire('@node-minify/terser');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rh-minify-test-'));
   try {
     const input = path.join(dir, 'input.js');
@@ -173,7 +173,8 @@ async function manifestLoaderFromAdapter(previewProps) {
     });
     // Run the installed adapter's actual callback and AST transformer.
     const contents = await patches[0].callback({ contents: [
-      'function loadManifest(path, shouldCache) { throw new Error("original manifest loader"); }',
+      // Same shape as the transpiled Next.js read that the adapter rewrites.
+      'function loadManifest(path, shouldCache) { return JSON.parse((0, _fs.readFileSync)(path, "utf8")); }',
       'function evalManifest(path, shouldCache) { throw new Error("original eval loader"); }'
     ].join('\n') });
     const context = { process: { env: { NEXT_BUILD_ID: 'synthetic-build' } } };

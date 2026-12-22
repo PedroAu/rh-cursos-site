@@ -42,7 +42,7 @@ describe("serviços e contato", () => {
     await user.click(screen.getByRole("combobox", { name: /Área de interesse/i }));
     await user.click(screen.getByRole("option", { name: "Gestão pública" }));
     await user.type(screen.getByLabelText(/Número estimado de participantes/i), "24");
-    await user.click(screen.getByRole("button", { name: /Enviar solicitação de proposta/i }));
+    await user.click(screen.getByRole("button", { name: /Solicitar proposta: enviar formulário/i }));
 
     await waitFor(() => expect(mocks.createLead).toHaveBeenCalled());
     expect(mocks.createLead).toHaveBeenCalledWith(expect.objectContaining({ teamSize: 24 }));

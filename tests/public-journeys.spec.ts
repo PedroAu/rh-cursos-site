@@ -196,7 +196,7 @@ test.describe("epica 4 — jornadas publicas", () => {
     await page.getByLabel("Tema a ser abordado").fill("eSocial e departamento pessoal.");
     await page.getByLabel("Desafios principais").fill("Reduzir retrabalho e padronizar execução.");
     await page.getByText("Ao enviar, você concorda em ser contatado pela equipe da RH Cursos.").click();
-    await page.getByRole("button", { name: "Enviar solicitação de proposta" }).click();
+    await page.getByRole("button", { name: "Solicitar proposta: enviar formulário" }).click();
 
     await expect(page.getByText(/Recebemos os seus dados\./)).toBeVisible();
   });

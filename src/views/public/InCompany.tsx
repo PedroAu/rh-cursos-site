@@ -634,7 +634,7 @@ export function InCompanyPage() {
                       size="lg"
                       loading={isSubmitting}
                       className="w-full"
-                      aria-label={isSubmitting ? "Enviando..." : "Enviar solicitação de proposta"}
+                      aria-label={isSubmitting ? "Enviando..." : "Solicitar proposta: enviar formulário"}
                     >
                       <Send className="h-4 w-4" />
                       {isSubmitting ? "Enviando..." : "Solicitar proposta"}

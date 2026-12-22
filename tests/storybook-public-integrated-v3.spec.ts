@@ -110,7 +110,7 @@ test.describe("público integrado RH UI v3 isolado", () => {
     });
     test(`in-company ${width}: formulário inválido`, async ({ page }) => {
       await open(page, "in-company", width);
-      await page.getByRole("button", { name: "Enviar solicitação de proposta" }).click();
+      await page.getByRole("button", { name: "Solicitar proposta: enviar formulário" }).click();
       await expect(page.locator('[aria-invalid="true"]').first()).toBeVisible();
       await inspect(page, `in-company-invalid-${width}`);
     });
@@ -157,7 +157,7 @@ test.describe("público integrado RH UI v3 isolado", () => {
       await page.getByLabel("Número estimado de participantes", { exact: false }).fill("10");
       await page.getByRole("combobox", { name: /Área de interesse/ }).click();
       await page.getByRole("option").first().click();
-      await page.getByRole("button", { name: "Enviar solicitação de proposta" }).click();
+      await page.getByRole("button", { name: "Solicitar proposta: enviar formulário" }).click();
       await expect(page.getByRole("alert").filter({ hasText: "Falha sintética" })).toBeVisible();
       await expect(page.getByLabel("Nome completo", { exact: false })).toHaveValue("Pessoa Sintética");
       await inspect(page, `in-company-error-${width}`);
