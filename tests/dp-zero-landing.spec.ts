@@ -34,6 +34,19 @@ for (const viewport of [
   });
 }
 
+for (const width of [320, 375]) {
+  test(`checkout DP Zero cabe na tela de ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto(checkoutPath, { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("button", { name: "Ir para o pagamento seguro" })).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+}
+
 test("checkout DP Zero solicita apenas dados necessários antes de abrir o Asaas", async ({ page }) => {
   const response = await page.goto(checkoutPath, { waitUntil: "domcontentloaded" });
 

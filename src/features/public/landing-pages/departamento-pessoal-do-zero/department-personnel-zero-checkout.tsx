@@ -145,8 +145,8 @@ export function DepartmentPersonnelZeroCheckout({
 
   return (
     <section className="bg-tk-surface-2 py-10 sm:py-16">
-      <div className="container grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
-        <Card className="order-2 lg:order-1">
+      <div className="container grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <Card className="order-2 p-5 sm:p-8 lg:order-1">
           <div className="mb-8">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-tk-accent">
               Inscrição e pagamento
@@ -228,7 +228,7 @@ export function DepartmentPersonnelZeroCheckout({
               </p>
             ) : null}
 
-            <Button type="submit" size="lg" disabled={submitting} className="w-full">
+            <Button type="submit" size="lg" disabled={submitting} className="h-auto min-h-[52px] w-full whitespace-normal px-4 py-3">
               {submitting ? (
                 <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" />
               ) : (
@@ -239,7 +239,7 @@ export function DepartmentPersonnelZeroCheckout({
           </form>
         </Card>
 
-        <Card className="order-1 lg:order-2" variant="filled">
+        <Card className="order-1 p-5 sm:p-8 lg:order-2" variant="filled">
           <p className="text-sm font-semibold text-tk-ink-muted">Seu pedido</p>
           <h2 className="mt-3 font-tk-display text-section-heading font-bold text-tk-ink">
             {DP_ZERO_PRODUCT_NAME}
