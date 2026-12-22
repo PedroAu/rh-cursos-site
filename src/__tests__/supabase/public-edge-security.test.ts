@@ -205,6 +205,58 @@ describe("SEC-007 direct enrollment Edge body limits", () => {
   });
 });
 
+describe("Turnstile on the public enrollment Edge function", () => {
+  function loadEnrollmentHandler(overrides: Record<string, unknown> = {}) {
+    load("supabase/functions/enrollments/index.ts", {
+      "../_shared/cors.ts": {
+        handleOptions: () => null, isOriginAllowed: () => true,
+        jsonResponse: (data: unknown, status: number) => new Response(JSON.stringify(data), { status }),
+      },
+      "../_shared/supabase.ts": { adminClient: mocks.adminClient, anonClient: mocks.adminClient },
+      "../_shared/rate-limit.ts": { checkRateLimit: mocks.rate, clientIp: () => "203.0.113.8", rateLimitConfigs: { enrollment: {} } },
+      "../_shared/lockdown.ts": { isLockdownActive: () => false },
+      "../_shared/telegram.ts": { sendTelegramNotification: mocks.telegram, logTelegramNotificationResult: () => {} },
+      ...overrides,
+    }, {
+      serve: (callback: typeof handler) => { handler = callback; },
+      env: { get: (name: string) => (name === "TURNSTILE_SECRET_KEY" ? "test-secret" : undefined) },
+    });
+  }
+
+  function enrollmentRequest(token?: string) {
+    return new Request("https://fixture.supabase.co/functions/v1/enrollments", {
+      method: "POST",
+      headers: { "content-type": "application/json", ...(token ? { "x-turnstile-token": token } : {}) },
+      body: JSON.stringify({
+        studentName: "Pessoa Fictícia", email: "fixture@example.invalid", cpf: "123.456.789-00",
+        phone: "(61) 99999-9999", courseId: "course-fixture", classId: "class-fixture",
+        organization: "", jobTitle: "", enrollmentType: "Pessoa física", notes: "",
+      }),
+    });
+  }
+
+  it("refuses a direct call without a token before database work", async () => {
+    loadEnrollmentHandler();
+    const response = await handler(enrollmentRequest());
+    expect(response.status).toBe(403);
+    expect(mocks.adminClient).not.toHaveBeenCalled();
+  });
+
+  it("verifies the header token for the pre-enrollment action", async () => {
+    const verifyTurnstile = vi.fn().mockResolvedValue({ allowed: false, status: "rejected", reason: "fixture" });
+    loadEnrollmentHandler({
+      "../_shared/turnstile.ts": {
+        verifyTurnstile, TURNSTILE_TOKEN_HEADER: "x-turnstile-token", TURNSTILE_REJECTED_MESSAGE: "recusado",
+      },
+    });
+    const response = await handler(enrollmentRequest("good-token"));
+    expect(response.status).toBe(403);
+    expect(verifyTurnstile).toHaveBeenCalledWith({
+      secret: "test-secret", token: "good-token", action: "pre_inscricao", remoteIp: "203.0.113.8",
+    });
+  });
+});
+
 describe("shared Edge streamed-body contract", () => {
   async function read(request: Request, limit: number) {
     const exports = load("supabase/functions/_shared/read-limited-body.ts", {}, {});

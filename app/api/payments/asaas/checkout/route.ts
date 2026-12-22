@@ -17,6 +17,11 @@ import { buildRateLimitKey, checkRateLimit, clientIp, rateLimitConfigs } from "@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { applyApiSecurityHeaders } from "@/lib/security-headers";
 import { readLimitedBody } from "@/lib/http/read-limited-body";
+import {
+  TURNSTILE_REJECTED_MESSAGE,
+  TURNSTILE_TOKEN_HEADER,
+  verifyTurnstile,
+} from "@edge/_shared/turnstile";
 
 const MAX_BODY_BYTES = 4 * 1024;
 
@@ -120,6 +125,15 @@ export async function POST(request: Request) {
   if (!input.success) {
     return json({ error: "Revise os dados informados." }, { status: 400 });
   }
+
+  const turnstile = await verifyTurnstile({
+    secret: process.env.TURNSTILE_SECRET_KEY,
+    token: request.headers.get(TURNSTILE_TOKEN_HEADER) ?? undefined,
+    action: "checkout",
+    remoteIp: clientIp(request),
+  });
+  if (turnstile.status === "unavailable") logger.warn("asaas.checkout.turnstile_unavailable", { reason: turnstile.reason });
+  if (!turnstile.allowed) return json({ error: TURNSTILE_REJECTED_MESSAGE }, { status: 403 });
 
   const identityRate = await checkRateLimit(identityKey("email", input.data.email), rateLimitConfigs.checkoutIdentity);
   const cpfRate = await checkRateLimit(identityKey("cpf", input.data.cpf), rateLimitConfigs.checkoutIdentity);

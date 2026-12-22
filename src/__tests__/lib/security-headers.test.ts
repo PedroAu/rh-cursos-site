@@ -62,6 +62,16 @@ describe("CSP canônica de produção (REC-408 AC2)", () => {
     expect(policy).toContain("default-src 'self'");
   });
 
+  it.each(["production", "development"] as const)("permite o script e o frame do Turnstile em %s", (environment) => {
+    const directives = buildContentSecurityPolicy(environment).split("; ");
+
+    for (const name of ["script-src ", "frame-src "]) {
+      expect(directives.find((directive) => directive.startsWith(name))).toContain(
+        "https://challenges.cloudflare.com"
+      );
+    }
+  });
+
   it("removeu a origem sem consumidor (cdn.jsdelivr.net)", () => {
     expect(policy).not.toContain("jsdelivr");
   });

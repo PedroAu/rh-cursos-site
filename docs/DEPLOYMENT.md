@@ -252,6 +252,49 @@ Configure em **Supabase Dashboard** → **Project Settings** → **Secrets**:
 - `AUTH_SESSION_SECRET`
 - `NEXT_PUBLIC_APP_URL`
 
+## Turnstile (verificação anti-robô)
+
+O checkout pago e a pré-inscrição aceitam o
+[Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/). Ele começa
+desligado e liga por configuração.
+
+| Valor | Onde cadastrar |
+|-------|----------------|
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (pública) | GitHub → Settings → Secrets and variables → Actions → **Variables** |
+| `TURNSTILE_SECRET_KEY` (secreta) | Secret do Worker `site-rh-cursos` **e** secret das Edge Functions do Supabase |
+
+Ative nesta ordem, para que nenhum envio seja recusado no meio do caminho:
+
+1. No painel da Cloudflare, crie o widget (modo *Managed*) com os domínios
+   `rhcursos.com.br` e `www.rhcursos.com.br`.
+2. Publique o código rodando o **Production Pipeline** manualmente com escopo
+   `full`. O escopo `frontend-only` não atualiza a Edge Function `enrollments`.
+3. Cadastre a variável `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e publique o frontend de
+   novo. O widget aparece e o token passa a ser enviado, ainda sem ser exigido.
+4. Confira o widget no checkout e na pré-inscrição e só então cadastre o segredo:
+
+```bash
+npx wrangler secret put TURNSTILE_SECRET_KEY
+```
+
+```bash
+supabase secrets set TURNSTILE_SECRET_KEY=valor-da-chave --project-ref "$SUPABASE_PROJECT_REF"
+```
+
+Comportamento com o segredo cadastrado:
+
+- Envio sem token, com token usado, vencido ou de outro formulário é recusado
+  (HTTP 403).
+- Se o `siteverify` não responder, ou recusar o nosso segredo, o envio passa e
+  o registro de log `turnstile_unavailable` é emitido. Os limites de tentativas
+  continuam valendo.
+- Se o widget não carregar no navegador do visitante, não há token e o envio é
+  recusado. A tela oferece tentar de novo.
+
+Para desligar, remova o segredo nos dois lugares
+(`npx wrangler secret delete TURNSTILE_SECRET_KEY` e
+`supabase secrets unset TURNSTILE_SECRET_KEY`). Não precisa publicar de novo.
+
 ## Monitoramento
 
 Após deploy:

@@ -25,6 +25,11 @@ import {
 } from "@/lib/validation";
 import { resolveEnrollmentClassIdOrThrow } from "../../../supabase/functions/_shared/enrollment-class-resolution";
 import { parseEnrollmentAttribution } from "@edge/_shared/enrollment-attribution";
+import {
+  TURNSTILE_REJECTED_MESSAGE,
+  TURNSTILE_TOKEN_HEADER,
+  verifyTurnstile,
+} from "@edge/_shared/turnstile";
 import { isAdminResourceError } from "../../../supabase/functions/_shared/admin-resource-errors";
 import {
   getEnrollmentErrorMessage,
@@ -161,6 +166,17 @@ export async function POST(request: Request) {
       { ok: false, error: "Validation failed", details: parsed.error.flatten() },
       { status: 400 }
     );
+  }
+
+  const turnstile = await verifyTurnstile({
+    secret: process.env.TURNSTILE_SECRET_KEY,
+    token: request.headers.get(TURNSTILE_TOKEN_HEADER) ?? undefined,
+    action: "pre_inscricao",
+    remoteIp: clientIp(request),
+  });
+  if (turnstile.status === "unavailable") logger.warn("enrollments.turnstile_unavailable", { reason: turnstile.reason });
+  if (!turnstile.allowed) {
+    return NextResponse.json({ ok: false, error: TURNSTILE_REJECTED_MESSAGE }, { status: 403 });
   }
 
   // REC-107: leituras de `turma` usam o cliente público (anon), consistente

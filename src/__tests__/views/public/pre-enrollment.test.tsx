@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { fireEvent, render, screen, waitFor } from "@/__tests__/utils";
@@ -125,6 +126,40 @@ describe("CourseCheckoutPage as pre-enrollment", () => {
     } finally {
       trainingClass.price = originalClassPrice;
       course.price = originalCoursePrice;
+    }
+  });
+
+  it("waits for the security check, sends its token and asks for a new one after a failure", async () => {
+    let solve: (token: string) => void = () => {};
+    const reset = vi.fn();
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "site-key");
+    window.turnstile = {
+      render: (_container, options) => {
+        solve = options.callback as (token: string) => void;
+        return "widget-1";
+      },
+      reset,
+      remove: vi.fn(),
+    };
+    mocks.createEnrollment.mockRejectedValue(new Error("Falha simulada"));
+
+    try {
+      render(<CourseCheckoutPage />);
+      fillValidPersonForm();
+      fireEvent.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
+
+      expect(await screen.findByText(/aguarde a verificação de segurança/i)).toBeInTheDocument();
+      expect(mocks.createEnrollment).not.toHaveBeenCalled();
+
+      act(() => solve("token-1"));
+      fireEvent.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
+
+      await waitFor(() => expect(mocks.createEnrollment).toHaveBeenCalledTimes(1));
+      expect(mocks.createEnrollment.mock.calls[0]?.[1]).toBe("token-1");
+      await waitFor(() => expect(reset).toHaveBeenCalledWith("widget-1"));
+    } finally {
+      vi.unstubAllEnvs();
+      delete window.turnstile;
     }
   });
 
