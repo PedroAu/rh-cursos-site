@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import RaioXPage from "../../../../app/lp/raio-x-do-esocial/raio-x-page";
-import { metadata } from "../../../../app/lp/raio-x-do-esocial/page";
+import Page, { metadata } from "../../../../app/lp/raio-x-do-esocial/page";
 import { staticRoutes } from "../../../../app/sitemap";
 
 const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }));
@@ -65,6 +65,23 @@ describe("LP Raio-X do eSocial", () => {
     expect(metadata.twitter?.images).toEqual([expect.objectContaining(image)]);
     expect(existsSync(join(process.cwd(), "public", image.url))).toBe(true);
   });
+  it("usa o título de busca e descreve o serviço nos dados estruturados", () => {
+    expect(metadata.title).toBe("Raio-X do eSocial | Diagnóstico de divergências no eSocial");
+
+    const { container } = render(<Page />);
+    const data = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
+    expect(data).toMatchObject({
+      "@type": "Service",
+      name: "Raio-X do eSocial",
+      serviceType: "Diagnóstico de divergências no eSocial",
+      url: "https://www.rhcursos.com.br/lp/raio-x-do-esocial/",
+      image: "https://www.rhcursos.com.br/images/raio-x-do-esocial/og.jpg",
+      audience: { "@type": "Audience" },
+      provider: { "@type": "Organization", name: "RH Cursos & Soluções" },
+    });
+    expect(data.description).toBe(metadata.description);
+  });
+
   it("define canonical e descoberta", () => {
     expect(metadata.alternates?.canonical).toBe("/lp/raio-x-do-esocial");
     expect(staticRoutes).toContain("/lp/raio-x-do-esocial");
