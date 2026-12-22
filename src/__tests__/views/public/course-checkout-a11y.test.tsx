@@ -161,4 +161,38 @@ describe("CourseCheckoutPage — acessibilidade dos campos (REC-308)", () => {
     expect(options[1]).toHaveAttribute("aria-checked", "true");
     expect(options[1]).toHaveFocus();
   });
+
+  it("deixa a primeira turma alcançável pelo teclado quando o link traz turma encerrada", async () => {
+    const user = userEvent.setup();
+    mocks.params = new URLSearchParams({ classId: "turma-encerrada" });
+    mockStore.classes = [
+      baseClass,
+      { ...baseClass, id: "class-2", startDate: "2099-09-12", endDate: "2099-09-13" }
+    ];
+    render(<CourseCheckoutPage />);
+
+    expect(await screen.findByText(/não está mais disponível/)).toBeInTheDocument();
+    const options = screen.getAllByRole("radio");
+    expect(options.map((option) => option.getAttribute("aria-checked"))).toEqual(["false", "false"]);
+    expect(options.map((option) => option.tabIndex)).toEqual([0, -1]);
+
+    options[0].focus();
+    await user.keyboard("{ArrowDown}");
+
+    expect(options[1]).toHaveAttribute("aria-checked", "true");
+    expect(options.map((option) => option.tabIndex)).toEqual([-1, 0]);
+    expect(screen.queryByText(/não está mais disponível/)).not.toBeInTheDocument();
+  });
+
+  it("leva o foco ao grupo de turmas quando o envio falha por falta de turma", async () => {
+    mocks.params = new URLSearchParams({ classId: "turma-encerrada" });
+    render(<CourseCheckoutPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: /Enviar pré-inscrição/ }));
+
+    const radiogroup = screen.getByRole("radiogroup", { name: /Escolha a turma/ });
+    await waitFor(() => expect(within(radiogroup).getAllByRole("radio")[0]).toHaveFocus());
+    expect(radiogroup).toHaveAttribute("aria-invalid", "true");
+    expect(radiogroup).toHaveAccessibleDescription("Selecione uma turma para continuar.");
+  });
 });

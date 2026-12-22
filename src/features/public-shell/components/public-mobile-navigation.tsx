@@ -57,7 +57,7 @@ export function PublicMobileNavigation() {
         </button>
       </DialogTrigger>
 
-      <DialogContent className="left-auto right-0 top-0 h-screen w-[min(24rem,100vw)] translate-x-0 translate-y-0 rounded-none border-l border-rh-paper-line bg-rh-paper-a p-0">
+      <DialogContent className="left-auto right-0 top-0 h-dvh max-h-dvh w-[min(24rem,100vw)] translate-x-0 translate-y-0 rounded-none border-l border-rh-paper-line bg-rh-paper-a p-0">
         <DialogHeader className="border-b border-rh-paper-line px-6 py-5 pr-16">
           <DialogTitle className="sr-only">Menu principal</DialogTitle>
           <DialogDescription className="sr-only">

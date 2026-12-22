@@ -172,7 +172,8 @@ export function QuoteModalProvider({ children }: { children: ReactNode }) {
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className={`${styles.dialog} max-w-3xl p-0`} triggerRef={triggerRef} onOpenAutoFocus={() => { triggerRef.current = document.activeElement as HTMLElement; }}>
-          <div className="flex max-h-[calc(100vh-2rem)] flex-col">
+          {/* Em telas baixas o diálogo inteiro rola; fixos, cabeçalho e rodapé esconderiam o formulário. */}
+          <div className="flex flex-col [@media(min-height:30rem)]:max-h-[calc(100dvh-2rem-2px)]">
             <DialogHeader className="border-b border-border px-6 py-5">
               <DialogTitle>Orçamento personalizado In Company</DialogTitle>
               <DialogDescription>
