@@ -62,7 +62,7 @@
 .raiox .desktop-nav a { font-size: 12px; color: var(--muted-foreground); transition: color .2s; }
 .raiox .desktop-nav a:hover { color: var(--primary); }
 .raiox .booking { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--primary); color: var(--primary-foreground); padding: 19px 24px; border-radius: 5px; font-size: 13px; font-weight: 650; box-shadow: 0 5px 15px color-mix(in oklab, var(--primary) 12%, transparent); transition: transform .2s, background .2s; }
-.raiox .booking:hover { background: color-mix(in oklab, var(--primary) 87%, var(--navy)); transform: translateY(-2px); }
+@media (hover: hover) { .raiox .booking:hover { background: color-mix(in oklab, var(--primary) 87%, var(--navy)); transform: translateY(-2px); } }
 .raiox .booking-compact { padding: 13px 16px; font-size: 11px; gap: 9px; }
 .raiox .booking-compact > svg:first-child { display: none; }
 .raiox .header-actions { display: flex; align-items: center; gap: 14px; }
@@ -208,7 +208,7 @@
 .raiox .final-inner h2 > span { color: var(--scan); }
 .raiox .final-inner > p { font-size: 12px; line-height: 1.9; margin: 23px 0 25px; color: color-mix(in oklab,var(--navy-foreground) 72%,transparent); }
 .raiox .booking-light { background: var(--primary-foreground); color: var(--primary); }
-.raiox .booking-light:hover { background: color-mix(in oklab,var(--primary-foreground) 90%,var(--gold)); }
+@media (hover: hover) { .raiox .booking-light:hover { background: color-mix(in oklab,var(--primary-foreground) 90%,var(--gold)); } }
 .raiox .final-meta { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 9px; color: color-mix(in oklab,var(--navy-foreground) 62%,transparent); margin-top: 20px; }
 .raiox .final-meta > span:first-of-type { padding-inline: 5px; }
 .raiox .final-watermark { position: absolute; right: -40px; top: 100px; z-index: -1; color: color-mix(in oklab,var(--scan) 5%,transparent); transform: rotate(15deg); }
@@ -219,7 +219,7 @@
 .raiox .footer > div > a { color: var(--foreground); display: flex; align-items: center; gap: 8px; font-size: 11px; }
 .raiox .footer > div > span { font-size: 8px; color: var(--muted-foreground); }
 .raiox .floating-whatsapp { position: fixed; right: 25px; bottom: 25px; z-index: 20; display: grid; place-items: center; width: 51px; height: 51px; background: var(--primary); color: var(--primary-foreground); border-radius: 50%; box-shadow: 0 5px 18px color-mix(in oklab,var(--navy) 20%,transparent); transition: transform .2s; border: 3px solid var(--background); }
-.raiox .floating-whatsapp:hover { transform: translateY(-3px); }
+@media (hover: hover) { .raiox .floating-whatsapp:hover { transform: translateY(-3px); } }
 @media (min-width:1440px) { .raiox .hero { padding-top: 85px; padding-bottom: 90px; } }
 @media (max-width:1000px) { .raiox .desktop-nav { gap: 16px; } .raiox .desktop-nav a { font-size: 10px; } .raiox .header { gap: 18px; } .raiox .hero { gap: 25px; } .raiox h1 { font-size: 47px; } .raiox .hero-description { font-size: 12px; } .raiox .hero-meta { gap: 12px; font-size: 9px; } .raiox .exam-top { padding-inline: 15px; } .raiox .exam-tag { font-size: 6px; } .raiox .origin-inner,.raiox .report-inner,.raiox .specialist-section,.raiox .faq-section { gap: 50px; } .raiox .exam-image { height: 310px; } .raiox .audience-strip { gap: 35px; } }
 @media (max-width:760px) {  .raiox .section-wrap { padding-inline: 24px; } .raiox .header { height: 80px; padding-inline: 24px; } .raiox .brand-rh { font-size: 35px; } .raiox .brand-name { font-size: 7px; } .raiox .desktop-nav { display: none; } .raiox .menu-button { display: block; } .raiox .header .booking { display: none; } .raiox .hero { grid-template-columns: 1fr; padding-top: 32px; padding-bottom: 42px; gap: 40px; } .raiox h1 { font-size: clamp(42px,8.7vw,61px); letter-spacing: -2px; } .raiox .hero-description { font-size: 14px; } .raiox .hero-sub { font-size: 13px; } .raiox .hero-meta { font-size: 10px; gap: 19px; } .raiox .section-label { font-size: 8px; letter-spacing: 1.4px; } .raiox .exam-panel { transform: none; max-width: 530px; width: 100%; } .raiox .exam-image { height: auto; aspect-ratio: 1.5; } .raiox .exam-top { padding: 17px 18px; } .raiox .exam-tag { font-size: 6px; } .raiox .exam-chain { padding-inline: 20px; } .raiox .exam-chain > div { font-size: 11px; } .raiox .exam-bottom { font-size: 5px; } .raiox .image-caption { font-size: 10px; top: 22px; left: 20px; } .raiox .audience-strip { flex-direction: column; gap: 15px; padding: 25px 18px; } .raiox .audience-strip > div { font-size: 10px; gap: 13px; } .raiox h2 { font-size: 31px; letter-spacing: -1.2px; } .raiox .pain-section,.raiox .process-section { padding-block: 58px; } .raiox .pain-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 30px; } .raiox .pain-card { padding: 24px; } .raiox .pain-card h3 { margin-top: 16px; } .raiox .pain-note { align-items: flex-start; padding-inline: 10px; } .raiox .pain-note svg { flex-shrink: 0; } .raiox .pain-note p { line-height: 1.8; } .raiox .origin-inner { grid-template-columns: 1fr; gap: 33px; padding-block: 53px; } .raiox .origin-inner h2 { font-size: 32px; } .raiox .origin-inner > div > p { max-width: none; font-size: 13px; } .raiox .process-grid { grid-template-columns: 1fr; gap: 27px; margin-top: 30px; } .raiox .process-card { padding-inline: 3px; } .raiox .process-card h3 { margin-top: 10px; } .raiox .process-card > p { font-size: 13px; margin-top: 10px; } .raiox .report-inner { grid-template-columns: 1fr; gap: 40px; padding-block: 57px; } .raiox .report-copy { grid-row: 1; } .raiox .report-copy h2 br:nth-of-type(2) { display: none; } .raiox .report-copy > p { font-size: 13px; } .raiox .report-copy li p { font-size: 11px; } .raiox .report-paper { margin: 8px 10px; max-width: 430px; } .raiox .specialist-section { grid-template-columns: 1fr; gap: 32px; padding-block: 57px; } .raiox .specialist-photo { max-width: 310px; width: 100%; margin: auto; } .raiox .portrait-frame { aspect-ratio: 4/5; } .raiox .specialist-copy > p { font-size: 13px; } .raiox .scope-inner { grid-template-columns: 1fr; gap: 27px; padding-block: 45px; } .raiox .scope-inner h2 { font-size: 28px; } .raiox .scope-inner > div > p { font-size: 12px; } .raiox .scope-cards { gap: 12px; } .raiox .scope-cards > div { padding: 20px 15px; } .raiox .faq-section { grid-template-columns: 1fr; gap: 30px; padding-block: 55px; } .raiox .faq-section h2 br { display: none; } .raiox .faq-section > div > p br { display: none; } .raiox .faq-item summary { font-size: 12px; gap: 9px; } .raiox .faq-item > p { padding-left: 31px; padding-right: 10px; } .raiox .final-inner { padding-block: 55px; } .raiox .final-inner h2 { font-size: 34px; letter-spacing: -1px; } .raiox .final-meta { font-size: 8px; } .raiox .footer { flex-direction: column; align-items: flex-start; gap: 21px; padding-block: 30px 85px; } .raiox .footer > div { align-items: flex-start; } .raiox .floating-whatsapp { bottom: 18px; right: 18px; } }
@@ -381,4 +381,28 @@ body:has(aside[aria-label="Preferências de privacidade"]) .raiox .floating-what
   .raiox .scope-inner { padding-block: 36px; }
   .raiox .final-inner { padding-block: 44px; }
   .raiox .footer { padding-bottom: 32px; }
+}
+
+/* Acabamento: resposta ao toque, quebra de texto e entradas curtas. */
+@media (prefers-reduced-motion: no-preference) {
+  .raiox .booking:active,
+  .raiox .floating-whatsapp:active { transform: scale(.96); }
+}
+.raiox p,
+.raiox li { text-wrap: pretty; }
+/* Frases curtas da ficha: linhas equilibradas, pois pretty não as ajusta. */
+.raiox .paper-item p { text-wrap: balance; }
+@keyframes raiox-enter { from { opacity: 0; transform: translateY(-4px); } }
+.raiox .mobile-nav,
+.raiox .faq-item[open] > p { animation: raiox-enter .18s ease-out; }
+@media (max-width: 760px) {
+  .raiox .final-inner h2 br:first-of-type { display: none; }
+  .raiox .final-inner h2 { text-wrap: balance; }
+  /* Área de toque de 44 px sem mudar o desenho. */
+  .raiox .brand,
+  .raiox .text-link,
+  .raiox .footer > div > a { position: relative; }
+  .raiox .brand::after,
+  .raiox .text-link::after,
+  .raiox .footer > div > a::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 }
