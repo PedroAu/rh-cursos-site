@@ -13,7 +13,11 @@ vi.mock("@/lib/rate-limit", () => ({
   checkRateLimit: (...args: unknown[]) => mocks.checkRateLimit(...args),
   clientIp: () => "203.0.113.8",
   buildRateLimitKey: (scope: string, ip: string) => `${scope}:${ip}`,
-  rateLimitConfigs: { checkout: { windowMs: 60_000, maxRequests: 5 } },
+  rateLimitConfigs: {
+    checkout: { windowMs: 60_000, maxRequests: 5 },
+    checkoutIdentity: { windowMs: 600_000, maxRequests: 3 },
+    checkoutGlobal: { windowMs: 60_000, maxRequests: 60 },
+  },
 }));
 
 vi.mock("@/lib/payments/asaas/config", () => ({
@@ -64,6 +68,29 @@ function validCheckoutRequest() {
       cpf: "529.982.247-25",
       phone: "(11) 99999-0000",
     }),
+  });
+}
+
+const GLOBAL_KEY = "asaas-checkout:global";
+const IP_KEY = "asaas-checkout:203.0.113.8";
+
+function rateLimitKeys(): string[] {
+  return mocks.checkRateLimit.mock.calls.map(([key]) => key as string);
+}
+
+function blockRateLimit(matches: (key: string) => boolean) {
+  mocks.checkRateLimit.mockImplementation(async (key: string) =>
+    matches(key)
+      ? { allowed: false, remaining: 0, retryAfter: 30 }
+      : { allowed: true, remaining: 4, retryAfter: 0 },
+  );
+}
+
+function checkoutRequestWithBody(body: string) {
+  return new Request("http://localhost/api/payments/asaas/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
   });
 }
 
@@ -209,5 +236,51 @@ describe("Asaas checkout and webhook routes", () => {
 
     expect(response.status).toBe(400);
     expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("counts the IP limit first and leaves the global quota alone when the IP is blocked", async () => {
+    blockRateLimit((key) => key === IP_KEY);
+
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("30");
+    expect(rateLimitKeys()).toEqual([IP_KEY]);
+  });
+
+  it.each([
+    ["malformed JSON", "{", 400],
+    ["a body that fails validation", JSON.stringify({ name: "x" }), 400],
+    ["an oversized body", "x".repeat(5 * 1024), 413],
+  ])("does not count %s against the global quota", async (_label, body, status) => {
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(checkoutRequestWithBody(body));
+
+    expect(response.status).toBe(status);
+    expect(rateLimitKeys()).toEqual([IP_KEY]);
+  });
+
+  it("does not count a request blocked by the identity limit against the global quota", async () => {
+    blockRateLimit((key) => key !== IP_KEY && key !== GLOBAL_KEY);
+
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(429);
+    expect(rateLimitKeys()).not.toContain(GLOBAL_KEY);
+  });
+
+  it("applies the global limit to a valid request before touching the database", async () => {
+    blockRateLimit((key) => key === GLOBAL_KEY);
+
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("30");
+    expect(rateLimitKeys().at(-1)).toBe(GLOBAL_KEY);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.createCheckout).not.toHaveBeenCalled();
   });
 });

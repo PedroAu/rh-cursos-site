@@ -81,8 +81,6 @@ export async function POST(request: Request) {
   if (!(request.headers.get("content-type")?.toLowerCase() ?? "").startsWith("application/json")) {
     return json({ error: "Content-Type deve ser application/json." }, { status: 415 });
   }
-  const globalRate = await checkRateLimit("asaas-checkout:global", rateLimitConfigs.checkoutGlobal);
-  if (!globalRate.allowed) return json({ error: "Muitas inscrições em andamento. Aguarde um momento." }, { status: 429, headers: { "Retry-After": String(globalRate.retryAfter) } });
   const rate = await checkRateLimit(
     buildRateLimitKey("asaas-checkout", clientIp(request)),
     rateLimitConfigs.checkout,
@@ -119,6 +117,10 @@ export async function POST(request: Request) {
   const identityRate = await checkRateLimit(identityKey("email", input.data.email), rateLimitConfigs.checkoutIdentity);
   const cpfRate = await checkRateLimit(identityKey("cpf", input.data.cpf), rateLimitConfigs.checkoutIdentity);
   if (!identityRate.allowed || !cpfRate.allowed) return json({ error: "Muitas tentativas para estes dados. Aguarde alguns minutos." }, { status: 429, headers: { "Retry-After": String(Math.max(identityRate.retryAfter, cpfRate.retryAfter)) } });
+
+  // A cota global é compartilhada: só consome quem passou pelos filtros acima.
+  const globalRate = await checkRateLimit("asaas-checkout:global", rateLimitConfigs.checkoutGlobal);
+  if (!globalRate.allowed) return json({ error: "Muitas inscrições em andamento. Aguarde um momento." }, { status: 429, headers: { "Retry-After": String(globalRate.retryAfter) } });
 
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return json({ error: "Pagamento temporariamente indisponível." }, { status: 503 });
