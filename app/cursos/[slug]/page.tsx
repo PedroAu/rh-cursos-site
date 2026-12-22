@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { CourseDetailClient } from "@/components/page-clients/course-detail-client";
 import {
@@ -114,17 +113,15 @@ export default async function Page({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
         />
       ) : null}
-      <Suspense fallback={null}>
-        <CourseDetailClient
-          initialData={{
-            courses: catalogState.catalog.courses,
-            classes: catalogState.catalog.classes,
-            instructors: catalogState.catalog.instructors,
-            coursePublicContents: catalogState.catalog.coursePublicContents,
-            testimonials: testimonials ?? []
-          }}
-        />
-      </Suspense>
+      <CourseDetailClient
+        initialData={{
+          courses: catalogState.catalog.courses,
+          classes: catalogState.catalog.classes,
+          instructors: catalogState.catalog.instructors,
+          coursePublicContents: catalogState.catalog.coursePublicContents,
+          testimonials: testimonials ?? []
+        }}
+      />
     </>
   );
 }

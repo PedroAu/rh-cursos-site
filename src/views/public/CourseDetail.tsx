@@ -265,7 +265,8 @@ export function CourseDetailPage({
   const { slug } = useParams();
   const navigate = useNavigate();
   const { courses, classes, instructors, coursePublicContents, testimonials } = useAppStore();
-  const [selectedClassId, setSelectedClassId] = useState(initialClassId);
+  const [chosenClassId, setChosenClassId] = useState<string>();
+  const [shownClassId, setShownClassId] = useState("");
 
   const slugParam = Array.isArray(slug) ? slug[0] : slug;
   const course = courses.find((item) => item.slug === (slugParam || initialQuerySlug));
@@ -281,13 +282,18 @@ export function CourseDetailPage({
 
   const instructor = instructors.find((item) => item.id === course?.instructorId);
   const courseContent = course ? coursePublicContents.find((item) => item.courseId === course.id && item.published) : undefined;
-  const requestedClass = courseClasses.find((item) => item.id === selectedClassId);
   const firstOpenClass = courseClasses.find(isEnrollmentClassOpen);
-  const selectedClass =
-    (requestedClass && isEnrollmentClassOpen(requestedClass) ? requestedClass : undefined) ??
+  const preferredClass =
+    courseClasses.find((item) => item.id === course?.nextClassId && isEnrollmentClassOpen(item)) ??
     firstOpenClass ??
-    requestedClass ??
+    courseClasses.find((item) => item.id === course?.nextClassId) ??
     courseClasses[0];
+  const findSelectable = (id: string) =>
+    courseClasses.find((item) => item.id === id && (!firstOpenClass || isEnrollmentClassOpen(item)));
+  // Ordem: clique no card ou ?classId= (que pode chegar depois da montagem);
+  // senão a turma já exibida, para uma atualização do catálogo não trocá-la.
+  const selectedClass =
+    findSelectable(chosenClassId ?? initialClassId) ?? findSelectable(shownClassId) ?? preferredClass;
   const resolvedSelectedClassId = selectedClass?.id ?? "";
   const nextClass = firstOpenClass ?? courseClasses[0];
   const openClassesCount = courseClasses.filter(isEnrollmentClassOpen).length;
@@ -296,28 +302,7 @@ export function CourseDetailPage({
   const faqItems = course ? buildFaqItems(course, selectedClass, courseContent) : [];
   const testimonial = course ? buildTestimonial(course, testimonials, courseContent) : null;
 
-  useEffect(() => {
-    if (!courseClasses.length) {
-      setSelectedClassId("");
-      return;
-    }
-
-    const preferredClassId =
-      courseClasses.find((item) => item.id === course?.nextClassId && isEnrollmentClassOpen(item))?.id ??
-      courseClasses.find(isEnrollmentClassOpen)?.id ??
-      courseClasses.find((item) => item.id === course?.nextClassId)?.id ??
-      courseClasses[0]?.id ??
-      "";
-
-    setSelectedClassId((current) => {
-      const currentClass = courseClasses.find((item) => item.id === current);
-      if (currentClass && (!firstOpenClass || isEnrollmentClassOpen(currentClass))) {
-        return current;
-      }
-
-      return preferredClassId;
-    });
-  }, [course?.nextClassId, courseClasses, firstOpenClass]);
+  useEffect(() => setShownClassId(resolvedSelectedClassId), [resolvedSelectedClassId]);
 
   const checkoutParams = checkoutQuery(selectedClass?.id, attribution).toString();
   const startCheckoutHref = `/cursos/${course?.slug}/checkout${checkoutParams ? `?${checkoutParams}` : ""}`;
@@ -423,7 +408,7 @@ export function CourseDetailPage({
 
     const nextClassId = selectableClasses[nextIndex]?.id;
     if (!nextClassId) return;
-    setSelectedClassId(nextClassId);
+    setChosenClassId(nextClassId);
     requestAnimationFrame(() => {
       [...document.querySelectorAll<HTMLButtonElement>("[data-class-option]")]
         .find((option) => option.dataset.classOption === nextClassId)
@@ -764,7 +749,7 @@ export function CourseDetailPage({
                               disabled={!selectable}
                               onKeyDown={(event) => handleClassOptionKeyDown(event, trainingClass.id)}
                               onClick={() => {
-                                if (selectable) setSelectedClassId(trainingClass.id);
+                                if (selectable) setChosenClassId(trainingClass.id);
                               }}
                               className={cn(
                                 "flex w-full items-center gap-3 rounded-tk-field-lg border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
