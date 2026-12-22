@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { wrapSupabaseWithQueryLogging } from "./query-logging-middleware";
+import { getRealtimeToken } from "./realtime-token";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabasePublishableKey =
@@ -18,6 +19,9 @@ export const supabase = isSupabaseConfigured
       auth: {
         persistSession: true,
         autoRefreshToken: true
+      },
+      realtime: {
+        accessToken: async () => getRealtimeToken() ?? supabasePublishableKey!
       }
     })
   : null;
