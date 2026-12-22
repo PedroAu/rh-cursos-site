@@ -198,6 +198,13 @@ export function CourseCheckoutPage() {
         preferredClassId: course?.nextClassId,
       });
   const selectedClass = courseClasses.find((item) => item.id === effectiveClassId) ?? null;
+  // Roving tabindex: sem turma marcada, a primeira continua alcançável por Tab.
+  const tabbableClassIndex = Math.max(
+    courseClasses.findIndex((item) => item.id === form.classId),
+    0,
+  );
+  const classError = fieldErrors.classId;
+  const classErrorId = "checkout-class-error";
   const displayPrice = course
     ? resolveDisplayPrice(selectedClass?.price, course.price)
     : null;
@@ -246,7 +253,14 @@ export function CourseCheckoutPage() {
 
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
-      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      requestAnimationFrame(() => {
+        const invalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+        // O grupo de turmas não recebe foco; quem recebe é o rádio tabulável.
+        const target = invalid?.getAttribute("role") === "radiogroup"
+          ? invalid.querySelector<HTMLElement>('[tabindex="0"]')
+          : invalid;
+        target?.focus();
+      });
     }
     return Object.keys(nextErrors).length === 0;
   };
@@ -400,8 +414,14 @@ export function CourseCheckoutPage() {
             <main className="grid gap-6">
               <section className="rounded-tk-card border border-tk-line bg-white p-6 shadow-tk-glass md:p-8">
                 <SectionTitle title="Escolha a turma" description={course.title} />
-                <div aria-label="Escolha a turma" className="grid gap-2" role="radiogroup">
-                  {courseClasses.map((trainingClass) => {
+                <div
+                  aria-describedby={classError ? classErrorId : undefined}
+                  aria-invalid={classError && courseClasses.length ? true : undefined}
+                  aria-label="Escolha a turma"
+                  className="grid gap-2"
+                  role="radiogroup"
+                >
+                  {courseClasses.map((trainingClass, index) => {
                     const checked = form.classId === trainingClass.id;
                     const startDate = formatClassLabel(trainingClass);
                     return (
@@ -410,7 +430,7 @@ export function CourseCheckoutPage() {
                         type="button"
                         role="radio"
                         aria-checked={checked}
-                        tabIndex={checked ? 0 : -1}
+                        tabIndex={index === tabbableClassIndex ? 0 : -1}
                         data-checkout-class={trainingClass.id}
                         aria-label={`Selecionar turma de ${startDate} às ${trainingClass.time}`}
                         onKeyDown={(event) => handleClassKeyDown(event, trainingClass.id)}
@@ -441,9 +461,9 @@ export function CourseCheckoutPage() {
                     );
                   })}
                 </div>
-                {fieldErrors.classId ? (
-                  <p className="mt-3 text-caption text-tk-error" role="alert">
-                    {fieldErrors.classId}
+                {classError ? (
+                  <p id={classErrorId} className="mt-3 text-caption text-tk-error" role="alert">
+                    {classError}
                   </p>
                 ) : null}
               </section>
