@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-import { ANALYTICS_CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { ANALYTICS_CONSENT_STORAGE_KEY, ANALYTICS_PREFERENCES_EVENT, GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 
 type ConsentChoice = "granted" | "denied" | null;
@@ -19,6 +19,12 @@ export function AnalyticsConsent() {
     } catch {
       setChoice("denied");
     }
+  }, []);
+
+  useEffect(() => {
+    const reopen = () => setChoice(null);
+    window.addEventListener(ANALYTICS_PREFERENCES_EVENT, reopen);
+    return () => window.removeEventListener(ANALYTICS_PREFERENCES_EVENT, reopen);
   }, []);
 
   function choose(nextChoice: Exclude<ConsentChoice, null>) {
@@ -55,6 +61,7 @@ export function AnalyticsConsent() {
       ) : (
         <button
           type="button"
+          data-analytics-preferences=""
           onClick={() => setChoice(null)}
           className="fixed bottom-4 right-4 z-50 rounded-full border border-tk-line bg-tk-surface px-4 py-2 text-xs font-semibold text-tk-ink shadow-tk-card underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-accent"
         >
