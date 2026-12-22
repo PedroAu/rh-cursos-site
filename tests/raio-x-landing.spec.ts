@@ -148,3 +148,76 @@ test("foco, tamanho mínimo de texto e quebra móvel seguem os limites da LP", a
     expect(colors.actual, selector).toBe(colors.expected);
   }
 });
+
+test.describe("acabamento em tela de toque", () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("rhcursos_analytics_consent", "denied"));
+    await page.goto("/lp/raio-x-do-esocial/");
+    await expect(page.locator(".raiox .site")).toHaveAttribute("data-ready", "true");
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
+  });
+
+  test("links pequenos respondem em uma faixa de 44 px", async ({ page }) => {
+    for (const selector of [".header .brand", ".faq-section .text-link", ".footer .brand", ".footer > div > a"]) {
+      const hit = await page.locator(`.raiox ${selector}`).evaluate((element) => {
+        element.scrollIntoView({ block: "center" });
+        const box = element.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const middle = box.top + box.height / 2;
+        return [-21, 21].map((offset) => element.contains(document.elementFromPoint(x, middle + offset)));
+      });
+      expect(hit, selector).toEqual([true, true]);
+    }
+  });
+
+  test("o botão encolhe ao toque e não sobe com hover", async ({ page }) => {
+    const button = page.locator(".raiox .hero .booking");
+    await button.hover();
+    await expect(button).toHaveCSS("transform", "none");
+    await page.mouse.down();
+    await expect(button).toHaveCSS("transform", "matrix(0.96, 0, 0, 0.96, 0, 0)");
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  });
+
+  test("título final sem palavras coladas e sem sobra de uma palavra", async ({ page }) => {
+    await page.evaluate(() => document.fonts.ready);
+    const title = page.locator(".raiox .final-inner h2");
+    await expect(title).toHaveText("O próximo fechamento não precisa trazer a mesma dúvida.", { useInnerText: true });
+    const lonely = await page.locator(".raiox").evaluate((root) =>
+      [...root.querySelectorAll("p")].filter((paragraph) => {
+        if (!paragraph.checkVisibility()) return false;
+        const lines = new Map<number, number>();
+        const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          for (const word of node.textContent!.matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(node, word.index);
+            range.setEnd(node, word.index + word[0].length);
+            const top = Math.round(range.getBoundingClientRect().top);
+            lines.set(top, (lines.get(top) ?? 0) + 1);
+          }
+        }
+        const counts = [...lines.entries()].sort(([a], [b]) => a - b).map(([, count]) => count);
+        return counts.length > 1 && counts.at(-1) === 1;
+      }).map((paragraph) => paragraph.textContent));
+    expect(lonely).toEqual([]);
+  });
+
+  test("menu e respostas entram com transição curta, desligada com redução de movimento", async ({ page }) => {
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+    const menu = page.locator(".raiox .mobile-nav");
+    await expect(menu).toHaveCSS("animation-name", "raiox-enter");
+    await page.getByRole("button", { name: "Fechar menu" }).click();
+    await page.locator(".raiox .faq-item summary").first().click();
+    const answer = page.locator(".raiox .faq-item[open] > p").first();
+    await expect(answer).toHaveCSS("animation-name", "raiox-enter");
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(menu).toHaveCSS("animation-name", "none");
+    await expect(answer).toHaveCSS("animation-name", "none");
+  });
+});
+
