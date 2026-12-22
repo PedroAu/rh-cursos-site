@@ -335,3 +335,50 @@ body:has(aside[aria-label="Preferências de privacidade"]) .raiox .floating-what
   .raiox .origin-inner > div > p { max-width: none; }
   .raiox .report-paper { transform: none; }
 }
+
+/* Foco visível: contraste mínimo de 3:1 em fundos claros e escuros. */
+.raiox { --focus: var(--primary); }
+.raiox .final-section { --focus: var(--gold); }
+.raiox :focus-visible { outline-color: var(--focus); }
+.raiox .floating-whatsapp:focus-visible { outline-color: var(--navy); outline-offset: 2px; box-shadow: 0 0 0 8px #fff; }
+
+/* Numeração e marcações: mínimo de 12 px. */
+.raiox .card-number > span,
+.raiox .image-index,
+.raiox .path-number,
+.raiox .paper-item > span,
+.raiox .faq-num { font-size: 12px; }
+
+/* A legenda não cobre a folha: quebra ao lado dela ou desce para baixo da imagem. */
+.raiox .image-caption { max-width: 155px; }
+@media (max-width: 1000px) {
+  .raiox .exam-image { height: auto; aspect-ratio: auto; }
+  .raiox .exam-image img { display: block; height: 310px; }
+  .raiox .image-caption { position: static; max-width: none; padding: 16px 20px; }
+  .raiox .image-index { top: 18px; bottom: auto; }
+  .raiox .audience-strip { flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
+  .raiox .audience-strip > div { justify-content: center; }
+}
+@media (max-width: 760px) {
+  .raiox .exam-image img { height: auto; aspect-ratio: 1.5; }
+  .raiox .desktop-break { display: none; }
+}
+
+/* Celular: nada flutuante sobre os botões e menos respiro vertical. */
+.raiox .footer-preferences { display: none; }
+@media (max-width: 760px) {
+  body:has(.raiox) [data-analytics-preferences] { display: none; }
+  .raiox .footer-preferences { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted-foreground); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .raiox .floating-whatsapp { bottom: 18px; }
+  .raiox[data-cta-visible="true"] .floating-whatsapp { visibility: hidden; }
+  .raiox .hero { padding-bottom: 32px; gap: 28px; }
+  .raiox .pain-section,
+  .raiox .process-section { padding-block: 40px; }
+  .raiox .origin-inner,
+  .raiox .report-inner,
+  .raiox .specialist-section,
+  .raiox .faq-section { padding-block: 40px; }
+  .raiox .scope-inner { padding-block: 36px; }
+  .raiox .final-inner { padding-block: 44px; }
+  .raiox .footer { padding-bottom: 32px; }
+}
