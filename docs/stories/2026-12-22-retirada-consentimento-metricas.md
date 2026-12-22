@@ -49,7 +49,7 @@ Não verificado: Safari/iOS em aparelho.
 
 ## Observações
 
-- As tentativas para `doubleclick.net` e `ga-audiences` indicam que a propriedade GA usa o Google Signals (recursos de publicidade), e o aviso fala apenas em métricas agregadas. A recusa interrompe esses envios; rever a configuração ou o texto do aviso é decisão de produto.
+- Após o aceite há tentativas de envio para `doubleclick.net` e `ga-audiences` (publicidade), e o aviso fala apenas em métricas agregadas. O Google Signals está desligado na propriedade (conferido no painel em 22/12/2026), então ele não é a causa. Em teste local, negar `ad_storage`, `ad_user_data` e `ad_personalization` pelo Consent Mode interrompeu esses envios. A recusa também os interrompe.
 - Não verificado: se, ao aceitar de novo sem recarregar, o `gtag.js` reaproveita o identificador anterior que mantém em memória.
 
 ## Revisão
