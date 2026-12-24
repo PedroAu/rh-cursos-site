@@ -250,6 +250,16 @@ describe("CourseDetailPage", () => {
     expect(screen.getAllByText("12 Ago 2099")).not.toHaveLength(0);
   });
 
+  it("mostra uma única data quando a turma começa e termina no mesmo dia", () => {
+    mockStore.classes = [{ ...mockStore.classes[0], endDate: mockStore.classes[0]!.startDate }];
+    mocks.params = new URLSearchParams("");
+
+    render(<CourseDetailPage />);
+
+    expect(screen.getAllByText("12 Ago 2099")).not.toHaveLength(0);
+    expect(screen.queryByText(/12–12/)).not.toBeInTheDocument();
+  });
+
   it("mostra CTA de interesse quando não há turma aberta", async () => {
     mockStore.classes = [];
     mocks.params = new URLSearchParams("");

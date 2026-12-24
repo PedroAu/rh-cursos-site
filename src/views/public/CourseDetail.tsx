@@ -61,7 +61,9 @@ function formatDateRange(trainingClass: TrainingClass) {
   // `data_fim` é opcional no catálogo. Uma turma de um único dia continua
   // sendo útil ao visitante e deve mostrar sua data de início sem derrubar a
   // página ao formatar uma data ausente.
-  if (!isValidDate(end)) return formatDateShort(trainingClass.startDate);
+  if (!isValidDate(end) || trainingClass.endDate === trainingClass.startDate) {
+    return formatDateShort(trainingClass.startDate);
+  }
 
   const sameMonth = start.getMonth() === end.getMonth();
   const sameYear = start.getFullYear() === end.getFullYear();
