@@ -1,7 +1,7 @@
 -- Publica o curso "Escala 5x2 na Prática" e a turma presencial de 22/01/2027.
 -- A turma entra como "Aberta" para receber pré-inscrição, que não reserva vaga
--- nem gera cobrança. O parcelamento não é anunciado enquanto
--- ASAAS_12X_INTEREST_FREE_CONFIRMED estiver desligado.
+-- nem gera cobrança. Este curso não tem cobrança online (o checkout Asaas atende
+-- só o DP do Zero), então a página não anuncia parcelamento.
 -- Sala, endereço, almoço, coffee e critério do certificado estão a confirmar.
 begin;
 
