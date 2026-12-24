@@ -180,7 +180,7 @@ describe("consumidores públicos de createLead", () => {
       { target: { value: "Precisamos capacitar a equipe pública." } }
     );
 
-    await user.click(screen.getByRole("button", { name: "Enviar solicitação de proposta" }));
+    await user.click(screen.getByRole("button", { name: "Solicitar proposta: enviar formulário" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Proposta indisponível.");
     expect(screen.getByPlaceholderText("Seu nome")).toHaveValue("Ana Souza");
@@ -205,7 +205,7 @@ describe("consumidores públicos de createLead", () => {
     expect(mocks.toastError).toHaveBeenCalledTimes(1);
     expect(mocks.toastSuccess).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole("button", { name: "Enviar solicitação de proposta" }));
+    await user.click(screen.getByRole("button", { name: "Solicitar proposta: enviar formulário" }));
 
     expect(await screen.findByText(/Recebemos os seus dados\./)).toBeInTheDocument();
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);

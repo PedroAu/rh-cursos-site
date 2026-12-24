@@ -23,7 +23,7 @@ export function DepartmentPersonnelZeroCampaignShell({ children }: { children: R
       <footer className="bg-[#111820] py-8">
         <div className="container flex flex-col items-center justify-between gap-3 text-center text-sm font-semibold text-white/70 sm:flex-row sm:text-left">
           <span>© 2026 Departamento Pessoal do Zero.</span>
-          <span className="text-xs font-black uppercase tracking-[0.1em] text-[#ffd34e]">
+          <span className="text-xs font-black uppercase tracking-widest text-[#ffd34e]">
             Formação prática para começar
           </span>
         </div>

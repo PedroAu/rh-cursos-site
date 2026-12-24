@@ -130,7 +130,7 @@ export const FormControl = React.forwardRef<HTMLDivElement, FormControlProps>(
         {label && (
           <label
             htmlFor={fieldId}
-            className="text-label-bold font-semibold uppercase tracking-[0.05em] text-label-primary"
+            className="text-label-bold font-semibold uppercase tracking-wider text-label-primary"
           >
             {label}
             {required && <span className="ml-1 text-tk-error">*</span>}
@@ -173,7 +173,7 @@ const inputVariants = cva(
   cn(
     'w-full rounded-tk-input border border-input bg-tk-surface px-3 py-2',
     'font-sans text-body placeholder:text-tk-ink-muted',
-    'transition-colors focus:outline-none focus:ring-2 focus:ring-tk-focus focus:ring-offset-0',
+    'transition-colors focus:outline-hidden focus:ring-2 focus:ring-tk-focus focus:ring-offset-0',
     'disabled:cursor-not-allowed disabled:opacity-50',
     'aria-invalid:border-tk-error aria-invalid:focus:ring-tk-error'
   ),
@@ -214,7 +214,7 @@ const textareaVariants = cva(
   cn(
     'w-full rounded-tk-input border border-input bg-tk-surface px-3 py-2',
     'font-sans text-body placeholder:text-tk-ink-muted',
-    'transition-colors focus:outline-none focus:ring-2 focus:ring-tk-focus focus:ring-offset-0',
+    'transition-colors focus:outline-hidden focus:ring-2 focus:ring-tk-focus focus:ring-offset-0',
     'disabled:cursor-not-allowed disabled:opacity-50',
     'aria-invalid:border-tk-error aria-invalid:focus:ring-tk-error',
     'resize-vertical'
@@ -260,7 +260,7 @@ const selectVariants = cva(
   cn(
     'w-full rounded-tk-input border border-input bg-tk-surface px-3 py-2',
     'font-sans text-body',
-    'transition-colors focus:outline-none focus:ring-2 focus:ring-tk-focus focus:ring-offset-0',
+    'transition-colors focus:outline-hidden focus:ring-2 focus:ring-tk-focus focus:ring-offset-0',
     'disabled:cursor-not-allowed disabled:opacity-50',
     'aria-invalid:border-tk-error aria-invalid:focus:ring-tk-error',
     'appearance-none cursor-pointer'
@@ -313,8 +313,8 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         ref={ref}
         type="checkbox"
         className={cn(
-          'w-5 h-5 rounded-sm border border-input bg-tk-surface',
-          'focus:outline-none focus:ring-2 focus:ring-tk-focus focus:ring-offset-2',
+          'w-5 h-5 rounded-xs border border-input bg-tk-surface',
+          'focus:outline-hidden focus:ring-2 focus:ring-tk-focus focus:ring-offset-2',
           'disabled:cursor-not-allowed disabled:opacity-50',
           'checked:bg-tk-accent checked:border-tk-accent',
           className
@@ -342,7 +342,7 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
         type="radio"
         className={cn(
           'w-5 h-5 rounded-full border-2 border-input bg-tk-surface',
-          'focus:outline-none focus:ring-2 focus:ring-tk-focus focus:ring-offset-2',
+          'focus:outline-hidden focus:ring-2 focus:ring-tk-focus focus:ring-offset-2',
           'disabled:cursor-not-allowed disabled:opacity-50',
           'checked:border-tk-accent',
           className

@@ -32,24 +32,10 @@ major forçada de `@node-minify`. Ele foi removido ao atualizar OpenNext AWS par
 atualizado para 13.0.6 por override global. O teste de
 minificação verifica a API utilizada pelo adaptador atualizado.
 
-## OpenNext Cloudflare 1.20.11 — preview props do Next 16.4
+## OpenNext Cloudflare — preview props do Next 16.4
 
-O mesmo patch do adaptador inclui `preview-props.json` no conjunto de arquivos
-inseridos no loader de manifests. Next 16.4 exige esse arquivo em
-`NextNodeServer.getPreviewProps()`. O arquivo é gerado/copiado pelo build, mas
-[upstream](https://github.com/opennextjs/opennextjs-cloudflare/blob/main/packages/cloudflare/src/cli/build/patches/plugins/load-manifest.ts)
-ainda não o inclui no glob do loader, resultando em HTTP 500 ao inicializar o
-servidor no workerd.
-
-O patch preserva os valores reais do arquivo do build, inclusive propriedades
-de preview; não introduz leitura de filesystem em runtime nem fallback vazio
-para um arquivo obrigatório. Os testes executam o callback e a transformação
-AST do plugin instalado com um arquivo sintético e verificam os valores
-inseridos, além da rejeição quando o arquivo obrigatório está ausente. O build
-Worker e o dry-run de tamanho passam; o reteste HTTP no workerd é uma validação
-separada necessária antes de aprovar o runtime.
-
-O alias temporário de Sharp foi retirado após corrigir o harness: node_modules
-precisa estar dentro do root do build para os traces incluírem NextServer e
-receberem os patches oficiais completos. Uma cópia APFS com empacotamento
-sem esse alias passou; não há seção customizada de Sharp no patch final.
+O patch local de `@opennextjs/cloudflare@1.20.11`, que incluía
+`preview-props.json` no loader de manifests, foi removido ao atualizar o
+adaptador para 1.21.2: a versão oficial já inclui `server/preview-props.json`.
+Os testes `Workers Next 16.4` de `vendor/dependency-security.test.cjs` continuam
+executando o plugin instalado para detectar uma regressão upstream.

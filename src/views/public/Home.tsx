@@ -151,23 +151,23 @@ export function HomePage() {
 
   return (
     <div className="bg-tk-surface-2 pb-16 md:pb-24">
-      <section data-testid="ui-hero-home" className="relative overflow-hidden bg-[var(--rh-v3-petroleum)] py-10 sm:py-12 lg:py-[72px]">
-        <div aria-hidden="true" className="absolute bottom-8 left-0 h-px w-20 bg-[color:var(--rh-v3-cyan)]/35" />
+      <section data-testid="ui-hero-home" className="relative overflow-hidden bg-(--rh-v3-petroleum) py-10 sm:py-12 lg:py-[72px]">
+        <div aria-hidden="true" className="absolute bottom-8 left-0 h-px w-20 bg-(--rh-v3-cyan)/35" />
         <div className={`${sectionContainerClass} grid gap-10 lg:grid-cols-[1.05fr_0.95fr]`}>
           <div className="relative z-10 self-center">
-            <Badge tone="accent" dot className="w-fit border border-[color:var(--rh-v3-cyan)]/35 bg-transparent text-[color:var(--rh-v3-cyan)]">
+            <Badge tone="accent" dot className="w-fit border border-(--rh-v3-cyan)/35 bg-transparent text-(--rh-v3-cyan)">
               Educação corporativa desde {company.foundedYear}
             </Badge>
-            <h1 className="mt-5 max-w-[15ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-[2.75rem] lg:text-display-hero">
-              eSocial, DP e folha <span className="text-[color:var(--rh-v3-cyan)]">na prática.</span>
+            <h1 className="mt-5 max-w-[15ch] font-tk-display text-[2.4rem] font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-[2.75rem] lg:text-display-hero lg:tracking-(--tk-tracking-display) lg:leading-tight">
+              eSocial, DP e folha <span className="text-(--rh-v3-cyan)">na prática.</span>
             </h1>
-            <p className="mt-5 max-w-[56ch] font-tk-serif text-base font-normal leading-[1.55] text-white/85 sm:text-subheading lg:text-subheading-lg">
+            <p className="mt-5 max-w-[56ch] font-tk-serif text-base font-normal leading-[1.55] text-white/85 sm:text-subheading sm:leading-normal lg:text-subheading-lg">
               Formação para quem precisa compreender as regras, conferir informações e conduzir as rotinas de pessoal.
               Conheça os cursos da RH Cursos para profissionais de órgãos públicos e empresas.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg" className="bg-white text-[color:var(--rh-v3-petroleum)] hover:bg-white/90 [--tk-focus:var(--rh-v3-cyan)]">
+              <Button asChild size="lg" className="bg-white text-(--rh-v3-petroleum) hover:bg-white/90 [--tk-focus:var(--rh-v3-cyan)]">
                 <Link to="/agenda">
                   Ver próximas turmas
                   <ArrowRight className="h-4 w-4" />
@@ -203,9 +203,9 @@ export function HomePage() {
                 height={941}
                 priority
                 sizes="(max-width: 1023px) calc(100vw - 24px), 46vw"
-                className="aspect-[16/9] h-auto w-full object-cover"
+                className="aspect-video h-auto w-full object-cover"
               />
-              <span aria-hidden="true" className="absolute right-5 top-5 h-16 w-16 border-r-4 border-t-4 border-[color:var(--rh-v3-cyan)]" />
+              <span aria-hidden="true" className="absolute right-5 top-5 h-16 w-16 border-r-4 border-t-4 border-(--rh-v3-cyan)" />
             </div>
 
             <Card variant="base" className="relative mx-3 -mt-6 border-tk-line bg-tk-surface px-4 py-5 shadow-tk-pop sm:mx-6 sm:px-5">
@@ -219,7 +219,7 @@ export function HomePage() {
                       <Card
                         key={trainingClass.id}
                         variant="glass"
-                        className="flex items-center gap-[14px] border-[color:var(--rh-paper-line)] bg-tk-surface/80 px-[13px] py-[11px]"
+                        className="flex items-center gap-[14px] border-(--rh-paper-line) bg-tk-surface/80 px-[13px] py-[11px]"
                       >
                         <div className="w-12 text-center">
                           <div className="font-tk-display text-[20px] font-bold leading-none text-tk-brand">{day}</div>
@@ -233,7 +233,7 @@ export function HomePage() {
                     );
                   })
                 ) : (
-                  <Card variant="glass" className="border-[color:var(--rh-paper-line)] bg-tk-surface/80">
+                  <Card variant="glass" className="border-(--rh-paper-line) bg-tk-surface/80">
                     <p className="text-sm font-semibold text-tk-ink">Nenhuma turma aberta no momento.</p>
                     <p className="mt-1 text-caption text-tk-ink-muted">Consulte a agenda completa para ver novas aberturas.</p>
                     <Button asChild variant="tertiary" className="mt-3 w-fit">
@@ -302,7 +302,7 @@ export function HomePage() {
             <Badge tone="accent" className="w-fit bg-tk-brand text-tk-surface">
               Consultoria
             </Badge>
-            <h2 className="mt-[18px] max-w-[18ch] font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink sm:max-w-[20ch]">
+            <h2 className="mt-[18px] max-w-[18ch] font-tk-display text-display-large font-bold leading-tight tracking-(--tk-tracking-display) text-tk-ink sm:max-w-[20ch]">
               Apoio técnico para a rotina da sua equipe
             </h2>
             <p className="mt-4 max-w-[56ch] font-tk-serif text-subheading font-normal leading-[1.5] text-tk-ink-muted">
@@ -331,7 +331,7 @@ export function HomePage() {
           </div>
 
           <Card variant="base" className="h-fit self-center p-4 sm:p-5">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[var(--tk-tracking-eyebrow)] text-tk-ink-muted">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-(--tk-tracking-eyebrow) text-tk-ink-muted">
               Como começa o atendimento
             </p>
             <div className="grid gap-3">
@@ -361,7 +361,7 @@ export function HomePage() {
       <section className="bg-tk-brand py-16 text-center lg:py-20">
         <div className={`${sectionContainerClass} grid max-w-[760px] gap-10`}>
           <div>
-            <h2 className="font-tk-display text-display-large font-bold leading-[1.12] tracking-[var(--tk-tracking-display)] text-tk-surface">
+            <h2 className="font-tk-display text-display-large font-bold leading-[1.12] tracking-(--tk-tracking-display) text-tk-surface">
               Planeje a capacitação da sua equipe
             </h2>
             <p className="mt-4 font-tk-serif text-subheading font-normal leading-[1.5] text-tk-surface">

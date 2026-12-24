@@ -18,7 +18,7 @@ export function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "group flex h-11 w-full items-center justify-between rounded-tk-input border border-tk-line bg-tk-surface px-4 text-sm text-tk-ink outline-none transition duration-200 ease-[var(--tk-ease)] hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-tk-accent",
+        "group flex h-11 w-full items-center justify-between rounded-tk-input border border-tk-line bg-tk-surface px-4 text-sm text-tk-ink outline-hidden transition duration-200 ease-(--tk-ease) hover:border-tk-accent focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-tk-accent",
         className
       )}
       {...props}
@@ -63,7 +63,7 @@ export function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "relative flex cursor-pointer items-center rounded-tk-md py-3 pl-9 pr-3 text-sm text-tk-ink outline-none transition-colors duration-200 ease-[var(--tk-ease)] data-[highlighted]:bg-tk-accent-soft data-[highlighted]:text-tk-accent-strong",
+        "relative flex cursor-pointer items-center rounded-tk-md py-3 pl-9 pr-3 text-sm text-tk-ink outline-hidden transition-colors duration-200 ease-(--tk-ease) data-highlighted:bg-tk-accent-soft data-highlighted:text-tk-accent-strong",
         className
       )}
       {...props}

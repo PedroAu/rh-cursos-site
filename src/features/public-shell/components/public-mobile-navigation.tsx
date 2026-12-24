@@ -51,7 +51,7 @@ export function PublicMobileNavigation() {
           aria-label="Abrir menu"
           aria-expanded={opened}
           onClick={open}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-tk-button border border-[var(--tk-black-8)] bg-tk-surface text-tk-brand transition hover:bg-[var(--tk-black-5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-tk-button border border-(--tk-black-8) bg-tk-surface text-tk-brand transition hover:bg-(--tk-black-5) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -83,7 +83,7 @@ export function PublicMobileNavigation() {
                 aria-current={active ? "page" : undefined}
                 onClick={close}
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-tk-button border border-tk-line bg-tk-surface px-4 py-3 text-[15px] font-medium leading-[1.4] text-tk-ink transition hover:border-tk-brand hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
+                  "inline-flex min-h-11 items-center rounded-tk-button border border-tk-line bg-tk-surface px-4 py-3 text-[15px] font-medium leading-[1.4] text-tk-ink transition hover:border-tk-brand hover:text-tk-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
                   active && "border-tk-brand bg-tk-accent-soft text-tk-accent-strong"
                 )}
               >

@@ -104,27 +104,27 @@ function getSpotMeta(trainingClass: TrainingClass) {
   if (isTrainingClassSoldOut(trainingClass)) {
     return {
       label: "Esgotada",
-      className: "bg-[color:color-mix(in_srgb,var(--tk-error)_18%,white)] text-tk-error"
+      className: "bg-[color-mix(in_srgb,var(--tk-error)_18%,white)] text-tk-error"
     };
   }
 
   if (trainingClass.status === "Poucas vagas") {
     return {
       label: "Últimas vagas",
-      className: "bg-[color:color-mix(in_srgb,var(--tk-error)_18%,white)] text-tk-error"
+      className: "bg-[color-mix(in_srgb,var(--tk-error)_18%,white)] text-tk-error"
     };
   }
 
   if (trainingClass.status === "Em breve") {
     return {
       label: "Turma nova",
-      className: "bg-[color:color-mix(in_srgb,var(--tk-brand)_12%,white)] text-tk-brand"
+      className: "bg-[color-mix(in_srgb,var(--tk-brand)_12%,white)] text-tk-brand"
     };
   }
 
   return {
     label: "Inscrições abertas",
-    className: "bg-[color:color-mix(in_srgb,var(--tk-success)_10%,white)] text-tk-success"
+    className: "bg-[color-mix(in_srgb,var(--tk-success)_10%,white)] text-tk-success"
   };
 }
 
@@ -431,11 +431,11 @@ export function CourseDetailPage({
 
   return (
     <>
-      <div className="bg-[var(--tk-surface-2)] py-6 sm:py-8">
-        <div className="mx-auto max-w-[1180px] overflow-hidden rounded-tk-panel border border-[var(--tk-border)] bg-[var(--tk-surface)] shadow-tk-panel">
+      <div className="bg-(--tk-surface-2) py-6 sm:py-8">
+        <div className="mx-auto max-w-[1180px] overflow-hidden rounded-tk-panel border border-(--tk-border) bg-(--tk-surface) shadow-tk-panel">
           <div className="grid min-w-0 xl:grid-cols-[minmax(0,1fr)_372px]">
             <div className="min-w-0">
-              <header className="border-b border-[var(--tk-border)] bg-[var(--tk-gradient-soft)] px-4 py-10 sm:px-8 sm:py-11 lg:px-10 lg:py-14">
+              <header className="border-b border-(--tk-border) bg-(--tk-gradient-soft) px-4 py-10 sm:px-8 sm:py-11 lg:px-10 lg:py-14">
                 <div className="max-w-[660px]">
                   <div className="mb-5 flex items-center gap-2 text-caption text-tk-ink-muted">
                     <Link to="/" className="hover:text-tk-ink">
@@ -454,7 +454,7 @@ export function CourseDetailPage({
                       {course.pathName}
                     </Badge>
                     {urgencyLabel ? (
-                      <span className="inline-flex items-center gap-2 rounded-tk-pill bg-[color:color-mix(in_srgb,var(--tk-error)_10%,var(--tk-surface))] px-3 py-1 text-caption font-semibold text-tk-error">
+                      <span className="inline-flex items-center gap-2 rounded-tk-pill bg-[color-mix(in_srgb,var(--tk-error)_10%,var(--tk-surface))] px-3 py-1 text-caption font-semibold text-tk-error">
                         <span className="h-1.5 w-1.5 rounded-tk-pill bg-current" aria-hidden="true" />
                         {urgencyLabel}
                       </span>
@@ -470,15 +470,15 @@ export function CourseDetailPage({
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
+                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-(--tk-border) bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <Clock3 aria-hidden="true" className="h-4 w-4 text-tk-accent" />
                       {course.durationLabel}
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
+                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-(--tk-border) bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <CalendarDays aria-hidden="true" className="h-4 w-4 text-tk-accent" />
                       {selectedClass ? formatModalityLabel(selectedClass.modality, selectedClass.location) : formatCourseModalities(course)}
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
+                    <span className="inline-flex items-center gap-2 rounded-tk-pill border border-(--tk-border) bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <ShieldCheck aria-hidden="true" className="h-4 w-4 text-tk-accent" />
                       Nível {course.level}
                     </span>
@@ -499,8 +499,8 @@ export function CourseDetailPage({
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     {highlightCards.map((item) => (
-                      <div key={item.title} className="flex gap-3 rounded-tk-card-compact border border-[var(--tk-border)] bg-tk-surface p-4">
-                        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
+                      <div key={item.title} className="flex gap-3 rounded-tk-card-compact border border-(--tk-border) bg-tk-surface p-4">
+                        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-(--tk-accent-soft) text-tk-brand">
                           <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
                         </span>
                         <div>
@@ -514,7 +514,7 @@ export function CourseDetailPage({
 
                 <section
                   aria-labelledby="publico"
-                  className="rounded-tk-glass border border-[var(--tk-cream-dark)] bg-[var(--tk-cream)] p-8"
+                  className="rounded-tk-glass border border-(--tk-cream-dark) bg-(--tk-cream) p-8"
                 >
                   <h2 id="publico" className="font-tk-display text-[1.7rem] font-bold tracking-[-0.01em] text-tk-ink">
                     Para quem é este curso
@@ -550,11 +550,11 @@ export function CourseDetailPage({
                       <AccordionItem
                         key={module.title}
                         value={`module-${index}`}
-                        className="overflow-hidden rounded-tk-card-compact border border-[var(--tk-border)] bg-tk-surface shadow-tk-card"
+                        className="overflow-hidden rounded-tk-card-compact border border-(--tk-border) bg-tk-surface shadow-tk-card"
                       >
                         <AccordionTrigger className="px-5 py-4 text-left font-tk-display text-base font-bold tracking-[-0.01em] text-tk-ink hover:no-underline">
                           <span className="flex items-center gap-4">
-                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-tk-icon bg-[var(--tk-accent-soft)] font-tk-display text-sm font-bold text-tk-brand">
+                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-tk-icon bg-(--tk-accent-soft) font-tk-display text-sm font-bold text-tk-brand">
                               {String(index + 1).padStart(2, "0")}
                             </span>
                             <span>
@@ -566,7 +566,7 @@ export function CourseDetailPage({
                           </span>
                         </AccordionTrigger>
                         <AccordionContent className="px-5 pb-5 pt-0">
-                          <div className="grid gap-2 pl-[3.25rem] text-sm leading-6 text-tk-ink-muted">
+                          <div className="grid gap-2 pl-13 text-sm leading-6 text-tk-ink-muted">
                             <p>{module.description}</p>
                             {module.topics.map((topic) => (
                               <div key={topic} className="flex items-start gap-2">
@@ -583,12 +583,12 @@ export function CourseDetailPage({
 
                 <section
                   aria-labelledby="instrutor"
-                  className="rounded-tk-glass border border-[var(--tk-border)] bg-tk-surface p-8 shadow-tk-lifted"
+                  className="rounded-tk-glass border border-(--tk-border) bg-tk-surface p-8 shadow-tk-lifted"
                 >
                   <div className="mb-5 text-xs font-semibold uppercase tracking-[0.06em] text-tk-ink-muted">Seu instrutor</div>
                   <div className="flex flex-col gap-6 md:flex-row md:items-start">
                     <div className="flex-none">
-                      <div className="relative h-28 w-28 overflow-hidden rounded-full border border-[var(--tk-border)] bg-[var(--tk-surface-2)]">
+                      <div className="relative h-28 w-28 overflow-hidden rounded-full border border-(--tk-border) bg-(--tk-surface-2)">
                         {portrait.source ? (
                           portrait.isImage ? (
                             <Image src={portrait.source} alt={instructor?.name ?? publicCourseName} fill sizes="112px" className="object-cover" />
@@ -626,12 +626,12 @@ export function CourseDetailPage({
                         </p>
                       )}
                       <div className="mt-5 flex flex-wrap gap-2">
-                        <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-[var(--tk-surface-2)] px-3 py-1.5 text-caption font-semibold text-tk-ink">
+                        <span className="inline-flex items-center gap-2 rounded-tk-pill border border-(--tk-border) bg-(--tk-surface-2) px-3 py-1.5 text-caption font-semibold text-tk-ink">
                           <UserRound aria-hidden="true" className="h-4 w-4 text-tk-accent" />
                         {openClassesCount} turmas abertas
                         </span>
                         {course.studentsCount > 0 ? (
-                          <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-[var(--tk-surface-2)] px-3 py-1.5 text-caption font-semibold text-tk-ink">
+                          <span className="inline-flex items-center gap-2 rounded-tk-pill border border-(--tk-border) bg-(--tk-surface-2) px-3 py-1.5 text-caption font-semibold text-tk-ink">
                             <Star aria-hidden="true" className="h-4 w-4 text-tk-accent" />
                             {course.studentsCount.toLocaleString("pt-BR")} alunos
                           </span>
@@ -644,7 +644,7 @@ export function CourseDetailPage({
                 {testimonial ? (
                   <section
                     aria-labelledby="depoimento"
-                    className="relative overflow-hidden rounded-tk-glass border border-[var(--tk-cream-dark)] bg-[var(--tk-cream)] p-8"
+                    className="relative overflow-hidden rounded-tk-glass border border-(--tk-cream-dark) bg-(--tk-cream) p-8"
                   >
                     <div className="absolute -right-2 -top-3 text-[5rem] font-tk-display font-bold text-tk-brand/10">“</div>
                     <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
@@ -692,7 +692,7 @@ export function CourseDetailPage({
                         <AccordionItem
                           key={item.question}
                           value={`faq-${index}`}
-                          className="overflow-hidden rounded-tk-field-lg border border-[var(--tk-border)] bg-tk-surface shadow-tk-card"
+                          className="overflow-hidden rounded-tk-field-lg border border-(--tk-border) bg-tk-surface shadow-tk-card"
                         >
                           <AccordionTrigger className="px-5 py-4 text-left font-medium text-tk-ink hover:no-underline">
                             {item.question}
@@ -708,9 +708,9 @@ export function CourseDetailPage({
               </div>
             </div>
 
-            <aside className="border-t border-[var(--tk-border)] bg-[var(--tk-surface)] xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:self-start">
+            <aside className="border-t border-(--tk-border) bg-(--tk-surface) xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:self-start">
               <div className="grid gap-4 p-4 sm:p-6">
-                <div className="overflow-hidden rounded-tk-glass border border-[var(--tk-border)] bg-tk-surface shadow-tk-card">
+                <div className="overflow-hidden rounded-tk-glass border border-(--tk-border) bg-tk-surface shadow-tk-card">
                   <div className="relative h-[180px] w-full">
                     <Image
                       src={course.image || "/images/hero-rh-cursos.jpg"}
@@ -763,16 +763,16 @@ export function CourseDetailPage({
                                 if (selectable) setSelectedClassId(trainingClass.id);
                               }}
                               className={cn(
-                                "flex w-full items-center gap-3 rounded-tk-field-lg border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                                "flex w-full items-center gap-3 rounded-tk-field-lg border p-3 text-left transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                                 selected
-                                  ? "border-tk-brand bg-[var(--tk-accent-soft)] ring-1 ring-inset ring-tk-brand"
-                                  : "border-[var(--tk-border)] bg-tk-surface hover:border-tk-accent"
+                                  ? "border-tk-brand bg-(--tk-accent-soft) ring-1 ring-inset ring-tk-brand"
+                                  : "border-(--tk-border) bg-tk-surface hover:border-tk-accent"
                               )}
                             >
                               <span
                                 className={cn(
                                   "inline-flex h-4 w-4 shrink-0 rounded-full border-2",
-                                  selected ? "border-tk-brand bg-tk-brand" : "border-[var(--tk-border)] bg-white"
+                                  selected ? "border-tk-brand bg-tk-brand" : "border-(--tk-border) bg-white"
                                 )}
                                 aria-hidden="true"
                               />
@@ -789,7 +789,7 @@ export function CourseDetailPage({
                           );
                         })
                       ) : (
-                        <div className="rounded-tk-field-lg border border-[var(--tk-border)] bg-tk-surface px-4 py-4 text-sm text-tk-ink-muted">
+                        <div className="rounded-tk-field-lg border border-(--tk-border) bg-tk-surface px-4 py-4 text-sm text-tk-ink-muted">
                           {sidebarCopy.nextClassesEmptyLabel}
                         </div>
                       )}
@@ -802,7 +802,7 @@ export function CourseDetailPage({
                     ) : null}
 
                     {selectedClass ? (
-                      <div className="mt-4 rounded-tk-field-lg border border-[var(--tk-border)] bg-[var(--tk-surface-2)] px-4 py-3 text-sm text-tk-ink-muted">
+                      <div className="mt-4 rounded-tk-field-lg border border-(--tk-border) bg-(--tk-surface-2) px-4 py-3 text-sm text-tk-ink-muted">
                         <strong className="block text-tk-ink">{sidebarCopy.preEnrollmentLabel}</strong>
                         {formatDateRange(selectedClass)} · {formatModalityLabel(selectedClass.modality, selectedClass.location)}
                       </div>
@@ -835,22 +835,22 @@ export function CourseDetailPage({
                       </button>
                     </div>
 
-                    <div className="mt-5 border-t border-[var(--tk-line)] pt-5">
+                    <div className="mt-5 border-t border-(--tk-line) pt-5">
                       <div className="grid gap-3 text-sm leading-6 text-tk-ink">
                         <div className="flex items-start gap-3">
-                          <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
+                          <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-(--tk-accent-soft) text-tk-brand">
                             <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
                           </span>
                           <span>A pré-inscrição será analisada antes de qualquer confirmação de vaga.</span>
                         </div>
                         <div className="flex items-start gap-3">
-                          <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
+                          <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-(--tk-accent-soft) text-tk-brand">
                             <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
                           </span>
                           <span>Atendimento comercial para proposta, grupo e compra corporativa.</span>
                         </div>
                         <div className="flex items-start gap-3">
-                          <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
+                          <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-(--tk-accent-soft) text-tk-brand">
                             <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
                           </span>
                           <span>Escolha da turma preservada no envio da pré-inscrição.</span>
@@ -860,9 +860,9 @@ export function CourseDetailPage({
                   </div>
                 </div>
 
-                <div className="rounded-tk-glass border border-[var(--tk-border)] bg-tk-surface p-5">
+                <div className="rounded-tk-glass border border-(--tk-border) bg-tk-surface p-5">
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
+                    <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-(--tk-accent-soft) text-tk-brand">
                       <TriangleAlert aria-hidden="true" className="h-4 w-4" />
                     </span>
                     <div className="text-sm leading-6 text-tk-ink-muted">
@@ -871,10 +871,10 @@ export function CourseDetailPage({
                   </div>
                 </div>
 
-                <div className="rounded-tk-glass border border-[var(--tk-border)] bg-[var(--tk-accent-soft)] p-5">
+                <div className="rounded-tk-glass border border-(--tk-border) bg-(--tk-accent-soft) p-5">
                   <div className="text-sm font-semibold text-tk-ink">{sidebarCopy.supportTitle}</div>
                   <div className="mt-1 text-sm leading-6 text-tk-ink-muted">{sidebarCopy.supportText}</div>
-                  <Button asChild variant="outline" className="mt-4 w-full border-[var(--tk-border)] bg-white text-tk-ink">
+                  <Button asChild variant="outline" className="mt-4 w-full border-(--tk-border) bg-white text-tk-ink">
                     <Link to="/falar-com-especialista">
                       <MessageCircle aria-hidden="true" className="h-4 w-4" />
                       {sidebarCopy.supportCtaLabel}
@@ -887,7 +887,7 @@ export function CourseDetailPage({
         </div>
       </div>
 
-      <section className="border-t border-[var(--tk-cream-dark)] bg-[var(--tk-cream)] py-14">
+      <section className="border-t border-(--tk-cream-dark) bg-(--tk-cream) py-14">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-10 px-4 sm:px-8 lg:px-10">
           <div className="max-w-[56ch]">
             <Badge tone="neutral" className="w-fit border-transparent bg-tk-brand px-4 py-2 text-sm text-tk-surface">

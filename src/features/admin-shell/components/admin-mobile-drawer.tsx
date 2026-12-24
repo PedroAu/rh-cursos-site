@@ -45,7 +45,7 @@ export function AdminMobileDrawer({
       <RhUiPortal>
         {(container) => (
           <DialogPrimitive.Portal container={container}>
-            <DialogPrimitive.Overlay className="fixed inset-0 z-[130] bg-tk-brand-hover/45 lg:hidden" />
+            <DialogPrimitive.Overlay className="fixed inset-0 z-130 bg-tk-brand-hover/45 lg:hidden" />
             <DialogPrimitive.Content
               id={ADMIN_MOBILE_DRAWER_ID}
               aria-label={getDashboardNavigationLabel(role)}
@@ -58,7 +58,7 @@ export function AdminMobileDrawer({
                   triggerRef.current.focus();
                 }
               }}
-              className={cn("fixed inset-y-0 left-0 z-[140] flex w-[min(84vw,320px)] flex-col border-r border-tk-line bg-tk-surface-2 shadow-xl focus:outline-none lg:hidden", styles.sidebar)}
+              className={cn("fixed inset-y-0 left-0 z-140 flex w-[min(84vw,320px)] flex-col border-r border-tk-line bg-tk-surface-2 shadow-xl focus:outline-hidden lg:hidden", styles.sidebar)}
             >
           <div className="flex items-start justify-between gap-2 px-6 py-6">
             <div>

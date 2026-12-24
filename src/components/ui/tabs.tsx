@@ -38,9 +38,9 @@ export function TabsTrigger({
       className={cn(
         "px-4 py-2 text-sm font-semibold text-muted-foreground transition",
         appearance === "segmented" &&
-          "rounded-xl data-[state=active]:bg-white data-[state=active]:text-tk-brand data-[state=active]:shadow-sm",
+          "rounded-xl data-[state=active]:bg-white data-[state=active]:text-tk-brand data-[state=active]:shadow-xs",
         appearance === "underline" &&
-          "-mb-px min-h-11 rounded-none border-b-2 border-transparent px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 data-[state=active]:border-tk-brand data-[state=active]:text-tk-brand",
+          "-mb-px min-h-11 rounded-none border-b-2 border-transparent px-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 data-[state=active]:border-tk-brand data-[state=active]:text-tk-brand",
         className
       )}
       data-rh-tabs-trigger={appearance}

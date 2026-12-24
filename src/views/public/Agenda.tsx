@@ -106,7 +106,7 @@ function formatPlace(trainingClass: TrainingClass) {
 function createSpotMeta(trainingClass: TrainingClass) {
   if (isTrainingClassSoldOut(trainingClass)) {
     return {
-      bgClass: "bg-[color:color-mix(in_srgb,var(--tk-error)_72%,black)]",
+      bgClass: "bg-[color-mix(in_srgb,var(--tk-error)_72%,black)]",
       colorClass: "text-white",
       label: "Esgotada"
     };
@@ -114,7 +114,7 @@ function createSpotMeta(trainingClass: TrainingClass) {
 
   if (trainingClass.status === "Poucas vagas") {
     return {
-      bgClass: "bg-[color:color-mix(in_srgb,var(--tk-error)_72%,black)]",
+      bgClass: "bg-[color-mix(in_srgb,var(--tk-error)_72%,black)]",
       colorClass: "text-white",
       label: "Poucas vagas"
     };
@@ -170,7 +170,7 @@ function buildAgendaEntries(courses: Course[], classes: TrainingClass[], instruc
         modeClassName:
           mode === "Online"
             ? "bg-tk-brand text-white"
-            : "bg-[color:color-mix(in_srgb,var(--tk-error)_72%,black)] text-white",
+            : "bg-[color-mix(in_srgb,var(--tk-error)_72%,black)] text-white",
         modeLabel: mode === "Online" ? "Online ao vivo" : "Presencial",
         place: formatPlace(trainingClass),
         price: resolveDisplayPrice(trainingClass.price, course.price),
@@ -462,7 +462,7 @@ export function AgendaPage() {
 
   return (
     <div className="bg-tk-surface-2">
-      <section className="border-b border-tk-line bg-[image:var(--tk-gradient-soft)] py-16">
+      <section className="border-b border-tk-line bg-(image:--tk-gradient-soft) py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 xl:px-10">
           <div className="space-y-8">
             <div className="space-y-4">
@@ -532,7 +532,7 @@ export function AgendaPage() {
                   value={area}
                   onChange={(event) => setArea(event.target.value)}
                   className={cn(
-                    "h-11 min-w-[210px] rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink outline-none transition focus:border-tk-accent",
+                    "h-11 min-w-[210px] rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink outline-hidden transition focus:border-tk-accent",
                     area && "border-tk-brand bg-tk-accent-soft font-semibold text-tk-brand"
                   )}
                 >
@@ -549,7 +549,7 @@ export function AgendaPage() {
                   value={city}
                   onChange={(event) => setCity(event.target.value)}
                   className={cn(
-                    "h-11 min-w-[210px] rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink outline-none transition focus:border-tk-accent",
+                    "h-11 min-w-[210px] rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink outline-hidden transition focus:border-tk-accent",
                     city && "border-tk-brand bg-tk-accent-soft font-semibold text-tk-brand"
                   )}
                 >
@@ -567,7 +567,7 @@ export function AgendaPage() {
                   aria-label="Ordenar agenda"
                   value={sort}
                   onChange={(event) => setSort(event.target.value as SortMode)}
-                  className="h-11 min-w-[210px] rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink outline-none transition focus:border-tk-accent"
+                  className="h-11 min-w-[210px] rounded-tk-input border border-tk-line bg-tk-surface px-3 text-sm text-tk-ink outline-hidden transition focus:border-tk-accent"
                 >
                   <option value="data">Data · mais próxima</option>
                   <option value="preco-asc">Preço · menor primeiro</option>
@@ -615,7 +615,7 @@ export function AgendaPage() {
                       className="inline-flex items-center gap-2 rounded-full border border-tk-line bg-tk-surface-2 px-3 py-1.5 text-sm text-tk-ink transition hover:border-tk-accent"
                     >
                       {chip.label}
-                      <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--tk-black-5)] text-[11px]">
+                      <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-full bg-(--tk-black-5) text-[11px]">
                         ×
                       </span>
                     </button>
@@ -731,7 +731,7 @@ export function AgendaPage() {
                               <Link
                                 key={entry.trainingClass.id}
                                 to={`/cursos/${entry.course.slug}?classId=${entry.trainingClass.id}`}
-                                className="rounded-md p-1 text-[11px] font-semibold leading-[1.25] text-tk-ink transition hover:bg-tk-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-accent"
+                                className="rounded-md p-1 text-[11px] font-semibold leading-[1.25] text-tk-ink transition hover:bg-tk-accent-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-accent"
                               >
                                 <span className={cn("mb-1 inline-flex w-fit rounded-full px-2 py-0.5 text-[10px]", entry.modeClassName)}>
                                   {entry.modeLabel}
@@ -846,7 +846,7 @@ export function AgendaPage() {
 
       <section className="bg-tk-surface-2 pb-14">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 xl:px-10">
-          <Card variant="base" className="rounded-tk-card border-[var(--rh-paper-line)] bg-[linear-gradient(158deg,var(--rh-paper-a),var(--rh-paper-b))] px-8 py-10 md:flex md:items-center md:justify-between md:gap-8">
+          <Card variant="base" className="rounded-tk-card border-(--rh-paper-line) bg-[linear-gradient(158deg,var(--rh-paper-a),var(--rh-paper-b))] px-8 py-10 md:flex md:items-center md:justify-between md:gap-8">
             <div className="max-w-[620px]">
               <h2 className="font-tk-display text-[2rem] font-bold leading-tight text-tk-ink">
                 Nenhuma data serve para a sua equipe?

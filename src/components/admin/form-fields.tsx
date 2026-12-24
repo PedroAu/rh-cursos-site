@@ -164,7 +164,7 @@ export function ModulesBuilder({
               />
 
               <div className="space-y-2 border-t border-tk-line pt-3">
-                <p className="text-caption font-semibold uppercase tracking-[0.05em] text-tk-ink-muted">
+                <p className="text-caption font-semibold uppercase tracking-wider text-tk-ink-muted">
                   Topicos
                 </p>
                 <div className="space-y-2">

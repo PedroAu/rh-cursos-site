@@ -39,7 +39,7 @@ export function AdminProcessPage({ query = {} }: { query?: ProcessQuery }) {
                     aria-label={`Etapa ${index + 1}: ${stage.title}`}
                     aria-current={active ? "step" : undefined}
                     className={cn(
-                      "flex min-h-[110px] h-full flex-col items-start gap-2 rounded-tk-button border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
+                      "flex min-h-[110px] h-full flex-col items-start gap-2 rounded-tk-button border p-4 text-left transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2",
                       active ? "border-tk-brand bg-tk-accent-soft text-tk-ink" : "border-tk-line bg-tk-surface text-tk-ink hover:border-tk-brand"
                     )}
                   >
@@ -97,7 +97,7 @@ export function AdminProcessPage({ query = {} }: { query?: ProcessQuery }) {
           <h3 className="text-sm font-semibold text-tk-ink">Abrir módulos relacionados</h3>
           <div className="mt-3 flex flex-wrap gap-3">
             {selected.links.map((link) => (
-              <Link key={link.to} to={link.to} className="inline-flex min-h-11 items-center gap-2 rounded-tk-button border border-tk-line px-4 py-2 text-sm font-semibold text-tk-brand hover:bg-tk-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2">
+              <Link key={link.to} to={link.to} className="inline-flex min-h-11 items-center gap-2 rounded-tk-button border border-tk-line px-4 py-2 text-sm font-semibold text-tk-brand hover:bg-tk-accent-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2">
                 {link.label}<ArrowRight size={16} aria-hidden="true" />
               </Link>
             ))}

@@ -49,7 +49,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
               <button
                 type="button"
                 onClick={onClear}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-surface-muted hover:text-tk-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-surface-muted hover:text-tk-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/40"
                 aria-label={clearLabel}
               >
                 <X className="h-4 w-4" />

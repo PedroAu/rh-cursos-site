@@ -6,13 +6,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-tk-button font-semibold transition-all duration-200 ease-[var(--tk-ease)] active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-tk-button font-semibold transition-all duration-200 ease-(--tk-ease) active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tk-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         primary: "tk-button-on-strong bg-tk-cta shadow-tk-glass hover:bg-tk-cta-hover",
-        secondary: "bg-[var(--tk-black-5)] text-tk-ink hover:bg-[var(--tk-black-8)]",
-        ghost: "bg-transparent text-tk-ink hover:bg-[var(--tk-black-5)]",
+        secondary: "bg-(--tk-black-5) text-tk-ink hover:bg-(--tk-black-8)",
+        ghost: "bg-transparent text-tk-ink hover:bg-(--tk-black-5)",
         outline: "border border-tk-line bg-tk-surface text-tk-ink hover:border-tk-accent hover:bg-tk-accent-soft",
         tertiary: "h-auto min-h-0 rounded-none px-0 py-0 text-tk-accent-strong underline-offset-4 shadow-none hover:underline",
         success: "tk-button-on-strong bg-tk-success hover:opacity-90",

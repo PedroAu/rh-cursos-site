@@ -1,9 +1,320 @@
 /* Design System Tokens (Phase 1 — Foundation) */
 @import '../design-tokens/tokens.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+  Tema "inline": as classes recebem o valor direto, como no Tailwind 3.
+  Sem isso, as variáveis --color-*, --radius-* e --shadow-* do tokens.css
+  passariam a sobrescrever as utilitárias e mudariam o visual.
+*/
+@import 'tailwindcss/theme.css' theme(inline);
+@import 'tailwindcss/preflight.css';
+
+/* Mesmas pastas do `content` da versão 3: sem isto a versão 4 varre o repositório todo. */
+@source '../../app/**/*.{ts,tsx}';
+@source '../**/*.{ts,tsx}';
+@source not '../__tests__';
+
+@custom-variant dark (&:is(.dark *));
+
+/* O .container é o da versão 3, definido junto dos componentes, mais abaixo. */
+@source not inline("container");
+
+@theme inline reference {
+  /* Sem estas larguras, max-w-md & cia. usariam --spacing-* (ex.: 16px). */
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+  --max-width-2xl: 42rem;
+  --max-width-3xl: 48rem;
+
+  --color-background: var(--rh-color-background);
+  --color-foreground: var(--rh-color-on-surface);
+
+  --color-primary-0: var(--m3-primary-fixed);
+  --color-primary-1: var(--m3-primary-fixed-dim);
+  --color-primary-2: var(--m3-on-primary-fixed-variant);
+  --color-primary-3: var(--tk-accent-soft);
+  --color-primary-4: var(--tk-accent);
+  --color-primary-5: var(--m3-primary-container);
+  --color-primary-6: var(--m3-primary);
+  --color-primary-7: var(--color-primary);
+  --color-primary-8: var(--color-primary-hover);
+  --color-primary-9: var(--m3-on-primary-fixed);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--rh-color-on-primary);
+
+  --color-secondary-0: var(--m3-secondary-fixed);
+  --color-secondary-1: var(--m3-secondary-fixed-dim);
+  --color-secondary-2: var(--m3-secondary-container);
+  --color-secondary-3: var(--m3-on-secondary-container);
+  --color-secondary-4: var(--m3-secondary);
+  --color-secondary-5: var(--color-secondary);
+  --color-secondary-6: var(--color-secondary-hover);
+  --color-secondary-7: var(--rh-color-warning);
+  --color-secondary-8: var(--m3-on-secondary-fixed-variant);
+  --color-secondary-9: var(--m3-on-secondary-fixed);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--rh-color-on-secondary-container);
+
+  --color-tertiary-0: var(--m3-tertiary-fixed);
+  --color-tertiary-1: var(--m3-tertiary-fixed-dim);
+  --color-tertiary-2: var(--m3-tertiary-container);
+  --color-tertiary-3: var(--color-tertiary);
+  --color-tertiary-4: var(--m3-tertiary);
+  --color-tertiary-5: var(--tk-ink-muted);
+  --color-tertiary-6: var(--m3-on-tertiary-fixed-variant);
+  --color-tertiary-7: var(--m3-on-tertiary-container);
+  --color-tertiary-8: var(--m3-on-tertiary-fixed);
+  --color-tertiary-9: var(--tk-ink);
+  --color-tertiary: var(--color-tertiary);
+
+  --color-accent: var(--rh-color-accent);
+  --color-accent-foreground: var(--rh-color-primary);
+
+  --color-muted: var(--rh-color-surface-container-low);
+  --color-muted-foreground: var(--rh-color-text-muted);
+
+  --color-card: var(--rh-color-surface-container-lowest);
+  --color-card-foreground: var(--rh-color-on-surface);
+
+  --color-border: var(--rh-color-outline-variant);
+  --color-input: var(--rh-color-outline-variant);
+  --color-ring: var(--rh-color-prestige-gold);
+  --color-warning: var(--rh-color-warning);
+  --color-success: var(--tk-success);
+  --color-danger: var(--tk-error);
+  --color-deep-navy: var(--rh-color-deep-navy);
+  --color-prestige-gold: var(--rh-color-prestige-gold);
+  --color-surface: var(--rh-color-surface);
+  --color-surface-muted: var(--rh-color-surface-muted);
+  --color-surface-container: var(--rh-color-surface-container);
+  --color-text-main: var(--rh-color-text-main);
+  --color-text-muted: var(--rh-color-text-muted);
+  --color-outline-variant: var(--rh-color-outline-variant);
+  --color-label-primary: var(--rh-color-label);
+  --color-label-secondary: var(--rh-color-secondary-label);
+  --color-separator: var(--rh-color-separator);
+  --color-surface-raised: var(--rh-color-surface-raised);
+  --color-control: var(--rh-color-control);
+  --color-error: var(--tk-error);
+  --color-cream-light: var(--tk-cream);
+  --color-cream-dark: var(--tk-cream-dark);
+  --color-tk-brand: var(--tk-brand);
+  --color-tk-brand-hover: var(--tk-brand-hover);
+  --color-tk-cta: var(--tk-cta);
+  --color-tk-cta-hover: var(--tk-cta-hover);
+  --color-tk-accent: var(--tk-accent);
+  --color-tk-accent-strong: var(--tk-accent-strong);
+  --color-tk-accent-soft: var(--tk-accent-soft);
+  --color-tk-focus: var(--tk-focus);
+  --color-tk-ink: var(--tk-ink);
+  --color-tk-ink-muted: var(--tk-ink-muted);
+  --color-tk-line: var(--tk-line);
+  --color-tk-surface: var(--tk-surface);
+  --color-tk-surface-2: var(--tk-surface-2);
+  --color-tk-cream: var(--tk-cream);
+  --color-tk-cream-dark: var(--tk-cream-dark);
+  --color-tk-success: var(--tk-success);
+  --color-tk-error: var(--tk-error);
+  --color-rh-teal-deep: var(--rh-teal-deep);
+  --color-rh-teal: var(--rh-teal);
+  --color-rh-teal-lt: var(--rh-teal-lt);
+  --color-rh-gray: var(--rh-gray);
+  --color-rh-paper-a: var(--rh-paper-a);
+  --color-rh-paper-b: var(--rh-paper-b);
+  --color-rh-paper-line: var(--rh-paper-line);
+  --color-rh-hero-bg: var(--rh-hero-bg);
+
+  --spacing-xs: var(--tk-space-1);
+  --spacing-sm: var(--tk-space-2);
+  --spacing-md: var(--tk-space-4);
+  --spacing-lg: var(--tk-space-6);
+  --spacing-xl: var(--tk-space-8);
+  --spacing-2xl: var(--tk-space-12);
+  --spacing-3xl: var(--tk-space-16);
+  --spacing-tk-1: var(--tk-space-1);
+  --spacing-tk-2: var(--tk-space-2);
+  --spacing-tk-3: var(--tk-space-3);
+  --spacing-tk-4: var(--tk-space-4);
+  --spacing-tk-5: var(--tk-space-5);
+  --spacing-tk-6: var(--tk-space-6);
+  --spacing-tk-8: var(--tk-space-8);
+  --spacing-tk-12: var(--tk-space-12);
+  --spacing-tk-16: var(--tk-space-16);
+
+  --radius: var(--rh-radius-default);
+  --radius-input: var(--tk-radius-input);
+  --radius-button: var(--tk-radius-button);
+  --radius-card: var(--tk-radius-card);
+  --radius-glass: var(--tk-radius-glass);
+  --radius-pill: var(--tk-radius-pill);
+  --radius-lg: var(--rh-radius-lg);
+  --radius-xl: var(--rh-radius-xl);
+  --radius-2xl: var(--rh-radius-2xl);
+  --radius-3xl: var(--rh-radius-3xl);
+  --radius-none: 0px;
+  --radius-md: var(--tk-radius-md);
+  --radius-tk-segment: var(--tk-radius-segment);
+  --radius-tk-icon: var(--tk-radius-icon);
+  --radius-tk-field-lg: var(--tk-radius-field-lg);
+  --radius-tk-card-compact: var(--tk-radius-card-compact);
+  --radius-tk-panel: var(--tk-radius-panel);
+  --radius-tk-input: var(--tk-radius-input);
+  --radius-tk-button: var(--tk-radius-button);
+  --radius-tk-md: var(--tk-radius-md);
+  --radius-tk-glass: var(--tk-radius-glass);
+  --radius-tk-card: var(--tk-radius-card);
+  --radius-tk-pill: var(--tk-radius-pill);
+
+  --shadow-soft: var(--rh-shadow-soft);
+  --shadow-card: var(--rh-shadow-card);
+  --shadow-none: none;
+  --shadow-ambient: var(--tk-shadow-glass);
+  --shadow-standard: var(--tk-shadow-card);
+  --shadow-focus: var(--tk-focus-ring);
+  --shadow-tk-hairline: var(--tk-shadow-hairline);
+  --shadow-tk-glass: var(--tk-shadow-glass);
+  --shadow-tk-card: var(--tk-shadow-card);
+  --shadow-tk-pop: var(--tk-shadow-pop);
+  --shadow-tk-panel: var(--tk-shadow-panel);
+  --shadow-tk-lifted: var(--tk-shadow-lifted);
+  --shadow-tk-avatar: var(--tk-shadow-avatar);
+  --shadow-tk-media-control: var(--tk-shadow-media-control);
+  --shadow-tk-radio-indicator: var(--tk-shadow-radio-indicator);
+
+  --font-sans: var(--tk-font-body);
+  --font-display: var(--tk-font-display);
+  --font-serif: var(--tk-font-serif);
+  --font-tk-body: var(--tk-font-body);
+  --font-tk-serif: var(--tk-font-serif);
+  --font-tk-display: var(--tk-font-display);
+  --font-tk-hand: var(--tk-font-hand);
+
+  --text-micro: var(--rh-font-size-micro);
+  --text-micro--line-height: 1.4;
+  --text-badge: var(--rh-font-size-badge);
+  --text-badge--line-height: 1.4;
+  --text-label: var(--rh-font-size-label);
+  --text-label--line-height: 1.4;
+  --text-caption: var(--tk-text-caption);
+  --text-caption--line-height: 1.2;
+  --text-label-bold: var(--m3-type-label-bold-size);
+  --text-label-bold--line-height: var(--m3-type-label-bold-line-height);
+  --text-body-md: var(--m3-type-body-md-size);
+  --text-body-md--line-height: var(--m3-type-body-md-line-height);
+  --text-body-lg: var(--m3-type-body-lg-size);
+  --text-body-lg--line-height: var(--m3-type-body-lg-line-height);
+  --text-headline-md: var(--m3-type-headline-md-size);
+  --text-headline-md--line-height: var(--m3-type-headline-md-line-height);
+  --text-headline-lg-mobile: var(--m3-type-headline-lg-mobile-size);
+  --text-headline-lg-mobile--line-height: var(
+    --m3-type-headline-lg-mobile-line-height
+  );
+  --text-headline-lg: var(--m3-type-headline-lg-size);
+  --text-headline-lg--line-height: var(--m3-type-headline-lg-line-height);
+  --text-display-lg: var(--m3-type-display-lg-size);
+  --text-display-lg--line-height: var(--m3-type-display-lg-line-height);
+  --text-lead: var(--rh-font-size-lead);
+  --text-lead--line-height: 1.6;
+  --text-card: var(--rh-font-size-card);
+  --text-card--line-height: 1.2;
+  --text-feature: var(--rh-font-size-feature);
+  --text-feature--line-height: 1.2;
+  --text-article: var(--rh-font-size-article);
+  --text-article--line-height: 1.4;
+  --text-stat: var(--rh-font-size-stat);
+  --text-stat--line-height: 1;
+  --text-quote: var(--rh-font-size-quote);
+  --text-quote--line-height: 1.25;
+  --text-h2-compact: var(--rh-font-size-h2-compact);
+  --text-h2-compact--line-height: 1.2;
+  --text-h1-mobile: var(--rh-font-size-h1-mobile);
+  --text-h1-mobile--line-height: 1.12;
+  --text-section: var(--rh-font-size-section);
+  --text-section--line-height: 1.2;
+  --text-h1-alt: var(--rh-font-size-h1-alt);
+  --text-h1-alt--line-height: 1.08;
+  --text-display: var(--rh-font-size-display);
+  --text-display--line-height: 1.12;
+  --text-hero: var(--rh-font-size-hero);
+  --text-hero--line-height: 1.08;
+  --text-display-hero: var(--tk-text-display-hero);
+  --text-display-hero--line-height: var(--tk-leading-tight);
+  --text-display-hero--letter-spacing: var(--tk-tracking-display);
+  --text-display-large: var(--tk-text-display-large);
+  --text-display-large--line-height: var(--tk-leading-snug);
+  --text-display-large--letter-spacing: var(--tk-tracking-display);
+  --text-section-heading: var(--tk-text-section);
+  --text-section-heading--line-height: var(--tk-leading-snug);
+  --text-subheading-large: var(--tk-text-subhead-lg);
+  --text-subheading-large--line-height: var(--tk-leading-normal);
+  --text-subheading: var(--tk-text-subhead);
+  --text-subheading--line-height: var(--tk-leading-normal);
+  --text-body-large: var(--tk-text-body-lg);
+  --text-body-large--line-height: var(--tk-leading-relaxed);
+  --text-body: var(--tk-text-body);
+  --text-body--line-height: var(--tk-leading-relaxed);
+  --text-body-small: var(--tk-text-body-sm);
+  --text-body-small--line-height: var(--tk-leading-normal);
+  --text-button: var(--tk-text-body-sm);
+  --text-button--line-height: 1.2;
+  --text-button--font-weight: var(--tk-weight-medium);
+  --text-button-small: var(--tk-text-caption);
+  --text-button-small--line-height: 1.1;
+  --text-button-small--font-weight: var(--tk-weight-medium);
+  --text-link: var(--tk-text-body-sm);
+  --text-link--line-height: 1.2;
+  --text-link--font-weight: var(--tk-weight-medium);
+  --text-caption-small: var(--tk-text-caption-sm);
+  --text-caption-small--line-height: 1.1;
+
+  --font-weight-light: var(--tk-weight-light);
+  --font-weight-normal: var(--tk-weight-regular);
+  --font-weight-medium: var(--tk-weight-medium);
+  --font-weight-semibold: var(--tk-weight-semibold);
+  --font-weight-bold: var(--tk-weight-bold);
+
+  --leading-tight: var(--tk-leading-tight);
+  --leading-snug: var(--tk-leading-snug);
+  --leading-normal: var(--tk-leading-normal);
+  --leading-relaxed: var(--tk-leading-relaxed);
+  --leading-loose: 1.6;
+
+  --container-tk-container: var(--tk-container);
+  --container-tk-container-wide: var(--tk-container-wide);
+
+  --background-image-hero-radial: linear-gradient(
+    90deg,
+    rgba(0, 23, 54, 0.96),
+    rgba(0, 23, 54, 0.86) 48%,
+    rgba(0, 23, 54, 0.24)
+  );
+  --background-image-ocean-panel: linear-gradient(
+    145deg,
+    rgba(0, 23, 54, 0.98),
+    rgba(0, 43, 91, 0.96) 58%,
+    rgba(47, 12, 0, 0.86) 100%
+  );
+}
+
+/*
+  space-y como no Tailwind 3: a margem vai no topo dos irmãos seguintes e
+  vence as margens do próprio filho.
+*/
+@utility space-y-* {
+  /* Anula o espaço que o space-y nativo poria abaixo do primeiro filho. */
+  html :where(& > :not(:last-child)) {
+    margin-block: 0;
+  }
+
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: --spacing(--value(number));
+    margin-top: --value(--spacing-*);
+    margin-bottom: 0;
+  }
+}
 
 @keyframes selectContentIn {
   from {
@@ -17,1129 +328,1167 @@
   }
 }
 
-@layer base {
-  :root {
-    color-scheme: light;
-    --rh-color-primary: var(--tk-brand);
-    --rh-color-deep-navy: var(--tk-ink);
-    --rh-color-on-primary: #ffffff;
-    --rh-color-on-primary-container: var(--tk-accent-soft);
-    --rh-color-prestige-gold: var(--tk-accent);
-    --rh-color-secondary-container: var(--tk-accent-soft);
-    --rh-color-secondary-fixed-dim: var(--tk-accent);
-    --rh-color-on-secondary-container: var(--tk-ink);
-    --rh-color-success-green: #007a36; /* AA: era #008a3d (4.47:1 com branco) */
-    --rh-color-error: #ba1a1a;
-    --rh-color-surface: #f5f5f7;
-    --rh-color-background: #f5f5f7;
-    --rh-color-surface-muted: #f2f2f7;
-    --rh-color-surface-container-lowest: #ffffff;
-    --rh-color-surface-container-low: #ffffff;
-    --rh-color-surface-container: #e9e9ec;
-    --rh-color-surface-container-high: #d8d8de;
-    --rh-color-on-surface: #1d1d1f;
-    --rh-color-text-main: #1d1d1f;
-    --rh-color-text-muted: #515154;
-    --rh-color-outline: #6e6e73;
-    --rh-color-outline-variant: #d2d2d7;
-    --rh-font-sans: -apple-system, blinkmacsystemfont, var(--font-inter), "Segoe UI", system-ui, sans-serif;
-    /* Base legada — sobrescrita pelo :root de Executive Precision (var(--m3-font-display)/Montserrat). */
-    --rh-font-display: -apple-system, blinkmacsystemfont, var(--rh-font-sans);
-    --rh-radius-default: var(--m3-radius-default);
-    --rh-radius-lg: var(--m3-radius-lg);
-    --rh-radius-xl: var(--m3-radius-lg);
-    --rh-radius-2xl: var(--m3-radius-lg);
-    --rh-radius-3xl: var(--m3-radius-lg);
-    --rh-container-max: 1280px;
-    --rh-gutter: var(--m3-gutter);
-    --rh-section-padding: var(--m3-section-padding-lg);
-    --rh-shadow-soft: 0 8px 22px rgba(0, 23, 54, 0.07);
-    --rh-shadow-card: 0 18px 42px rgba(0, 23, 54, 0.14);
-    --rh-shadow-level-1: 0 4px 12px rgba(0, 0, 0, 0.05);
-    --rh-focus: var(--tk-focus);
-    --rh-focus-ring: rgba(77, 101, 255, 0.22);
-    --rh-button-radius: var(--rh-radius-lg);
-    --rh-button-primary-bg: var(--rh-color-primary);
-    --rh-button-primary-fg: var(--rh-color-on-primary);
-    --rh-button-primary-hover: var(--rh-color-deep-navy);
-    --rh-button-secondary-bg: var(--rh-color-accent);
-    --rh-button-secondary-fg: var(--tk-surface);
-    --rh-button-secondary-border: transparent;
-    --rh-button-secondary-hover: var(--rh-color-warning);
-    --rh-button-ghost-fg: var(--rh-color-primary);
-    --rh-button-ghost-border: rgba(0, 43, 91, 0.2);
-    --rh-button-ghost-bg: #ffffff;
-    --rh-button-ghost-hover-bg: var(--rh-color-surface-muted);
-    --rh-card-border: var(--rh-color-separator);
-    --rh-card-bg: var(--rh-color-surface-raised);
-    --rh-card-accent: var(--rh-color-primary);
-    --rh-chip-bg: var(--rh-color-control);
-    --rh-chip-fg: var(--rh-color-label);
-    --rh-chip-border: var(--rh-color-separator);
-    --rh-control-radius: var(--rh-radius-lg);
-    --rh-footer-bg: var(--rh-color-primary);
+:root {
+  color-scheme: light;
+  --rh-color-primary: var(--tk-brand);
+  --rh-color-deep-navy: var(--tk-ink);
+  --rh-color-on-primary: #ffffff;
+  --rh-color-on-primary-container: var(--tk-accent-soft);
+  --rh-color-prestige-gold: var(--tk-accent);
+  --rh-color-secondary-container: var(--tk-accent-soft);
+  --rh-color-secondary-fixed-dim: var(--tk-accent);
+  --rh-color-on-secondary-container: var(--tk-ink);
+  --rh-color-success-green: #007a36; /* AA: era #008a3d (4.47:1 com branco) */
+  --rh-color-error: #ba1a1a;
+  --rh-color-surface: #f5f5f7;
+  --rh-color-background: #f5f5f7;
+  --rh-color-surface-muted: #f2f2f7;
+  --rh-color-surface-container-lowest: #ffffff;
+  --rh-color-surface-container-low: #ffffff;
+  --rh-color-surface-container: #e9e9ec;
+  --rh-color-surface-container-high: #d8d8de;
+  --rh-color-on-surface: #1d1d1f;
+  --rh-color-text-main: #1d1d1f;
+  --rh-color-text-muted: #515154;
+  --rh-color-outline: #6e6e73;
+  --rh-color-outline-variant: #d2d2d7;
+  --rh-font-sans: -apple-system, blinkmacsystemfont, var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  /* Base legada — sobrescrita pelo :root de Executive Precision (var(--m3-font-display)/Montserrat). */
+  --rh-font-display: -apple-system, blinkmacsystemfont, var(--rh-font-sans);
+  --rh-radius-default: var(--m3-radius-default);
+  --rh-radius-lg: var(--m3-radius-lg);
+  --rh-radius-xl: var(--m3-radius-lg);
+  --rh-radius-2xl: var(--m3-radius-lg);
+  --rh-radius-3xl: var(--m3-radius-lg);
+  --rh-container-max: 1280px;
+  --rh-gutter: var(--m3-gutter);
+  --rh-section-padding: var(--m3-section-padding-lg);
+  --rh-shadow-soft: 0 8px 22px rgba(0, 23, 54, 0.07);
+  --rh-shadow-card: 0 18px 42px rgba(0, 23, 54, 0.14);
+  --rh-shadow-level-1: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --rh-focus: var(--tk-focus);
+  --rh-focus-ring: rgba(77, 101, 255, 0.22);
+  --rh-button-radius: var(--rh-radius-lg);
+  --rh-button-primary-bg: var(--rh-color-primary);
+  --rh-button-primary-fg: var(--rh-color-on-primary);
+  --rh-button-primary-hover: var(--rh-color-deep-navy);
+  --rh-button-secondary-bg: var(--rh-color-accent);
+  --rh-button-secondary-fg: var(--tk-surface);
+  --rh-button-secondary-border: transparent;
+  --rh-button-secondary-hover: var(--rh-color-warning);
+  --rh-button-ghost-fg: var(--rh-color-primary);
+  --rh-button-ghost-border: rgba(0, 43, 91, 0.2);
+  --rh-button-ghost-bg: #ffffff;
+  --rh-button-ghost-hover-bg: var(--rh-color-surface-muted);
+  --rh-card-border: var(--rh-color-separator);
+  --rh-card-bg: var(--rh-color-surface-raised);
+  --rh-card-accent: var(--rh-color-primary);
+  --rh-chip-bg: var(--rh-color-control);
+  --rh-chip-fg: var(--rh-color-label);
+  --rh-chip-border: var(--rh-color-separator);
+  --rh-control-radius: var(--rh-radius-lg);
+  --rh-footer-bg: var(--rh-color-primary);
 
-    /* Executive Precision source palette (Epic 7, EP-0.1). */
-    --m3-surface: #f9f9fc;
-    --m3-surface-dim: #dadadc;
-    --m3-surface-bright: #f9f9fc;
-    --m3-surface-container-lowest: #ffffff;
-    --m3-surface-container-low: #f3f3f6;
-    --m3-surface-container: #eeeef0;
-    --m3-surface-container-high: #e8e8ea;
-    --m3-surface-container-highest: #e2e2e5;
-    --m3-on-surface: #1a1c1e;
-    --m3-on-surface-variant: #41484e;
-    --m3-inverse-surface: #2f3133;
-    --m3-inverse-on-surface: #f0f0f3;
-    --m3-outline: #71787f;
-    --m3-outline-variant: #c0c7cf;
-    --m3-surface-tint: #1d648e;
-    --m3-primary: #004364;
-    --m3-on-primary: #ffffff;
-    --m3-primary-container: #0d5b85;
-    --m3-on-primary-container: #99d2ff;
-    --m3-inverse-primary: #91cdfd;
-    --m3-secondary: #795900;
-    --m3-on-secondary: #ffffff;
-    --m3-secondary-container: #ffc641;
-    --m3-on-secondary-container: #715300;
-    --m3-tertiary: #3b4041;
-    --m3-on-tertiary: #ffffff;
-    --m3-tertiary-container: #535759;
-    --m3-on-tertiary-container: #c9ccce;
-    --m3-error: #ba1a1a;
-    --m3-on-error: #ffffff;
-    --m3-error-container: #ffdad6;
-    --m3-on-error-container: #93000a;
-    --m3-primary-fixed: #cae6ff;
-    --m3-primary-fixed-dim: #91cdfd;
-    --m3-on-primary-fixed: #001e30;
-    --m3-on-primary-fixed-variant: #004b70;
-    --m3-secondary-fixed: #ffdfa0;
-    --m3-secondary-fixed-dim: #f6be39;
-    --m3-on-secondary-fixed: #261a00;
-    --m3-on-secondary-fixed-variant: #5c4300;
-    --m3-tertiary-fixed: #e0e3e5;
-    --m3-tertiary-fixed-dim: #c4c7c9;
-    --m3-on-tertiary-fixed: #181c1e;
-    --m3-on-tertiary-fixed-variant: #434749;
-    --m3-background: #f9f9fc;
-    --m3-on-background: #1a1c1e;
-    --m3-surface-variant: #e2e2e5;
-    --m3-success: #2d8a39;
-    --m3-info: #0d5b85;
-    --m3-warning: #e67e22;
-    --m3-surface-dark: #083b56;
-    --m3-on-gold: var(--m3-surface-dark);
-    --m3-success-text: #24732f;
-    --m3-warning-text: var(--m3-secondary);
+  /* Executive Precision source palette (Epic 7, EP-0.1). */
+  --m3-surface: #f9f9fc;
+  --m3-surface-dim: #dadadc;
+  --m3-surface-bright: #f9f9fc;
+  --m3-surface-container-lowest: #ffffff;
+  --m3-surface-container-low: #f3f3f6;
+  --m3-surface-container: #eeeef0;
+  --m3-surface-container-high: #e8e8ea;
+  --m3-surface-container-highest: #e2e2e5;
+  --m3-on-surface: #1a1c1e;
+  --m3-on-surface-variant: #41484e;
+  --m3-inverse-surface: #2f3133;
+  --m3-inverse-on-surface: #f0f0f3;
+  --m3-outline: #71787f;
+  --m3-outline-variant: #c0c7cf;
+  --m3-surface-tint: #1d648e;
+  --m3-primary: #004364;
+  --m3-on-primary: #ffffff;
+  --m3-primary-container: #0d5b85;
+  --m3-on-primary-container: #99d2ff;
+  --m3-inverse-primary: #91cdfd;
+  --m3-secondary: #795900;
+  --m3-on-secondary: #ffffff;
+  --m3-secondary-container: #ffc641;
+  --m3-on-secondary-container: #715300;
+  --m3-tertiary: #3b4041;
+  --m3-on-tertiary: #ffffff;
+  --m3-tertiary-container: #535759;
+  --m3-on-tertiary-container: #c9ccce;
+  --m3-error: #ba1a1a;
+  --m3-on-error: #ffffff;
+  --m3-error-container: #ffdad6;
+  --m3-on-error-container: #93000a;
+  --m3-primary-fixed: #cae6ff;
+  --m3-primary-fixed-dim: #91cdfd;
+  --m3-on-primary-fixed: #001e30;
+  --m3-on-primary-fixed-variant: #004b70;
+  --m3-secondary-fixed: #ffdfa0;
+  --m3-secondary-fixed-dim: #f6be39;
+  --m3-on-secondary-fixed: #261a00;
+  --m3-on-secondary-fixed-variant: #5c4300;
+  --m3-tertiary-fixed: #e0e3e5;
+  --m3-tertiary-fixed-dim: #c4c7c9;
+  --m3-on-tertiary-fixed: #181c1e;
+  --m3-on-tertiary-fixed-variant: #434749;
+  --m3-background: #f9f9fc;
+  --m3-on-background: #1a1c1e;
+  --m3-surface-variant: #e2e2e5;
+  --m3-success: #2d8a39;
+  --m3-info: #0d5b85;
+  --m3-warning: #e67e22;
+  --m3-surface-dark: #083b56;
+  --m3-on-gold: var(--m3-surface-dark);
+  --m3-success-text: #24732f;
+  --m3-warning-text: var(--m3-secondary);
 
-    /* Executive Precision typography, shape and grid source tokens (Epic 7, EP-0.2). */
-    --m3-font-body: var(--tk-font-body);
-    --m3-font-display: var(--tk-font-display);
-    --m3-type-display-lg-size: 3rem;      /* 48px */
-    --m3-type-display-lg-line-height: 3.5rem; /* 56px */
-    --m3-type-display-lg-weight: 700;
-    --m3-type-display-lg-letter-spacing: 0;
-    --m3-type-headline-lg-size: 2rem;     /* 32px */
-    --m3-type-headline-lg-line-height: 2.5rem; /* 40px */
-    --m3-type-headline-lg-weight: 700;
-    --m3-type-headline-lg-mobile-size: 1.75rem; /* 28px */
-    --m3-type-headline-lg-mobile-line-height: 2.125rem; /* 34px */
-    --m3-type-headline-lg-mobile-weight: 700;
-    --m3-type-headline-md-size: 1.5rem;   /* 24px */
-    --m3-type-headline-md-line-height: 2rem; /* 32px */
-    --m3-type-headline-md-weight: 600;
-    --m3-type-body-lg-size: 1.125rem;     /* 18px */
-    --m3-type-body-lg-line-height: 1.75rem; /* 28px */
-    --m3-type-body-lg-weight: 400;
-    --m3-type-body-md-size: 1rem;         /* 16px */
-    --m3-type-body-md-line-height: 1.5rem; /* 24px */
-    --m3-type-body-md-weight: 400;
-    --m3-type-label-bold-size: 0.875rem;  /* 14px */
-    --m3-type-label-bold-line-height: 1.25rem; /* 20px */
-    --m3-type-label-bold-weight: 600;
-    --m3-type-label-bold-letter-spacing: 0.05em;
-    --m3-type-caption-size: 0.75rem;      /* 12px */
-    --m3-type-caption-line-height: 1rem;  /* 16px */
-    --m3-type-caption-weight: 400;
-    --m3-radius-sm: 0.125rem;
-    --m3-radius-default: 0.25rem;
-    --m3-radius-md: 0.375rem;
-    --m3-radius-lg: 0.5rem;
-    --m3-radius-xl: 0.75rem;
-    --m3-radius-full: 9999px;
-    --m3-space-grid: 0.5rem;
-    --m3-container-max: 1200px;
-    --m3-gutter: 24px;
-    --m3-margin-mobile: 16px;
-    --m3-section-padding-lg: 80px;
-    --m3-section-padding-sm: 48px;
-
-    /*
-     * Camada semântica (Story 1.2) — consome a paleta acima por indireção.
-     * Executive Precision promove estes tokens no bloco :root abaixo (EP-6.3).
-     * Matriz de contraste: docs/design/tokens-cor-superficie.md
-     */
-    --rh-color-label: var(--rh-color-text-main);            /* texto principal */
-    --rh-color-secondary-label: var(--rh-color-text-muted); /* texto de apoio, metadata */
-    --rh-color-separator: var(--rh-color-outline-variant);  /* divisores, bordas sutis */
-    --rh-color-surface-raised: var(--rh-color-surface-container-lowest); /* cards, painéis */
-    --rh-color-control: var(--rh-color-surface-container);  /* chips, inputs, segmentados */
-    --rh-color-accent: var(--rh-color-prestige-gold);       /* ação/destaque institucional */
-    --rh-color-success: var(--rh-color-success-green);
-    --rh-color-warning: #7a5600; /* AA: warning textual/interativo; era #d6aa45 (1.94:1 com branco) */
-    --rh-color-danger: var(--rh-color-error);
-
-    /* Typography scale */
-    --rh-font-size-micro: 0.625rem;    /* 10px — micro labels */
-    --rh-font-size-badge: 0.6875rem;   /* 11px — badges, chips */
-    --rh-font-size-label: 0.75rem;     /* 12px — eyebrows, labels */
-    --rh-font-size-sm: 0.875rem;       /* 14px — body small */
-    --rh-font-size-base: 1rem;         /* 16px — body */
-    --rh-font-size-lead: 1.125rem;     /* 18px — lead paragraphs */
-    --rh-font-size-card: 1.625rem;     /* 26px — card titles */
-    --rh-font-size-feature: 1.5625rem; /* 25px — feature card titles */
-    --rh-font-size-article: 1.5rem;    /* 24px — article/section card titles */
-    --rh-font-size-stat: 1.75rem;      /* 28px — stat numbers */
-    --rh-font-size-quote: 1.875rem;    /* 30px — quotes base */
-    --rh-font-size-h2-compact: 2rem;   /* 32px — h2 compact sections */
-    --rh-font-size-h1-mobile: 2.125rem;/* 34px — h1 mobile */
-    --rh-font-size-h2: 2.25rem;        /* 36px — section headings / blockquote md */
-    --rh-font-size-section: 2.375rem;  /* 38px — primary section headings */
-    --rh-font-size-h1-alt: 2.5rem;     /* 40px — alternate page headings */
-    --rh-font-size-display: 2.75rem;   /* 44px — display section / h1 mobile large */
-    --rh-font-size-hero: 3.5rem;       /* 56px — hero headlines */
-
-  }
+  /* Executive Precision typography, shape and grid source tokens (Epic 7, EP-0.2). */
+  --m3-font-body: var(--tk-font-body);
+  --m3-font-display: var(--tk-font-display);
+  --m3-type-display-lg-size: 3rem;      /* 48px */
+  --m3-type-display-lg-line-height: 3.5rem; /* 56px */
+  --m3-type-display-lg-weight: 700;
+  --m3-type-display-lg-letter-spacing: 0;
+  --m3-type-headline-lg-size: 2rem;     /* 32px */
+  --m3-type-headline-lg-line-height: 2.5rem; /* 40px */
+  --m3-type-headline-lg-weight: 700;
+  --m3-type-headline-lg-mobile-size: 1.75rem; /* 28px */
+  --m3-type-headline-lg-mobile-line-height: 2.125rem; /* 34px */
+  --m3-type-headline-lg-mobile-weight: 700;
+  --m3-type-headline-md-size: 1.5rem;   /* 24px */
+  --m3-type-headline-md-line-height: 2rem; /* 32px */
+  --m3-type-headline-md-weight: 600;
+  --m3-type-body-lg-size: 1.125rem;     /* 18px */
+  --m3-type-body-lg-line-height: 1.75rem; /* 28px */
+  --m3-type-body-lg-weight: 400;
+  --m3-type-body-md-size: 1rem;         /* 16px */
+  --m3-type-body-md-line-height: 1.5rem; /* 24px */
+  --m3-type-body-md-weight: 400;
+  --m3-type-label-bold-size: 0.875rem;  /* 14px */
+  --m3-type-label-bold-line-height: 1.25rem; /* 20px */
+  --m3-type-label-bold-weight: 600;
+  --m3-type-label-bold-letter-spacing: 0.05em;
+  --m3-type-caption-size: 0.75rem;      /* 12px */
+  --m3-type-caption-line-height: 1rem;  /* 16px */
+  --m3-type-caption-weight: 400;
+  --m3-radius-sm: 0.125rem;
+  --m3-radius-default: 0.25rem;
+  --m3-radius-md: 0.375rem;
+  --m3-radius-lg: 0.5rem;
+  --m3-radius-xl: 0.75rem;
+  --m3-radius-full: 9999px;
+  --m3-space-grid: 0.5rem;
+  --m3-container-max: 1200px;
+  --m3-gutter: 24px;
+  --m3-margin-mobile: 16px;
+  --m3-section-padding-lg: 80px;
+  --m3-section-padding-sm: 48px;
 
   /*
-   * Executive Precision é agora o único tema do produto (dark mode excluído,
-   * decisão #9). Os tokens M3 são promovidos a :root — este bloco sobrescreve a
-   * base legada acima por ordem de origem, preservando o render das fases 0-5.
+   * Camada semântica (Story 1.2) — consome a paleta acima por indireção.
+   * Executive Precision promove estes tokens no bloco :root abaixo (EP-6.3).
+   * Matriz de contraste: docs/design/tokens-cor-superficie.md
    */
-  :root {
-    --rh-font-sans: var(--m3-font-body), -apple-system, blinkmacsystemfont, "Segoe UI", system-ui, sans-serif;
-    --rh-font-display: var(--m3-font-display), var(--rh-font-sans);
-    --rh-radius-3xl: var(--m3-radius-lg);
-    --rh-container-max: var(--m3-container-max);
-    --rh-color-primary: var(--tk-brand);
-    --rh-color-deep-navy: var(--tk-ink);
-    --rh-color-on-primary: var(--m3-on-primary);
-    --rh-color-on-primary-container: var(--tk-accent-soft);
-    --rh-color-prestige-gold: var(--tk-accent);
-    --rh-color-secondary-container: var(--tk-accent-soft);
-    --rh-color-secondary-fixed-dim: var(--tk-accent);
-    --rh-color-on-secondary-container: var(--tk-ink);
-    --rh-color-surface: var(--m3-surface);
-    --rh-color-background: var(--m3-background);
-    --rh-color-surface-muted: var(--m3-surface-container-low);
-    --rh-color-surface-container-lowest: var(--m3-surface-container-lowest);
-    --rh-color-surface-container-low: var(--m3-surface-container-low);
-    --rh-color-surface-container: var(--m3-surface-container);
-    --rh-color-surface-container-high: var(--m3-surface-container-high);
-    --rh-color-on-surface: var(--m3-on-surface);
-    --rh-color-text-main: var(--m3-on-surface);
-    --rh-color-text-muted: var(--m3-on-surface-variant);
-    --rh-color-outline: var(--m3-outline);
-    --rh-color-outline-variant: var(--m3-outline-variant);
-    --rh-color-label: var(--m3-on-surface);
-    --rh-color-secondary-label: var(--m3-on-surface-variant);
-    --rh-color-separator: var(--m3-outline-variant);
-    --rh-color-surface-raised: var(--m3-surface-container-lowest);
-    --rh-color-control: var(--m3-surface-container);
-    --rh-color-accent: var(--tk-accent);
-    --rh-color-success: var(--m3-success-text);
-    --rh-color-warning: var(--m3-warning-text);
-    --rh-color-danger: var(--m3-error);
-    --rh-shadow-soft: var(--rh-shadow-level-1);
-    --rh-shadow-card: 0 8px 20px rgba(0, 67, 100, 0.1);
-    --rh-focus: var(--tk-focus);
-    --rh-focus-ring: rgba(77, 101, 255, 0.2);
-    --rh-button-radius: var(--tk-radius-button);
-    --rh-button-primary-bg: var(--tk-cta);
-    --rh-button-primary-fg: var(--tk-surface);
-    --rh-button-primary-hover: var(--tk-cta-hover);
-    --rh-button-secondary-bg: transparent;
-    --rh-button-secondary-fg: var(--tk-brand);
-    --rh-button-secondary-border: var(--tk-brand);
-    --rh-button-secondary-hover: var(--tk-accent-soft);
-    --rh-button-ghost-fg: var(--tk-brand);
-    --rh-button-ghost-border: var(--tk-brand);
-    --rh-button-ghost-bg: transparent;
-    --rh-button-ghost-hover-bg: var(--tk-accent-soft);
-    --rh-card-border: var(--tk-line);
-    --rh-card-bg: var(--tk-surface);
-    --rh-card-accent: var(--tk-brand);
-    --rh-chip-bg: var(--tk-accent-soft);
-    --rh-chip-fg: var(--tk-brand);
-    --rh-chip-border: transparent;
-    --rh-control-radius: var(--m3-radius-default);
-    --rh-footer-bg: var(--tk-brand);
-  }
+  --rh-color-label: var(--rh-color-text-main);            /* texto principal */
+  --rh-color-secondary-label: var(--rh-color-text-muted); /* texto de apoio, metadata */
+  --rh-color-separator: var(--rh-color-outline-variant);  /* divisores, bordas sutis */
+  --rh-color-surface-raised: var(--rh-color-surface-container-lowest); /* cards, painéis */
+  --rh-color-control: var(--rh-color-surface-container);  /* chips, inputs, segmentados */
+  --rh-color-accent: var(--rh-color-prestige-gold);       /* ação/destaque institucional */
+  --rh-color-success: var(--rh-color-success-green);
+  --rh-color-warning: #7a5600; /* AA: warning textual/interativo; era #d6aa45 (1.94:1 com branco) */
+  --rh-color-danger: var(--rh-color-error);
 
-  /*
-   * Correção de contraste AA (EP-1.1). O gold #ffc641 reprova AA com texto
-   * branco e como texto sobre branco; estes overrides forçam o par navy
-   * validado na F0. Prefixo :root mantém a especificidade dos antigos seletores
-   * escopados ao tema agora que data-theme foi removido (EP-6.3).
-   */
-  :root .bg-prestige-gold.text-white {
-    color: var(--m3-on-gold);
-  }
-
-  :root .text-prestige-gold {
-    color: var(--m3-secondary);
-  }
-
-  :root .eyebrow {
-    color: var(--m3-secondary);
-  }
-
-  * {
-    @apply border-border;
-
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply bg-background font-sans text-text-main antialiased;
-
-    min-height: 100vh;
-    line-height: 1.5;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-display text-foreground;
-
-    text-wrap: balance;
-  }
-
-  h1 {
-    font-size: clamp(var(--rh-font-size-h1-mobile), 4vw, var(--rh-font-size-display));
-    line-height: 1.1;
-    font-weight: 800;
-    letter-spacing: 0;
-  }
-
-  h2 {
-    font-size: clamp(var(--rh-font-size-h2), 3vw, var(--rh-font-size-section));
-    line-height: 1.15;
-    font-weight: 700;
-  }
-
-  h3 {
-    font-size: var(--rh-font-size-article);
-    line-height: 1.2;
-    font-weight: 700;
-  }
-
-  h4 {
-    font-size: var(--rh-font-size-lead);
-    line-height: 1.25;
-    font-weight: 700;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  ::selection {
-    @apply bg-accent text-white;
-
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--rh-focus);
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
+  /* Typography scale */
+  --rh-font-size-micro: 0.625rem;    /* 10px — micro labels */
+  --rh-font-size-badge: 0.6875rem;   /* 11px — badges, chips */
+  --rh-font-size-label: 0.75rem;     /* 12px — eyebrows, labels */
+  --rh-font-size-sm: 0.875rem;       /* 14px — body small */
+  --rh-font-size-base: 1rem;         /* 16px — body */
+  --rh-font-size-lead: 1.125rem;     /* 18px — lead paragraphs */
+  --rh-font-size-card: 1.625rem;     /* 26px — card titles */
+  --rh-font-size-feature: 1.5625rem; /* 25px — feature card titles */
+  --rh-font-size-article: 1.5rem;    /* 24px — article/section card titles */
+  --rh-font-size-stat: 1.75rem;      /* 28px — stat numbers */
+  --rh-font-size-quote: 1.875rem;    /* 30px — quotes base */
+  --rh-font-size-h2-compact: 2rem;   /* 32px — h2 compact sections */
+  --rh-font-size-h1-mobile: 2.125rem;/* 34px — h1 mobile */
+  --rh-font-size-h2: 2.25rem;        /* 36px — section headings / blockquote md */
+  --rh-font-size-section: 2.375rem;  /* 38px — primary section headings */
+  --rh-font-size-h1-alt: 2.5rem;     /* 40px — alternate page headings */
+  --rh-font-size-display: 2.75rem;   /* 44px — display section / h1 mobile large */
+  --rh-font-size-hero: 3.5rem;       /* 56px — hero headlines */
 
 }
 
-@layer components {
-  .tk-button-on-strong {
-    color: #ffffff;
-  }
+/*
+ * Executive Precision é agora o único tema do produto (dark mode excluído,
+ * decisão #9). Os tokens M3 são promovidos a :root — este bloco sobrescreve a
+ * base legada acima por ordem de origem, preservando o render das fases 0-5.
+ */
+:root {
+  --rh-font-sans: var(--m3-font-body), -apple-system, blinkmacsystemfont, "Segoe UI", system-ui, sans-serif;
+  --rh-font-display: var(--m3-font-display), var(--rh-font-sans);
+  --rh-radius-3xl: var(--m3-radius-lg);
+  --rh-container-max: var(--m3-container-max);
+  --rh-color-primary: var(--tk-brand);
+  --rh-color-deep-navy: var(--tk-ink);
+  --rh-color-on-primary: var(--m3-on-primary);
+  --rh-color-on-primary-container: var(--tk-accent-soft);
+  --rh-color-prestige-gold: var(--tk-accent);
+  --rh-color-secondary-container: var(--tk-accent-soft);
+  --rh-color-secondary-fixed-dim: var(--tk-accent);
+  --rh-color-on-secondary-container: var(--tk-ink);
+  --rh-color-surface: var(--m3-surface);
+  --rh-color-background: var(--m3-background);
+  --rh-color-surface-muted: var(--m3-surface-container-low);
+  --rh-color-surface-container-lowest: var(--m3-surface-container-lowest);
+  --rh-color-surface-container-low: var(--m3-surface-container-low);
+  --rh-color-surface-container: var(--m3-surface-container);
+  --rh-color-surface-container-high: var(--m3-surface-container-high);
+  --rh-color-on-surface: var(--m3-on-surface);
+  --rh-color-text-main: var(--m3-on-surface);
+  --rh-color-text-muted: var(--m3-on-surface-variant);
+  --rh-color-outline: var(--m3-outline);
+  --rh-color-outline-variant: var(--m3-outline-variant);
+  --rh-color-label: var(--m3-on-surface);
+  --rh-color-secondary-label: var(--m3-on-surface-variant);
+  --rh-color-separator: var(--m3-outline-variant);
+  --rh-color-surface-raised: var(--m3-surface-container-lowest);
+  --rh-color-control: var(--m3-surface-container);
+  --rh-color-accent: var(--tk-accent);
+  --rh-color-success: var(--m3-success-text);
+  --rh-color-warning: var(--m3-warning-text);
+  --rh-color-danger: var(--m3-error);
+  --rh-shadow-soft: var(--rh-shadow-level-1);
+  --rh-shadow-card: 0 8px 20px rgba(0, 67, 100, 0.1);
+  --rh-focus: var(--tk-focus);
+  --rh-focus-ring: rgba(77, 101, 255, 0.2);
+  --rh-button-radius: var(--tk-radius-button);
+  --rh-button-primary-bg: var(--tk-cta);
+  --rh-button-primary-fg: var(--tk-surface);
+  --rh-button-primary-hover: var(--tk-cta-hover);
+  --rh-button-secondary-bg: transparent;
+  --rh-button-secondary-fg: var(--tk-brand);
+  --rh-button-secondary-border: var(--tk-brand);
+  --rh-button-secondary-hover: var(--tk-accent-soft);
+  --rh-button-ghost-fg: var(--tk-brand);
+  --rh-button-ghost-border: var(--tk-brand);
+  --rh-button-ghost-bg: transparent;
+  --rh-button-ghost-hover-bg: var(--tk-accent-soft);
+  --rh-card-border: var(--tk-line);
+  --rh-card-bg: var(--tk-surface);
+  --rh-card-accent: var(--tk-brand);
+  --rh-chip-bg: var(--tk-accent-soft);
+  --rh-chip-fg: var(--tk-brand);
+  --rh-chip-border: transparent;
+  --rh-control-radius: var(--m3-radius-default);
+  --rh-footer-bg: var(--tk-brand);
+}
 
-  .tk-button-on-strong svg {
-    color: currentColor;
-  }
+/*
+ * Correção de contraste AA (EP-1.1). O gold #ffc641 reprova AA com texto
+ * branco e como texto sobre branco; estes overrides forçam o par navy
+ * validado na F0. Prefixo :root mantém a especificidade dos antigos seletores
+ * escopados ao tema agora que data-theme foi removido (EP-6.3).
+ */
+:root .bg-prestige-gold.text-white {
+  color: var(--m3-on-gold);
+}
 
-  .tk-badge-success {
-    color: #055a45;
+:root .text-prestige-gold {
+  color: var(--m3-secondary);
+}
+
+:root .eyebrow {
+  color: var(--m3-secondary);
+}
+
+* {
+  @apply border-border;
+
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background font-sans text-text-main antialiased;
+
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display text-foreground;
+
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(var(--rh-font-size-h1-mobile), 4vw, var(--rh-font-size-display));
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: clamp(var(--rh-font-size-h2), 3vw, var(--rh-font-size-section));
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--rh-font-size-article);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h4 {
+  font-size: var(--rh-font-size-lead);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  @apply bg-accent text-white;
+
+}
+
+:focus-visible {
+  outline: 3px solid var(--rh-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-@layer components {
-  .page-section {
-    padding-bottom: var(--rh-section-padding);
-    padding-top: var(--rh-section-padding);
-  }
-
-  .surface-card {
-    @apply relative overflow-hidden border text-label-primary transition-all duration-300;
-
-    background-color: var(--rh-card-bg);
-    border-color: var(--rh-card-border);
-    border-radius: var(--m3-radius-lg);
-    box-shadow: var(--rh-shadow-level-1);
-  }
-
-  .surface-card[data-accent="top"]::before {
-    content: "";
-    display: block;
-    height: 4px;
-    inset-inline: 0;
-    position: absolute;
-    top: 0;
-    background: var(--rh-card-accent);
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 border border-outline-variant bg-white px-3 py-1.5 text-label font-bold uppercase tracking-[0.05em] text-prestige-gold;
-
-    border-radius: var(--rh-radius-default);
-  }
-
-  .eyebrow::before {
-    content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-accent;
-
-  }
-
-  .section-panel {
-    @apply border border-separator bg-surface-raised p-8 shadow-soft md:p-10;
-
-    border-radius: var(--rh-radius-xl);
-  }
-
-  .tone-panel {
-    @apply border;
-
-    border-radius: var(--rh-radius-xl);
-    background-color: rgba(0, 23, 54, 0.04);
-    border-color: rgba(0, 23, 54, 0.1);
-  }
-
-  .executive-hero {
-    background-image:
-      linear-gradient(rgba(0, 67, 100, 0.85), rgba(0, 67, 100, 0.7)),
-      url("/images/home-hero-reference.jpg");
-    background-position: center;
-    background-size: cover;
-  }
-
-  .ea-container {
-    margin-left: auto;
-    margin-right: auto;
-    max-width: var(--rh-container-max);
-    padding-left: 2rem;
-    padding-right: 2rem;
-    width: 100%;
-  }
-
-  .ea-label {
-    @apply text-label font-bold uppercase tracking-[0.05em] text-prestige-gold;
-
-  }
-
-  .ea-card {
-    @apply border transition-all duration-300;
-
-    background-color: var(--rh-card-bg);
-    border-color: var(--rh-card-border);
-    border-radius: var(--m3-radius-lg);
-    box-shadow: var(--rh-shadow-level-1);
-  }
-
-  .ea-card-hover {
-    @apply hover:-translate-y-1 hover:border-prestige-gold hover:shadow-card;
-
-  }
-
-  .ea-chip {
-    @apply inline-flex items-center border px-4 py-2 text-label-bold font-semibold transition;
-
-    background-color: var(--rh-chip-bg);
-    border-color: var(--rh-chip-border);
-    border-radius: var(--m3-radius-full);
-    color: var(--rh-chip-fg);
-  }
-
-  .ea-chip-active {
-    @apply border-deep-navy bg-deep-navy text-white;
-
-  }
-
-  .ea-input {
-    @apply w-full border border-outline-variant bg-white px-4 py-3 text-sm outline-none transition focus:ring-2;
-
-    border-radius: var(--rh-control-radius);
-  }
-
-  .ea-input:focus {
-    border-color: var(--rh-focus);
-    --tw-ring-color: var(--rh-focus-ring);
-  }
-
-  .rh-hero-shell {
-    display: flex;
-    min-height: 36rem;
-    align-items: center;
-    padding: 4.5rem 0 7rem;
-  }
-
-  .rh-hero-content {
-    max-width: 34rem;
-  }
-
-  .rh-hero-badge {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 0.1875rem;
-    background: #f6c443;
-    padding: 0.35rem 0.6rem;
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #5b4300;
-  }
-
-  .rh-hero-title {
-    margin-top: 1rem;
-    max-width: 32rem;
-    font-family: var(--font-montserrat), var(--rh-font-display);
-    font-size: clamp(2.1rem, 4vw, 3.15rem);
-    line-height: 1.05;
-    font-weight: 800;
-    color: #ffffff;
-  }
-
-  .rh-hero-title span {
-    color: #f6c443;
-  }
-
-  .rh-hero-copy {
-    margin-top: 1rem;
-    max-width: 31rem;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  .rh-hero-actions {
-    margin-top: 1.6rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .rh-button {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.3rem;
-    border: 1px solid transparent;
-    padding: 0.8rem 1.15rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
-  }
-
-  .rh-button:hover {
-    transform: translateY(-1px);
-  }
-
-  .rh-button-primary {
-    background: #f6c443;
-    color: #4c3900;
-  }
-
-  .rh-button-primary:hover {
-    background: #efbb35;
-  }
-
-  .rh-button-secondary {
-    border-color: rgba(255, 255, 255, 0.75);
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-  }
-
-  .rh-button-secondary:hover {
-    background: rgba(255, 255, 255, 0.16);
-  }
-
-  .rh-button-dark {
-    background: #0b4a70;
-    color: #ffffff;
-  }
-
-  .rh-button-dark:hover {
-    background: #083c5c;
-  }
-
-  .rh-button-whatsapp {
-    background: #1f6f37;
-    color: #ffffff;
-  }
-
-  .rh-button-whatsapp:hover {
-    background: #18592c;
-  }
-
-  .rh-home-metrics {
-    position: relative;
-    z-index: 2;
-    margin-top: -3rem;
-    margin-bottom: 1rem;
-  }
-
-  .rh-metrics-grid {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .rh-metric-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid #dbe4eb;
-    background: #ffffff;
-    padding: 1.55rem 1.3rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  }
-
-  .rh-metric-icon {
-    display: flex;
-    height: 2.8rem;
-    width: 2.8rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.5rem;
-    background: #eef5fa;
-    color: #0b4a70;
-  }
-
-  .rh-metric-value {
-    font-family: var(--font-montserrat), var(--rh-font-display);
-    font-size: 1.65rem;
-    line-height: 1;
-    font-weight: 700;
-    color: #0e2a43;
-  }
-
-  .rh-metric-value span {
-    display: block;
-    margin-top: 0.2rem;
-    font-size: 1.65rem;
-  }
-
-  .rh-metric-helper {
-    margin-top: 0.15rem;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #586876;
-  }
-
-  .rh-problem-section {
-    background: #0a4b70;
-    padding: 4.25rem 0 4.5rem;
-  }
-
-  .rh-section-heading {
-    max-width: 34rem;
-  }
-
-  .rh-section-heading span,
-  .rh-centered-heading span,
-  .rh-testimonial-copy span {
-    display: inline-block;
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #556a7c;
-  }
-
-  .rh-section-heading h2,
-  .rh-centered-heading h2,
-  .rh-testimonial-copy h2,
-  .rh-faq-shell h2,
-  .rh-final-cta h2 {
-    margin-top: 0.55rem;
-    font-family: var(--font-montserrat), var(--rh-font-display);
-    font-size: clamp(1.9rem, 3vw, 2.5rem);
-    line-height: 1.12;
-    font-weight: 800;
-    color: #0d2a43;
-  }
-
-  .rh-section-heading-inverse h2 {
-    color: #ffffff;
-  }
-
-  .rh-section-heading-inverse span {
-    color: #d6e2ec;
-  }
-
-  .rh-section-heading p,
-  .rh-centered-heading p,
-  .rh-testimonial-copy p,
-  .rh-final-cta p {
-    margin-top: 1rem;
-    font-size: 0.92rem;
-    line-height: 1.75;
-    color: #506171;
-  }
-
-  .rh-section-heading-inverse p {
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  .rh-problem-grid,
-  .rh-path-grid,
-  .rh-process-grid {
-    display: grid;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  .rh-problem-card {
-    border-radius: 0.45rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.08);
-    padding: 1.5rem;
-    color: #ffffff;
-  }
-
-  .rh-problem-icon {
-    display: flex;
-    height: 2rem;
-    width: 2rem;
-    align-items: center;
-    justify-content: center;
-    color: #f6c443;
-  }
-
-  .rh-problem-card h3 {
-    margin-top: 1.1rem;
-    font-family: var(--font-montserrat), var(--rh-font-display);
-    font-size: 1.15rem;
-    line-height: 1.2;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .rh-problem-card p {
-    margin-top: 0.9rem;
-    font-size: 0.82rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.82);
-  }
-
-  .rh-light-section,
-  .rh-testimonial-section,
-  .rh-faq-section,
-  .rh-final-cta-section {
-    padding: 4.5rem 0;
-    background: #f7f9fc;
-  }
-
-  .rh-testimonial-section,
-  .rh-final-cta-section {
-    background: #ffffff;
-  }
-
-  .rh-centered-heading {
-    margin: 0 auto;
-    max-width: 42rem;
-    text-align: center;
-  }
-
-  .rh-centered-heading span {
-    color: #556a7c;
-  }
-
-  .rh-path-card,
-  .rh-testimonial-card,
-  .rh-process-card {
-    border-radius: 0.45rem;
-    border: 1px solid #d9e2ea;
-    background: #ffffff;
-    padding: 1.4rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  }
-
-  .rh-path-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .rh-path-icon {
-    display: flex;
-    height: 1.8rem;
-    width: 1.8rem;
-    align-items: center;
-    justify-content: center;
-    color: #0b4a70;
-  }
-
-  .rh-path-count {
-    border-radius: 0.15rem;
-    background: #8a6a13;
-    padding: 0.18rem 0.35rem;
-    font-size: 0.5rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #ffffff;
-  }
-
-  .rh-path-card h3 {
-    margin-top: 1rem;
-    font-family: var(--font-montserrat), var(--rh-font-display);
-    font-size: 1.22rem;
-    line-height: 1.2;
-    font-weight: 700;
-    color: #0d2a43;
-  }
-
-  .rh-path-card p {
-    margin-top: 0.8rem;
-    min-height: 5.8rem;
-    font-size: 0.82rem;
-    line-height: 1.7;
-    color: #566879;
-  }
-
-  .rh-inline-link {
-    margin-top: 1rem;
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #0b4a70;
-  }
-
-  .rh-inline-link::after {
-    content: "→";
-    margin-left: 0.45rem;
-  }
-
-  .rh-centered-action {
-    margin-top: 1.6rem;
-    text-align: center;
-  }
-
-  .rh-testimonial-layout {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .rh-testimonial-nav {
-    margin-top: 1.25rem;
-    display: flex;
-    gap: 0.65rem;
-  }
-
-  .rh-nav-button {
-    display: inline-flex;
-    height: 2.25rem;
-    width: 2.25rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    border: 1px solid #cfd9e2;
-    background: #ffffff;
-    color: #0b4a70;
-  }
-
-  .rh-nav-button:disabled {
-    opacity: 0.45;
-  }
-
-  .rh-testimonial-grid {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .rh-testimonial-head {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-
-  .rh-testimonial-head h3 {
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: #0d2a43;
-  }
-
-  .rh-testimonial-head p {
-    margin-top: 0.1rem;
-    font-size: 0.72rem;
-    color: #5e7080;
-  }
-
-  .rh-testimonial-avatar {
-    display: flex;
-    height: 1.85rem;
-    width: 1.85rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.35rem;
-    background: #0b4a70;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .rh-testimonial-stars {
-    margin-top: 0.85rem;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    color: #f3bb32;
-  }
-
-  .rh-testimonial-text {
-    margin-top: 0.75rem;
-    font-size: 0.78rem;
-    line-height: 1.7;
-    color: #536575;
-  }
-
-  .rh-process-section {
-    background: #fafbfd;
-  }
-
-  .rh-process-card {
-    border: none;
-    background: transparent;
-    box-shadow: none;
-    text-align: center;
-  }
-
-  .rh-process-number {
-    margin: 0 auto 1rem;
-    display: flex;
-    height: 3rem;
-    width: 3rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.35rem;
-    background: #0b4a70;
-    font-family: var(--font-montserrat), var(--rh-font-display);
-    font-size: 1rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .rh-process-card h3 {
-    font-family: var(--font-montserrat), var(--rh-font-display);
-    font-size: 1.05rem;
-    color: #0d2a43;
-  }
-
-  .rh-process-card p {
-    margin-top: 0.8rem;
-    font-size: 0.8rem;
-    line-height: 1.75;
-    color: #556777;
-  }
-
-  .rh-faq-shell {
-    margin: 0 auto;
-    max-width: 48rem;
-  }
-
-  .rh-faq-shell h2 {
-    text-align: center;
-  }
-
-  .rh-faq-list {
-    margin-top: 1.6rem;
-  }
-
-  .rh-faq-item {
-    margin-bottom: 0.75rem;
-    border-radius: 0.35rem;
-    border: 1px solid #d9e2ea;
-    background: #ffffff;
-    padding: 0 1rem;
-  }
-
-  .rh-faq-trigger {
-    font-size: 0.83rem;
-    font-weight: 600;
-    color: #33475a;
-    text-align: left;
-  }
-
-  .rh-faq-content {
-    font-size: 0.82rem;
-    line-height: 1.7;
-    color: #536575;
-  }
-
-  .rh-final-cta {
-    border-radius: 0.55rem;
-    background: #0b4a70;
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-  }
-
-  .rh-final-cta h2,
-  .rh-final-cta p {
-    color: #ffffff;
-  }
-
-  .rh-final-cta p {
-    max-width: 35rem;
-    margin-left: auto;
-    margin-right: auto;
-    color: rgba(255, 255, 255, 0.82);
-  }
-
-  .rh-final-cta-actions {
-    margin-top: 1.6rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-
-  .rh-site-footer {
-    background: #0a3652;
-    color: #ffffff;
-    padding: 2.75rem 0 1.6rem;
-  }
-
-  .rh-site-footer-grid {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .rh-site-footer-brand p {
-    margin-top: 0.85rem;
-    max-width: 13rem;
-    font-size: 0.76rem;
-    line-height: 1.75;
-    color: rgba(255, 255, 255, 0.76);
-  }
-
-  .rh-site-footer-grid h3 {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #ffffff;
-  }
-
-  .rh-site-footer-links {
-    margin-top: 0.95rem;
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .rh-site-footer-links a,
-  .rh-site-footer-links span {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  .rh-site-footer-social {
-    display: flex;
-    gap: 0.55rem;
-    margin-top: 1rem;
-  }
-
-  .rh-site-footer-social a {
-    display: inline-flex;
-    height: 2rem;
-    width: 2rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-  }
-
-  .rh-site-footer-bottom {
-    margin-top: 1.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    padding-top: 1rem;
-    font-size: 0.68rem;
-    color: rgba(255, 255, 255, 0.62);
-  }
-
-  .rh-nav-visual-label::after {
-    content: attr(data-label);
-  }
-
-  .material-app-bar {
-    background: rgba(255, 255, 255, 0.82);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: 0 1px 0 rgba(0, 23, 54, 0.05);
-  }
-
-  .material-drawer {
-    box-shadow: inset -1px 0 0 rgba(0, 23, 54, 0.06);
-  }
-
-  .material-nav-item {
-    border-radius: 1rem;
-  }
-
-  .material-nav-card {
-    border-radius: 1rem;
-  }
-
-  .material-nav-trigger {
-    border-radius: 1rem;
-  }
-
-  .material-bottom-nav {
-    box-shadow: 0 -10px 32px rgba(0, 23, 54, 0.1);
-  }
-
-  .material-bottom-nav-item {
-    min-height: 4rem;
-  }
-
-  .skip-link {
-    @apply fixed left-4 top-4 z-[100] -translate-y-20 rounded-lg bg-white px-4 py-3 text-sm font-bold text-tk-brand shadow-card transition;
-
-  }
-
-  .skip-link:focus {
-    transform: translateY(0);
+
+/* Padrões do Tailwind 3 que o site usa e que o 4 mudou. */
+button:not(:disabled),
+[role='button']:not(:disabled) {
+  cursor: pointer;
+}
+
+:where(td, th) {
+  padding: 1px;
+}
+
+/* A versão 3 mantinha o fundo e o respiro nativos destes campos. */
+input:where(:not([type='button'], [type='reset'], [type='submit'], [type='checkbox'], [type='radio'])),
+select,
+textarea {
+  background-color: Field;
+}
+
+:where(option) {
+  padding: 0 2px 1px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+.tk-button-on-strong {
+  color: #ffffff;
+}
+
+.tk-button-on-strong svg {
+  color: currentColor;
+}
+
+.tk-badge-success {
+  color: #055a45;
+}
+
+.page-section {
+  padding-bottom: var(--rh-section-padding);
+  padding-top: var(--rh-section-padding);
+}
+
+.surface-card {
+  @apply relative overflow-hidden border text-label-primary transition-all duration-300;
+
+  background-color: var(--rh-card-bg);
+  border-color: var(--rh-card-border);
+  border-radius: var(--m3-radius-lg);
+  box-shadow: var(--rh-shadow-level-1);
+}
+
+.surface-card[data-accent="top"]::before {
+  content: "";
+  display: block;
+  height: 4px;
+  inset-inline: 0;
+  position: absolute;
+  top: 0;
+  background: var(--rh-card-accent);
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 border border-outline-variant bg-white px-3 py-1.5 text-label font-bold uppercase tracking-wider text-prestige-gold;
+
+  border-radius: var(--rh-radius-default);
+}
+
+.eyebrow::before {
+  content: "";
+  @apply h-1.5 w-1.5 rounded-full bg-accent;
+
+}
+
+.section-panel {
+  @apply border border-separator bg-surface-raised p-8 shadow-soft md:p-10;
+
+  border-radius: var(--rh-radius-xl);
+}
+
+.tone-panel {
+  @apply border;
+
+  border-radius: var(--rh-radius-xl);
+  background-color: rgba(0, 23, 54, 0.04);
+  border-color: rgba(0, 23, 54, 0.1);
+}
+
+.executive-hero {
+  background-image:
+    linear-gradient(rgba(0, 67, 100, 0.85), rgba(0, 67, 100, 0.7)),
+    url("/images/home-hero-reference.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+.ea-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--rh-container-max);
+  padding-left: 2rem;
+  padding-right: 2rem;
+  width: 100%;
+}
+
+.ea-label {
+  @apply text-label font-bold uppercase tracking-wider text-prestige-gold;
+
+}
+
+.ea-card {
+  @apply border transition-all duration-300;
+
+  background-color: var(--rh-card-bg);
+  border-color: var(--rh-card-border);
+  border-radius: var(--m3-radius-lg);
+  box-shadow: var(--rh-shadow-level-1);
+}
+
+.ea-card-hover {
+  @apply hover:-translate-y-1 hover:border-prestige-gold hover:shadow-card;
+
+}
+
+.ea-chip {
+  @apply inline-flex items-center border px-4 py-2 text-label-bold font-semibold transition;
+
+  background-color: var(--rh-chip-bg);
+  border-color: var(--rh-chip-border);
+  border-radius: var(--m3-radius-full);
+  color: var(--rh-chip-fg);
+}
+
+.ea-chip-active {
+  @apply border-deep-navy bg-deep-navy text-white;
+
+}
+
+.ea-input {
+  @apply w-full border border-outline-variant bg-white px-4 py-3 text-sm outline-hidden transition focus:ring-2;
+
+  border-radius: var(--rh-control-radius);
+}
+
+.ea-input:focus {
+  border-color: var(--rh-focus);
+  --tw-ring-color: var(--rh-focus-ring);
+}
+
+.rh-hero-shell {
+  display: flex;
+  min-height: 36rem;
+  align-items: center;
+  padding: 4.5rem 0 7rem;
+}
+
+.rh-hero-content {
+  max-width: 34rem;
+}
+
+.rh-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.1875rem;
+  background: #f6c443;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5b4300;
+}
+
+.rh-hero-title {
+  margin-top: 1rem;
+  max-width: 32rem;
+  font-family: var(--font-montserrat), var(--rh-font-display);
+  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  line-height: 1.05;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.rh-hero-title span {
+  color: #f6c443;
+}
+
+.rh-hero-copy {
+  margin-top: 1rem;
+  max-width: 31rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.rh-hero-actions {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.rh-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3rem;
+  border: 1px solid transparent;
+  padding: 0.8rem 1.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.rh-button:hover {
+  transform: translateY(-1px);
+}
+
+.rh-button-primary {
+  background: #f6c443;
+  color: #4c3900;
+}
+
+.rh-button-primary:hover {
+  background: #efbb35;
+}
+
+.rh-button-secondary {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.rh-button-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.rh-button-dark {
+  background: #0b4a70;
+  color: #ffffff;
+}
+
+.rh-button-dark:hover {
+  background: #083c5c;
+}
+
+.rh-button-whatsapp {
+  background: #1f6f37;
+  color: #ffffff;
+}
+
+.rh-button-whatsapp:hover {
+  background: #18592c;
+}
+
+.rh-home-metrics {
+  position: relative;
+  z-index: 2;
+  margin-top: -3rem;
+  margin-bottom: 1rem;
+}
+
+.rh-metrics-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.rh-metric-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #dbe4eb;
+  background: #ffffff;
+  padding: 1.55rem 1.3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.rh-metric-icon {
+  display: flex;
+  height: 2.8rem;
+  width: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #eef5fa;
+  color: #0b4a70;
+}
+
+.rh-metric-value {
+  font-family: var(--font-montserrat), var(--rh-font-display);
+  font-size: 1.65rem;
+  line-height: 1;
+  font-weight: 700;
+  color: #0e2a43;
+}
+
+.rh-metric-value span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.65rem;
+}
+
+.rh-metric-helper {
+  margin-top: 0.15rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #586876;
+}
+
+.rh-problem-section {
+  background: #0a4b70;
+  padding: 4.25rem 0 4.5rem;
+}
+
+.rh-section-heading {
+  max-width: 34rem;
+}
+
+.rh-section-heading span,
+.rh-centered-heading span,
+.rh-testimonial-copy span {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #556a7c;
+}
+
+.rh-section-heading h2,
+.rh-centered-heading h2,
+.rh-testimonial-copy h2,
+.rh-faq-shell h2,
+.rh-final-cta h2 {
+  margin-top: 0.55rem;
+  font-family: var(--font-montserrat), var(--rh-font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 800;
+  color: #0d2a43;
+}
+
+.rh-section-heading-inverse h2 {
+  color: #ffffff;
+}
+
+.rh-section-heading-inverse span {
+  color: #d6e2ec;
+}
+
+.rh-section-heading p,
+.rh-centered-heading p,
+.rh-testimonial-copy p,
+.rh-final-cta p {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #506171;
+}
+
+.rh-section-heading-inverse p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.rh-problem-grid,
+.rh-path-grid,
+.rh-process-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.rh-problem-card {
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1.5rem;
+  color: #ffffff;
+}
+
+.rh-problem-icon {
+  display: flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  color: #f6c443;
+}
+
+.rh-problem-card h3 {
+  margin-top: 1.1rem;
+  font-family: var(--font-montserrat), var(--rh-font-display);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rh-problem-card p {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.rh-light-section,
+.rh-testimonial-section,
+.rh-faq-section,
+.rh-final-cta-section {
+  padding: 4.5rem 0;
+  background: #f7f9fc;
+}
+
+.rh-testimonial-section,
+.rh-final-cta-section {
+  background: #ffffff;
+}
+
+.rh-centered-heading {
+  margin: 0 auto;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.rh-centered-heading span {
+  color: #556a7c;
+}
+
+.rh-path-card,
+.rh-testimonial-card,
+.rh-process-card {
+  border-radius: 0.45rem;
+  border: 1px solid #d9e2ea;
+  background: #ffffff;
+  padding: 1.4rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.rh-path-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rh-path-icon {
+  display: flex;
+  height: 1.8rem;
+  width: 1.8rem;
+  align-items: center;
+  justify-content: center;
+  color: #0b4a70;
+}
+
+.rh-path-count {
+  border-radius: 0.15rem;
+  background: #8a6a13;
+  padding: 0.18rem 0.35rem;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.rh-path-card h3 {
+  margin-top: 1rem;
+  font-family: var(--font-montserrat), var(--rh-font-display);
+  font-size: 1.22rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0d2a43;
+}
+
+.rh-path-card p {
+  margin-top: 0.8rem;
+  min-height: 5.8rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #566879;
+}
+
+.rh-inline-link {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b4a70;
+}
+
+.rh-inline-link::after {
+  content: "→";
+  margin-left: 0.45rem;
+}
+
+.rh-centered-action {
+  margin-top: 1.6rem;
+  text-align: center;
+}
+
+.rh-testimonial-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.rh-testimonial-nav {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.rh-nav-button {
+  display: inline-flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid #cfd9e2;
+  background: #ffffff;
+  color: #0b4a70;
+}
+
+.rh-nav-button:disabled {
+  opacity: 0.45;
+}
+
+.rh-testimonial-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.rh-testimonial-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.rh-testimonial-head h3 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0d2a43;
+}
+
+.rh-testimonial-head p {
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  color: #5e7080;
+}
+
+.rh-testimonial-avatar {
+  display: flex;
+  height: 1.85rem;
+  width: 1.85rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.35rem;
+  background: #0b4a70;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rh-testimonial-stars {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: #f3bb32;
+}
+
+.rh-testimonial-text {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #536575;
+}
+
+.rh-process-section {
+  background: #fafbfd;
+}
+
+.rh-process-card {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.rh-process-number {
+  margin: 0 auto 1rem;
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.35rem;
+  background: #0b4a70;
+  font-family: var(--font-montserrat), var(--rh-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rh-process-card h3 {
+  font-family: var(--font-montserrat), var(--rh-font-display);
+  font-size: 1.05rem;
+  color: #0d2a43;
+}
+
+.rh-process-card p {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: #556777;
+}
+
+.rh-faq-shell {
+  margin: 0 auto;
+  max-width: 48rem;
+}
+
+.rh-faq-shell h2 {
+  text-align: center;
+}
+
+.rh-faq-list {
+  margin-top: 1.6rem;
+}
+
+.rh-faq-item {
+  margin-bottom: 0.75rem;
+  border-radius: 0.35rem;
+  border: 1px solid #d9e2ea;
+  background: #ffffff;
+  padding: 0 1rem;
+}
+
+.rh-faq-trigger {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #33475a;
+  text-align: left;
+}
+
+.rh-faq-content {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #536575;
+}
+
+.rh-final-cta {
+  border-radius: 0.55rem;
+  background: #0b4a70;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.rh-final-cta h2,
+.rh-final-cta p {
+  color: #ffffff;
+}
+
+.rh-final-cta p {
+  max-width: 35rem;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.rh-final-cta-actions {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.rh-site-footer {
+  background: #0a3652;
+  color: #ffffff;
+  padding: 2.75rem 0 1.6rem;
+}
+
+.rh-site-footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.rh-site-footer-brand p {
+  margin-top: 0.85rem;
+  max-width: 13rem;
+  font-size: 0.76rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.rh-site-footer-grid h3 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.rh-site-footer-links {
+  margin-top: 0.95rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rh-site-footer-links a,
+.rh-site-footer-links span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.rh-site-footer-social {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.rh-site-footer-social a {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.rh-site-footer-bottom {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 1rem;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.rh-nav-visual-label::after {
+  content: attr(data-label);
+}
+
+.material-app-bar {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgba(0, 23, 54, 0.05);
+}
+
+.material-drawer {
+  box-shadow: inset -1px 0 0 rgba(0, 23, 54, 0.06);
+}
+
+.material-nav-item {
+  border-radius: 1rem;
+}
+
+.material-nav-card {
+  border-radius: 1rem;
+}
+
+.material-nav-trigger {
+  border-radius: 1rem;
+}
+
+.material-bottom-nav {
+  box-shadow: 0 -10px 32px rgba(0, 23, 54, 0.1);
+}
+
+.material-bottom-nav-item {
+  min-height: 4rem;
+}
+
+.skip-link {
+  @apply fixed left-4 top-4 z-100 -translate-y-20 rounded-lg bg-white px-4 py-3 text-sm font-bold text-tk-brand shadow-card transition;
+
+}
+
+.skip-link:focus {
+  translate: 0 0;
+}
+
+/* Largura e respiro da versão 3 (24px; centralizado em 1280px). Fica antes das
+   utilitárias para que max-w-* continue prevalecendo. */
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (width >= 1280px) {
+  .container {
+    max-width: 1280px;
   }
 }
+
+/* As utilitárias entram aqui, depois dos componentes, como no Tailwind 3. */
+@tailwind utilities source(none);
+
 
 @media (min-width: 768px) {
   .rh-metrics-grid,

@@ -32,7 +32,7 @@ export function PublicLayout({ children }: { children?: ReactNode }) {
       <QuoteModalProvider>
         <PublicHeader />
 
-        <main id="main-content" tabIndex={-1} className="scroll-mt-24 outline-none">
+        <main id="main-content" tabIndex={-1} className="scroll-mt-24 outline-hidden">
           {children ?? <Outlet />}
         </main>
 

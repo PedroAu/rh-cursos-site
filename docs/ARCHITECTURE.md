@@ -125,7 +125,7 @@ site-rh-cursos/
 ├── next.config.mjs           # Next.js configuration
 ├── tsconfig.json             # TypeScript configuration
 ├── eslint.config.mjs         # ESLint rules
-├── tailwind.config.ts        # Tailwind CSS configuration
+├── postcss.config.js         # Tailwind CSS v4 (theme lives in src/styles/globals.css)
 ├── .env.example              # Environment variable template
 └── README.md                 # Project overview
 ```

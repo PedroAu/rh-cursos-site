@@ -86,7 +86,7 @@ export function CalendarView({
           <div className="mb-5 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="mt-1 font-tk-display text-[2rem] font-bold capitalize tracking-[var(--tk-tracking-display)] text-tk-brand-hover">
+                <h3 className="mt-1 font-tk-display text-[2rem] font-bold capitalize tracking-(--tk-tracking-display) text-tk-brand-hover">
                   {format(monthStart, "MMMM yyyy", { locale: ptBR })}
                 </h3>
               </div>
@@ -122,7 +122,7 @@ export function CalendarView({
                 aria-label="Selecionar data"
                 value={selectedDate ? format(selectedDate, "yyyy-MM-dd") : ""}
                 onChange={(event) => goToDate(event.target.value)}
-                className="h-11 w-full rounded-lg border border-input bg-white px-3 text-sm shadow-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-ring/30"
+                className="h-11 w-full rounded-lg border border-input bg-white px-3 text-sm shadow-xs outline-hidden transition focus:border-accent focus:ring-2 focus:ring-ring/30"
               />
               <Button type="button" variant="outline" onClick={goToToday}>
                 Hoje
@@ -154,7 +154,7 @@ export function CalendarView({
                   aria-label={`${format(day, "d 'de' MMMM", { locale: ptBR })}${hasClasses ? ` — ${items.length} turma${items.length === 1 ? "" : "s"}` : ""}`}
                   aria-pressed={isSelected ? true : undefined}
                   className={cn(
-                    "flex min-h-[92px] flex-col justify-between border p-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                    "flex min-h-[92px] flex-col justify-between border p-2 text-left transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                     inMonth
                       ? hasClasses
                         ? "bg-tk-accent-soft hover:bg-tk-accent-soft/80"
@@ -186,7 +186,7 @@ export function CalendarView({
             <span className="inline-flex rounded-full bg-tk-accent-soft px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-tk-brand-hover" data-testid="agenda-selected-label">
               {selectedLabel || "Próximas turmas"}
             </span>
-            <h2 className="mt-2 font-tk-display text-[2rem] font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">
+            <h2 className="mt-2 font-tk-display text-[2rem] font-bold tracking-(--tk-tracking-display) text-tk-ink">
               {visibleClasses.length} turma{visibleClasses.length === 1 ? "" : "s"} encontrada{visibleClasses.length === 1 ? "" : "s"}
             </h2>
           </div>

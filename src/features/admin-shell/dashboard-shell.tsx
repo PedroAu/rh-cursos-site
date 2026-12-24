@@ -19,7 +19,7 @@ export function DashboardShell({ role, children }: { role: DashboardRole; childr
     <RhUiScope className={styles.shell}>
       <a
         href="#conteudo-principal"
-        className="fixed left-4 top-3 z-[200] -translate-y-24 rounded-tk-button bg-tk-brand px-4 py-3 font-semibold text-white shadow-lg transition focus:translate-y-0"
+        className="fixed left-4 top-3 z-200 -translate-y-24 rounded-tk-button bg-tk-brand px-4 py-3 font-semibold text-white shadow-lg transition focus:translate-y-0"
       >
         Ir para o conteúdo principal
       </a>

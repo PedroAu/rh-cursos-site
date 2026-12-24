@@ -21,7 +21,7 @@ export function CourseCard({ course, nextClass, compact = false }: CourseCardPro
 
   const cardBody = (
     <Card variant="elevated" interactive={true} size={compact ? "sm" : "md"} className="group h-full overflow-hidden transition duration-300 hover:-translate-y-1">
-      <div className={cn("relative overflow-hidden", compact ? "aspect-[16/10]" : "aspect-[1.32/1]")}>
+      <div className={cn("relative overflow-hidden", compact ? "aspect-16/10" : "aspect-[1.32/1]")}>
         <Image
           src={course.image}
           alt={course.title}
@@ -56,7 +56,7 @@ export function CourseCard({ course, nextClass, compact = false }: CourseCardPro
             <span>{course.durationLabel}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Star className="h-4 w-4 text-[var(--color-status-warning)]" />
+            <Star className="h-4 w-4 text-(--color-status-warning)" />
             <span>{course.rating.toFixed(1)} de avaliação média</span>
           </div>
           <div className="flex items-center gap-2">
@@ -83,7 +83,7 @@ export function CourseCard({ course, nextClass, compact = false }: CourseCardPro
           <button
             type="button"
             onClick={() => openQuote(course)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.04em] text-[var(--color-status-warning)] transition hover:opacity-80"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.04em] text-(--color-status-warning) transition hover:opacity-80"
           >
             <Building2 className="h-4 w-4" />
             Orçamento In Company

@@ -127,7 +127,7 @@ export function ContactPage() {
       <section className="border-b border-outline-variant bg-white">
         <div className="ea-container py-12 md:py-14">
           <div className="max-w-4xl space-y-4">
-            <h1 className="font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink">
+            <h1 className="font-tk-display text-display-large font-bold leading-tight tracking-(--tk-tracking-display) text-tk-ink">
               Fale com a RH Cursos
             </h1>
             <p className="max-w-3xl font-tk-serif text-subheading leading-relaxed text-tk-ink-muted">
@@ -150,9 +150,9 @@ export function ContactPage() {
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-tk-brand/10 text-tk-brand">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="min-w-0 break-words">
+                    <div className="min-w-0 wrap-break-word">
                       <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">{item.title}</p>
-                      <p className="mt-2 font-tk-display text-[1.35rem] font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">
+                      <p className="mt-2 font-tk-display text-[1.35rem] font-bold tracking-(--tk-tracking-display) text-tk-ink">
                         {"href" in item ? (
                           <a
                             className="underline decoration-tk-brand/30 underline-offset-4 hover:decoration-tk-brand"
@@ -212,7 +212,7 @@ export function ContactPage() {
                 <div className="h-12 w-1 rounded-full bg-tk-accent" aria-hidden />
                 <div className="space-y-1">
                   <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">Atendimento</p>
-                  <h2 className="font-tk-display text-h2-compact font-bold tracking-[var(--tk-tracking-display)] text-tk-ink">
+                  <h2 className="font-tk-display text-h2-compact font-bold tracking-(--tk-tracking-display) text-tk-ink">
                     Envie uma mensagem
                   </h2>
                 </div>

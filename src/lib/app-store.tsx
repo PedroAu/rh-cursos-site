@@ -19,6 +19,7 @@ import { getInitials } from "@/lib/get-initials";
 import { slugify } from "@/lib/utils";
 import { company } from "@/lib/company";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
+import { setRealtimeToken } from "@/lib/supabase/realtime-token";
 import { invokeFunction, isFunctionsConfigured } from "@/lib/supabase/functions-client";
 import { SESSION_REFRESH_THRESHOLD_MS } from "@/lib/auth-session";
 import * as rhCursosApi from "@/lib/supabase/rh-cursos-api";
@@ -992,6 +993,7 @@ export function AppStoreProvider({
           void fetchRealtimeToken().then((renewed) => {
             if (!active) return;
             if (renewed.status === "unauthorized") {
+              setRealtimeToken(null);
               subscriptions.splice(0).forEach((channel) => client.removeChannel(channel));
               return;
             }
@@ -999,6 +1001,7 @@ export function AppStoreProvider({
               scheduleRealtimeTokenRenewal(Date.now() + REALTIME_TOKEN_TRANSIENT_RETRY_MS + REALTIME_TOKEN_RENEWAL_MARGIN_MS);
               return;
             }
+            setRealtimeToken(renewed.accessToken);
             client.realtime.setAuth(renewed.accessToken);
             scheduleRealtimeTokenRenewal(renewed.expiresAt);
           });
@@ -1010,6 +1013,7 @@ export function AppStoreProvider({
         // sessão admin para este efeito — nenhum canal autenticado é aberto.
         if (!active || token.status !== "ok") return;
 
+        setRealtimeToken(token.accessToken);
         client.realtime.setAuth(token.accessToken);
         scheduleRealtimeTokenRenewal(token.expiresAt);
 
@@ -1066,6 +1070,8 @@ export function AppStoreProvider({
       if (realtimeTokenRenewalTimer) {
         clearTimeout(realtimeTokenRenewalTimer);
       }
+      // O JWT admin não pode sobreviver ao logout.
+      setRealtimeToken(null);
       // Cleanup todas as subscriptions
       subscriptions.forEach(channel => {
         client.removeChannel(channel);
