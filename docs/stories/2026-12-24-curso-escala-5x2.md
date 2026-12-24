@@ -26,6 +26,7 @@ Sala e endereço, critério do certificado, coffee e almoço.
 - [x] Criar a migration de catálogo.
 - [x] Cobrir com teste unitário.
 - [x] Mostrar uma única data para turma de um dia.
+- [x] Corrigir o E2E: o banco de teste compartilhado tem migrations de outras branches, que o `db push` recusava.
 - [ ] Publicar após aprovação, com escopo `full`.
 
 ## File List
@@ -34,4 +35,6 @@ Sala e endereço, critério do certificado, coffee e almoço.
 - `src/__tests__/supabase/escala-5x2-catalog.test.ts`
 - `src/views/public/CourseDetail.tsx` (turma de um dia mostra uma única data)
 - `src/__tests__/views/public/course-detail.test.tsx`
+- `.github/workflows/ci.yml` (só o job de E2E busca as migrations do banco de teste antes do `db push`)
+- `src/__tests__/ci/operational-gates.test.ts`
 - `docs/stories/2026-12-24-curso-escala-5x2.md`
