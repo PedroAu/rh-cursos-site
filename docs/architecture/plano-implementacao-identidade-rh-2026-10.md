@@ -142,7 +142,7 @@ Fixtures visuais vivem em Storybook/testes e ambientes isolados. A aplicação m
 - Axe WCAG A/AA sem violações aplicáveis e inspeção humana com leitor de tela em navegação, formulário e editor. Zero achados automatizados não declara conformidade completa.
 - Motion reduzido, contraste AA de texto/controles/estados e distinção além da cor. Não transferir o ciano da marca para texto pequeno no branco.
 - `next/image`/dimensões/sizes apropriados, imagem LCP priorizada somente quando necessário, Open Sans local com pesos limitados e `display: swap`, módulos pesados carregados sob demanda. Admin/editor/gráficos não entram no bundle inicial público.
-- Gate atual de JS: total gzip ≤ 1000 KiB e maior chunk ≤ 175 KiB (`scripts/check-bundle-size.mjs`); CSS gzip ≤ 30 KiB (`check-css-budget.mjs`). Medir o build real da story; nenhum resultado da prévia comprova esses limites.
+- Gate atual de JS: total gzip ≤ 1000 KiB e maior chunk ≤ 175 KiB (`scripts/check-bundle-size.mjs`); CSS gzip ≤ 35 KiB (`check-css-budget.mjs`; era 30 até 12/2026). Medir o build real da story; nenhum resultado da prévia comprova esses limites.
 - Medir Lighthouse mobile em build de produção nas rotas representativas antes/depois. Objetivos de release: LCP ≤ 2,5 s e CLS ≤ 0,1 em cenário comparável; regressão material exige correção ou decisão registrada. INP depende de interação/dados de campo e não deve ser declarado aprovado só por Lighthouse. Verificar limite efetivo de upload do Worker no ambiente alvo, sem assumir como atual o limite histórico do ADR-014.
 
 ### SEO e regressão
