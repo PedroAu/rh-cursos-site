@@ -8,6 +8,12 @@ export const DP_ZERO_PRODUCT = {
   price: 297,
 } as const;
 
+/**
+ * Venda direta fechada em 24/12/2026: a inscrição acontece pelo WhatsApp até o
+ * checkout por turma ficar pronto. O webhook segue ativo para cobranças já criadas.
+ */
+export const DP_ZERO_SELF_CHECKOUT_ENABLED: boolean = false;
+
 export const asaasCheckoutInputSchema = z
   .object({
     productSlug: z.literal(DP_ZERO_PRODUCT.slug),

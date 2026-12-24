@@ -819,7 +819,9 @@ export function AgendaPage() {
                             </div>
                             <Button asChild size="sm" className="min-w-[130px]">
                               <Link to={`/cursos/${entry.course.slug}`}>
-                                {isTrainingClassSoldOut(entry.trainingClass) ? "Ver curso →" : "Inscrever-se →"}
+                                {isTrainingClassSoldOut(entry.trainingClass) || entry.trainingClass.status === "Em breve"
+                                  ? "Ver curso →"
+                                  : "Inscrever-se →"}
                               </Link>
                             </Button>
                           </div>

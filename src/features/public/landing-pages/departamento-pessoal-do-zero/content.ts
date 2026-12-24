@@ -1,7 +1,10 @@
 export const DP_ZERO_SLUG = "departamento-pessoal-do-zero";
 export const DP_ZERO_LANDING_PATH = `/lp/${DP_ZERO_SLUG}`;
 export const DP_ZERO_CHECKOUT_PATH = `/lp/${DP_ZERO_SLUG}/checkout`;
-export const DP_ZERO_CTA_LABEL = "Quero começar no DP";
+export const DP_ZERO_COURSE_NAME = "Formação em RH: Departamento Pessoal";
+export const DP_ZERO_CTA_LABEL = "Escolher minha turma";
+export const DP_ZERO_CLASSES_ANCHOR = "#turmas";
+export const DP_ZERO_CLASSES_PATH = `${DP_ZERO_LANDING_PATH}/${DP_ZERO_CLASSES_ANCHOR}`;
 
 export const departmentPersonnelZeroContent = {
   audiences: [
@@ -15,7 +18,8 @@ export const departmentPersonnelZeroContent = {
     "Quem busca uma formação avançada ou especialização em um único sistema.",
     "Quem já executa todas as rotinas de DP com autonomia e precisa apenas de atualização pontual.",
     "Quem espera promessa de contratação, salário garantido ou indicação automática para vagas.",
-    "Quem não pretende realizar os exercícios e montar o projeto final."
+    "Quem não pretende realizar os exercícios e montar o projeto final.",
+    "Quem procura recrutamento e seleção, treinamento ou uma formação em todas as áreas do RH."
   ],
   outcomes: [
     "Identificar responsabilidades e documentos essenciais de Departamento Pessoal.",
@@ -54,7 +58,7 @@ export const departmentPersonnelZeroContent = {
     {
       title: "eSocial, FGTS Digital e DCTFWeb para iniciantes",
       duration: "5 horas",
-      description: "Finalidade, eventos, integração entre obrigações, prazos básicos e cuidados nos fluxos vigentes em 2026."
+      description: "Finalidade, eventos, integração entre obrigações, prazos básicos e leitura de retornos."
     },
     {
       title: "Afastamentos e rescisão contratual",
@@ -77,8 +81,8 @@ export const departmentPersonnelZeroContent = {
     "Roteiro de apresentação e respostas de entrevista"
   ],
   included: [
-    "40 horas de formação gravada e online",
-    "Plano de estudo de 30 dias",
+    "40 horas: oito módulos e projeto final",
+    "Certificado de 40 horas com o miniportfólio completo",
     "Kit de modelos editáveis de Departamento Pessoal",
     "Kit Primeira Candidatura, com currículo, LinkedIn e entrevista",
     "Checklist “Pronto para me candidatar?”"
@@ -89,8 +93,16 @@ export const departmentPersonnelZeroContent = {
       answer: "Sim. A formação começa pelos fundamentos e foi estruturada para iniciantes. As siglas e rotinas são apresentadas em sequência, e os exercícios ajudam a transformar teoria em prática. Você precisa reservar tempo para estudar e concluir as atividades."
     },
     {
+      question: "Qual é a diferença entre online e presencial?",
+      answer: "O conteúdo e as 40 horas são os mesmos. No online, você participa de quatro oficinas ao vivo, das 19h30 às 21h30, e faz o restante em estudo guiado e no projeto final. No presencial, são dez noites em Brasília, das 18h30 às 22h30."
+    },
+    {
+      question: "Este curso ensina todas as áreas do RH?",
+      answer: "Não. A formação é focada em Departamento Pessoal, a área que cuida de admissão, ponto, folha, férias e rescisão. Ela não inclui recrutamento e seleção nem treinamento."
+    },
+    {
       question: "Quarenta horas não é muito?",
-      answer: "O conteúdo foi organizado em uma Rota Essencial de 36 horas, acompanhada por um projeto final de 4 horas e um plano de estudo de 30 dias. Os exercícios se conectam às entregas do miniportfólio para reduzir retrabalho."
+      answer: "São 36 horas em oito módulos e 4 horas de projeto final. Os exercícios já viram as entregas do miniportfólio, então você não começa o projeto do zero."
     },
     {
       question: "Concluir o curso garante uma vaga?",
@@ -105,32 +117,40 @@ export const departmentPersonnelZeroContent = {
       answer: "Não. A oferta não inclui indicação ou encaminhamento para vagas. Ela prepara você para buscar oportunidades e se apresentar melhor em processos seletivos."
     },
     {
+      question: "Vou receber certificado?",
+      answer: "Sim. Para receber o certificado de 40 horas, você precisa entregar o miniportfólio completo, com as sete peças do projeto final."
+    },
+    {
+      question: "As datas podem mudar?",
+      answer: "Podem. Cada turma precisa de um número mínimo de alunos para começar. Confirme a situação da sua turma antes de organizar viagem ou folga."
+    },
+    {
       question: "Como funciona a garantia?",
-      answer: "Compras online contam com garantia de satisfação de 7 dias, dentro das condições aplicáveis ao período inicial de acesso."
+      answer: "A garantia de satisfação de 7 dias vale para as turmas online. Ela não se aplica às turmas presenciais."
     }
   ]
 } as const;
 
-// Regra editorial: não adicionar prova social, escassez, certificado ou promessa
-// profissional sem uma fonte aprovada e vinculada especificamente a este produto.
+// Regra editorial: não adicionar prova social, escassez ou promessa profissional sem
+// uma fonte aprovada e vinculada especificamente a este produto. O certificado de 40h,
+// emitido com o miniportfólio completo, foi aprovado em 22/12/2026.
 export const departmentPersonnelZeroStructuredData = {
   course: {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: "Departamento Pessoal do Zero",
-    description: "Formação gravada e online de 40 horas para aprender e simular rotinas essenciais de Departamento Pessoal e construir um miniportfólio técnico.",
+    name: DP_ZERO_COURSE_NAME,
+    description: "Formação de 40 horas, online ou presencial em Brasília, para aprender e simular rotinas essenciais de Departamento Pessoal e construir um miniportfólio técnico.",
     provider: {
       "@type": "Organization",
-      name: "Departamento Pessoal do Zero"
+      name: "RH Cursos"
     },
-    courseMode: "Online",
+    courseMode: ["Online", "Onsite"],
     timeRequired: "PT40H",
     educationalLevel: "Iniciante",
-    offers: {
-      "@type": "Offer",
-      price: "297",
-      priceCurrency: "BRL"
-    }
+    offers: [
+      { "@type": "Offer", name: "Online", price: "297.00", priceCurrency: "BRL" },
+      { "@type": "Offer", name: "Presencial em Brasília", price: "1749.90", priceCurrency: "BRL" }
+    ]
   },
   faq: {
     "@context": "https://schema.org",

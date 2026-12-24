@@ -7,7 +7,7 @@ import {
   FileCheck2,
   GraduationCap,
   Laptop,
-  LockKeyhole,
+  MessageCircle,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -18,8 +18,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { dpZeroModes } from "@/features/public/landing-pages/departamento-pessoal-do-zero/classes";
+import { DepartmentPersonnelZeroClasses } from "@/features/public/landing-pages/departamento-pessoal-do-zero/department-personnel-zero-classes";
 import { DepartmentPersonnelZeroCta } from "@/features/public/landing-pages/departamento-pessoal-do-zero/department-personnel-zero-cta";
-import { departmentPersonnelZeroContent } from "@/features/public/landing-pages/departamento-pessoal-do-zero/content";
+import {
+  DP_ZERO_COURSE_NAME,
+  departmentPersonnelZeroContent,
+} from "@/features/public/landing-pages/departamento-pessoal-do-zero/content";
 
 const approach = [
   {
@@ -64,14 +69,19 @@ export function DepartmentPersonnelZeroLandingPage() {
             </h1>
             <div className="mt-7 h-3 w-28 bg-[#ff685b]" aria-hidden="true" />
             <p className="mt-7 max-w-[48ch] text-lg font-bold leading-7 text-[#314255] sm:text-xl sm:leading-8">
-              <strong>Departamento Pessoal do Zero</strong>: aprenda as rotinas de
+              <strong>{DP_ZERO_COURSE_NAME}.</strong> Aprenda as rotinas de
               admissão, folha, férias e rescisão com exercícios e simulações para preparar sua entrada na área.
             </p>
             <DepartmentPersonnelZeroCta className="mt-8 w-full rounded-none bg-[#3156f5] font-black shadow-[7px_7px_0_#111820] hover:bg-[#2148e8] sm:w-auto" />
+            <p className="mt-4">
+              <a href="#todas-as-datas" className="inline-flex min-h-11 items-center font-black underline underline-offset-4">
+                Ver todas as datas de 2027
+              </a>
+            </p>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-black text-[#111820]">
               <span className="inline-flex items-center gap-2">
                 <Laptop className="h-5 w-5 text-[#3156f5]" aria-hidden="true" />
-                Online e gravado
+                Online ou presencial em Brasília
               </span>
               <span className="inline-flex items-center gap-2">
                 <Clock3 className="h-5 w-5 text-[#3156f5]" aria-hidden="true" />
@@ -180,6 +190,8 @@ export function DepartmentPersonnelZeroLandingPage() {
         </div>
       </section>
 
+      <DepartmentPersonnelZeroClasses />
+
       <section className="bg-[#05a5a5] py-16 text-[#111820] md:py-24">
         <div className="container grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
           <div>
@@ -217,8 +229,8 @@ export function DepartmentPersonnelZeroLandingPage() {
               </h2>
             </div>
             <p className="max-w-[46ch] text-base leading-7 text-white/75">
-              Os conteúdos de eSocial, FGTS Digital e DCTFWeb passam por
-              validação técnica final da instrutora antes do relançamento.
+              Do módulo 2 ao 7, você acompanha a mesma empregada fictícia, da
+              admissão à rescisão.
             </p>
           </div>
           <ol className="mt-12 grid gap-4 md:grid-cols-2">
@@ -270,8 +282,8 @@ export function DepartmentPersonnelZeroLandingPage() {
             <h2 className="mt-3 !font-sans text-4xl font-black leading-[0.92] tracking-[-0.05em]">Ester Lima</h2>
             <p className="mt-5 leading-7 text-[#314255]">
               A formação combina conteúdo técnico, aplicação prática e preparação
-              para processos seletivos. A instrutora conduz a rota para iniciantes
-              e valida tecnicamente os conteúdos regulatórios antes do relançamento.
+              para processos seletivos. Ester conduz as oficinas ao vivo do
+              online e as aulas presenciais.
             </p>
           </aside>
         </div>
@@ -297,18 +309,26 @@ export function DepartmentPersonnelZeroLandingPage() {
           </div>
 
           <aside className="border-[4px] border-[#111820] bg-[#fff7ea] p-7 text-[#111820] shadow-[12px_12px_0_#111820] md:p-9">
-            <p className="inline-flex bg-[#05a5a5] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#111820]">Curso avulso</p>
-            <p className="mt-8 text-sm font-bold uppercase tracking-[0.1em] text-[#314255]">Investimento por participante</p>
-            <p className="mt-2 text-6xl font-black leading-none tracking-[-0.07em]">R$ 297</p>
-            <p className="mt-4 leading-6 text-[#314255]">Parcelamento conforme o meio de pagamento disponível.</p>
+            <p className="inline-flex bg-[#05a5a5] px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-[#111820]">Investimento</p>
+            <div className="mt-7 border-b-[3px] border-[#111820] pb-6">
+              <p className="text-sm font-black uppercase tracking-[0.08em]">Online</p>
+              <p className="mt-1 text-4xl font-black leading-tight tracking-[-0.06em] sm:text-5xl">{dpZeroModes.online.price}</p>
+              <p className="mt-1 leading-6 text-[#314255]">Quatro oficinas ao vivo, estudo guiado e projeto final.</p>
+            </div>
+            <div className="mt-6">
+              <p className="text-sm font-black uppercase tracking-[0.08em]">Presencial em Brasília</p>
+              <p className="mt-1 text-4xl font-black leading-tight tracking-[-0.06em] sm:text-5xl">{dpZeroModes.presencial.price}</p>
+              <p className="mt-1 leading-6 text-[#314255]">Dez noites de aula, com até 20 alunos por turma.</p>
+            </div>
+            <p className="mt-4 leading-6 text-[#314255]">Valor por participante. Parcelamento conforme o meio de pagamento disponível.</p>
             <div className="mt-7 border-y-[3px] border-[#111820] py-5">
               <p className="font-black">Garantia de satisfação de 7 dias</p>
-              <p className="mt-2 text-sm leading-6 text-[#314255]">Para compras online, dentro das condições aplicáveis ao período inicial de acesso.</p>
+              <p className="mt-2 text-sm leading-6 text-[#314255]">Vale para as turmas online. Não se aplica às turmas presenciais.</p>
             </div>
             <DepartmentPersonnelZeroCta className="mt-8 w-full rounded-none bg-[#ff685b] font-black text-[#111820] shadow-[6px_6px_0_#111820] hover:bg-[#f75a4d]" />
             <p className="mt-6 flex items-start gap-2 text-xs leading-5 text-[#314255]">
-              <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              Inscrição e pagamento em ambiente seguro.
+              <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              A inscrição começa pelo WhatsApp da RH Cursos.
             </p>
           </aside>
         </div>
