@@ -61,7 +61,7 @@ const BLOG_ADMIN_SELECT = "id,titulo,slug,resumo,conteudo,categoria,tags,autor,p
 type AdminMutation =
   | { resource: ResourceKey; action: "list" }
   | { resource: ResourceKey; action: "create"; payload: Record<string, unknown> }
-  | { resource: ResourceKey; action: "upsert"; payload: Record<string, unknown> }
+  | { resource: ResourceKey; action: "upsert"; payload: Record<string, unknown>; keepFilledSeats?: boolean }
   | { resource: "blog"; action: "save-draft"; payload: Record<string, unknown> }
   | { resource: "blog"; action: "save-content"; payload: Record<string, unknown> }
   | { resource: "blog"; action: "submit-review" | "schedule" | "publish" | "archive" | "restore"; id: string; scheduledAt?: string }
@@ -222,7 +222,14 @@ function validateMutation(mutation: AdminMutation): string | null {
 
     const p = mutation.payload;
     if (mutation.resource === "courses") mutation.payload = courseSchema.parse(p);
-    else if (mutation.resource === "classes") mutation.payload = classSchema.parse(p);
+    else if (mutation.resource === "classes") {
+      mutation.payload = classSchema.parse(p);
+      // A tela manda o contador mesmo sem alteração, porque a versão anterior
+      // desta função grava 0 quando ele falta. Aqui ele é descartado.
+      if ("keepFilledSeats" in mutation && mutation.keepFilledSeats === true && mutation.payload.id) {
+        delete mutation.payload.manualFilledSeats;
+      }
+    }
     else if (mutation.resource === "coursePublicContent") mutation.payload = coursePublicContentSchema.parse(p);
     else if (mutation.resource === "students") mutation.payload = studentSchema.parse(p);
     else if (mutation.resource === "leads") mutation.payload = leadSchema.parse(p);
