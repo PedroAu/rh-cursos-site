@@ -1,12 +1,13 @@
--- Story REC-105 — reserva de vaga atômica em registrar_inscricao_publica
--- Cobre a migration 20260716100000_rec105_atomic_enrollment.sql.
+-- Story REC-105 — ocupação atômica de vaga (FND-12, FR-03, NFR-05).
+-- A pré-inscrição não reserva vaga (20261222120000); a capacidade é garantida
+-- em admin_alterar_status_inscricao.
 --
 -- IMPORTANTE — limitação declarada explicitamente (ver story e relatório):
 -- este arquivo pgTAP roda em uma única conexão/transação (begin ... rollback
 -- ao final), então NÃO exercita concorrência real (duas conexões distintas
 -- disputando a mesma vaga ao mesmo tempo). Aqui validamos a lógica de forma
--- SEQUENCIAL: ocupar a última vaga com uma inscrição e confirmar que a
--- tentativa seguinte falha com o erro correto de "sem vaga" (P0003), sem
+-- SEQUENCIAL: ocupar a última vaga com uma confirmação e verificar que a
+-- tentativa seguinte falha com o erro correto de "sem vaga", sem
 -- deixar vagas_preenchidas exceder vagas_total. A concorrência real (duas
 -- chamadas simultâneas de processos distintos via psql) é exercitada
 -- separadamente em scripts/test-db-rec105-concurrency.mjs, documentado no
@@ -14,7 +15,7 @@
 
 begin;
 
-select plan(10);
+select plan(12);
 
 insert into public.curso (
   id,
@@ -91,7 +92,7 @@ on conflict (id) do update set
   status = 'PoucasVagas',
   deleted_at = null;
 
--- 1) A última vaga é ocupada com sucesso e retorna código opaco.
+-- 1-3) Com uma vaga livre, duas pessoas se pré-inscrevem sem ocupá-la.
 select matches(
   public.registrar_inscricao_publica(
       'Pessoa REC-105 Primeira',
@@ -103,32 +104,74 @@ select matches(
       'PF',
       'rec105-class',
       'Pessoa física',
-      'Pix',
-      'Ocupa a última vaga'
+      null,
+      'primeira'
     ),
   '^[0-9a-f]{16}$',
-  'primeira inscrição ocupa a última vaga e retorna código opaco'
+  'primeira pré-inscrição retorna código opaco'
 );
 
--- 2) vagas_preenchidas foi incrementada exatamente para o total (4 -> 5).
+select matches(
+  public.registrar_inscricao_publica(
+      'Pessoa REC-105 Segunda',
+      'rec-105-segunda@rhcursos.test',
+      '12345678902',
+      '61999990001',
+      '',
+      '',
+      'PF',
+      'rec105-class',
+      'Pessoa física',
+      null,
+      'segunda'
+    ),
+  '^[0-9a-f]{16}$',
+  'segunda pré-inscrição também é aceita'
+);
+
+select is(
+  (select vagas_preenchidas from public.turma where id = 'rec105-class'),
+  4,
+  'pré-inscrições não ocupam vaga'
+);
+
+-- 4-6) A confirmação ocupa a última vaga e a turma fecha.
+select lives_ok(
+  $$select public.admin_alterar_status_inscricao((select i.id from public.inscricao i join public.aluno a on a.id = i.aluno_id
+      where a.email = 'rec-105-primeira@rhcursos.test' and i.turma_id = 'rec105-class'), 'Confirmada')$$,
+  'confirmação ocupa a última vaga'
+);
+
 select is(
   (select vagas_preenchidas from public.turma where id = 'rec105-class'),
   5,
-  'vagas_preenchidas reflete exatamente 1 reserva bem-sucedida'
+  'vagas_preenchidas reflete exatamente 1 confirmação'
 );
 
--- 3) A turma some da elegibilidade pública ao esgotar (trigger sync_turma_status).
 select is(
   (select status::text from public.turma where id = 'rec105-class'),
   'Encerrada',
   'trigger sync_turma_status fecha a turma ao esgotar vagas'
 );
 
--- 4) A próxima tentativa (aluno diferente) é rejeitada com o erro correto de
--- "sem vaga" — não overbooking, não uma exceção genérica. Como a turma já
--- está com status 'Encerrada' após o passo 3, o teste força novamente
--- 'PoucasVagas' com vagas_preenchidas = vagas_total para isolar
--- especificamente o ramo de capacidade (P0003) do ramo de status (P0002).
+-- 7-8) Sem overbooking na confirmação seguinte.
+select throws_ok(
+  $$select public.admin_alterar_status_inscricao((select i.id from public.inscricao i join public.aluno a on a.id = i.aluno_id
+      where a.email = 'rec-105-segunda@rhcursos.test' and i.turma_id = 'rec105-class'), 'Confirmada')$$,
+  'RH409',
+  'Turma sem vagas disponíveis.',
+  'segunda confirmação recebe conflito coerente'
+);
+
+select is(
+  (select status_inscricao::text from public.inscricao where id = (select i.id from public.inscricao i join public.aluno a on a.id = i.aluno_id
+      where a.email = 'rec-105-segunda@rhcursos.test' and i.turma_id = 'rec105-class')),
+  'Pendente',
+  'confirmação recusada mantém a inscrição pendente'
+);
+
+-- 9) Turma cheia recusa novas pré-inscrições sem criar aluno. O status é
+-- forçado para isolar o ramo de capacidade (P0003) do ramo de status (P0002).
 update public.turma
    set status = 'PoucasVagas'
  where id = 'rec105-class';
@@ -136,55 +179,32 @@ update public.turma
 select throws_ok(
   $$
     select public.registrar_inscricao_publica(
-      'Pessoa REC-105 Segunda',
-      'rec-105-segunda@rhcursos.test',
-      '12345678902',
-      '61999990002',
+      'Pessoa REC-105 Terceira',
+      'rec-105-terceira@rhcursos.test',
+      '12345678904',
+      '61999990001',
       '',
       '',
       'PF',
       'rec105-class',
       'Pessoa física',
-      'Pix',
-      'Tenta ocupar vaga inexistente'
+      null,
+      'terceira'
     );
   $$,
   'P0003',
   'Turma sem vagas disponíveis.',
-  'segunda tentativa (aluno diferente, sem vaga real) recebe conflito coerente'
+  'turma cheia recusa pré-inscrição'
 );
 
--- 5) vagas_preenchidas não foi alterada pela tentativa rejeitada (sem overbooking).
-select is(
-  (select vagas_preenchidas from public.turma where id = 'rec105-class'),
-  5,
-  'tentativa rejeitada nao incrementa vagas_preenchidas'
-);
-
--- 6) A tentativa rejeitada não criou aluno nem inscrição (reserva e escrita
--- de negócio são atômicas: nada é criado quando a reserva falha).
 select ok(
   not exists (
-    select 1 from public.aluno where lower(email) = 'rec-105-segunda@rhcursos.test'
+    select 1 from public.aluno where lower(email) = 'rec-105-terceira@rhcursos.test'
   ),
   'tentativa rejeitada nao cria registro de aluno orfao'
 );
 
-select ok(
-  not exists (
-    select 1
-    from public.inscricao i
-    join public.aluno a on a.id = i.aluno_id
-    where lower(a.email) = 'rec-105-segunda@rhcursos.test'
-      and i.turma_id = 'rec105-class'
-  ),
-  'tentativa rejeitada nao cria inscricao'
-);
-
--- 7) Reserva de vaga é desfeita junto com a exceção de duplicidade (P0004):
--- uma segunda tentativa do MESMO aluno já inscrito não deve consumir vaga,
--- mesmo que a reserva atômica tenha sido aplicada antes da checagem de
--- duplicidade. Reabre 1 vaga para o teste.
+-- 11) Duplicidade continua rejeitada com vaga disponível.
 update public.turma
    set vagas_preenchidas = 4,
        status = 'PoucasVagas'
@@ -202,26 +222,16 @@ select throws_ok(
       'PF',
       'rec105-class',
       'Pessoa física',
-      'Pix',
-      'Tentativa duplicada'
+      null,
+      'duplicada'
     );
   $$,
   'P0004',
   'Aluno já possui inscrição ativa nesta turma.',
-  'duplicidade continua rejeitada mesmo apos reserva atomica de vaga'
+  'duplicidade continua rejeitada'
 );
 
--- 8) A vaga reservada durante a tentativa duplicada (abortada) foi desfeita
--- junto com o rollback da exceção: vagas_preenchidas volta ao valor anterior
--- à chamada (4), confirmando que a reserva não vaza para fora da transação
--- da chamada que falhou.
-select is(
-  (select vagas_preenchidas from public.turma where id = 'rec105-class'),
-  4,
-  'reserva de vaga da tentativa duplicada e desfeita junto com a excecao P0004'
-);
-
--- 9) Turma inexistente continua rejeitada com o erro correto (regressão).
+-- 12) Turma inexistente continua rejeitada com o erro correto (regressão).
 select throws_ok(
   $$
     select public.registrar_inscricao_publica(
