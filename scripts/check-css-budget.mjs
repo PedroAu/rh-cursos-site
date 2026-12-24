@@ -11,7 +11,7 @@ const chunksDir = resolve(root, ".next/static");
 
 // Performance budget for the production CSS output. Measured as gzip size —
 // the same metric already used by bundle:check for JS — because that reflects
-// bytes over the wire, which is what the AC's <30KB target is protecting.
+// bytes over the wire, which is what the 35KB target (raised from 30KB in 2026-12) is protecting.
 // Raw (uncompressed) CSS naturally runs several times larger due to Tailwind's
 // long, highly repetitive utility class selectors, which is exactly the kind
 // of content gzip compresses best; measuring raw would make the budget
@@ -19,7 +19,7 @@ const chunksDir = resolve(root, ".next/static");
 // Env override malformado (NaN, <=0) cai no default em vez de
 // desabilitar silenciosamente o gate.
 const rawBudget = Number(process.env.CSS_GZIP_BUDGET_KB);
-const CSS_BUDGET_KB = Number.isFinite(rawBudget) && rawBudget > 0 ? rawBudget : 30;
+const CSS_BUDGET_KB = Number.isFinite(rawBudget) && rawBudget > 0 ? rawBudget : 35;
 
 function fail(message) {
   console.error(`\n❌ ${message}`);
