@@ -33,4 +33,4 @@ Página aprovada pelo usuário em 22/12/2026. Em 24/12/2026 o usuário pediu par
 - `src/features/public/landing-pages/departamento-pessoal-do-zero/*`
 - `src/lib/course-campaigns.ts`, `src/lib/seo.ts`, `src/lib/payments/asaas/contracts.ts`
 - `src/views/public/CourseDetail.tsx`, `Courses.tsx`, `Agenda.tsx`
-- `supabase/migrations/20261224120000_formacao_rh_dp_catalogo_2027.sql`
+- `supabase/migrations/20261224190000_formacao_rh_dp_catalogo_2027.sql`

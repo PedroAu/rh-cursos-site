@@ -1,21 +1,13 @@
 #!/usr/bin/env node
-// REC-105 — teste de concorrência REAL para a reserva atômica de vaga em
-// public.registrar_inscricao_publica (FND-12, FR-03, NFR-05).
+// REC-105 — teste de concorrência REAL pela última vaga (FND-12, FR-03, NFR-05).
 //
-// Diferença deliberada em relação a scripts/test-db-concurrency.mjs (EP12):
-// aquele script dispara duas chamadas concorrentes com o MESMO e-mail, o que
-// testa a prevenção de inscrição duplicada (P0004) — a corrida ali é
-// resolvida pela restrição de unicidade "aluno já inscrito", não pela
-// disputa por vaga. Este script dispara duas chamadas concorrentes com
-// e-mails DIFERENTES contra uma turma com exatamente 1 vaga restante, o que
-// exercita especificamente a disputa pela última vaga (overbooking).
+// A pré-inscrição não reserva vaga, então a disputa acontece na confirmação:
+// duas chamadas concorrentes a admin_alterar_status_inscricao, para pessoas
+// diferentes, numa turma com exatamente 1 vaga restante. scripts/
+// test-db-concurrency.mjs cobre a corrida de duplicidade (mesmo e-mail).
 //
-// Abordagem: dois processos `psql` distintos (duas conexões reais ao
-// Postgres local), disparados via Promise.all para maximizar a chance de
-// colisão real na janela entre a checagem de capacidade e o incremento.
-// pgTAP roda tudo em uma única conexão/transação por padrão, por isso não
-// consegue exercitar concorrência real — daí a necessidade deste script
-// separado (mesma abordagem já adotada por scripts/test-db-concurrency.mjs).
+// São dois processos `psql` (duas conexões reais), disparados via Promise.all.
+// pgTAP roda numa única conexão e não exercita concorrência.
 
 import { spawn } from "node:child_process";
 
@@ -138,95 +130,59 @@ async function cleanup() {
   );
 }
 
+function confirmSql(targetEmail) {
+  return `
+    select public.admin_alterar_status_inscricao(
+      (select i.id from public.inscricao i join public.aluno a on a.id = i.aluno_id
+        where lower(a.email) = lower('${targetEmail}') and i.turma_id = '${turmaId}'),
+      'Confirmada'
+    );
+  `;
+}
+
+async function vagas() {
+  return Number(await scalar(`select vagas_preenchidas from public.turma where id = '${turmaId}';`));
+}
+
 async function main() {
   await cleanup();
   await setup();
 
   try {
-    const [resultA, resultB] = await Promise.all([
-      runPsql(enrollmentSql(emailA, "A"), { allowFailure: true }),
-      runPsql(enrollmentSql(emailB, "B"), { allowFailure: true }),
+    await runPsql(enrollmentSql(emailA, "A"));
+    await runPsql(enrollmentSql(emailB, "B"));
+    assert((await vagas()) === 4, "Pré-inscrições não deveriam ocupar vaga.");
+
+    const results = await Promise.all([
+      runPsql(confirmSql(emailA), { allowFailure: true }),
+      runPsql(confirmSql(emailB), { allowFailure: true }),
     ]);
 
-    const results = [resultA, resultB];
     const successes = results.filter((r) => r.code === 0);
     const failures = results.filter((r) => r.code !== 0);
 
     assert(
       successes.length === 1,
-      `Esperava exatamente 1 sucesso na disputa pela última vaga; obtidos ${successes.length}.`
-    );
-    assert(
-      failures.length === 1,
-      `Esperava exatamente 1 conflito coerente na disputa pela última vaga; obtidos ${failures.length}.`
+      `Esperava exatamente 1 confirmação da última vaga; obtidas ${successes.length}.`
     );
 
-    // O turma-alvo tem exatamente 1 vaga restante: quem vencer a reserva
-    // atômica leva vagas_preenchidas a igualar vagas_total, e o trigger
-    // `sync_turma_status` (before update of vagas_preenchidas) fecha a turma
-    // para 'Encerrada' na MESMA transação/commit do vencedor. Quando a
-    // atualização do perdedor, bloqueada pelo lock de linha, é reavaliada
-    // após o commit do vencedor, ela já enxerga status='Encerrada' — por
-    // isso o diagnóstico pós-falha desta corrida específica (disputa pela
-    // ÚLTIMA vaga) relata determinística e corretamente P0002 ("Turma não
-    // está disponível para inscrição"), não P0003 ("Turma sem vagas
-    // disponíveis."). Ambos são conflitos coerentes de falta de capacidade
-    // (nenhum overbooking ocorre em nenhum dos dois); P0003 só apareceria
-    // isoladamente se a turma tivesse vagas_preenchidas < vagas_total mas
-    // sem nenhuma vaga "verdadeira" fosse possível — cenário não aplicável
-    // quando o próprio esgotamento fecha a turma. O teste sequencial em
-    // supabase/tests/database/rec-105-atomic-enrollment.test.sql isola o
-    // ramo P0003 manualmente (reabrindo o status) justamente para cobrir
-    // esse branch específico do código sem depender do trigger.
     const failureOutput = `${failures[0].stdout}\n${failures[0].stderr}`;
     assert(
-      /turma sem vagas dispon[íi]veis|turma n[ãa]o est[áa] dispon[íi]vel para inscri[çc][ãa]o/i.test(
-        failureOutput
-      ),
-      `Conflito da disputa por vaga não retornou um erro coerente de falta de capacidade (P0002/P0003): ${
-        failureOutput || "(sem saída)"
-      }`
-    );
-    assert(
-      !/duplicate key|já possui inscrição/i.test(failureOutput),
-      `Conflito inesperado por duplicidade (P0004) em vez de disputa por capacidade (P0002/P0003): ${failureOutput}`
+      /turma sem vagas dispon[íi]veis/i.test(failureOutput),
+      `Conflito inesperado na disputa por vaga: ${failureOutput || "(sem saída)"}`
     );
 
-    const alunoCount = Number(
+    const confirmed = Number(
       await scalar(
-        `select count(*) from public.aluno where lower(email) in (lower('${emailA}'), lower('${emailB}'));`
+        `select count(*) from public.inscricao where turma_id = '${turmaId}' and status_inscricao = 'Confirmada';`
       )
     );
-    const inscricaoCount = Number(
-      await scalar(`
-        select count(*)
-        from public.inscricao i
-        join public.aluno a on a.id = i.aluno_id
-        where lower(a.email) in (lower('${emailA}'), lower('${emailB}'))
-          and i.turma_id = '${turmaId}'
-          and i.status_inscricao <> 'Cancelada';
-      `)
-    );
-    const vagasPreenchidas = Number(
-      await scalar(`select vagas_preenchidas from public.turma where id = '${turmaId}';`)
-    );
+    const filled = await vagas();
 
-    assert(
-      alunoCount === 1,
-      `Esperava exatamente 1 aluno persistido (o vencedor da disputa); obtidos ${alunoCount}. O perdedor não deve deixar registro órfão.`
-    );
-    assert(
-      inscricaoCount === 1,
-      `Esperava exatamente 1 inscrição ativa na turma disputada; obtidas ${inscricaoCount} (overbooking).`
-    );
-    assert(
-      vagasPreenchidas === 5,
-      `Esperava vagas_preenchidas=5 (4 originais + 1 reserva vencedora); obtido ${vagasPreenchidas}.`
-    );
+    assert(confirmed === 1, `Esperava 1 inscrição confirmada; obtidas ${confirmed} (overbooking).`);
+    assert(filled === 5, `Esperava vagas_preenchidas=5; obtido ${filled}.`);
 
-    console.log(
-      "✅ REC-105: disputa concorrente real pela última vaga produziu exatamente 1 sucesso e 1 conflito coerente (P0002/P0003), sem overbooking."
-    );
+    console.log("✅ REC-105: duas confirmações concorrentes pela última vaga, sem overbooking.");
   } finally {
     await cleanup();
   }
