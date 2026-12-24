@@ -219,8 +219,8 @@ select is(
 
 select is(
   (select vagas_preenchidas::int from public.turma where id = 'ep12-class-open'),
-  (select vagas_antes + 1 from ep12_ctx),
-  'vagas da turma incrementam apenas uma vez'
+  (select vagas_antes from ep12_ctx),
+  'pré-inscrição não altera as vagas da turma'
 );
 
 insert into auth.users (

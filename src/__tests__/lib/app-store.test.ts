@@ -1410,6 +1410,60 @@ describe("AppStoreProvider and hooks", () => {
     await waitFor(() => expect(harness.store.enrollments).toHaveLength(0));
   });
 
+  it("keeps the class seat counter in step with the server after enrollment changes", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockImplementation(async () =>
+      new Response(JSON.stringify({ ok: true, data: { id: "enrollment-db-1" } }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    const harness = renderStore(
+      { role: "admin", email: "admin@example.com", name: "Admin" },
+      {
+        classes: [{ ...mockClasses[0]!, manualFilledSeats: 0, filledSeats: 0, availableSeats: 30 }],
+        enrollments: [{ ...mocks.data.mockEnrollments[0]!, status: "Pendente" }],
+      } as Parameters<typeof AppStoreProvider>[0]["initialData"],
+      false,
+    );
+    const enrollmentId = harness.store.enrollments[0]!.id;
+    // O formulário da turma regrava manualFilledSeats: ele precisa ser o total do banco.
+    const seats = () => {
+      const item = harness.store.classes.find((entry) => entry.id === mockClasses[0]!.id)!;
+      return [item.manualFilledSeats, item.filledSeats, item.availableSeats];
+    };
+    const changeStatus = (status: Enrollment["status"]) =>
+      act(async () => {
+        await harness.store.updateEnrollmentStatus(enrollmentId, status);
+      });
+
+    await changeStatus("Confirmada");
+    expect(seats()).toEqual([1, 1, 29]);
+    await changeStatus("Concluída");
+    expect(seats()).toEqual([1, 1, 29]);
+    await changeStatus("Cancelada");
+    expect(seats()).toEqual([0, 0, 30]);
+
+    const payload = buildEnrollmentPayload(harness.store);
+    await act(async () => {
+      await harness.store.createEnrollmentAdmin({ ...payload, classId: mockClasses[0]!.id, paymentMethod: "Pix" });
+    });
+    expect(seats()).toEqual([1, 1, 29]);
+    await act(async () => {
+      await harness.store.deleteEnrollment("enrollment-db-1");
+    });
+    expect(seats()).toEqual([0, 0, 30]);
+
+    await changeStatus("Confirmada");
+    mocks.invokeFunction.mockImplementation(async () =>
+      new Response(JSON.stringify({ error: "Falhou" }), { status: 500, headers: { "Content-Type": "application/json" } }),
+    );
+    await act(async () => {
+      await expect(harness.store.deleteEnrollment(enrollmentId)).rejects.toThrow();
+    });
+    expect(seats()).toEqual([1, 1, 29]);
+  });
+
   it("upserts, duplicates, and deletes courses through exported store actions", async () => {
     const harness = renderStore();
     const initialCourseCount = harness.store.courses.length;

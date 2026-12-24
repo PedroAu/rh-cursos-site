@@ -509,11 +509,21 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
       if (error) throw error;
     }
     if (mutation.resource === "enrollments") {
-      const { error } = await supabase
-        .from("inscricao")
-        .update({ status_inscricao: toDbEnrollmentStatus(mutation.status) })
-        .eq("id", mutation.id);
-      if (error) throw error;
+      // A RPC ajusta as vagas da turma na mesma transação da troca de status.
+      const { error } = await supabase.rpc("admin_alterar_status_inscricao", {
+        p_inscricao_id: mutation.id,
+        p_status: toDbEnrollmentStatus(mutation.status),
+      });
+      if (error) {
+        if (error.code === "RH404") {
+          throw new AdminResourceError("Inscrição não encontrada.", 404);
+        }
+        // P0003: teto de reservas pendentes do checkout, aplicado por gatilho.
+        if (error.code === "RH409" || error.code === "P0003") {
+          throw new AdminResourceError(error.message, 409);
+        }
+        throw error;
+      }
     }
     return { skipped: false };
   }
