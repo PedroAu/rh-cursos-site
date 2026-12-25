@@ -5,6 +5,7 @@ import { render, screen, waitFor } from "@/__tests__/utils";
 import { CourseDetailPage } from "@/views/public/CourseDetail";
 
 const mocks = vi.hoisted(() => ({
+  pathSlug: "curso-teste",
   params: new URLSearchParams("checkout=1"),
   setSearchParams: vi.fn(),
   navigate: vi.fn(),
@@ -88,7 +89,7 @@ vi.mock("@/lib/router-compat", () => ({
   Link: ({ to, children }: { to: string; children: React.ReactNode }) => <a href={to}>{children}</a>,
   useLocation: () => ({ pathname: "/cursos/curso-teste", search: "?checkout=1", state: null }),
   useNavigate: () => mocks.navigate,
-  useParams: () => ({ slug: "curso-teste" }),
+  useParams: () => ({ slug: mocks.pathSlug }),
   useSearchParams: () => [mocks.params, mocks.setSearchParams]
 }));
 
@@ -346,5 +347,23 @@ describe("CourseDetailPage", () => {
     // A descrição nunca deve ser um objetivo de índice descasado — usa o resumo do curso.
     expect(screen.queryByText("Objetivo 1")).not.toBeInTheDocument();
     expect(screen.queryByText("Objetivo 2")).not.toBeInTheDocument();
+  });
+
+  it("leva cursos com página de vendas própria às turmas, sem pré-inscrição", () => {
+    mocks.params = new URLSearchParams();
+    const original = mockStore.courses[0];
+    mockStore.courses[0] = { ...original, slug: "departamento-pessoal-do-zero" };
+    mocks.pathSlug = "departamento-pessoal-do-zero";
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getByRole("link", { name: /Escolher turma/ })).toHaveAttribute(
+        "href",
+        "/lp/departamento-pessoal-do-zero/#turmas"
+      );
+      expect(screen.queryByRole("button", { name: "Enviar pré-inscrição" })).not.toBeInTheDocument();
+    } finally {
+      mockStore.courses[0] = original;
+      mocks.pathSlug = "curso-teste";
+    }
   });
 });

@@ -44,6 +44,11 @@ export function getPublicCourseName(title: string) {
     return expanded;
   }
 
+  // Nome próprio aprovado: deve aparecer sempre completo e sem prefixo.
+  if (/^formação em RH:/i.test(expanded)) {
+    return expanded;
+  }
+
   if (/^curso\b/i.test(expanded)) {
     // Preserve natural constructions such as "Curso Prático" and
     // "Curso Completo". Replacing every leading "Curso" with "Curso de"
@@ -116,8 +121,8 @@ const courseSeoBySlug: Readonly<Record<string, { title: string; description: str
     description: "Aprofunde dashboards, relatórios e gestão orçamentária no Tesouro Gerencial. Confira conteúdo, carga horária e turmas."
   },
   "departamento-pessoal-do-zero": {
-    title: "Curso de Departamento Pessoal do Zero | RH Cursos",
-    description: "Inicie sua formação em Departamento Pessoal. Conheça conteúdo, atividades, carga horária e condições do curso."
+    title: "Formação em RH: Departamento Pessoal | RH Cursos",
+    description: "Curso de 40 horas para começar em Departamento Pessoal, com prática simulada e miniportfólio. Turmas online e presenciais em Brasília em 2027."
   }
 };
 

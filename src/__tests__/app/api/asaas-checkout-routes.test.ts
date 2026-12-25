@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  selfCheckout: { enabled: true },
   checkRateLimit: vi.fn(),
   rpc: vi.fn(),
   createCheckout: vi.fn(),
@@ -46,6 +47,13 @@ vi.mock("@/lib/payments/asaas/client", () => ({
 
 vi.mock("@/lib/payments/asaas/url-policy", () => ({
   isAllowedAsaasCheckoutUrl: (...args: unknown[]) => mocks.allowedUrl(...args),
+}));
+
+vi.mock("@/lib/payments/asaas/contracts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/payments/asaas/contracts")>()),
+  get DP_ZERO_SELF_CHECKOUT_ENABLED() {
+    return mocks.selfCheckout.enabled;
+  },
 }));
 
 vi.mock("@/lib/payments/asaas/webhook-auth", () => ({
@@ -108,6 +116,7 @@ function startResponse() {
 describe("Asaas checkout and webhook routes", () => {
   beforeEach(() => {
     process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role-test";
+    mocks.selfCheckout.enabled = true;
     mocks.checkRateLimit.mockReset();
     mocks.checkRateLimit.mockResolvedValue({ allowed: true, remaining: 4, retryAfter: 0 });
     mocks.rpc.mockReset();
@@ -122,6 +131,16 @@ describe("Asaas checkout and webhook routes", () => {
     mocks.allowedUrl.mockReturnValue(true);
     mocks.validWebhookToken.mockReset();
     mocks.validWebhookToken.mockReturnValue(true);
+  });
+
+  it("recusa novas cobranças com o formulário fechado, sem tocar no banco nem no Asaas", async () => {
+    mocks.selfCheckout.enabled = false;
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(410);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.createCheckout).not.toHaveBeenCalled();
   });
 
   it("executes start → Asaas POST → URL validation → bind before returning the URL", async () => {

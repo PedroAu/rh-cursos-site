@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { checkoutQuery, type EnrollmentAttribution } from "@edge/_shared/enrollment-attribution";
+import { getCampaignClassesPath } from "@/lib/course-campaigns";
 import { getPublicCourseName } from "@/lib/seo";
 import { useAppStore } from "@/lib/app-store";
 import {
@@ -395,9 +396,10 @@ export function CourseDetailPage({
     secondaryLabel: courseContent?.corporateCta?.secondaryLabel ?? "Solicitar proposta",
     secondaryHref: courseContent?.corporateCta?.secondaryHref ?? "/in-company#quote-form"
   };
-  const canStartEnrollment = Boolean(selectedClass && isEnrollmentClassOpen(selectedClass));
-  const primaryCtaLabel = canStartEnrollment ? "Enviar pré-inscrição →" : "Manifestar interesse →";
-  const primaryCtaHref = canStartEnrollment ? startCheckoutHref : "/falar-com-especialista";
+  const campaignPath = getCampaignClassesPath(course.slug);
+  const canStartEnrollment = !campaignPath && Boolean(selectedClass && isEnrollmentClassOpen(selectedClass));
+  const primaryCtaLabel = campaignPath ? "Escolher turma →" : canStartEnrollment ? "Enviar pré-inscrição →" : "Manifestar interesse →";
+  const primaryCtaHref = campaignPath ?? (canStartEnrollment ? startCheckoutHref : "/falar-com-especialista");
 
   const handleClassOptionKeyDown = (event: KeyboardEvent<HTMLButtonElement>, classId: string) => {
     if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(event.key)) {
@@ -740,7 +742,9 @@ export function CourseDetailPage({
                       {sidebarCopy.nextClassesLabel}
                     </div>
                     <div className="mt-1 text-caption text-tk-ink-muted">
-                      {openClassesCount} {openClassesCount === 1 ? "turma aberta" : "turmas abertas"} no calendário
+                      {openClassesCount === 0 && courseClasses.length > 0
+                        ? `${courseClasses.length} ${courseClasses.length === 1 ? "turma prevista" : "turmas previstas"} no calendário`
+                        : `${openClassesCount} ${openClassesCount === 1 ? "turma aberta" : "turmas abertas"} no calendário`}
                     </div>
                     <div className="mt-3 grid gap-2" role="radiogroup" aria-label="Escolha a turma">
                       {courseClasses.length ? (
@@ -819,7 +823,7 @@ export function CourseDetailPage({
                       </Button>
                     ) : (
                       <Button asChild size="lg" className="mt-5 w-full bg-tk-brand text-white hover:bg-tk-brand-hover hover:text-white">
-                        <Link to={primaryCtaHref} aria-label="Manifestar interesse">
+                        <Link to={primaryCtaHref} aria-label={campaignPath ? "Escolher turma" : "Manifestar interesse"}>
                           {primaryCtaLabel}
                         </Link>
                       </Button>
@@ -841,7 +845,7 @@ export function CourseDetailPage({
                           <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
                             <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
                           </span>
-                          <span>A pré-inscrição será analisada antes de qualquer confirmação de vaga.</span>
+                          <span>{campaignPath ? "A inscrição é feita pelo WhatsApp da RH Cursos." : "A pré-inscrição será analisada antes de qualquer confirmação de vaga."}</span>
                         </div>
                         <div className="flex items-start gap-3">
                           <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
@@ -853,7 +857,7 @@ export function CourseDetailPage({
                           <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
                             <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
                           </span>
-                          <span>Escolha da turma preservada no envio da pré-inscrição.</span>
+                          <span>{campaignPath ? "A vaga só é confirmada pela equipe." : "Escolha da turma preservada no envio da pré-inscrição."}</span>
                         </div>
                       </div>
                     </div>

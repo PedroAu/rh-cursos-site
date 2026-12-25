@@ -8,7 +8,10 @@ import {
   createAsaasCheckout,
 } from "@/lib/payments/asaas/client";
 import { AsaasConfigError, getAsaasConfig } from "@/lib/payments/asaas/config";
-import { asaasCheckoutInputSchema } from "@/lib/payments/asaas/contracts";
+import {
+  DP_ZERO_SELF_CHECKOUT_ENABLED,
+  asaasCheckoutInputSchema,
+} from "@/lib/payments/asaas/contracts";
 import { isAllowedAsaasCheckoutUrl } from "@/lib/payments/asaas/url-policy";
 import { buildRateLimitKey, checkRateLimit, clientIp, rateLimitConfigs } from "@/lib/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -70,6 +73,10 @@ async function markDeterministicFailure(admin: AdminClient, paymentId: string) {
 }
 
 export async function POST(request: Request) {
+  if (!DP_ZERO_SELF_CHECKOUT_ENABLED) {
+    return json({ error: "Este formulário foi encerrado. Fale com a RH Cursos pelo WhatsApp." }, { status: 410 });
+  }
+
   let config;
   try {
     config = getAsaasConfig();
