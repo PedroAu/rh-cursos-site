@@ -13,7 +13,7 @@ import { useHotkey } from "@/hooks/use-hotkey";
 import { useAppStore } from "@/lib/app-store";
 import { getPublicCourseName } from "@/lib/seo";
 import { normalizeSearchText } from "@/lib/search-normalization";
-import { getDisplayableEnrollmentClasses, getOpenEnrollmentClasses, resolveDisplayPrice } from "@/lib/enrollment-class-resolution";
+import { getDisplayableEnrollmentClasses, getOpenEnrollmentClasses, resolveDisplayPrice, resolveDurationLabel } from "@/lib/enrollment-class-resolution";
 import { PUBLIC_COURSE_STATUSES } from "@/lib/domain/course-enums";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { cn, currency, parseDate } from "@/lib/utils";
@@ -413,7 +413,7 @@ function CatalogSessionCard({ entry }: { entry: CatalogEntry }) {
           )}
           <div className="flex items-center gap-2">
             <Clock3 aria-hidden="true" className="h-[15px] w-[15px]" />
-            <span>{isOpenClass ? `${entry.trainingClass!.modality} · ${entry.course.durationLabel}` : `${formatCourseModalities(entry.course)} · ${entry.course.durationLabel}`}</span>
+            <span>{isOpenClass ? `${entry.trainingClass!.modality} · ${resolveDurationLabel(entry.course, entry.trainingClass)}` : `${formatCourseModalities(entry.course)} · ${entry.course.durationLabel}`}</span>
           </div>
         </div>
 

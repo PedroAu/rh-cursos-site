@@ -32,42 +32,34 @@ export const departmentPersonnelZeroContent = {
   modules: [
     {
       title: "Fundamentos de Departamento Pessoal e mercado de trabalho",
-      duration: "2 horas",
       description: "Papel do DP, cargos de entrada, rotina mensal, documentos, sigilo, postura e competências valorizadas."
     },
     {
       title: "Admissão, contratos e integração",
-      duration: "5 horas",
       description: "Documentos admissionais, tipos de contrato, registro, Carteira de Trabalho Digital, eSocial e checklist de integração."
     },
     {
       title: "Jornada, remuneração e benefícios",
-      duration: "5 horas",
       description: "Ponto, horas extras, banco de horas, intervalos, faltas, salário, adicionais, benefícios e descontos."
     },
     {
       title: "Folha de pagamento na prática",
-      duration: "6 horas",
       description: "Proventos, descontos, salário proporcional, adicionais, DSR, INSS, IRRF, FGTS, fechamento e conferência."
     },
     {
       title: "Férias e décimo terceiro salário",
-      duration: "4 horas",
       description: "Períodos, fracionamento, abono, pagamentos, cálculos, parcelas do décimo terceiro e descontos."
     },
     {
       title: "eSocial, FGTS Digital e DCTFWeb para iniciantes",
-      duration: "5 horas",
       description: "Finalidade, eventos, integração entre obrigações, prazos básicos e leitura de retornos."
     },
     {
       title: "Afastamentos e rescisão contratual",
-      duration: "5 horas",
       description: "Atestados, licenças, estabilidade, desligamentos, verbas, aviso prévio, prazos, documentos e conferência."
     },
     {
       title: "Currículo, LinkedIn, busca por vagas e entrevista",
-      duration: "4 horas",
       description: "Currículo direcionado, perfil no LinkedIn, pesquisa de vagas, candidatura, entrevista e apresentação profissional."
     }
   ],

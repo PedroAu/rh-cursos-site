@@ -133,7 +133,8 @@ export const courseSchema = z.object({
       z.object({
         title: z.string().min(1, "Título do módulo é obrigatório"),
         description: z.string().min(1, "Descrição do módulo é obrigatória"),
-        duration: z.string().min(1, "Duração do módulo é obrigatória"),
+        // Opcional: o site não mostra horas por módulo.
+        duration: z.string().default(""),
         topics: z.array(z.string()).min(1, "Módulo deve ter pelo menos um tópico"),
       })
     )

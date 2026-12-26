@@ -37,6 +37,7 @@ import {
   isEnrollmentClassWithinPeriod,
   isTrainingClassSoldOut,
   resolveDisplayPrice,
+  resolveDurationLabel
 } from "@/lib/enrollment-class-resolution";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { normalizeSearchText } from "@/lib/search-normalization";
@@ -58,7 +59,7 @@ type AgendaEntry = {
   monthLabel: string;
   monthShort: string;
   instructor: Instructor | undefined;
-  mode: AgendaMode;
+  modes: readonly AgendaMode[];
   modeClassName: string;
   modeLabel: string;
   place: string;
@@ -81,12 +82,25 @@ function normalizeCategory(course: Course) {
   return course.category ?? course.pathName;
 }
 
-function normalizeAgendaMode(trainingClass: TrainingClass): AgendaMode {
-  return ONLINE_MODALITIES.has(trainingClass.modality) ? "Online" : "Presencial";
+// Turma híbrida recebe alunos nos dois formatos e aparece nos dois filtros.
+function getAgendaModes(trainingClass: TrainingClass): readonly AgendaMode[] {
+  if (trainingClass.modality === "Híbrido") {
+    return ["Presencial", "Online"];
+  }
+
+  return ONLINE_MODALITIES.has(trainingClass.modality) ? ["Online"] : ["Presencial"];
+}
+
+function formatAgendaModes(modes: readonly AgendaMode[]) {
+  if (modes.length > 1) {
+    return "Presencial e online";
+  }
+
+  return modes[0] === "Online" ? "Online ao vivo" : "Presencial";
 }
 
 function formatPlace(trainingClass: TrainingClass) {
-  if (normalizeAgendaMode(trainingClass) === "Online") {
+  if (!getAgendaModes(trainingClass).includes("Presencial")) {
     return "Online ao vivo";
   }
 
@@ -100,7 +114,7 @@ function formatPlace(trainingClass: TrainingClass) {
     return "São Paulo · SP";
   }
 
-  return value.replace(",", " ·");
+  return value.replace(/\s+-\s+(?=[A-Z]{2}$)/, " · ").replace(",", " ·");
 }
 
 function createSpotMeta(trainingClass: TrainingClass) {
@@ -152,7 +166,7 @@ function buildAgendaEntries(courses: Course[], classes: TrainingClass[], instruc
       }
 
       const date = parseDate(trainingClass.startDate);
-      const mode = normalizeAgendaMode(trainingClass);
+      const modes = getAgendaModes(trainingClass);
       const spot = createSpotMeta(trainingClass);
 
       return {
@@ -166,12 +180,12 @@ function buildAgendaEntries(courses: Course[], classes: TrainingClass[], instruc
         monthLabel: format(date, "MMMM", { locale: ptBR }),
         monthShort: format(date, "MMM", { locale: ptBR }).replace(".", "").toUpperCase(),
         instructor: instructorsById.get(trainingClass.instructorId),
-        mode,
+        modes,
         modeClassName:
-          mode === "Online"
+          !modes.includes("Presencial")
             ? "bg-tk-brand text-white"
             : "bg-[color:color-mix(in_srgb,var(--tk-error)_72%,black)] text-white",
-        modeLabel: mode === "Online" ? "Online ao vivo" : "Presencial",
+        modeLabel: formatAgendaModes(modes),
         place: formatPlace(trainingClass),
         price: resolveDisplayPrice(trainingClass.price, course.price),
         spotBgClass: spot.bgClass,
@@ -284,7 +298,7 @@ export function AgendaPage() {
 
       return (
         matchesQuery &&
-        (!mode || entry.mode === mode) &&
+        (!mode || entry.modes.includes(mode)) &&
         (!area || entry.category === area) &&
         (!city || entry.place === city)
       );
@@ -786,7 +800,7 @@ export function AgendaPage() {
                             <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-tk-ink-muted">
                               <span className="inline-flex items-center gap-2">
                                 <Clock3 className="h-4 w-4 text-tk-accent" />
-                                {entry.trainingClass.time} · {entry.course.durationLabel}
+                                {entry.trainingClass.time} · {resolveDurationLabel(entry.course, entry.trainingClass)}
                               </span>
                               <span className="inline-flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-tk-accent" />

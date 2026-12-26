@@ -45,7 +45,7 @@ const COURSE_SELECT =
 
 const CLASS_SELECT =
   "id,curso_id,instrutor_id,data_inicio,data_fim,horario,local,vagas_total,vagas_preenchidas," +
-  "vagas_restantes,preco_turma,modalidade,status,observacoes";
+  "vagas_restantes,preco_turma,modalidade,status,carga_horaria,observacoes";
 
 const INSTRUCTOR_SELECT =
   "id,nome,email,telefone,bio,foto_url,formacao,especialidade,rating,status";

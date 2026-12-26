@@ -376,4 +376,40 @@ describe("CourseDetailPage", () => {
       mocks.pathSlug = "curso-teste";
     }
   });
+
+  it("não mostra horas por módulo e usa a carga da turma selecionada", () => {
+    mocks.params = new URLSearchParams();
+    const original = mockStore.classes[0];
+    mockStore.classes[0] = {
+      ...original,
+      modality: "Híbrido",
+      location: "Brasília - DF",
+      durationHours: 12
+    } as typeof original;
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getByText("Modulo 1")).toBeInTheDocument();
+      expect(screen.queryByText("8h")).not.toBeInTheDocument();
+      expect(screen.getByText("1 módulo · 12h")).toBeInTheDocument();
+      expect(screen.getAllByText(/Presencial e online · Brasília - DF/).length).toBeGreaterThan(0);
+    } finally {
+      mockStore.classes[0] = original;
+    }
+  });
+
+  it("mostra o instrutor da turma selecionada, não o de outra turma do curso", () => {
+    mocks.params = new URLSearchParams();
+    const original = mockStore.classes[0];
+    const instructor = mockStore.instructors[0];
+    mockStore.classes[0] = { ...original, instructorId: "inst-2" };
+    mockStore.instructors.push({ ...instructor, id: "inst-2", name: "Instrutor da Turma" });
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getAllByText("Instrutor da Turma").length).toBeGreaterThan(0);
+      expect(screen.queryByText("Instrutor Teste")).not.toBeInTheDocument();
+    } finally {
+      mockStore.classes[0] = original;
+      mockStore.instructors.pop();
+    }
+  });
 });
