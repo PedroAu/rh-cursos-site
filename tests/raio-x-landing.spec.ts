@@ -79,11 +79,17 @@ test("preferências de métricas ficam no rodapé no celular", async ({ page }) 
   await expect(shortcut).toBeVisible();
   await preferences.click();
   await expect(notice).toBeVisible();
+  await expect(notice).toBeFocused();
   await expect(shortcut).toBeHidden();
   await page.getByRole("button", { name: "Recusar" }).click();
+  await expect(preferences).toBeFocused();
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(floating).toBeVisible();
   await expect(preferences).toBeHidden();
+  await floating.press("Enter");
+  await expect(notice).toBeFocused();
+  await page.getByRole("button", { name: "Recusar" }).press("Enter");
+  await expect(floating).toBeFocused();
 });
 
 test("faixa de público e legenda respeitam os limites em cada largura", async ({ page }) => {
