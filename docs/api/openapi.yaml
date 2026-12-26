@@ -977,6 +977,8 @@ paths:
         key: enrollment:{ip}
         windowSeconds: 60
         maxRequests: 20
+      parameters:
+        - $ref: '#/components/parameters/TurnstileToken'
       requestBody:
         required: true
         content:
@@ -1002,6 +1004,12 @@ paths:
                 oneOf:
                   - $ref: '#/components/schemas/ErrorResponse'
                   - $ref: '#/components/schemas/ValidationErrorResponse'
+        '403':
+          description: Origem não permitida ou verificação Turnstile ausente ou recusada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '429':
           $ref: '#/components/responses/GenericRateLimited'
         '500':
@@ -1041,6 +1049,8 @@ paths:
         key: asaas-checkout:{ip}
         windowSeconds: 60
         maxRequests: 5
+      parameters:
+        - $ref: '#/components/parameters/TurnstileToken'
       requestBody:
         required: true
         content:
@@ -1062,6 +1072,12 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PaymentErrorResponse' }
+        '403':
+          description: Origem não permitida ou verificação Turnstile ausente ou recusada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentErrorResponse'
         '409':
           description: Conflito de identidade, vaga ou chave idempotente
           content:
@@ -1118,6 +1134,8 @@ paths:
         key: enrollment:{ip}
         windowSeconds: 60
         maxRequests: 20
+      parameters:
+        - $ref: '#/components/parameters/TurnstileToken'
       requestBody:
         required: true
         content:
@@ -1144,7 +1162,11 @@ paths:
                   - $ref: '#/components/schemas/ErrorResponse'
                   - $ref: '#/components/schemas/ValidationErrorResponse'
         '403':
-          $ref: '#/components/responses/OriginNotAllowed'
+          description: Origem não permitida ou verificação Turnstile ausente ou recusada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '405':
           $ref: '#/components/responses/MethodNotAllowed'
         '429':
@@ -1332,6 +1354,14 @@ components:
         Segredo aleatório server-to-server, com no mínimo 32 caracteres. SES e
         coletor IMAP usam valores distintos embora compartilhem este contrato.
   parameters:
+    TurnstileToken:
+      name: x-turnstile-token
+      in: header
+      required: false
+      description: >-
+        Token do Cloudflare Turnstile. Obrigatório quando o servidor tem
+        `TURNSTILE_SECRET_KEY` cadastrado; ignorado sem ele.
+      schema: { type: string, maxLength: 2048 }
     CrmOffset:
       name: offset
       in: query

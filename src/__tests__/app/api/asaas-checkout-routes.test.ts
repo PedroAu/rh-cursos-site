@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   selfCheckout: { enabled: true },
@@ -141,6 +141,78 @@ describe("Asaas checkout and webhook routes", () => {
     expect(response.status).toBe(410);
     expect(mocks.rpc).not.toHaveBeenCalled();
     expect(mocks.createCheckout).not.toHaveBeenCalled();
+  });
+
+  describe("verificação Turnstile", () => {
+    const siteverify = vi.fn();
+
+    function requestWithToken(token: string) {
+      const request = validCheckoutRequest();
+      request.headers.set("x-turnstile-token", token);
+      return request;
+    }
+
+    beforeEach(() => {
+      process.env.TURNSTILE_SECRET_KEY = "test-secret";
+      siteverify.mockReset();
+      siteverify.mockImplementation(async () => Response.json({ success: true, action: "checkout" }));
+      vi.stubGlobal("fetch", siteverify);
+      mocks.rpc.mockImplementation((name: string) =>
+        name === "iniciar_checkout_asaas_dp_zero"
+          ? { data: [startResponse()], error: null }
+          : { data: "ACTIVE", error: null },
+      );
+    });
+
+    afterEach(() => {
+      delete process.env.TURNSTILE_SECRET_KEY;
+      vi.unstubAllGlobals();
+    });
+
+    it("refuses a request without a token before the shared quotas and the database", async () => {
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(validCheckoutRequest());
+
+      expect(response.status).toBe(403);
+      expect(rateLimitKeys()).toEqual([IP_KEY]);
+      expect(mocks.rpc).not.toHaveBeenCalled();
+      expect(mocks.createCheckout).not.toHaveBeenCalled();
+    });
+
+    it("refuses a token that Cloudflare rejects", async () => {
+      siteverify.mockImplementation(async () =>
+        Response.json({ success: false, "error-codes": ["timeout-or-duplicate"] }),
+      );
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(requestWithToken("used-token"));
+
+      expect(response.status).toBe(403);
+      expect(rateLimitKeys()).toEqual([IP_KEY]);
+      expect(mocks.rpc).not.toHaveBeenCalled();
+    });
+
+    it("creates the checkout with a verified token and the visitor IP", async () => {
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(requestWithToken("good-token"));
+
+      expect(response.status).toBe(201);
+      expect(JSON.parse(siteverify.mock.calls[0][1].body)).toEqual({
+        secret: "test-secret",
+        response: "good-token",
+        remoteip: "203.0.113.8",
+      });
+      expect(rateLimitKeys()).toContain(GLOBAL_KEY);
+    });
+
+    it("keeps selling when siteverify does not answer", async () => {
+      siteverify.mockImplementation(async () => {
+        throw new TypeError("offline");
+      });
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(requestWithToken("unchecked-token"));
+
+      expect(response.status).toBe(201);
+    });
   });
 
   it("executes start → Asaas POST → URL validation → bind before returning the URL", async () => {

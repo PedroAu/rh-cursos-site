@@ -14,6 +14,11 @@ import { isAdminResourceError } from "../_shared/admin-resource-errors.ts";
 import { resolveEnrollmentClassIdOrThrow } from "../_shared/enrollment-class-resolution.ts";
 import { anonClient, adminClient } from "../_shared/supabase.ts";
 import { checkRateLimit, clientIp, rateLimitConfigs } from "../_shared/rate-limit.ts";
+import {
+  TURNSTILE_REJECTED_MESSAGE,
+  TURNSTILE_TOKEN_HEADER,
+  verifyTurnstile,
+} from "../_shared/turnstile.ts";
 import { isLockdownActive, LOCKDOWN_RESPONSE_BODY } from "../_shared/lockdown.ts";
 import {
   logTelegramNotificationResult,
@@ -90,6 +95,18 @@ Deno.serve(async (request) => {
   }
 
   const data = parsed.data;
+
+  const turnstile = await verifyTurnstile({
+    secret: Deno.env.get("TURNSTILE_SECRET_KEY"),
+    token: request.headers.get(TURNSTILE_TOKEN_HEADER) ?? undefined,
+    action: "pre_inscricao",
+    remoteIp: ip,
+  });
+  if (turnstile.status === "unavailable") console.warn("turnstile_unavailable", turnstile.reason);
+  if (!turnstile.allowed) {
+    console.warn("turnstile_rejected", turnstile.reason);
+    return jsonResponse({ ok: false, error: TURNSTILE_REJECTED_MESSAGE }, 403, request);
+  }
 
   try {
     const supabase = anonClient();
