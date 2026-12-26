@@ -13,10 +13,11 @@ O formulário da turma reenviava o número de vagas carregado na tela, mesmo qua
 ## Critérios de aceite
 
 1. Editar outro campo mantém `vagas_preenchidas` como está no banco.
-2. Alterar o contador no formulário grava o número digitado.
+2. Alterar o contador no formulário grava o número digitado; limpar o campo numa edição não altera nada.
 3. Turma nova começa com o número digitado, ou com zero.
 4. Depois de salvar, a tela mostra o número gravado.
 5. Publicar o site antes da Edge Function não zera o contador.
+6. Um total menor que as vagas ocupadas é recusado com uma mensagem que explica o motivo.
 
 ## Tarefas
 

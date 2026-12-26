@@ -758,8 +758,11 @@ export function buildResourceConfig(
           try {
             const totalSeats = Number(form.totalSeats || 0);
             const manualFilledSeats = Number(form.manualFilledSeats || 0);
-            // Numa edição, o número do formulário pode estar velho: só segue se a pessoa o alterou.
-            const filledSeatsChanged = !editingId || manualFilledSeats !== Number(form.loadedFilledSeats);
+            // Numa edição, o número do formulário pode estar velho: só segue se a pessoa
+            // digitou outro. Campo limpo não é zero, é "sem alteração".
+            const filledSeatsChanged =
+              !editingId ||
+              (str(form.manualFilledSeats).trim() !== "" && manualFilledSeats !== Number(form.loadedFilledSeats));
             await store.upsertClass({
               id: editingId ?? undefined,
               courseId: str(form.courseId),

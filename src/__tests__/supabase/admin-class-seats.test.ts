@@ -11,6 +11,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const root = process.cwd();
 const turmaUpsert = vi.fn();
 const auditInsert = vi.fn();
+const turmaResult = vi.fn();
 let handler: (request: Request) => Promise<Response>;
 
 function load(file: string, overrides: Record<string, unknown>, deno: Record<string, unknown>): Record<string, unknown> {
@@ -41,7 +42,7 @@ function fakeClient() {
       return {
         upsert: (row: Record<string, unknown>) => {
           turmaUpsert(row);
-          return { select: () => ({ single: async () => ({ data: { id: "class-1" }, error: null }) }) };
+          return { select: () => ({ single: turmaResult }) };
         },
       };
     },
@@ -58,12 +59,16 @@ const classPayload = {
   totalSeats: 30,
 };
 
-async function upsertClass(payload: Record<string, unknown>, envelope: Record<string, unknown> = {}) {
-  const response = await handler(new Request("https://fixture.supabase.co/functions/v1/admin-resources", {
+function requestUpsert(payload: Record<string, unknown>, envelope: Record<string, unknown> = {}) {
+  return handler(new Request("https://fixture.supabase.co/functions/v1/admin-resources", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ resource: "classes", action: "upsert", payload, ...envelope }),
   }));
+}
+
+async function upsertClass(payload: Record<string, unknown>, envelope: Record<string, unknown> = {}) {
+  const response = await requestUpsert(payload, envelope);
   expect(response.status).toBe(200);
   // JSON é o que o supabase-js envia: chaves ausentes não entram no upsert.
   return JSON.parse(JSON.stringify(turmaUpsert.mock.calls.at(-1)![0])) as Record<string, unknown>;
@@ -71,6 +76,7 @@ async function upsertClass(payload: Record<string, unknown>, envelope: Record<st
 
 beforeEach(() => {
   turmaUpsert.mockReset();
+  turmaResult.mockReset().mockResolvedValue({ data: { id: "class-1" }, error: null });
   auditInsert.mockReset().mockResolvedValue({ error: null });
   load("supabase/functions/admin-resources/index.ts", {
     "../_shared/cors.ts": {
@@ -129,5 +135,20 @@ describe("admin-resources class seat counter", () => {
     const row = await upsertClass({ ...classPayload, manualFilledSeats: 2 }, { keepFilledSeats: true });
 
     expect(row.vagas_preenchidas).toBe(2);
+  });
+
+  it("explains why a total below the stored count was refused", async () => {
+    turmaResult.mockResolvedValue({
+      data: null,
+      error: { code: "23514", message: 'new row for relation "turma" violates check constraint "turma_vagas_chk"' },
+    });
+
+    const response = await requestUpsert(
+      { ...classPayload, id: "class-1", totalSeats: 6, manualFilledSeats: 5 },
+      { keepFilledSeats: true },
+    );
+
+    expect(response.status).toBe(409);
+    expect((await response.json()).error).toMatch(/total de vagas é menor.*Recarregue/);
   });
 });

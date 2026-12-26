@@ -1533,6 +1533,17 @@ describe("AppStoreProvider and hooks", () => {
       expect(admin.seats("class-1")).toEqual([8, 8, 22]);
     });
 
+    it("does not zero the counter when the admin clears the field of an edited class", async () => {
+      const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 8 });
+
+      await admin.open("class-1");
+      admin.fill({ manualFilledSeats: "" });
+      await admin.save();
+
+      expect(classRequests()).toEqual([expect.objectContaining({ keepFilledSeats: true })]);
+      expect(admin.seats("class-1")).toEqual([8, 8, 22]);
+    });
+
     it("writes the counter when the admin changes it on an edited class", async () => {
       const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 12 });
 

@@ -555,6 +555,13 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
         instructorId: resolvedInstructorId ?? null,
       })
     ).select("*").single();
+    if (error?.code === "23514" && error.message.includes("turma_vagas_chk")) {
+      // O contador do banco pode ser maior que o da tela, que pode estar velha.
+      throw new AdminResourceError(
+        "O total de vagas é menor que o número de vagas preenchidas. Recarregue a página para ver o número atual.",
+        409
+      );
+    }
     if (error) throw error;
     return { skipped: false, data };
   } else if (mutation.resource === "coursePublicContent") {
