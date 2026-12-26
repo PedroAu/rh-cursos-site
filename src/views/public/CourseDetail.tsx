@@ -29,6 +29,7 @@ import {
   isEnrollmentClassOpen,
   isTrainingClassSoldOut,
   resolveDisplayPrice,
+  resolveDurationLabel
 } from "@/lib/enrollment-class-resolution";
 import { Link, useNavigate, useParams } from "@/lib/router-compat";
 import { cn, currency, parseDate } from "@/lib/utils";
@@ -92,7 +93,7 @@ function formatModalityLabel(value: Course["modality"], location?: string) {
   }
 
   if (value === "Híbrido") {
-    return "Híbrido";
+    return location ? `Presencial e online · ${location}` : "Presencial e online";
   }
 
   return "Gravado";
@@ -282,7 +283,6 @@ export function CourseDetailPage({
     return getDisplayableEnrollmentClasses(classes, course.id);
   }, [classes, course]);
 
-  const instructor = instructors.find((item) => item.id === course?.instructorId);
   const courseContent = course ? coursePublicContents.find((item) => item.courseId === course.id && item.published) : undefined;
   const firstOpenClass = courseClasses.find(isEnrollmentClassOpen);
   const preferredClass =
@@ -297,6 +297,7 @@ export function CourseDetailPage({
   const selectedClass =
     findSelectable(chosenClassId ?? initialClassId) ?? findSelectable(shownClassId) ?? preferredClass;
   const resolvedSelectedClassId = selectedClass?.id ?? "";
+  const instructor = instructors.find((item) => item.id === (selectedClass?.instructorId || course?.instructorId));
   const nextClass = firstOpenClass ?? courseClasses[0];
   const openClassesCount = courseClasses.filter(isEnrollmentClassOpen).length;
   const displayPrice = course ? resolveDisplayPrice(selectedClass?.price, course.price) : null;
@@ -461,7 +462,7 @@ export function CourseDetailPage({
                   <div className="mt-8 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <Clock3 aria-hidden="true" className="h-4 w-4 text-tk-accent" />
-                      {course.durationLabel}
+                      {resolveDurationLabel(course, selectedClass)}
                     </span>
                     <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <CalendarDays aria-hidden="true" className="h-4 w-4 text-tk-accent" />
@@ -494,7 +495,9 @@ export function CourseDetailPage({
                         </span>
                         <div>
                           <div className="font-medium text-tk-ink">{item.title}</div>
-                          <div className="mt-1 text-sm leading-6 text-tk-ink-muted">{item.description}</div>
+                          {item.description ? (
+                            <div className="mt-1 text-sm leading-6 text-tk-ink-muted">{item.description}</div>
+                          ) : null}
                         </div>
                       </div>
                     ))}
@@ -530,7 +533,7 @@ export function CourseDetailPage({
                       Conteúdo programático
                     </h2>
                     <p className="mt-2 font-tk-serif text-[1.05rem] font-normal leading-[1.45] text-tk-ink-muted">
-                      {course.modules.length} módulo{course.modules.length === 1 ? "" : "s"} · {course.durationLabel}
+                      {course.modules.length} módulo{course.modules.length === 1 ? "" : "s"} · {resolveDurationLabel(course, selectedClass)}
                     </p>
                   </div>
 
@@ -546,12 +549,7 @@ export function CourseDetailPage({
                             <span className="inline-flex h-9 w-9 items-center justify-center rounded-tk-icon bg-[var(--tk-accent-soft)] font-tk-display text-sm font-bold text-tk-brand">
                               {String(index + 1).padStart(2, "0")}
                             </span>
-                            <span>
-                              <span className="block text-base font-semibold text-tk-ink">{module.title}</span>
-                              <span className="mt-1 block text-xs font-medium uppercase tracking-[0.12em] text-tk-ink-muted">
-                                {module.duration}
-                              </span>
-                            </span>
+                            <span className="text-base font-semibold text-tk-ink">{module.title}</span>
                           </span>
                         </AccordionTrigger>
                         <AccordionContent className="px-5 pb-5 pt-0">

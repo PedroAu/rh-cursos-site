@@ -361,6 +361,7 @@ export function mapClass(row: ClassRow): TrainingClass {
     availableSeats: row.vagas_restantes,
     status: fromDbClassStatus(row.status),
     price: Number(row.preco_turma),
+    ...(row.carga_horaria ? { durationHours: Number(row.carga_horaria) } : {}),
     notes: row.observacoes ?? ""
   };
 }

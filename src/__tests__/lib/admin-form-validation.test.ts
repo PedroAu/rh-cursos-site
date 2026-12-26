@@ -122,7 +122,14 @@ describe('validateCourse', () => {
       { title: '', description: '', topics: [], duration: '' },
     ]);
     const moduleErrors = result.errors.filter((e) => e.field === 'modules');
-    expect(moduleErrors.length).toBeGreaterThanOrEqual(4);
+    expect(moduleErrors).toHaveLength(3);
+  });
+
+  it('does not require hours per module', () => {
+    const result = validateCourse(validCourse, [
+      { title: 'Mod 1', description: 'desc', topics: ['t1'], duration: '' },
+    ]);
+    expect(result.errors.some((e) => e.field === 'modules')).toBe(false);
   });
 
   it('accepts a fully-filled module', () => {

@@ -149,6 +149,8 @@ export type TrainingClass = {
   availableSeats: number;
   status: ClassStatus;
   price: number;
+  /** Carga desta turma, em horas. Ausente: vale a carga do curso. */
+  durationHours?: number;
   notes: string;
 };
 
