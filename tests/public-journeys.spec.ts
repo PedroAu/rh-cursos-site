@@ -105,7 +105,8 @@ test.describe("epica 4 — jornadas publicas", () => {
     }
 
     try {
-      await page.goto("/cursos");
+      // O catálogo é paginado e lista primeiro os cursos com turma aberta.
+      await page.goto(`/cursos?q=${encodeURIComponent(title)}`);
       const detailsLink = page
         .locator(`a[href="/cursos/${slug}"]`)
         .filter({ hasText: "Ver detalhes →" });
