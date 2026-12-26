@@ -83,6 +83,8 @@ type AdminMutation =
       resource: "courses" | "classes" | "students" | "instructors" | "coursePublicContent" | "blog" | "leads" | "enrollments";
       action: "upsert";
       payload: unknown;
+      /** Turmas: o banco mantém `vagas_preenchidas`. */
+      keepFilledSeats?: boolean;
     }
   | { resource: "blog"; action: "save-draft"; payload: unknown }
   | { resource: "blog"; action: "save-content"; payload: unknown }
@@ -389,7 +391,7 @@ function buildEnrollmentRecord(
 function persistAdminMutation(
   mutation: AdminMutation,
   successMessage?: string
-): Promise<{ id?: string; updated_at?: string } | undefined> {
+): Promise<{ id?: string; updated_at?: string; vagas_preenchidas?: number } | undefined> {
   if (!isFunctionsConfigured) {
     if (successMessage) toast.success(successMessage);
     return Promise.resolve(undefined);
@@ -1656,9 +1658,11 @@ export function AppStoreProvider({
       ...baseClass,
       ...deriveClassCapacity(baseClass, snapshot.enrollments)
     };
+    // Quem chama só informa o contador quando ele foi alterado.
+    const keepFilledSeats = Boolean(trainingClass.id) && trainingClass.manualFilledSeats === undefined;
 
     const persisted = await persistAdminMutation(
-      { resource: "classes", action: "upsert", payload: {
+      { resource: "classes", action: "upsert", ...(keepFilledSeats ? { keepFilledSeats } : {}), payload: {
         id: trainingClass.id,
         courseId: nextClass.courseId,
         startDate: nextClass.startDate,
@@ -1674,9 +1678,19 @@ export function AppStoreProvider({
       } },
       trainingClass.id ? "Turma editada." : "Turma criada."
     );
-    const canonicalClass = typeof persisted?.id === "string" && persisted.id.trim()
-      ? { ...nextClass, id: persisted.id.trim() }
+    // O contador da linha gravada vale mais que o da tela.
+    const storedSeats = persisted?.vagas_preenchidas;
+    const savedClass = typeof storedSeats === "number"
+      ? {
+          ...nextClass,
+          manualFilledSeats: storedSeats,
+          filledSeats: storedSeats,
+          availableSeats: Math.max(0, nextClass.totalSeats - storedSeats),
+        }
       : nextClass;
+    const canonicalClass = typeof persisted?.id === "string" && persisted.id.trim()
+      ? { ...savedClass, id: persisted.id.trim() }
+      : savedClass;
     setState((current) => ({
       ...current,
       classes: upsertCollection(current.classes, Boolean(exists), canonicalClass)

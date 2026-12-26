@@ -225,6 +225,7 @@ type Store = ReturnType<AppStoreModule["useAppStore"]>;
 type AppStoreModule = typeof import("@/lib/app-store");
 
 let AppStoreProvider: AppStoreModule["AppStoreProvider"];
+let buildResourceConfig: typeof import("@/lib/admin-resource-configs")["buildResourceConfig"];
 let useAppStore: AppStoreModule["useAppStore"];
 let useCourseBySlug: AppStoreModule["useCourseBySlug"];
 let useDashboardCharts: AppStoreModule["useDashboardCharts"];
@@ -382,6 +383,7 @@ describe("AppStoreProvider and hooks", () => {
     const appStore = await import("@/lib/app-store");
 
     AppStoreProvider = appStore.AppStoreProvider;
+    ({ buildResourceConfig } = await import("@/lib/admin-resource-configs"));
     useAppStore = appStore.useAppStore;
     useCourseBySlug = appStore.useCourseBySlug;
     useDashboardCharts = appStore.useDashboardCharts;
@@ -1462,6 +1464,123 @@ describe("AppStoreProvider and hooks", () => {
       await expect(harness.store.deleteEnrollment(enrollmentId)).rejects.toThrow();
     });
     expect(seats()).toEqual([1, 1, 29]);
+  });
+
+  describe("class form and the seat counter", () => {
+    // Corpo de cada gravação de turma enviada à Edge Function.
+    const classRequests = () =>
+      mocks.invokeFunction.mock.calls
+        .map(([, options]) => (options as { body: Record<string, unknown> }).body)
+        .filter((body) => body.resource === "classes");
+
+    function renderAdminClasses(serverRow: Record<string, unknown>) {
+      mocks.functionsConfigured = true;
+      mocks.invokeFunction.mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, data: serverRow }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+      const harness = renderStore(
+        { role: "admin", email: "admin@example.com", name: "Admin" },
+        {
+          courses: mockCourses,
+          classes: [{ ...mockClasses[0]! }],
+          enrollments: [],
+        } as unknown as Parameters<typeof AppStoreProvider>[0]["initialData"],
+        false,
+      );
+      let form: Record<string, unknown> = {};
+      let editingId: string | null = null;
+      const config = () =>
+        buildResourceConfig("classes", harness.store, {
+          search: "",
+          editingId,
+          form,
+          setForm: (next) => { form = typeof next === "function" ? next(form) : next; },
+          setEditingId: (next) => { editingId = next; },
+          setValidationErrors: () => undefined,
+          setOpen: () => undefined,
+        });
+
+      return {
+        harness,
+        open: (id: string) => act(async () => {
+          config().onEdit!(harness.store.classes.find((item) => item.id === id) as never);
+        }),
+        fill: (values: Record<string, unknown>) => { form = { ...form, ...values }; },
+        save: () => act(async () => { await config().onSave(); }),
+        seats: (id: string) => {
+          const item = harness.store.classes.find((entry) => entry.id === id)!;
+          return [item.manualFilledSeats, item.filledSeats, item.availableSeats];
+        },
+      };
+    }
+
+    it("does not write the counter when only another field of an edited class changes", async () => {
+      // O banco já tem 8: houve reservas depois que a tela carregou com 5.
+      const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 8 });
+
+      await admin.open("class-1");
+      admin.fill({ time: "14:00 às 18:00" });
+      await admin.save();
+
+      expect(classRequests()).toEqual([
+        expect.objectContaining({ keepFilledSeats: true }),
+      ]);
+      // A versão anterior da função grava 0 sem o número: ele continua no payload.
+      expect(classRequests()[0]!.payload).toMatchObject({ time: "14:00 às 18:00", manualFilledSeats: 5 });
+      expect(admin.seats("class-1")).toEqual([8, 8, 22]);
+    });
+
+    it("does not zero the counter when the admin clears the field of an edited class", async () => {
+      const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 8 });
+
+      await admin.open("class-1");
+      admin.fill({ manualFilledSeats: "" });
+      await admin.save();
+
+      expect(classRequests()).toEqual([expect.objectContaining({ keepFilledSeats: true })]);
+      expect(admin.seats("class-1")).toEqual([8, 8, 22]);
+    });
+
+    it("writes the counter when the admin changes it on an edited class", async () => {
+      const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 12 });
+
+      await admin.open("class-1");
+      admin.fill({ manualFilledSeats: "12" });
+      await admin.save();
+
+      expect(classRequests()[0]).not.toHaveProperty("keepFilledSeats");
+      expect(classRequests()[0]!.payload).toMatchObject({ manualFilledSeats: 12 });
+      expect(admin.seats("class-1")).toEqual([12, 12, 18]);
+    });
+
+    it("writes the typed counter for a new class and keeps it untouched on the next save", async () => {
+      const admin = renderAdminClasses({ id: "class-new", vagas_preenchidas: 3 });
+
+      admin.fill({
+        courseId: "course-1",
+        startDate: "2026-08-01",
+        endDate: "2026-08-02",
+        time: "09:00 às 17:00",
+        modality: "Ao vivo online",
+        status: "Inscrições abertas",
+        totalSeats: "30",
+        manualFilledSeats: "3",
+      });
+      await admin.save();
+
+      expect(classRequests()[0]).not.toHaveProperty("keepFilledSeats");
+      expect(classRequests()[0]!.payload).toMatchObject({ manualFilledSeats: 3 });
+      expect(admin.seats("class-new")).toEqual([3, 3, 27]);
+
+      await admin.open("class-new");
+      admin.fill({ time: "14:00 às 18:00" });
+      await admin.save();
+
+      expect(classRequests()[1]).toMatchObject({ keepFilledSeats: true });
+    });
   });
 
   it("upserts, duplicates, and deletes courses through exported store actions", async () => {
