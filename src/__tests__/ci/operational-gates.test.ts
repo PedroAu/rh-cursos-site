@@ -107,6 +107,22 @@ describe("ECC F10/F11 operational CI gates", () => {
     expect(releaseJob.needs).toBe("ci");
   });
 
+  it("tolerates other branches' migrations only on the shared E2E database", () => {
+    const sync = findStep(readJob(ci, "e2e-integration"), "Synchronize isolated database migrations");
+    const commands = String(sync.run)
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.startsWith("supabase ") || line.startsWith("git "));
+
+    expect(commands).toEqual([
+      'supabase link --project-ref "$E2E_SUPABASE_PROJECT_REF"',
+      "supabase migration fetch --linked --yes",
+      "git checkout -- supabase/migrations",
+      "supabase db push --linked --yes",
+    ]);
+    expect(JSON.stringify(readWorkflow("apply-migrations.yml"))).not.toContain("migration fetch");
+  });
+
   it("uploads the fail-closed JSON report from public and production a11y lanes", () => {
     for (const jobName of ["e2e-public", "e2e-production-smoke"]) {
       const job = readJob(ci, jobName);

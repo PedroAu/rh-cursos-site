@@ -228,6 +228,11 @@ jobs:
             exit 1
           fi
           supabase link --project-ref "$E2E_SUPABASE_PROJECT_REF"
+          # The E2E database is shared by every PR, so it may hold migrations from
+          # branches that are not merged yet, and db push refuses to run without them.
+          # Fetch those files into this runner only, then restore this branch's own.
+          supabase migration fetch --linked --yes
+          git checkout -- supabase/migrations
           supabase db push --linked --yes
       - name: Synchronize isolated Edge Functions
         run: |
