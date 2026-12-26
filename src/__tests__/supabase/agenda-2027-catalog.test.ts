@@ -104,4 +104,15 @@ describe("migration da agenda de cursos 2027", () => {
       );
     }
   });
+
+  it.each(["src/features/admin/pages/admin-pages-page.tsx", "supabase/functions/_shared/admin-validation.ts"])(
+    "deixa o admin salvar de volta os destaques sem descrição: %s",
+    (file) => {
+      const source = readFileSync(resolve(process.cwd(), file), "utf8");
+      const rule = source.split("\n").find((line) => line.includes("COURSE_PUBLIC_CONTENT_LIMITS.highlightDescription"));
+
+      expect(rule).toContain("z.string()");
+      expect(rule).not.toContain(".min(");
+    }
+  );
 });
