@@ -64,7 +64,8 @@ describe("contrato de cache do Cloudflare Worker", () => {
     const courseClient = readProjectFile("src/components/page-clients/course-detail-client.tsx");
 
     expect(coursePage).not.toContain("searchParams:");
-    expect(courseClient).toContain("useSearchParams()");
+    // O hook de next/navigation tira a página inteira do HTML do servidor.
+    expect(courseClient).toContain('import { useSearchParams } from "@/lib/router-compat";');
   });
 
   it("valida o header de cache emitido pelo OpenNext no pós-deploy", () => {

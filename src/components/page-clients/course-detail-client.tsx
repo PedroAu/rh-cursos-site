@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { attributionFromQuery } from "@edge/_shared/enrollment-attribution";
 
 import { PublicPageShell } from "@/components/next-page-shell";
 import type { AppStoreInitialData } from "@/lib/app-store";
+import { useSearchParams } from "@/lib/router-compat";
 import { CourseDetailPage } from "@/views/public/CourseDetail";
 
 export function CourseDetailClient({
@@ -19,7 +19,10 @@ export function CourseDetailClient({
   initialCheckout?: boolean;
   initialQuerySlug?: string;
 }) {
-  const searchParams = useSearchParams();
+  // Não usar o useSearchParams de next/navigation aqui: nesta rota estática/ISR
+  // ele tira a página inteira do HTML do servidor. O do router-compat começa
+  // vazio e lê a URL depois de montar.
+  const [searchParams] = useSearchParams();
   const [firstAccess, setFirstAccess] = useState<string>();
   useEffect(() => setFirstAccess(new Date().toISOString()), []);
   const attribution = attributionFromQuery(searchParams, firstAccess);
