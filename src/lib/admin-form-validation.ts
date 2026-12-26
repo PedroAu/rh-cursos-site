@@ -153,9 +153,6 @@ export function validateCourse(
       if (!mod.description?.trim()) {
         addError(errors, "modules", `Módulo ${i + 1}: descrição é obrigatória`);
       }
-      if (!mod.duration?.trim()) {
-        addError(errors, "modules", `Módulo ${i + 1}: duração é obrigatória`);
-      }
       if (!mod.topics || mod.topics.length === 0 || !mod.topics.some(t => t?.trim())) {
         addError(errors, "modules", `Módulo ${i + 1}: adicione pelo menos um tópico`);
       }

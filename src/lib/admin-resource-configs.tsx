@@ -608,7 +608,7 @@ export function buildResourceConfig(
             label: "Módulos",
             type: "modules",
             required: false,
-            hint: "Cada módulo precisa de título, descrição, duração e tópicos.",
+            hint: "Cada módulo precisa de título, descrição e tópicos. O site não mostra horas por módulo.",
           },
         ] as FieldConfig[],
       };
@@ -624,8 +624,12 @@ export function buildResourceConfig(
       });
       const courseOptions = store.courses.map((c) => ({ value: c.id, label: c.title }));
       const selectedCourse = store.courses.find((c) => c.id === form.courseId);
-      const getCourseModalities = (course: Course) =>
-        course.modalities?.length ? course.modalities : [course.modality];
+      // Curso presencial e online também pode ter turma híbrida.
+      const getCourseModalities = (course: Course) => {
+        const modalities = course.modalities?.length ? course.modalities : [course.modality];
+        const acceptsHybrid = modalities.includes("Presencial") && modalities.includes("Ao vivo online");
+        return acceptsHybrid && !modalities.includes("Híbrido") ? [...modalities, "Híbrido" as const] : modalities;
+      };
       const modalityOptions = selectedCourse
         ? getCourseModalities(selectedCourse).map((value) => ({ value, label: value }))
         : courseOptions.length

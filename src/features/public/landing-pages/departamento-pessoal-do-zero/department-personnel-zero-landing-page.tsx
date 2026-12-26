@@ -236,14 +236,9 @@ export function DepartmentPersonnelZeroLandingPage() {
           <ol className="mt-12 grid gap-4 md:grid-cols-2">
             {departmentPersonnelZeroContent.modules.map((module, index) => (
               <li key={module.title} className="border border-white/30 bg-white/[.05] p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="text-4xl font-black leading-none tracking-[-0.06em] text-[#ffd34e]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="border border-white/35 px-3 py-1 text-xs font-bold text-white/85">
-                    {module.duration}
-                  </span>
-                </div>
+                <span className="block text-4xl font-black leading-none tracking-[-0.06em] text-[#ffd34e]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3 className="mt-6 !font-sans !text-white text-xl font-black tracking-[-0.025em]">{module.title}</h3>
                 <p className="mt-3 leading-7 text-white/70">{module.description}</p>
               </li>

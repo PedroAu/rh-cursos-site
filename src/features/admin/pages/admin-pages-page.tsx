@@ -40,7 +40,7 @@ const emptyDraft: EditorDraft = {
 const optionalText = (max: number) => z.string().trim().max(max).optional();
 const highlightsSchema = z.array(z.object({
   title: z.string().trim().min(1).max(COURSE_PUBLIC_CONTENT_LIMITS.highlightTitle),
-  description: z.string().trim().min(1).max(COURSE_PUBLIC_CONTENT_LIMITS.highlightDescription),
+  description: z.string().trim().max(COURSE_PUBLIC_CONTENT_LIMITS.highlightDescription),
 }).strict()).max(COURSE_PUBLIC_CONTENT_LIMITS.highlights);
 const faqItemsSchema = z.array(z.object({
   question: z.string().trim().min(1).max(COURSE_PUBLIC_CONTENT_LIMITS.faqQuestion),
