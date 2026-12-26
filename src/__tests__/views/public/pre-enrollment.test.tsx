@@ -148,7 +148,7 @@ describe("CourseCheckoutPage as pre-enrollment", () => {
       fillValidPersonForm();
       fireEvent.click(screen.getByRole("button", { name: /enviar pré-inscrição/i }));
 
-      expect(await screen.findByText(/aguarde a verificação de segurança/i)).toBeInTheDocument();
+      expect(await screen.findByText(/conclua a verificação de segurança/i)).toBeInTheDocument();
       expect(mocks.createEnrollment).not.toHaveBeenCalled();
 
       act(() => solve("token-1"));

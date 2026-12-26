@@ -133,7 +133,10 @@ export async function POST(request: Request) {
     remoteIp: clientIp(request),
   });
   if (turnstile.status === "unavailable") logger.warn("asaas.checkout.turnstile_unavailable", { reason: turnstile.reason });
-  if (!turnstile.allowed) return json({ error: TURNSTILE_REJECTED_MESSAGE }, { status: 403 });
+  if (!turnstile.allowed) {
+    logger.warn("asaas.checkout.turnstile_rejected", { reason: turnstile.reason });
+    return json({ error: TURNSTILE_REJECTED_MESSAGE }, { status: 403 });
+  }
 
   const identityRate = await checkRateLimit(identityKey("email", input.data.email), rateLimitConfigs.checkoutIdentity);
   const cpfRate = await checkRateLimit(identityKey("cpf", input.data.cpf), rateLimitConfigs.checkoutIdentity);

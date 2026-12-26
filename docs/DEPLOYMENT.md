@@ -270,8 +270,13 @@ Ative nesta ordem, para que nenhum envio seja recusado no meio do caminho:
 2. Publique o código rodando o **Production Pipeline** manualmente com escopo
    `full`. O escopo `frontend-only` não atualiza a Edge Function `enrollments`.
 3. Cadastre a variável `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e publique o frontend de
-   novo. O widget aparece e o token passa a ser enviado, ainda sem ser exigido.
-4. Confira o widget no checkout e na pré-inscrição e só então cadastre o segredo:
+   novo. O widget aparece e o formulário espera a verificação terminar. Se o
+   widget falhar ao carregar, o envio segue sem token e o servidor aceita, porque
+   ainda não há segredo.
+4. Logo depois dessa publicação, envie uma pré-inscrição de teste no celular e no
+   computador. O checkout pago está desativado no código
+   (`DP_ZERO_SELF_CHECKOUT_ENABLED`); confira o widget dele quando for reativado.
+   Com a pré-inscrição funcionando, cadastre o segredo:
 
 ```bash
 npx wrangler secret put TURNSTILE_SECRET_KEY
@@ -288,12 +293,17 @@ Comportamento com o segredo cadastrado:
 - Se o `siteverify` não responder, ou recusar o nosso segredo, o envio passa e
   o registro de log `turnstile_unavailable` é emitido. Os limites de tentativas
   continuam valendo.
-- Se o widget não carregar no navegador do visitante, não há token e o envio é
-  recusado. A tela oferece tentar de novo.
+- Se o widget não carregar no navegador do visitante, não há token e o servidor
+  recusa o envio. A tela oferece tentar de novo.
+- Cada recusa gera o log `turnstile_rejected` com o motivo, sem dados pessoais.
 
-Para desligar, remova o segredo nos dois lugares
-(`npx wrangler secret delete TURNSTILE_SECRET_KEY` e
-`supabase secrets unset TURNSTILE_SECRET_KEY`). Não precisa publicar de novo.
+Para desligar:
+
+1. Remova o segredo nos dois lugares (`npx wrangler secret delete
+   TURNSTILE_SECRET_KEY` e `supabase secrets unset TURNSTILE_SECRET_KEY`). O
+   servidor para de recusar na hora, sem publicar de novo.
+2. Apague a variável `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e publique o frontend. Até
+   essa publicação, o widget continua na tela e o formulário espera por ele.
 
 ## Monitoramento
 

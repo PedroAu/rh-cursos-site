@@ -176,6 +176,7 @@ export async function POST(request: Request) {
   });
   if (turnstile.status === "unavailable") logger.warn("enrollments.turnstile_unavailable", { reason: turnstile.reason });
   if (!turnstile.allowed) {
+    logger.warn("enrollments.turnstile_rejected", { reason: turnstile.reason });
     return NextResponse.json({ ok: false, error: TURNSTILE_REJECTED_MESSAGE }, { status: 403 });
   }
 

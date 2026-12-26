@@ -16,6 +16,8 @@ Implementada localmente. A ativação em produção depende das chaves (ver `doc
 - [x] Com o segredo cadastrado, envio sem token válido é recusado nas três entradas: checkout, `/api/enrollments` e a Edge Function `enrollments`.
 - [x] Se o `siteverify` não responder, o envio passa e os limites de tentativas continuam valendo.
 - [x] O token vai em cabeçalho, para que a ordem de publicação não quebre envios.
+- [x] Se o widget falhar ao carregar, o formulário não trava: o servidor decide, conforme o segredo esteja ou não cadastrado.
+- [x] Cada recusa fica no log com o motivo, sem dados pessoais.
 - [x] O widget tem rótulo acessível e permite tentar de novo após erro.
 - [x] A CSP permite apenas o necessário para `challenges.cloudflare.com`.
 
@@ -41,4 +43,5 @@ Formulários de lead (contato, orçamento e newsletter).
 - `.github/workflows/deploy-frontend.yml`
 - `.env.example`
 - `docs/DEPLOYMENT.md`
+- `docs/api/openapi.yaml`
 - Testes em `src/__tests__/`

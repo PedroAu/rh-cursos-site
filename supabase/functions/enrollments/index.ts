@@ -104,6 +104,7 @@ Deno.serve(async (request) => {
   });
   if (turnstile.status === "unavailable") console.warn("turnstile_unavailable", turnstile.reason);
   if (!turnstile.allowed) {
+    console.warn("turnstile_rejected", turnstile.reason);
     return jsonResponse({ ok: false, error: TURNSTILE_REJECTED_MESSAGE }, 403, request);
   }
 

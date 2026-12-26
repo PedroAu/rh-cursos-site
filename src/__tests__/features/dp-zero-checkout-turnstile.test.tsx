@@ -49,7 +49,7 @@ describe("checkout de Departamento Pessoal do Zero com Turnstile", () => {
     render(<DepartmentPersonnelZeroCheckout interestFreeInstallmentsConfirmed={false} />);
 
     fillAndSubmit();
-    expect(screen.getByRole("alert")).toHaveTextContent("Aguarde a verificação de segurança");
+    expect(screen.getByRole("alert")).toHaveTextContent("Conclua a verificação de segurança");
     expect(fetchMock).not.toHaveBeenCalled();
 
     await waitFor(() => expect(renderWidget).toHaveBeenCalled());

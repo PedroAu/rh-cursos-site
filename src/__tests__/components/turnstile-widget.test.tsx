@@ -10,6 +10,7 @@ type Options = {
   callback: (token: string) => void;
   "expired-callback": () => void;
   "error-callback": () => boolean;
+  "unsupported-callback": () => void;
 };
 
 const api = { render: vi.fn(), reset: vi.fn(), remove: vi.fn() };
@@ -88,12 +89,45 @@ describe("useTurnstile", () => {
 
     act(() => void options()["error-callback"]());
     expect(screen.getByRole("alert")).toHaveTextContent("Não foi possível carregar a verificação");
+    // Sem widget, quem decide é o servidor: o formulário não pode ficar preso.
+    expect(screen.getByTestId("state")).toHaveTextContent("off");
 
     await userEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
 
     await waitFor(() => expect(api.render).toHaveBeenCalledTimes(2));
     expect(api.remove).toHaveBeenCalledWith("widget-1");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByTestId("state")).toHaveTextContent("pending");
+  });
+
+  it("does not hold the form in an unsupported browser", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "site-key");
+    window.turnstile = api;
+    render(<Probe />);
+    await waitFor(() => expect(api.render).toHaveBeenCalledOnce());
+
+    act(() => options()["unsupported-callback"]());
+
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByTestId("state")).toHaveTextContent("off");
+  });
+
+  it("gives up on a script that never answers", async () => {
+    vi.useFakeTimers();
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "site-key");
+    const append = vi.spyOn(document.head, "appendChild").mockImplementation((node) => node);
+    try {
+      render(<Probe />);
+      expect(screen.getByTestId("state")).toHaveTextContent("pending");
+
+      await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+      expect(screen.getByTestId("state")).toHaveTextContent("off");
+    } finally {
+      append.mockRestore();
+      vi.useRealTimers();
+    }
   });
 
   it("loads the script again after a failed download", async () => {
