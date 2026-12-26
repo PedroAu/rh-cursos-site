@@ -339,6 +339,21 @@ async function findInstructorByName(name: string) {
   return data;
 }
 
+function classTable() {
+  const { supabaseUrl, serviceRoleKey } = getIntegrationEnv();
+  return createClient(supabaseUrl, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  }).from("turma");
+}
+
+async function readClassSeats(id: string) {
+  const { data, error } = await classTable().select("horario, vagas_preenchidas").eq("id", id).single();
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
 async function deleteCourseById(id: string) {
   const { supabaseUrl, serviceRoleKey } = getIntegrationEnv();
   const supabase = createClient(supabaseUrl, serviceRoleKey, {
@@ -736,6 +751,49 @@ test.describe("admin CRUD — ciclo completo criar → salvar → excluir", () =
     page.once("dialog", (dialog) => dialog.accept());
     await row.getByRole("button", { name: /^Excluir item/ }).click();
     await expect(row).toBeHidden();
+  });
+
+  test("turmas: editar outro campo não desfaz vagas ocupadas depois que a tela abriu", async ({ page }) => {
+    await page.goto("/admin/turmas");
+
+    const dialog = await openCreateDialog(page);
+    const courseSelect = dialog.getByRole("combobox", { name: /^Curso/ });
+    await courseSelect.selectOption({ index: 1 });
+    const courseTitle = (await courseSelect.locator("option:checked").textContent())?.trim() ?? "";
+    await dialog.getByLabel("Data de início").fill("2027-04-12");
+    await dialog.getByLabel("Data final").fill("2027-04-13");
+    await fillText(dialog, "Horário(s)", "09:00 - 18:00");
+    await fillSelectByIndex(dialog, "Modalidade");
+    await fillText(dialog, "Quantidade de vagas", "20");
+    await fillSelectByIndex(dialog, "Status");
+    await fillText(dialog, "Local", "Sala virtual (E2E)");
+    const expected = { resource: "classes", action: "upsert", requireId: true };
+    const { id } = await saveAndExpectSuccess(page, dialog, expected);
+
+    try {
+      // Reservas feitas pelo site com a tela do admin já aberta em 0.
+      const { error } = await classTable().update({ vagas_preenchidas: 4 }).eq("id", id);
+      expect(error).toBeNull();
+
+      await pageSearchField(page).fill(courseTitle);
+      const editButton = page.getByRole("button", { name: `Editar item ${id}` });
+      const editDialog = page.getByRole("dialog");
+
+      await editButton.click();
+      await expect(editDialog.getByLabel("Vagas preenchidas manualmente")).toHaveValue("0");
+      await fillText(editDialog, "Horário(s)", "14:00 - 18:00");
+      await saveAndExpectSuccess(page, editDialog, expected);
+      expect(await readClassSeats(id)).toEqual({ horario: "14:00 - 18:00", vagas_preenchidas: 4 });
+
+      await editButton.click();
+      await expect(editDialog.getByLabel("Vagas preenchidas manualmente")).toHaveValue("4");
+      await fillText(editDialog, "Vagas preenchidas manualmente", "6");
+      await saveAndExpectSuccess(page, editDialog, expected);
+      expect(await readClassSeats(id)).toEqual({ horario: "14:00 - 18:00", vagas_preenchidas: 6 });
+    } finally {
+      const { error } = await classTable().delete().eq("id", id);
+      expect(error).toBeNull();
+    }
   });
 
   test("instrutores: cria só com os campos obrigatórios e exclui", async ({ page }) => {
