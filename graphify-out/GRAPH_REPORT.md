@@ -1,45 +1,46 @@
-# Graph Report - site-rh-cursos  (2026-07-19)
+# Graph Report - retirada-consentimento-20261222  (2026-12-22)
 
 ## Corpus Check
-- 2062 files · ~3,204,038 words
+- 2631 files · ~4,715,490 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 118 file(s) not represented in the graph (top: .toml 35, .css 28, .hbs 15)
 
 ## Summary
-- 30677 nodes · 38366 edges · 2002 communities (1784 shown, 218 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 1143 edges (avg confidence: 0.52)
+- 33356 nodes · 48879 edges · 1911 communities (1599 shown, 312 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 2574 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b86d07eb`
+- Built from commit: `6df506ff`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Checkout Modal & Pagamento
+- admin-dashboard-page.tsx
 - Admin Shell & Toaster
 - Calendar & Class Cards
-- Course Cards & Quote Modal
+- workflow-orchestrator.js
 - Testimonials & Feature Cards
 - Link, Progress & Session Secret
 - Form Base Components
 - App Store (State Management)
-- Database Types & Mappers
+- StuckDetector
 - FAQ & Section Titles
-- Admin Form Validation
-- Public API Client & Schemas
+- @storybook/nextjs-vite
+- trackEvent
 - Error Fallback Boundary
 - Admin Dashboard Activity
 - Admin/Student Store Contexts
 - Table Component
 - Form Field Builders
-- Seat Progress & Typography
+- admin-mobile-drawer.tsx
 - Card Component
-- Tabs & Admin Settings
+- AdminResourcePage.tsx
 - API Validation & Retry
-- Admin Resource Page (CRUD)
+- core/index.js
 - Search & Input Components
-- In-Company Page Form
-- Select Component & Specialist Page
+- ref_child_process
+- MasterOrchestrator
 - Rate Limiting
 - Class/Course Card & Status Badge
 - Course Card & Badge Variants
@@ -58,11 +59,11 @@
 - Switch Component
 - Textarea Component
 - Dashboard Metrics Builder
-- About Page Content
+- Task: Setup Database
 - Session Token Decoding
 - Keyboard Navigation & Focus
 - Blog Card
-- Status Badge Stories
+- Dashboard.jsx
 - Monitoring & Sentry Status
 - Logger Utility
 - Security Headers
@@ -85,13 +86,13 @@
 - GotchasDocumenter
 - route.ts
 - command: "npx eslint --fix $FILE 2>/dev/null || true"
-- bob-orchestrator.js
+- next
 - Task: Supabase Setup Guide
 - 📘 AIOX v2.2 - Livro de Ouro (Future Vision)
 - pr-review-ai.js
-- properties
+- output
 - Technical Debt Report — Phase 9 Executive Summary
-- index.js
+- ids/index.js
 - loadDomainFile
 - CodeQualityImprover
 - GreetingBuilder
@@ -106,7 +107,7 @@
 - QA Gate Report — 5 Recent Stories (2026-06-22 to 2026-06-23)
 - EP-11 Implementation Specification
 - index.js
-- index.js
+- CheckRegistry
 - populate-entity-registry.js
 - AIOX Core Module
 - Facilitate Brainstorming Session
@@ -120,9 +121,8 @@
 - TestQualityAssessment
 - Agenda.tsx
 - command: "npx eslint --fix $FILE 2>/dev/null || true"
-- DESIGN.md
 - scripts
-- properties
+- core.cjs
 - Session Update Pattern
 - Document Sharding with Portuguese-to-English Translation
 - Synkra AIOX Meta-Agent Troubleshooting Guide
@@ -136,8 +136,8 @@
 - QA Results
 - EP-11 Execution Plan — Complete Package
 - config-resolver.js
-- base-check.js
-- .error
+- epic22-g3-identidade-rh.md
+- HealthCheckEngine
 - master-orchestrator.js
 - create-next-story.md
 - create-worktree
@@ -150,7 +150,7 @@
 - VisualImpactGenerator
 - App Context Refactor Plan — Performance Optimization
 - Story 14.2.1: Home Publica com Fidelidade Total Trust Keith
-- form-base.tsx
+- cn
 - synapse-diagnostics.js
 - MetricsTracker
 - An
@@ -165,7 +165,7 @@
 - gsd-plan-checker.md
 - global-config-manager.js
 - Tech Preset Template
-- decision-recorder.js
+- DecisionContext
 - dev-optimize-performance.md
 - environment-bootstrap
 - Task Execution
@@ -195,7 +195,7 @@
 - index.js
 - Dimensions
 - Database Audit — site-rh-cursos
-- decorators.tsx
+- mappers.ts
 - link.js
 - ConsoleReporter
 - SquadExtender
@@ -209,15 +209,15 @@
 - Database Migration Safety Guide
 - properties
 - {Agent ID} - {Checklist Title}
-- error-boundary.stories.tsx
-- public-layout.tsx
+- Button
+- rh-cursos-api.ts
 - RLS Policies
 - Demo Credentials & Security Cleanup Audit
 - QA Results
-- index.js
+- AioxDirectoryCheck
 - GotchasMemory
 - BobStatusWriter
-- index.js
+- Epic5Executor
 - WorkflowExecutor
 - create-workflow.md
 - Task: Apply Migration (with snapshot + advisory lock)
@@ -229,7 +229,7 @@
 - Section Specifications
 - RecoveryTracker
 - Spec: {{story-title}}
-- type
+- api-auth.ts
 - command: "npx eslint --fix $FILE 2>/dev/null || true"
 - AI-SPEC — Phase {N}: {phase_name}
 - plan-phase.md
@@ -238,9 +238,9 @@
 - Story EP-11.3: Isolamento definitivo de demo auth e logout global
 - Story EP-11.4: Testes de auth e security audit de autenticação
 - dependencies
-- index.ts
+- enrollments/index.ts
 - Template Variable Syntax Guide
-- index.js
+- NetworkCheck
 - Task: Analyze Performance
 - audit-utilities
 - brownfield-create-story.md
@@ -261,14 +261,14 @@
 - Generate Phased Migration Strategy
 - propose-modification.md
 - qa-test-design.md
-- properties
+- state.cjs
 - PatternExtractor
 - Supabase Architecture Patterns
 - Agent Activation Instructions Template
 - properties
-- type
-- index.js
-- index.js
+- checkout/route.ts
+- ClaudeCodeCheck
+- ingestion.ts
 - TemplateEngine
 - Audit Codebase for UI Pattern Redundancy
 - Build Production-Ready Component
@@ -285,8 +285,8 @@
 - Database Best Practices Guide
 - GSD Intel Updater
 - Análise Estratégica Aprofundada (elicitação)
-- properties
-- SubagentDispatcher
+- sales-reactivation-orchestrator/src/types.ts
+- Button
 - BackupManager
 - ProjectStatusLoader
 - Implementation Steps
@@ -302,11 +302,11 @@
 - Row Level Security (RLS) Patterns Guide
 - properties
 - AIOX V3 Schemas
-- properties
+- contact-import-plan.mjs
 - command: "npx eslint --fix $FILE 2>/dev/null || true"
 - Core Workflow
 - QA Wave 1 Completion Report
-- workflow-orchestrator.js
+- Épica 19 — Integridade dos Contratos dos Formulários Administrativos
 - GreenfieldHandler
 - Tier System Framework
 - ApprovalWorkflow
@@ -316,10 +316,10 @@
 - Manage Software Releases
 - resolve-github-issue.md
 - update-manifest.md
-- properties
+- Hotfix: tratar falha de transporte do BFF e guardar logs do CRUD de cursos
 - WorktreeManager
 - AIOX Tools - Integrations Directory
-- default
+- Story: CRM — linha do tempo unificada de interações por lead
 - index.js
 - audit-milestone.md
 - _ds_bundle.js
@@ -329,7 +329,7 @@
 - info.js
 - ElicitationEngine
 - RegistryUpdater
-- WorkflowOrchestrator
+- app/layout.tsx
 - 3. Dimension Details
 - greeting-builder.js
 - PerformanceAnalyzer
@@ -346,7 +346,7 @@
 - setup-project-docs.md
 - Spec Pipeline: Critique Specification
 - PMAdapter
-- properties
+- Hotfix: smoke com catálogo dinâmico
 - GitWrapper
 - PerformanceAnalyzer
 - PerformanceOptimizer
@@ -354,13 +354,13 @@
 - AIOX Presets
 - properties
 - QA Report: {{storyId}}
-- properties
+- Story: Remediar P1 e integridade comercial da auditoria ECC com release segura
 - MCP Server Usage Rules - AIOX Architecture
 - Story EP-13.3: Swagger UI/ReDoc e gate anti-drift
 - EP-11 Execution Plan — Authentication Enhancement
 - devDependencies
 - index.js
-- user-config.schema.json
+- sales-reactivation-orchestrator/package.json
 - build-orchestrator.js
 - VerificationGate
 - RegistryHealer
@@ -392,7 +392,7 @@
 - SessionState
 - quality-gate-manager.js
 - session-manager.js
-- unified-activation-pipeline.js
+- crm-page.tsx
 - AgentConfigLoader
 - advanced-elicitation
 - Facilitate Brainstorming Session Task
@@ -404,14 +404,14 @@
 - QA Issue Fixer Task
 - 10 Review Phases
 - AIOX Standards Documentation Index
-- properties
-- properties
-- modification-validator.js
+- status.ts
+- Story: Remediar P2 e fechar gates operacionais da auditoria ECC
+- infrastructure/scripts/modification-validator.js
 - generate-optimization-report.js
 - ImprovementEngine
 - ModificationValidator
 - properties
-- properties
+- runtime.ts
 - Decision Log — custom-1.1 (Trust Keith Design System)
 - Roadmap Execution Plan — 5 Subagents in Parallel
 - index.md
@@ -425,7 +425,7 @@
 - Story 14.3.2: Regressao Funcional Final do Epic 14
 - Story 14.3.3: Limpeza de Canvases e Bundles Fora do Deploy
 - Story 14.3.4: DevOps Commit, Push, PR e CI Verde
-- index.ts
+- admin-resources/index.ts
 - status.js
 - CodeIntelClient
 - properties
@@ -442,7 +442,7 @@
 - AIOX Color Palette v4.2
 - ImprovementValidator
 - {{PROJECT_NAME}} Tech Stack
-- manifest-schema.json
+- Everything you need to run privacy _properly_ in any jurisdiction
 - properties
 - rules
 - {Task Name}
@@ -452,7 +452,7 @@
 - QA Results
 - index.js
 - ContextInjector
-- DashboardIntegration
+- reactivation/types.ts
 - VersionTracker
 - WorkflowValidator
 - Bootstrap Shadcn/Radix Component Library
@@ -465,10 +465,10 @@
 - Search MCP Catalog Task
 - \*command
 - Deep Research Prompt Template
-- properties
+- QA Results
 - validate-agents.js
 - validate-parity.js
-- properties
+- Story: Construir landing page de venda — Departamento Pessoal do Zero
 - Verification Patterns
 - Épico 7 — Redesign "Executive Precision"
 - Story 14.0.4: Migração de Tokens — Trust Keith RH
@@ -500,9 +500,9 @@
 - Squad Creation Guide — Complete Structure & Template
 - Decision Log: Story 14.0.5
 - list.js
-- CodeGraphProvider
+- Story: Orquestrador seguro de reativação por e-mail e alertas Telegram
 - registry-syncer.js
-- properties
+- overrides
 - AutonomousBuildLoop
 - ResultAggregator
 - RegistryLoader
@@ -517,12 +517,12 @@
 - WCAG Compliance Guide
 - [Unreleased]
 - {{TASK_TITLE}}
-- properties
-- properties
-- properties
-- properties
-- properties
-- package.json
+- Extract Design Tokens from Consolidated Patterns
+- profile-output.cjs
+- Story: Prospecção inicial da base fornecida por decisão do controlador
+- Hotfix: desbloquear deploy da correção de pré-inscrições
+- Story: Unificar pré-inscrições e matrículas na área administrativa
+- health-dashboard/package.json
 - SuggestionEngine
 - checkpoints.md
 - Squad Creation Guide — Complete Structure & Template
@@ -532,8 +532,8 @@
 - Framework Map — Complete Navigation Reference
 - 1. Story Development Cycle (SDC) — PRIMARY
 - status.js
-- index.js
-- logging
+- migrate/index.js
+- lead-timeline.tsx
 - ParallelMonitor
 - GeminiModelSelector
 - SurfaceChecker
@@ -545,13 +545,13 @@
 - Task: QA After Creation
 - False Positive Detection Task
 - Task: `*waves` - Wave Analysis
-- properties
+- infrastructure/scripts/backup-manager.js
 - ConflictResolver
-- index.js
+- validate-design-system.mjs
 - SandboxTester
 - properties
-- properties
-- task
+- gsd-tools.cjs
+- email-imap-collector/package.json
 - pm.sh
 - command: "npx eslint --fix $FILE 2>/dev/null || true"
 - Framework Profiles
@@ -559,7 +559,7 @@
 - Variants
 - Framework Map — Complete Navigation Reference
 - 1. Story Development Cycle (SDC) — PRIMARY
-- Route Handlers — RH Cursos
+- intel.cjs
 - Seed Data - RH Cursos & Soluções
 - Épica 12 — Integration Test Suite
 - EPIC 14 — Redesign Trust Keith: Fidelidade Total + Remoção do Mantine
@@ -568,13 +568,13 @@
 - QA Results
 - Component Templates Guide — Checklists, Templates, Data Files & Rules
 - AIOS God Mode v3.0 — Supreme Creator Edition
-- index.js
+- Story: Design System v2 — Remediação de build e dívidas de tokens/estilo
 - search.js
-- utility_scripts_registry
-- optional_sections
-- enabled
-- properties
-- index.js
+- Story 22.10 — Pré-inscrição e confirmação na identidade RH
+- Story 22.20 — Readiness local e rollback; release sob autorização futura
+- Story 22.2 — Primitivas e padrões da identidade RH
+- Story 22.4 — Home pública na identidade RH
+- ref_fs
 - ElicitationSessionManager
 - ParallelExecutor
 - BackupManager
@@ -589,7 +589,7 @@
 - Spec Pipeline: Gather Requirements
 - *design-squad
 - Task: Story Checkpoint
-- properties
+- Story 22.5 — Catálogo e agenda na identidade RH
 - config-generator.js
 - GitConfigDetector
 - gemini-commands.js
@@ -601,24 +601,24 @@
 - properties
 - Synkra AIOX Development Rules for AntiGravity
 - Synkra AIOX Development Rules for Cursor
-- properties
-- properties
+- Story 22.6 — Detalhe de curso na identidade RH
+- Story 22.7 — Serviços e contato na identidade RH
 - validate-v3-schema.js
 - Complete Field Reference
 - Component Templates Guide — Checklists, Templates, Data Files & Rules
 - AIOS God Mode v3.0 — Supreme Creator Edition
-- Edge Functions — RH Cursos
+- requireTrustedSsrAdmin
 - Brainstorm — Descoberta, Conversão & Visibilidade (RH Cursos 2026)
 - Épica 13 — API Documentation
 - check-openapi-drift.mjs
 - devops-post-push.mjs
 - RateLimitManager
 - active-modules.verify.js
-- GateEvaluator
+- Story 22.8 — Institucional e editorial na identidade RH
 - NotificationManager
 - mcp-discipline.js
 - ElicitationEngine
-- ElicitationSessionManager
+- Story 22.9 — Autenticação e recuperação na identidade RH
 - section
 - WorkflowNavigator
 - Cross-Artifact Analysis Task
@@ -627,17 +627,17 @@
 - *publish-squad
 - *sync-squad-synkra
 - Key Components
-- properties
-- type
+- learnings.cjs
+- gsd2-import.cjs
 - ComponentMetadata
 - ConfigCache
 - config-loader.js
 - type
 - properties
 - GitHub Copilot-Specific Configuration
-- properties
-- properties
-- name
+- Origem de inscrições — parecer de QA local
+- Story 19.6: Provar persistência campo a campo e fechar a Epic 19
+- Story 22.11 — Shell administrativo e base visual dos portais
 - Guia do Usuário Synkra AIOX
 - QAFeedbackProcessor
 - WorkflowRegistry
@@ -653,41 +653,41 @@
 - Story 14.1.4: Remoção Mantine — Portals (StudentPortal, InstructorPortal)
 - EP-11 Agent Coordination Guide
 - enrollment-class-resolution.ts
-- admin-mappers.ts
+- Story 22.12 — Recursos administrativos e editor lateral sem perda funcional
 - Step 2: Execute Operation
-- properties
-- properties
-- properties
-- properties
-- template_overrides
-- fix-handler.js
+- Story 22.13 — Dashboard administrativo e prioridades derivadas
+- Story 22.14 — Leads e funil sobre o domínio existente
+- Story 22.15 — Pré-inscrições e matrículas administrativas
+- Story 22.16 — Conteúdo, sistema e Processo da RH
+- Story 22.17 — Portal do aluno na identidade RH
+- Story 22.18 — Portal do instrutor na identidade RH
 - CustomRulesLoader
 - os-detector.js
 - cli-commands.js
 - AIOX Service Registry
-- description
-- properties
+- Story 22.19 — Regressão integrada, documentação e aprovação visual
+- Story 19.2: Estabelecer contratos canônicos de mutação administrativa
 - Agent Quality Gate Checklist
 - Develop Story Task
 - Browser Console Check Task
 - Evidence Requirements Task
 - Verify Subtask
 - package.json
-- Optional Fields
-- properties
-- properties
-- properties
+- Story 19.3: Implementar inscrição administrativa transacional
+- Story 19.4: Corrigir fonte de verdade e integridade de alunos
+- Story 19.5: Alinhar catálogo, instrutores, leads e turmas
+- Story: Integrar checkout hospedado Asaas à LP Departamento Pessoal do Zero
 - aiox-validator.js
 - type
 - properties
 - type
-- properties
-- properties
-- canCleanup
-- properties
-- properties
-- properties
-- maxRetries
+- GitignoreCheck
+- Story: Persistência transacional do checkout Asaas — DP Zero
+- Story 22.0 — Decisões de marca, escopo e matriz de equivalência
+- orchestrator.ts
+- build-fidelity-references.mjs
+- profile-pipeline.cjs
+- Story 19.1: Conter controles administrativos sem persistência
 - WaveAnalyzer
 - capture-hook.js
 - PatternStore
@@ -695,17 +695,17 @@
 - command: "npx eslint --fix $FILE 2>/dev/null || true"
 - tdd.md
 - user-setup.md
-- gsd-check-update.js
+- ref_os
 - Verification Gates G1-G6
-- gsd-check-update.js
+- SalesStore
 - Story: Finalização da Documentação — README + API Docs (D-4.1)
 - Story 14.1.1: Remoção Mantine — Provider e Infraestrutura
 - Core Principles
-- ConfigCache
+- core/index.esm.js
 - migrate-config.js
-- performance_defaults
+- RollbackManager
 - SemanticMergeEngine
-- SubagentPromptBuilder
+- Operação do time autônomo de reativação e prospecção inicial
 - ChecklistGenerator
 - capability-detection.js
 - Development Module
@@ -720,8 +720,8 @@
 - Execution Steps
 - Execution Steps
 - 🎯 LAYER 1: UNDERSTANDING
-- properties
-- conflict-resolver.js
+- Story: Checkout hospedado Asaas e callbacks — DP Zero
+- infrastructure/scripts/conflict-resolver.js
 - CapabilityAnalyzer
 - index.js
 - collect-tool-usage.js
@@ -735,11 +735,11 @@
 - properties
 - type
 - TemplateValidator
-- properties
-- properties
-- properties
-- config_mode
-- phases
+- Origem de inscrições por turma
+- alarm-forwarder.ts
+- hygienize-sales-emails.mjs
+- Process by Database Type
+- graphify.cjs
 - Working in the Brownfield: A Complete Guide
 - reapply-patches.md
 - Common Bug Patterns
@@ -748,27 +748,27 @@
 - Story Lifecycle — Detailed Rules
 - Tool Examples
 - Decisões
-- rollback.js
-- local-config.schema.json
-- boundary
-- properties
-- pv_mind_context
-- type
-- index.js
+- Análise — Débito de Prova de Fidelidade (specs, canvas, fixtures)
+- checkpoint-store.ts
+- imap-source.ts
+- backup.js
+- createSupabaseServerClient
+- layer-processor.js
+- project-status-loader.js
 - semantic-merge-engine.js
-- WaveExecutor
-- code-intel-source.js
+- unified-activation-pipeline.js
+- Design System v3 — Contrato de evolução visual RH Cursos
 - JSONReporter
 - EpicExecutor
 - LockManager
 - TechStackDetector
-- type
-- properties
+- Story 22.3 — Shell público da identidade RH
+- collector.test.ts
 - PersonalizedOutputFormatter
-- modification-validator.js
+- js-yaml
 - DependencyAnalyzer
 - DevContextLoader
-- elicitation-engine.js
+- AIOX Scripts - Legacy Directory
 - ManifestPreview
 - ModificationValidator
 - Squad Scripts Module
@@ -778,8 +778,8 @@
 - {{COMPONENTNAME}}
 - {{VAR1}}
 - Setup Environment Workflow
-- properties
-- properties
+- validate-filenames.js
+- telegram-sender.ts
 - BatchCreator
 - DependencyAnalyzer
 - deployment-config-loader.js
@@ -804,21 +804,21 @@
 - Epic 14 Fidelity Audit — 2026-07-02
 - Wave 1 QA Status — YOLO Mode Complete
 - Auth Security Audit — EP-11.4
-- Story 14.0.2: Specs de Fidelidade por Página
+- collector.ts
 - devops-run-all.mjs
 - Agent Matrix — Complete Command Reference
 - RegistryProvider
-- scripts
-- properties
-- project
-- CheckRegistry
+- worker-origin-runtime.test.mjs
+- generate-story-index.mjs
+- Plano de implementação — Identidade RH Cursos nos sites e painéis
+- Arquitetura de um Time Autônomo de Agentes de IA para Vendas
 - HealerManager
 - MarkdownReporter
 - ChecklistRunner
 - ConditionEvaluator
 - ParallelExecutor
 - SkillDispatcher
-- properties
+- CRM-01 — oportunidades, atividades e visão comercial
 - SessionContextLoader
 - security-utils.js
 - YAMLValidator
@@ -836,7 +836,7 @@
 - \*validate-tech-preset
 - Code Intelligence Integration Pattern
 - JiraAdapter
-- properties
+- Decisões
 - path-analyzer.js
 - performance-tracker.js
 - YAMLValidator
@@ -844,12 +844,12 @@
 - TemplateLoader
 - TemplateRenderer
 - required
-- required
-- required
+- AdminIntegrated.stories.tsx
+- tasks
 - Pull Request
 - PERSONALITY CONFIGURATION GUIDE
 - statusline-script.js
-- agents
+- Épica 22 — pacote de sign-off humano
 - Section Templates
 - Milestone: v{version} — {name}
 - ai-integration-phase.md
@@ -866,19 +866,19 @@
 - custom-1.1.story.md
 - .mcp.json
 - check-bundle-size.mjs
-- validate-design-system.mjs
-- loading-blocks.stories.tsx
+- Story 22.1 — Fundação isolada de tema, fontes e portais
+- LP Raio-X do eSocial — integração brownfield
 - design-tokens.stories.tsx
-- cors.ts
+- requireServerRole
 - auth.ts
-- update-imports.js
+- migrate/validate.js
 - validate.js
 - index.js
 - getRegistry
-- metadata
+- MailSource
 - HealthCheck
 - FrameworkGovernor
-- manifest-generator.js
+- security-headers.ts
 - PermissionMode
 - ClickUp Integration Workflow
 - pm
@@ -887,9 +887,9 @@
 - 🏗️ Squad Creator Guide (\*guide command)
 - audit-agent-config.js
 - BranchManager
-- rollback-handler.js
+- compilerOptions
 - SquadMigrator
-- story-manager.js
+- rollback.js
 - Block: Agent Prompt Template
 - Block: Context Loading
 - Task: Build (Autonomous)
@@ -901,7 +901,7 @@
 - yolo-toggle
 - query-logging-middleware.ts
 - GitHubProjectsAdapter
-- properties
+- supabase
 - BranchManager
 - validate.js
 - ComponentGenerator
@@ -913,17 +913,17 @@
 - GitHub Workflows Templates
 - {{PROJECT_NAME}} Source Tree Standard
 - Pattern Audit Checklist
-- Design Token Best Practices
+- DomainDetail.jsx
 - Artifact Analysis Report #{{ARTIFACT_ID}}
 - type
 - Migration Strategy: {{PROJECT_NAME}}
 - Phase 3: Long-Tail Cleanup
-- properties
-- properties
-- squad-design-schema.json
-- properties
-- type
-- aiox
+- Decisões de marca e equivalência — Identidade RH Cursos
+- Admin RH Cursos — análise UX para protótipo
+- Release de produção — 27/10/2026
+- configure-e2e-supabase.mjs
+- email-imap-collector/src/types.ts
+- update-imports.js
 - ConfidenceScorer
 - output-formatter.js
 - pm
@@ -942,8 +942,8 @@
 - 1. Schema Quality Assessment
 - 2. Performance Review
 - Enums
-- Épica 1 — Fundação Visual & Baseline A11y
-- Stories propostas (para @sm *draft)
+- source_prototype_sha256
+- UX e arquitetura de informação — protótipo RH Cursos
 - Stories propostas (para @sm *draft)
 - Story 8.2 — Phase B: Quality & Security Improvements (Weeks 3-4)
 - Story 8.3 — Phase C: Optimization & Enhancement (Weeks 5-6)
@@ -952,24 +952,24 @@
 - Story EP-9.1: AppStore Refactoring — Courses
 - Story EP-9.2: AppStore Refactoring — Students & Enrollments
 - Story EP-9.3: AppStore Refactoring — Instructors & Cleanup
-- Story: DevOps Local Execution Command
+- test
 - Story EP-10.1: Admin Dashboard Optimization
-- Story 14.0.3: ADR — Arquitetura do Redesign Trust Keith
+- Prontidão de permissão e legítimo interesse — reativação comercial
 - verify-workers-deploy.js
 - Agent Creation Guide — Complete Schema & Template
 - Task Creation Guide — Complete Schema & Template
 - Workflow Creation Guide — Complete Schema & Template
 - analyze.js
-- execute.js
-- properties
+- session.ts
+- Auditoria das lacunas para 100% — 27/10/2026
 - properties
 - SemanticAnalyzer
 - html-formatter.js
 - IDS: Entity Registry Foundation
 - registry-healer.js
-- registry-schema.json
-- properties
-- quality-collector.js
+- Hotfix: validar limites de texto nas mutações administrativas
+- Story: Fábrica de conteúdo para o blog da RH Cursos
+- Dev Agent Record
 - Tech Presets
 - 👑 AIOX Master Guide (\*guide command)
 - 🔍 Analyst Guide (\*guide command)
@@ -987,8 +987,8 @@
 - ids-query.md
 - Task: Update AIOX Framework
 - AI Providers
-- worktree
-- properties
+- public-edge-security.test.ts
+- execute.js
 - ComponentSearch
 - brownfield-analyzer.js
 - project-status-loader.js
@@ -999,8 +999,8 @@
 - hooks
 - Phase 1: Foundation
 - Phase 4: Enforcement
-- properties
-- properties
+- ide-sync/validator.js
+- improvement-validator.js
 - Instalação e Configuração Inicial
 - gsd-integration-checker.md
 - 👑 AIOX Master Guide (\*guide command)
@@ -1034,15 +1034,15 @@
 - Intro Project Analysis and Context
 - Fase 4: Quality Gates & Testing (3 dias)
 - package.json
-- check-css-budget.mjs
+- .review
 - purge-gate.mjs
-- visual-test-design-system.js
+- components/index.js
 - sentry-noop.ts
 - Synkra AIOX Development Rules for Codex
 - search-semantic.js
-- validation
+- Gate de decisão para conclusão formal em 100% — 28/10/2026
 - stats-renderer.js
-- ManifestValidator
+- LP Raio-X — contraste e legibilidade
 - DataLifecycleManager
 - executor-assignment.js
 - Epic4Executor
@@ -1057,22 +1057,22 @@
 - Steps
 - agent-assignment-resolver.js
 - issue-triage.js
-- SecurityChecker
+- compilerOptions
 - story-index-generator.js
 - Task: Build Resume
 - {{COMPONENTNAME}} Checklist
 - Resolution Rules
-- CloudRunAdapter
+- gemini-extensions/index.js
 - WorkspaceAdapter
-- properties
-- worktree
+- quality-gate-manager.js
+- formatReport
 - atomic-layer-classifier.js
 - transaction-manager.js
 - performance-and-error-resolver.js
 - TemplateValidator
 - validate-codex-integration.js
 - validate-gemini-integration.js
-- validate-user-profile.js
+- decision-recorder.js
 - The Five Levels
 - Elicitation Methods Data
 - Current Approach: Subtask {{subtaskId}}
@@ -1081,12 +1081,12 @@
 - scope
 - items
 - Synkra AIOX Development Rules for Claude Code
-- command-execution-hook.js
+- SecurityChecker
 - wave-analyzer.js
 - PatternValidator
 - gsd-ui-checker.md
 - Synkra AIOX Development Rules for Claude Code
-- intel.md
+- Épica 21 — Valor Pós-Inscrição: Quick Wins (Onda A)
 - git-integration.md
 - iOS App Scaffold Reference
 - Model Profiles
@@ -1106,12 +1106,12 @@
 - Visual Regression Baseline — tests/baseline/
 - list-table.js
 - output-formatter-cli.js
-- squads
+- Linha do tempo de interações de e-mail — runbook
 - AIResolver
-- RegistrySource
+- Story REC-412: Isolar E2E com escrita no CI
 - environment-vars.js
 - node-version.js
-- G4DevContextGate
+- Dev Agent Record
 - Layer2PRAutomation
 - Layer3HumanReview
 - relevance-matrix.js
@@ -1122,18 +1122,18 @@
 - Active Patterns
 - Active Patterns
 - Active Patterns
-- commit-message-generator.js
+- development/scripts/conflict-resolver.js
 - validate-task-v2.js
 - Process
 - [Project Name] Brownfield Architecture Document
-- index.js
+- Story: Dados estruturados de eventos na agenda pública
 - PolicySync
-- SecurityAdapter
+- authenticated
 - properties
-- properties
-- artifacts
-- validation
-- install-llm-routing.js
+- Story: Expandir conteúdo SEO de cursos e corrigir títulos públicos
+- Retirada do consentimento de métricas vale na hora
+- image-size/index.js
+- decision-log-generator.js
 - peerDependenciesMeta
 - exports
 - Story Draft Checklist
@@ -1141,9 +1141,9 @@
 - Gemini Rules - Synkra AIOX
 - Phase 2: High-Impact Patterns
 - AIOX Health Dashboard
-- O Agente @github-devops
+- infrastructure/scripts/code-quality-improver.js
 - workflow-registry.js
-- debug.md
+- GSD Command Reference
 - graphify.md
 - Gate Types
 - Revision Mode — Planner Reference
@@ -1161,31 +1161,31 @@
 - Épica 6 — Governança de Design
 - Six Parallel Test Lanes
 - custom-1.2.story.md
-- 📋 Story Backlog
+- Story Backlog
 - security-headers.ts
 - check-build-time.mjs
-- backup.js
-- search-filters.js
+- Brainstorm — Valor ao Cliente/Lead: Pós-Inscrição & Conta Corporativa
+- status
 - hook-runtime.js
 - heavy_sections
 - ConflictDetector
 - git-install.js
 - memory.js
-- npm-install.js
-- agent-config.js
+- Épica 22 — Identidade RH: público, admin e portais
+- Gate do baseline de integração — 26/10/2026
 - task-definitions.js
-- workflow-dependencies.js
+- Story 20.6 — Logo institucional e correção cromática da navegação lateral
 - claude-code.js
-- gemini-cli.js
-- Epic6Executor
+- Remediação dedicada do baseline remoto
+- LP Raio-X — correções do QA em produção
 - validate-registry.js
 - Core Configuration (core-config.yaml)
-- tok3-token-comparison.js
+- ref_path
 - tool-search-validation.js
 - Per-Issue Checklist
 - agent-exit-hooks.js
 - apply-inline-greeting-all-agents.js
-- migrate-task-to-v2.js
+- Orquestrador de reativação comercial
 - task-identifier-resolver.js
 - cleanup-worktrees
 - CodeRabbit Self-Healing Loop (Story 6.3.3)
@@ -1195,11 +1195,11 @@
 - script-template.js
 - {{Squad Name}}
 - AIOX Framework - Livro de Ouro v4.2 (Complete)
-- Layer 1: Pre-commit
+- useAppStore
 - SupabaseAdapter
-- ClickUpAdapter
-- LocalAdapter
-- build-state.schema.json
+- tool-resolver.js
+- operational-gates.test.ts
+- search-filters.js
 - test-utilities-fast.js
 - validate-claude-integration.js
 - Change Navigation Checklist
@@ -1207,12 +1207,12 @@
 - Migration Readiness Checklist
 - Contents
 - elicitation
-- squad-schema.json
-- node
+- Layer 1: Pre-commit
+- PipelineAnalyzer
 - suggestion-engine.js
 - manifest.json
-- - before_write
-- gsd-executor.md
+- .fix
+- Optional Fields
 - research-phase.md
 - Agent Contracts
 - Debugger Philosophy
@@ -1225,10 +1225,10 @@
 - autonomous.md
 - eval-review.md
 - ui-review.md
-- gsd-check-update-worker.js
-- gsd-statusline.js
-- gsd-check-update-worker.js
-- gsd-statusline.js
+- CRM — arquitetura da operação comercial
+- Spec de fidelidade — /admin/alunos
+- Spec de fidelidade — /admin/blog
+- Spec de fidelidade — /admin/configuracoes
 - Category 2: FRONTEND ARCHITECTURE DEBT
 - Unified Technical Debt Inventory
 - Consolidated Findings (All Phases)
@@ -1239,16 +1239,16 @@
 - Pre-Deployment Quality Gates
 - 📝 Tasks / Subtasks
 - a11y-audit-focus-rings.js
-- build-api-docs.mjs
-- lint-openapi.mjs
-- run-playwright.mjs
-- section-title.stories.tsx
-- motion-provider.stories.tsx
+- production-workflow.test.ts
+- Spec de fidelidade — /admin/cursos
+- test-db.mjs
+- Spec de fidelidade — /admin
+- Spec de fidelidade — /admin/instrutores
 - keyboard-navigation.ts
 - Codex Specific Configuration
 - ci-config.js
-- commit-history.js
-- G3StoryValidationGate
+- Spec de fidelidade — /admin/leads
+- Spec de fidelidade — /admin/inscricoes
 - Layer1PreCommit
 - L5SquadProcessor
 - How AIOX Works
@@ -1263,15 +1263,15 @@
 - PTC Template: Research Aggregation Batch
 - {{COMPONENTNAME}}
 - 📁 SOURCE TREE v2.2 (With Memory Layer + Agent Lightning)
-- PM Adapters
-- task-v3-schema.json
-- outputs
+- Spec de fidelidade — /admin/paginas
+- Spec de fidelidade — /admin/turmas
+- Inventário de primitivas e padrões — RH UI v3
 - index.js
 - documentation-synchronizer.js
 - claude-free.sh
 - claude-free-tracked.sh
 - spot-check-validator.js
-- status-mapper.js
+- RH Cursos — leitura da identidade impressa para o protótipo web
 - OutputPatternValidator
 - scripts
 - 4. FRONTEND DESIGN & IMPLEMENTATION [[FRONTEND ONLY]]
@@ -1284,13 +1284,8 @@
 - agent-v3-schema.json
 - Trabalhando com Agentes de Planejamento
 - pattern-store.js
-- gsd-ai-researcher.md
-- gsd-doc-classifier.md
-- gsd-doc-synthesizer.md
-- gsd-doc-verifier.md
-- gsd-domain-researcher.md
-- gsd-eval-auditor.md
-- gsd-eval-planner.md
+- Candidato local de release — 26/10/2026
+- Story 20.2 — Paginação, detalhes e ações das páginas de recursos
 - Claude Code Specific Configuration
 - Smart Discuss — Autonomous Mode
 - Doc Conflict Engine
@@ -1307,39 +1302,39 @@
 - remove-workspace.md
 - research-phase.md
 - scan.md
-- gsd-read-injection-scanner.js
-- gsd-read-injection-scanner.js
+- Story: Tornar o nome do curso navegável no catálogo público
+- lease.ts
 - Critical Risks (Must Address)
-- Phase Breakdown
-- Checklist UI & A11y Review
+- greeting-builder.js
+- tsconfig.epic22.json
 - Critical Risks (Must Address)
 - Spec — Épico 7: Redesign "Executive Precision" (Pipeline enxuto)
 - Fase 4: Quality Gates & Testing (3 dias)
-- next.config.mjs
+- @sentry/nextjs
 - capture-epic14-fidelity.mjs
-- test-db-concurrency.mjs
+- ref_node_child_process
 - monitoring.ts
-- sanitize.ts
+- approve-sales-prospecting-cohort.mjs
 - ui-governance.spec.ts
-- MetricsSource
-- DiskSpaceCheck
+- check-workers-required-secrets.mjs
+- integration-env.ts
 - ReporterManager
-- g1-epic-creation.js
-- g2-story-creation.js
-- Epic3Executor
-- workers
+- api/enrollments/route.ts
+- ref_vitest
+- body
+- cmdVerifySchemaDrift
 - hook-runtime.js
 - Squads
 - Getting Started
-- batch-update-agents-session-context.js
-- conflict-resolver.js
+- .claude/hooks/precompact-session-digest.cjs
+- ADR-016 — Autoridade única de identidade (Supabase Auth) e limites do BFF
 - Optimization Workflow
 - Common Performance Issues
 - Common Workflow (All Modes)
 - Task Instructions
-- performance-optimizer.js
+- Phase Breakdown
 - 7. IMPLEMENTATION GUIDANCE
-- index.js
+- 4. Ideias Geradas (23)
 - adr.schema.json
 - dbdr.schema.json
 - epic.schema.json
@@ -1348,12 +1343,12 @@
 - story.schema.json
 - task.schema.json
 - name
-- Fluxo de Trabalho Completo: Do Conceito à Produção
+- Fábrica de conteúdo da RH Cursos
 - Trabalhando com Agentes de Desenvolvimento
 - Modos de Desenvolvimento de Stories
 - Brownfield Best Practices
-- gsd-debugger.md
-- gsd-planner.md
+- Spec de fidelidade — /sobre
+- Spec de fidelidade — /agenda
 - Context Budget Rules
 - Decimal Phase Calculation
 - Git Planning Commit
@@ -1361,8 +1356,8 @@
 - Debug Subagent Prompt Template
 - Planner Subagent Prompt Template
 - or
-- gsd-context-monitor.js
-- gsd-context-monitor.js
+- Spec de fidelidade — /blog
+- Spec de fidelidade — /cursos/[slug]/checkout
 - 1. Test Coverage Analysis
 - 4. Risk Assessment
 - 5.1 Race Condition Assessment
@@ -1379,19 +1374,19 @@
 - ✅ Quinn Agent (@qa)
 - 🌊 River Agent (@sm)
 - 🏗️ Craft Agent (@squad-creator)
-- register
+- Spec de fidelidade — /cursos/[slug]
 - check-production-env.mjs
-- runtime-errors.ts
+- Spec de fidelidade — /cursos
 - 3. Data File Creation
-- 3. Spec Pipeline — PRE-IMPLEMENTATION
-- claude-md.js
-- commands-count.js
-- core-config.js
-- git-hooks.js
-- settings-json.js
-- GitignoreCheck
-- LargeFilesCheck
-- paths.js
+- Spec de fidelidade — /
+- Spec de fidelidade — /in-company
+- Spec de fidelidade — /login
+- 4. Adaptações das superfícies não prototipadas
+- Revisão do protótipo RH Cursos
+- 10. Stories propostas para sharding pelo `@sm`
+- Evidência sanitizada — hotfix de pré-inscrições
+- Story 20.1 — Baseline e primitivas do Admin v2
+- Story 20.3 — Ações do dashboard operacional
 - Agent System
 - Pre-Built Teams
 - Common Rollback Scenarios
@@ -1399,9 +1394,10 @@
 - Appendix - Useful Commands and Scripts
 - {{title}}
 - tool-template.js
-- execution_mode
-- post-commit.js
-- repository-detector.js
+- Story: Corrigir SEO técnico e presença digital do site público
+- Blog: separar acervo e editor
+- Correções de confiabilidade da administração
+- Reconciliação local da fábrica de conteúdo
 - peerDependencies
 - Architect Solution Validation Checklist
 - 2. ARCHITECTURE FUNDAMENTALS
@@ -1417,24 +1413,24 @@
 - Story Definition of Done (DoD) Checklist
 - positiveConsequences
 - title
-- title
-- title
+- Reconciliação local da linha do tempo de e-mails
+- image-size/package.json
 - decision
 - title
 - goals
 - title
 - functionalRequirements
-- version
+- Operation Playbooks
 - points
-- title
+- Process
 - name
 - Tasks
 - items
 - role
-- license
-- Capacidades do Test Architect (QA Agent)
-- Solução de Problemas
-- Checklist de Workflow
+- Title Format Examples
+- rollback-manager.js
+- DomainCard.jsx
+- Logo
 - Troubleshooting
 - Orion (@aiox-master)
 - Atlas (@analyst)
@@ -1448,9 +1444,9 @@
 - Craft (@squad-creator)
 - Epic 14 Fase 2 Token Compliance Audit
 - gsd-advisor-researcher.md
-- - before_write
-- Interface Context for Executors
-- quick.md
+- 13. Stack tecnológico em três versões
+- Revisão de interface — identidade RH Cursos
+- Briefs SEO dos rascunhos aprofundados
 - Dev Context Profile
 - Research Context Profile
 - Review Context Profile
@@ -1458,10 +1454,11 @@
 - STACK.md
 - Verification Report Template
 - extract_learnings.md
-- gsd-prompt-guard.js
-- 3. Data File Creation
-- 3. Spec Pipeline — PRE-IMPLEMENTATION
-- gsd-prompt-guard.js
+- Triagem editorial inicial
+- QA — Protótipo do admin RH Cursos
+- Registro documental do frontend — revisão de 08/10/2026
+- Desenvolvimento do frontend RH Cursos
+- Gate: CONCERNS ⚠️ — @qa (Quinn), 2026-07-16
 - Category 1: DATA LAYER DEBT
 - Category 4: DOCUMENTATION DEBT
 - Remediation Roadmap (Final)
@@ -1475,8 +1472,8 @@
 - 👑 Orion Agent (@aiox-master)
 - 🎨 Uma Agent (@ux-design-expert)
 - promote-admin.js
-- seed-admin.js
-- test-db.mjs
+- Story REC-409 — Recuperação segura de senha
+- Story 20.4 — Fidelidade, responsividade e acessibilidade do Admin v2
 - supabase-channel-mock.ts
 - AIOX-Specific Patterns
 - Best Practices
@@ -1484,21 +1481,21 @@
 - Debugging
 - SKILL.md
 - template-overrides.js
-- code-intel.js
-- entity-registry.js
-- graph-dashboard.js
-- hooks-claude-count.js
-- ide-sync.js
-- npm-packages.js
-- skills-count.js
-- category
-- inputs
-- name
-- outputs
-- path
-- tags
+- Story 20.5 — Gate final e readiness para deploy
+- Story: SEO automático e editável no blog
+- Correção: informações completas nos detalhes de leads
+- dependencies
+- Coletor IMAP de respostas
+- TrustKeithHeroCard.tsx
+- GitRepoCheck
+- version
+- devDependencies
+- scripts
+- Chart.jsx
+- 15. Roadmap de 30, 60, 90 e 180 dias
+- 6. Observabilidade e modelo de dados
 - Core Philosophy
-- Usage Patterns and Best Practices
+- 7. Sales Analyst: análise de performance
 - Process
 - Execution Modes
 - Advanced Options
@@ -1511,14 +1508,14 @@
 - Execution Modes
 - Examples
 - Mode Selection Implementation
-- Execution Modes
+- 5. Convergência — Scoring Formal
 - High Level Architecture
 - If Enhancement PRD Provided - Impact Analysis
-- abandoned
-- abandonedAt
+- Frontend RH Cursos — documentação canônica
+- E2E com Supabase isolado no GitHub Actions
 - lastCheckpoint
-- schemaVersion
-- framework-analyzer.js
+- Sign-off de fidelidade visual
+- Relatório consolidado de segurança — DP do Zero
 - 1. REQUIREMENTS ALIGNMENT
 - 8. DEPENDENCY & INTEGRATION MANAGEMENT
 - context
@@ -1529,71 +1526,71 @@
 - status
 - dbType
 - items
-- number
-- owner
+- [name]/route.ts
+- Dev Agent Record
 - relatedADRs
-- relatedDBDRs
+- Dev Agent Record
 - rollbackPlan
-- rollbackTriggers
+- LP Raio-X — marca institucional
 - status
-- items
+- ConflictsCheck
 - id
-- objective
+- transformers/claude-code.js
 - technicalRequirements
 - items
 - businessImpact
 - context
-- dependencies
+- .detectHighComplexityAlgorithms
 - number
-- risks
+- CreatorOS Integration
 - items
-- non_goals
-- stakeholders
+- decision
+- number
 - status
-- git-repo.js
+- relatedADRs
 - actor
-- changeType
+- rollbackTriggers
 - category
 - criteria
-- test-greeting-system.js
+- risks
 - goals
 - status
-- integrationPoints
+- successCriteria
 - metric
 - milestones
 - mitigation
 - priority
-- probability
+- EnvironmentVarsCheck
 - problemStatement
-- actor
-- priority
-- checklists
+- items
+- successMetrics
+- items
 - title
 - userFlows
-- sprint
+- status
 - completedAt
 - description
-- inputs
+- benefit
 - outputs
-- functionalRequirements
+- auth/session/route.ts
 - AIOX-Specific Patterns
 - Best Practices
 - Development Methodology
 - Debugging
 - Appendix
-- canCreateContext
-- canWrite
-- integration
-- short-title
-- slashPrefix
-- tags
+- project-completion-gap-audit-2026-10-27.md
+- date
+- metric
+- projectName
+- risk
+- userFlows
 - id
 - Executive Summary
 - migrate-framework-docs.sh
-- Trabalhando em Projetos Brownfield
-- criteria
-- Boas Práticas e Dicas
-- Expansão e Customização
+- status
+- type
+- dependencies
+- status
 - Dara (@data-engineer)
 - gsd-assumptions-analyzer.md
 - gsd-nyquist-auditor.md
@@ -1605,53 +1602,54 @@
 - Developer Preferences
 - Discussion Log Template
 - Roadmap Template
-- gsd-read-guard.js
-- gsd-workflow-guard.js
-- gsd-read-guard.js
-- gsd-workflow-guard.js
-- projectName
+- type
+- 10. Sales Manager / Supervisor
+- 12. Human-in-the-loop, segurança e governança
+- 5. Sistema de metas e performance
+- 8. Ciclo de aprendizagem e melhoria controlada
 - Category 6: SECURITY DEBT
 - 9. Compliance & Standards
-- risk
+- 4. Ideias Geradas (por pilar)
 - 7. Recommendations Summary
 - Relatório de Contraste WCAG AA — Baseline (Story 1.1)
 - File List
 - Enhancement Scope Definition
 - Recommendations
-- contrast-report.baseline.spec.ts
+- 7. Roadmap Proposto — 3 Ondas (3-6 meses)
 - Agent System
 - Common Commands
 - Sistema de Agentes
 - Git & GitHub Integration
 - Environment Setup
 - Workflow Execution
-- source-command-gsd-from-gsd2
+- planningDir
 - source-command-gsd-review-backlog
 - Performance Targets
 - Best Practices
-- Constitutional Gates
+- 2. Estado Atual Verificado (auditoria de código 2026-08-12)
 - Data Models and APIs
 - Introduction
 - Quick Reference - Key Files and Entry Points
-- Testing Reality
+- 6. Sequenciamento Recomendado
 - Integration Points and External Dependencies
 - Source Tree and Module Organization
 - target
 - type
-- engines
-- publishConfig
-- repository
+- Referência aprovada — identidade RH Cursos, 08/10/2026
+- 🎬 Stories da Épica
+- Requirements
+- File List inicial
 - cons
 - description
 - name
 - whyNot
 - impact
-- tags
+- Reconciliação do guia Processo da RH
 - Dev Agent Record
 - timeline
 - userFlows
-- includeUIUX
-- notes
+- Redirecionamentos de cursos antigos
+- Stories Index
 - Agent System
 - Common Commands
 - Sistema de Agentes
@@ -1659,7 +1657,7 @@
 - Environment Setup
 - Workflow Execution
 - Communication Plan
-- method
+- contact-import-plan.d.mts
 - Uma (@ux-design-expert)
 - Agent System
 - Common Commands
@@ -1675,49 +1673,55 @@
 - Structure Template
 - Testing Patterns Template
 - Phase Context Template
-- Debug Template
+- DockerConfigCheck
 - Phase Spec Template
 - Summary Template
-- UAT Template
-- Ingest Docs Workflow
+- EnvFileCheck
+- ShellEnvironmentCheck
 - list-workspaces.md
 - 11. Sign-Off & Next Steps
 - 6. QA Gate Decision
 - 8. Test Execution Summary
-- Story 1.5 Instructor MVP Portal Activation
-- Story 1.6 Regression, Access Control, and Compatibility Hardening
+- FrameworkConfigCheck
+- PackageJsonCheck
 - Story 1.2 Consulting Offer and Conversion Flow
-- productName
-- requirement
-- relatedPMDRs
+- @playwright/test
+- admin-read-models.ts
+- GeminiCliCheck
 - Goals and Background Context
 - Next Steps (Immediate Actions)
 - Performance Metrics
-- check-schema.js
-- run-lighthouse.mjs
-- start-test-server.mjs
-- usage-guidelines.stories.tsx
-- auth-session-route.test.ts
-- setup.ts
-- a11y.baseline.spec.ts
-- a11y.spec.ts
+- Technical Debt and Known Issues
+- problemStatement
+- Executive Summary
+- Story 1.3 Lead Classification and Admin Visibility
+- Story 1.4 Student MVP Portal Activation
+- Story 1.2 Consulting Offer and Conversion Flow
+- Story 1.4 Student MVP Portal Activation
+- Story 1.6 Regression, Access Control, and Compatibility Hardening
+- configure-aws-secret.sh
 - visual.baseline.spec.ts
-- Mode: Interactive (Balanced) **[DEFAULT]**
-- Mode: Pre-Flight Planning (Comprehensive)
-- Mode: YOLO (Autonomous)
+- approve-sales-prospecting-cohort.d.mts
+- 3. Arquitetura de referência
+- 9. Infraestrutura permanente de experimentação
 - agent-elicitation.js
 - task-elicitation.js
 - workflow-elicitation.js
 - claude-max.sh
 - deepseek-proxy.sh
 - deepseek-usage.sh
+- reference/README.md
+- password-recovery.md
+- lighthouserc.cjs
+- portable/README.md
+- index.d.ts
 - track-agent.sh
 - update-aiox.sh
+- APPLY_CONFIRMATION
 - CLAUDE.md
 - join-discord.md
 - planner-gap-closure.md
 - project-skills-discovery.md
-- continue-here.md
 - copilot-instructions.md
 - milestone.md
 - project.md
@@ -1727,7 +1731,7 @@
 - PITFALLS.md
 - SUMMARY.md
 - pause-work.md
-- progress.md
+- REQUIRED_WORKER_SECRETS
 - ultraplan-phase.md
 - gsd-phase-boundary.sh
 - gsd-session-state.sh
@@ -1737,203 +1741,141 @@
 - gsd-phase-boundary.sh
 - gsd-session-state.sh
 - gsd-validate-commit.sh
-- eslint.config.mjs
-- next-env.d.ts
 - postcss.config.js
+- APPLY_CONFIRMATION
 - tokens.tailwind.d.ts
-- main.ts
+- rhV3ThemeSelector
+- tokens
+- extractFrontmatter
 - id
-- canCreateContext
 - canWrite
-- BuildConfigCheck
 - priority
 - estimate
-- functions-route.test.ts
 - userFlows
-- saida
-- tasks
-- workflows
+- Decisão
+- ref_node_fs
 - onFailure
-- 6. Operational Readiness
-- DeploymentReadinessCheck
-- id
-- environment-vars.js
-- conflicts.js
-- lockfile-integrity.js
+- component-generator.js
+- epic-17-recuperacao-sev0-seguranca-integridade.md
 - Layer 1: Pre-commit
 - Story 14.0.6: QA Gate — Fundação Trust Keith (Fase 0)
 - api-contract.spec.ts
-- pattern-store.js
-- 5. Estratégia de execução por ondas
-- 8. Quality gates e critérios de reabertura
-- Story Checklist
 - sanitize.ts
-- 3. Requisitos do programa
+- 3. Validação — executada contra banco real (ambiente de teste local, Docker)
 - 7. Acceptance Criteria da épica
 - Dev Notes
 - Dev Notes
-- production-workflow.test.ts
-- safe-writable-env.ts
 - PO Validation
-- setup-local-supabase-e2e.mjs
+- ref_node_crypto
 - route-auth.spec.ts
-- runtime-errors.ts
 - lastCheckpoint
-- items
-- Troubleshooting
 - checklists
-- tools
 - Dev Agent Record
-- BuildConfigCheck
 - EnvFileCheck
 - currentSubtask
 - type
 - Story 1.1 Public Positioning and Journey Clarity
-- build-playwright-app.mjs
-- run-playwright-test-build.mjs
-- rec-002-rotacao-credenciais-2026-07-15.md
 - File List
-- templates
-- Dev Agent Record
 - File List
-- Dev Notes
-- Dev Agent Record
-- Dev Notes
-- Testing
-- 🤖 CodeRabbit Integration
 - Escopo
 - 🤖 CodeRabbit Integration
 - Escopo
-- rh-cursos-api-server-client.test.ts
-- QA Results
-- File List
-- title
-- default
-- enrollments-route.test.ts
 - subagent-dispatcher.js
-- open_questions
-- changelog-generator.js
 - decision
-- category
-- name
-- migrationStrategy
 - items
-- milestones
-- visual-baseline-separation.test.ts
-- userFlows
 - tools
 - BuildConfigCheck
 - EnvFileCheck
-- objective
 - technicalRequirements
 - Story 1.6 Regression, Access Control, and Compatibility Hardening
-- Dev Notes
-- table
-- customerImpact
 - estimate
-- Story 1.4 Student MVP Portal Activation
-- 11. Technical Debt & Risks
 - Escopo
 - Usage Patterns and Best Practices
-- Executive Summary
-- canCreateContext
-- Story 1.2 Consulting Offer and Conversion Flow
-- author
 - description
-- description
-- framework-analyzer.js
-- includeUIUX
-- changelog-generator.js
+- chalk
 - date
-- short-title
-- tools
 - probability
 - actor
-- productName
-- saida
-- Executive Summary
 - check-openapi-drift.d.mts
-- 1. Contexto e Driver
-- 6. Operational Readiness
 - Dev Agent Record
-- id
-- id
-- Story 1.2 Consulting Offer and Conversion Flow
 - Category 5: INFRASTRUCTURE DEBT
-- estimate
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 125 edges
-2. `FrameworkAnalyzer` - 64 edges
-3. `command: "npx eslint --fix $FILE 2>/dev/null || true"` - 58 edges
-4. `PatternLearner` - 54 edges
-5. `DocumentationSynchronizer` - 50 edges
-6. `useAppStore()` - 49 edges
-7. `MasterOrchestrator` - 48 edges
-8. `RefactoringSuggester` - 48 edges
-9. `RefactoringSuggester` - 48 edges
-10. `BaseCheck` - 46 edges
+1. `cn()` - 168 edges
+2. `output()` - 138 edges
+3. `runCommand()` - 130 edges
+4. `Button` - 113 edges
+5. `js-yaml` - 110 edges
+6. `next` - 96 edges
+7. `error()` - 87 edges
+8. `AdminResourcePage()` - 76 edges
+9. `useAppStore()` - 66 edges
+10. `FrameworkAnalyzer` - 64 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `validateGeminiIntegration()` --indirect_call--> `rel()`  [INFERRED]
-  .aiox-core/infrastructure/scripts/validate-gemini-integration.js → scripts/purge-gate.mjs
-- `run()` --indirect_call--> `section()`  [INFERRED]
-  .aiox-core/core/doctor/checks/claude-md.js → .aiox-core/development/scripts/verify-workflow-gaps.js
-- `AdminLayout()` --calls--> `getServerSession()`  [EXTRACTED]
-  app/admin/layout.tsx → src/lib/server-session.ts
-- `StudentLayout()` --calls--> `getServerSession()`  [EXTRACTED]
-  app/aluno/layout.tsx → src/lib/server-session.ts
-- `GET()` --calls--> `applyNoStore()`  [EXTRACTED]
-  app/api/admin/classes/route.ts → src/lib/security-headers.ts
+- `files.json -- File Graph` --references--> `test()`  [INFERRED]
+  .claude/agents/gsd-intel-updater.md → .aiox-core/core/memory/__tests__/active-modules.verify.js
+- `Story 6.3 — Gates automatizados de UI` --references--> `test()`  [INFERRED]
+  docs/epics/epic-6-governanca-design.md → .aiox-core/core/memory/__tests__/active-modules.verify.js
+- `Step 1: Read Debug File` --references--> `status()`  [INFERRED]
+  .claude/agents/gsd-debug-session-manager.md → .aiox-core/data/mcp-discipline.js
+- `Step 10: Structure Gap Output (If Gaps Found)` --references--> `status()`  [INFERRED]
+  .claude/agents/gsd-verifier.md → .aiox-core/data/mcp-discipline.js
+- `6. Contrato de dados (seções dinâmicas `sc-for` / `{{ }}`)` --references--> `status()`  [INFERRED]
+  docs/design/redesign/spec-admin-dashboard.md → .aiox-core/data/mcp-discipline.js
 
 ## Import Cycles
-- None detected.
+- 2-file cycle: `.claude/get-shit-done/bin/lib/config.cjs -> .claude/get-shit-done/bin/lib/core.cjs -> .claude/get-shit-done/bin/lib/config.cjs`
 
-## Communities (2002 total, 218 thin omitted)
+## Communities (1911 total, 312 thin omitted)
 
-### Community 0 - "Checkout Modal & Pagamento"
-Cohesion: 0.40
-Nodes (3): SearchOptions, useAdminSearch(), items
+### Community 0 - "admin-dashboard-page.tsx"
+Cohesion: 0.06
+Nodes (46): Page(), IN SCOPE (Fase 1 / Story 15.1), Files Modified, Adendo — Captura visual comparativa (canvas ≥1280px) e contraste do chip ativo, Current State Observed, Gate Decision: **CONCERNS** ⚠️, Gates objetivos (todos verdes), NFR (avaliação rápida) (+38 more)
 
 ### Community 1 - "Admin Shell & Toaster"
-Cohesion: 0.07
-Nodes (30): Acceptance Criteria, Agent Model Used, Change Log, ClickUp Sync, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor, Contratos arquiteturais obrigatórios (+22 more)
+Cohesion: 0.06
+Nodes (33): Acceptance Criteria, Agent Model Used, Architecture Review, Change Log, ClickUp Sync, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor (+25 more)
 
 ### Community 2 - "Calendar & Class Cards"
 Cohesion: 0.07
-Nodes (27): Acceptance Criteria, Agent Model Used, Arquitetura visual vigente, Change Log, ClickUp Sync, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor (+19 more)
+Nodes (28): Acceptance Criteria, Agent Model Used, Arquitetura visual vigente, Change Log, ClickUp Sync, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor (+20 more)
+
+### Community 3 - "workflow-orchestrator.js"
+Cohesion: 0.07
+Nodes (22): normalizeContext(), normalizeProfile(), PROFILE_POLICIES, resolveExecutionProfile(), VALID_CONTEXTS, VALID_PROFILES, PRIMARY_AGENTS, fs (+14 more)
 
 ### Community 4 - "Testimonials & Feature Cards"
-Cohesion: 0.03
-Nodes (72): BrownfieldPhase, EventEmitter, fs, path, PhaseFailureAction, PostDiscoveryChoice, buildFileIndex(), COMPRESSION_FIELDS (+64 more)
+Cohesion: 0.02
+Nodes (101): { BobStatusWriter }, { BrownfieldHandler }, { DataLifecycleManager }, ExecutorAssignment, fs, { getDashboardEmitter }, { GreenfieldHandler }, LockManager (+93 more)
 
 ### Community 5 - "Link, Progress & Session Secret"
 Cohesion: 0.12
-Nodes (16): Acceptance Criteria, Change Log, Contexto e valor, Criados, Decisão por controle inerte (No Invention — Article IV / FR-10), Escopo, Executor Assignment, File List (+8 more)
+Nodes (15): Acceptance Criteria, Change Log, Criados, Decisão por controle inerte (No Invention — Article IV / FR-10), Escopo, Executor Assignment, File List, Fora do escopo (+7 more)
 
 ### Community 6 - "Form Base Components"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, Complexidade, Contexto, Decisões Travadas (@po — 2026-07-12), Dependencies, Dev Agent Record, Executor Assignment (+15 more)
+Cohesion: 0.05
+Nodes (36): Page(), Page(), 3. Escopo técnico e isolamento, Baseline de código e destino visual, Campanha DP do Zero — 5 páginas excluídas da migração visual, Componentes compartilhados e alcance, Diferenças entre prévia e produto que exigem decisão de implementação, Documentação vigente versus documentação desatualizada (+28 more)
 
 ### Community 7 - "App Store (State Management)"
 Cohesion: 0.02
-Nodes (155): Default, Featured, Story, Default, FourStars, Story, TestimonialCard(), PublicPageShell() (+147 more)
+Nodes (159): 2. Mapeamento da investigação (read-only), Contrato (No Invention), Contrato (No Invention), 3. Mapeamento formal das Stories 1.2–1.6 (PRD brownfield), 🔴 FIX-1 (Bloqueante) — Commit não é auto-consistente / não compila isolado, Current State Observed by @sm, Technical Constraints, Tasks / Subtasks (+151 more)
 
-### Community 8 - "Database Types & Mappers"
-Cohesion: 0.06
-Nodes (14): Epic5Executor, CONFIG, fs, main(), path, readline, RollbackManager, DEFAULT_CONFIG (+6 more)
+### Community 8 - "StuckDetector"
+Cohesion: 0.12
+Nodes (7): DEFAULT_CONFIG, ERROR_PATTERNS, main(), path, quickCheck(), StuckDetector, SUGGESTIONS
 
-### Community 10 - "Admin Form Validation"
-Cohesion: 0.07
-Nodes (28): Default, Empty, Loading, Story, LowSeats, OpenEnrollment, Story, WithoutInstructor (+20 more)
+### Community 10 - "@storybook/nextjs-vite"
+Cohesion: 0.02
+Nodes (94): @storybook/nextjs-vite, Default, LongName, meta, Story, Default, Empty, Loading (+86 more)
 
-### Community 11 - "Public API Client & Schemas"
-Cohesion: 0.05
-Nodes (46): FAQAccordion(), items, Default, Story, AccordionContent(), AccordionItem(), AccordionTrigger(), items (+38 more)
+### Community 11 - "trackEvent"
+Cohesion: 0.04
+Nodes (78): metadata, Page(), metadata, Page(), metadata, Page(), metadata, Page() (+70 more)
 
 ### Community 12 - "Error Fallback Boundary"
-Cohesion: 0.07
-Nodes (48): SeatProgress(), SeatProgressProps, AlmostFull, Empty, Full, PartiallyFilled, Story, addError() (+40 more)
+Cohesion: 0.05
+Nodes (64): 1. Objetivo, 2. Evidência de escopo, 3. Regras de implementação, 4. Stories, 5. Critérios de aceite da épica, 6. Dependências e fora de escopo, 7. Resultado e handoff, Observação visual registrada para a Story 20.6 (+56 more)
 
 ### Community 13 - "Admin Dashboard Activity"
 Cohesion: 0.07
@@ -1945,43 +1887,39 @@ Nodes (55): AioxValidator, ApprovalWorkflow, AtomicLayerClassifier, BackupManage
 
 ### Community 15 - "Table Component"
 Cohesion: 0.03
-Nodes (58): After Checkpoint, Balance Research and Reasoning, Binary Search / Divide and Conquer, Checkpoint Format, CHECKPOINT REACHED, Checkpoint Types, Combining Techniques, command: "npx eslint --fix $FILE 2>/dev/null || true" (+50 more)
+Nodes (57): After Checkpoint, Balance Research and Reasoning, Binary Search / Divide and Conquer, Checkpoint Format, CHECKPOINT REACHED, Checkpoint Types, Combining Techniques, Comment Out Everything (+49 more)
 
 ### Community 16 - "Form Field Builders"
-Cohesion: 0.06
-Nodes (47): { CodeIntelSource }, COMMANDS, { exec }, FORMAT_MAP, { formatAsDot }, { formatAsHtml }, { formatAsJson }, { formatAsMermaid } (+39 more)
-
-### Community 17 - "Seat Progress & Typography"
 Cohesion: 0.05
-Nodes (45): BarePageShell(), AdminBottomNavigation(), AdminMobileDrawer(), getRoleLabel(), AdminSidebar(), getRoleLabel(), AdminTopbar(), adminNavItems (+37 more)
+Nodes (53): { CodeIntelSource }, COMMANDS, { exec }, FORMAT_MAP, { formatAsDot }, { formatAsHtml }, { formatAsJson }, { formatAsMermaid } (+45 more)
+
+### Community 17 - "admin-mobile-drawer.tsx"
+Cohesion: 0.07
+Nodes (48): 2. Decisão por controle (FR-10 / Article IV), 3. Implementação, 4. Testes — `src/__tests__/features/admin-shell/admin-mobile-navigation.test.tsx` (+10), 5. Verificação, 6. Não-invasão de autenticação, 7. Pendências / follow-up, Criado — `src/features/admin-shell/components/admin-mobile-drawer.tsx`, Modificado — `admin-topbar.tsx` (+40 more)
 
 ### Community 18 - "Card Component"
 Cohesion: 0.07
 Nodes (28): AIProvider, { ClaudeProvider }, clearProviderCache(), DEFAULT_CONFIG, executeWithFallback(), fs, { GeminiProvider }, getAvailableProviders() (+20 more)
 
-### Community 19 - "Tabs & Admin Settings"
-Cohesion: 0.10
-Nodes (23): buildAdminSessionToken(), buildUniqueEmail(), deleteBlogPostById(), deleteCourseById(), deleteInstructorById(), deleteLeadById(), deleteRowByName(), deleteStudentById() (+15 more)
+### Community 19 - "AdminResourcePage.tsx"
+Cohesion: 0.03
+Nodes (124): Page(), Page(), Page(), Page(), Page(), Page(), Page(), Page() (+116 more)
 
 ### Community 20 - "API Validation & Retry"
-Cohesion: 0.09
-Nodes (45): checkDuplicateArtefact(), enrichRegistryEntry(), _formatDuplicateWarning(), getCodebaseContext(), { getEnricher, getClient, isCodeIntelAvailable }, assessRefactoringImpact(), _calculateRiskLevel(), checkBeforeWriting() (+37 more)
+Cohesion: 0.08
+Nodes (47): checkDuplicateArtefact(), enrichRegistryEntry(), _formatDuplicateWarning(), getCodebaseContext(), { getEnricher, getClient, isCodeIntelAvailable }, assessRefactoringImpact(), _calculateRiskLevel(), checkBeforeWriting() (+39 more)
 
-### Community 21 - "Admin Resource Page (CRUD)"
+### Community 21 - "core/index.js"
 Cohesion: 0.06
-Nodes (40): globalConfigCache, agentRequirements, ALWAYS_LOADED, clearCache(), configCache, getConfigSection(), getPerformanceMetrics(), isCacheValid() (+32 more)
+Nodes (18): ConfigCache, globalConfigCache, agentElicitationSteps, taskElicitationSteps, agentElicitationSteps, { ConfigCache, globalConfigCache }, configLoader, ContextDetector (+10 more)
 
-### Community 22 - "Search & Input Components"
-Cohesion: 0.06
-Nodes (5): chalk, { parse }, path, RefactoringSuggester, t
+### Community 23 - "ref_child_process"
+Cohesion: 0.01
+Nodes (144): BaseCheck, CheckDomain, CheckSeverity, CheckStatus, { BaseCheck, CheckSeverity, CheckDomain }, { BaseCheck, CheckSeverity, CheckDomain }, BuildConfigCheck, path (+136 more)
 
-### Community 23 - "In-Company Page Form"
+### Community 24 - "MasterOrchestrator"
 Cohesion: 0.04
-Nodes (51): BaseCheck, CheckDomain, CheckSeverity, CheckStatus, { BaseCheck, CheckSeverity, CheckDomain }, { BaseCheck, CheckSeverity, CheckDomain }, BuildConfigCheck, path (+43 more)
-
-### Community 25 - "Rate Limiting"
-Cohesion: 0.06
-Nodes (3): chalk, path, RefactoringSuggester
+Nodes (4): DashboardIntegration, GateEvaluator, MasterOrchestrator, TechStackDetector
 
 ### Community 27 - "Course Card & Badge Variants"
 Cohesion: 0.05
@@ -1996,16 +1934,16 @@ Cohesion: 0.04
 Nodes (48): Content, Error Handling, Heuristics Reference, Inputs, Integration, Integration with AIOX, Operational Infrastructure, Outputs (+40 more)
 
 ### Community 30 - "Loading & Skeleton States"
-Cohesion: 0.04
-Nodes (48): 1. Confirm Snapshot Details, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Create Snapshots Directory, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Generate Snapshot, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Verify Snapshot, 5. Create Snapshot Metadata (+40 more)
+Cohesion: 0.05
+Nodes (38): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Advanced Usage, Automation, Compare Two Snapshots, Comparison Workflow (+30 more)
 
 ### Community 31 - "App Store Tests"
-Cohesion: 0.09
-Nodes (20): checkAbandonedLoops(), CONFIG, fs, getLoopStatus(), listLoops(), LoopStatus, main(), path (+12 more)
+Cohesion: 0.10
+Nodes (17): checkAbandonedLoops(), CONFIG, fs, getLoopStatus(), listLoops(), LoopStatus, main(), path (+9 more)
 
 ### Community 32 - "Checkbox Component"
-Cohesion: 0.06
-Nodes (11): CoverageAnalyzer, { EventEmitter }, { execSync, spawn }, FrameworkDetector, FRAMEWORKS, fs, path, TestAnalyzer (+3 more)
+Cohesion: 0.07
+Nodes (15): CoverageAnalyzer, { EventEmitter }, { execSync, spawn }, FrameworkDetector, FRAMEWORKS, fs, path, TestAnalyzer (+7 more)
 
 ### Community 33 - "Design Tokens (Storybook)"
 Cohesion: 0.04
@@ -2024,8 +1962,8 @@ Cohesion: 0.04
 Nodes (47): 1.1 Text Alternatives (Guideline), 1.2 Time-based Media (Guideline), 1.3 Adaptable (Guideline), 1.4 Distinguishable (Guideline), 1. Perceivable, 2.1 Keyboard Accessible (Guideline), 2.2 Enough Time (Guideline), 2.3 Seizures and Physical Reactions (Guideline) (+39 more)
 
 ### Community 37 - "Sanitization & Blog Post Page"
-Cohesion: 0.07
-Nodes (12): {
+Cohesion: 0.16
+Nodes (11): {
   ObservabilityPanel,
   createPanel,
   PanelMode,
@@ -2035,7 +1973,7 @@ Nodes (12): {
   PanelRenderer,
   BOX,
   STATUS,
-}, createDefaultState(), createPanel(), ObservabilityPanel, PanelMode, { PanelRenderer }, PipelineStage (+4 more)
+}, createDefaultState(), createPanel(), PanelMode, { PanelRenderer }, PipelineStage, BOX (+3 more)
 
 ### Community 38 - "User Cell Avatar"
 Cohesion: 0.04
@@ -2047,7 +1985,7 @@ Nodes (46): 10.1 Future Enhancements, 10.2 Monitoring & Feedback, 10. POST-MVP C
 
 ### Community 40 - "Switch Component"
 Cohesion: 0.04
-Nodes (47): 10. Security Architecture, 11. Error Handling & Monitoring, 12. Deployment Architecture, 13. Glossary & Key Terms, 14. Further Reading, 1. System Overview, 2. Technology Stack, 3. Directory Structure (+39 more)
+Nodes (48): 10. Security Architecture, 11. Error Handling & Monitoring, 12. Deployment Architecture, 13. Glossary & Key Terms, 14. Further Reading, 1. System Overview, 2. Technology Stack, 3. Directory Structure (+40 more)
 
 ### Community 41 - "Textarea Component"
 Cohesion: 0.04
@@ -2055,27 +1993,27 @@ Nodes (45): Abstract Factory, AIOX Commands, Always Test (Critical), Bug Prevent
 
 ### Community 42 - "Dashboard Metrics Builder"
 Cohesion: 0.08
-Nodes (23): AVAILABLE_LICENSES, AVAILABLE_TEMPLATES, CONFIG_MODES, { execSync }, extractSlashPrefix(), generateCodingStandards(), generateExampleAgent(), generateExampleTask() (+15 more)
+Nodes (22): AVAILABLE_LICENSES, AVAILABLE_TEMPLATES, CONFIG_MODES, { execSync }, extractSlashPrefix(), generateCodingStandards(), generateExampleAgent(), generateExampleTask() (+14 more)
 
-### Community 43 - "About Page Content"
-Cohesion: 0.04
-Nodes (45): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Common Next Steps (All Databases), Elicitation, Error Handling, Execution Modes (+37 more)
+### Community 43 - "Task: Setup Database"
+Cohesion: 0.10
+Nodes (20): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Common Next Steps (All Databases), Elicitation, Error Handling, Execution Modes (+12 more)
 
 ### Community 44 - "Session Token Decoding"
 Cohesion: 0.04
 Nodes (45): 1. Create Project MCP Directory, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Start Gateway as Persistent Service (HTTP Transport), 3. Enable AIOX Default MCPs, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4.1 Configure API Keys (CRITICAL - Known Bug Workaround), 4. Configure Desktop-Commander Path (+37 more)
 
 ### Community 45 - "Keyboard Navigation & Focus"
-Cohesion: 0.04
-Nodes (44): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Acceptance Criteria, Automate Pull Request Creation for Open-Source Contributions, Checklist, Code Quality (25 points) (+36 more)
+Cohesion: 0.05
+Nodes (38): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Acceptance Criteria, Automate Pull Request Creation for Open-Source Contributions, Checklist, Code Quality (25 points) (+30 more)
 
 ### Community 46 - "Blog Card"
-Cohesion: 0.07
-Nodes (39): antigravityTransformer, claudeCodeTransformer, colors, commandSync(), commandValidate(), cursorTransformer, fs, { generateAllRedirects, writeRedirects } (+31 more)
+Cohesion: 0.11
+Nodes (28): antigravityTransformer, claudeCodeTransformer, colors, commandSync(), commandValidate(), cursorTransformer, fs, { generateAllRedirects, writeRedirects } (+20 more)
 
-### Community 47 - "Status Badge Stories"
-Cohesion: 0.08
-Nodes (26): App(), AutoFixLog(), formatTime(), DOMAIN_ICONS, DOMAIN_LABELS, DomainCard(), getScoreStatus(), HealthScore() (+18 more)
+### Community 47 - "Dashboard.jsx"
+Cohesion: 0.26
+Nodes (9): AutoFixLog(), formatTime(), DomainCard(), IssuesList(), Card(), useAutoRefresh(), getSampleData(), useHealthData() (+1 more)
 
 ### Community 48 - "Monitoring & Sentry Status"
 Cohesion: 0.05
@@ -2086,8 +2024,8 @@ Cohesion: 0.05
 Nodes (43): 1. Agente (AI-Powered Execution), 2. Worker (Script-Based Execution), 3. Humano (Manual Human Execution), 4. Clone (Mind Emulation with Heuristics), AIOX Executor Decision Tree, Capability Matrix, Cost-Benefit Analysis, Criterion 1: Creativity / Subjectivity Required (+35 more)
 
 ### Community 50 - "Security Headers"
-Cohesion: 0.05
-Nodes (36): ComponentSearch, DependencyAnalyzer, ElicitationEngine, MetaAgent, TaskManager, TemplateEngine, chalk, ComponentGenerator (+28 more)
+Cohesion: 0.09
+Nodes (22): ComponentSearch, DependencyAnalyzer, ElicitationEngine, MetaAgent, TaskManager, TemplateEngine, chalk, ComponentGenerator (+14 more)
 
 ### Community 51 - "Lead Mapping & Insert"
 Cohesion: 0.05
@@ -2109,13 +2047,9 @@ Nodes (42): Action Template, AIOX Commands, Always Test (Critical), Array-Driven
 Cohesion: 0.05
 Nodes (42): AIOX Commands, Always Test (Critical), Bug Prevention Stack, Changelog, Checklist for New Features, Coding Standards, Consider Testing, Coverage Goals (+34 more)
 
-### Community 56 - "Usage Guidelines Stories"
-Cohesion: 0.09
-Nodes (3): chalk, path, TestGenerator
-
 ### Community 57 - "Auth Session Route Tests"
 Cohesion: 0.05
-Nodes (42): Acceptance Criteria, Action: `abort`, Action: `continue`, Action: `skip`, Action: `start`, Action: `status`, Decision Router, Elicitation Handler (+34 more)
+Nodes (38): Acceptance Criteria, Action: `abort`, Action: `continue`, Action: `skip`, Action: `start`, Action: `status`, Decision Router, Elicitation Handler (+30 more)
 
 ### Community 58 - "Test Setup Mocks"
 Cohesion: 0.05
@@ -2125,25 +2059,17 @@ Nodes (42): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode -
 Cohesion: 0.05
 Nodes (42): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Color Clustering (HSL-based, 5% threshold), Component Similarity Detection, 📋 Description, Design System Artifact Scanner (+34 more)
 
-### Community 60 - "Env Validation"
-Cohesion: 0.07
-Nodes (6): chalk, CodeQualityImprover, { ESLint }, jscodeshift, path, prettier
-
-### Community 61 - "TestGenerator"
-Cohesion: 0.09
-Nodes (3): chalk, path, TestGenerator
-
 ### Community 62 - "Product Manager (PM) Requirements Checklist"
 Cohesion: 0.05
 Nodes (42): 1.1 Problem Statement, 1.2 Business Goals & Success Metrics, 1.3 User Research & Insights, 1. PROBLEM DEFINITION & CONTEXT, 2.1 Core Functionality, 2.2 Scope Boundaries, 2.3 MVP Validation Approach, 2. MVP SCOPE DEFINITION (+34 more)
 
 ### Community 63 - "ideation-engine.js"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (9): ArchitectureAnalyzer, CodeQualityAnalyzer, { execSync }, fs, IdeationEngine, path, PerformanceAnalyzer, SecurityAnalyzer (+1 more)
 
 ### Community 64 - "index.js"
-Cohesion: 0.08
-Nodes (26): {
+Cohesion: 0.07
+Nodes (25): {
   SquadDesigner,
   SquadDesignerError,
   DesignerErrorCodes,
@@ -2186,31 +2112,27 @@ Nodes (26): {
   SquadValidator,
   ValidationErrorCodes,
   TASK_REQUIRED_FIELDS,
-}, DownloaderErrorCodes (+18 more)
-
-### Community 65 - "SquadDesigner"
-Cohesion: 0.08
-Nodes (8): ACTION_KEYWORDS, DesignerErrorCodes, INTEGRATION_KEYWORDS, path, ROLE_KEYWORDS, SquadDesigner, SquadDesignerError, yaml
+}, ACTION_KEYWORDS (+17 more)
 
 ### Community 66 - "init-project-status"
 Cohesion: 0.05
 Nodes (41): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, core-config.yaml Not Found, Dependencies, Description, Elicitation (+33 more)
 
 ### Community 67 - "GotchasDocumenter"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (9): Category, CATEGORY_KEYWORDS, CONFIG, fs, getGotchasForSelfCritique(), GotchasDocumenter, path, Severity (+1 more)
 
 ### Community 68 - "route.ts"
-Cohesion: 0.08
-Nodes (26): Acceptance Criteria, Agent Model Used, Change Log, ClickUp Sync, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor, Debug Log References (+18 more)
+Cohesion: 0.07
+Nodes (28): Acceptance Criteria, Agent Model Used, Change Log, ClickUp Sync, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor, Debug Log References (+20 more)
 
 ### Community 69 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.05
-Nodes (42): Anti-Patterns and Extended Examples, Authentication Gates, Building the Dependency Graph, Checkpoint Reached / Revision Complete, Checkpoint Types, command: "npx eslint --fix $FILE 2>/dev/null || true", Common Failures, Context Budget for TDD (+34 more)
+Cohesion: 0.04
+Nodes (46): Anti-Patterns and Extended Examples, Authentication Gates, Building the Dependency Graph, Checkpoint Reached / Revision Complete, Checkpoint Types, Common Failures, Context Budget for TDD, Context Budget Rules (+38 more)
 
-### Community 70 - "bob-orchestrator.js"
-Cohesion: 0.05
-Nodes (27): { BobStatusWriter }, { BrownfieldHandler }, { DataLifecycleManager }, ExecutorAssignment, fs, { getDashboardEmitter }, { GreenfieldHandler }, LockManager (+19 more)
+### Community 70 - "next"
+Cohesion: 0.04
+Nodes (89): AdminLayout(), dynamic, metadata, Page(), revalidate, StudentLayout(), metadata, metadata (+81 more)
 
 ### Community 71 - "Task: Supabase Setup Guide"
 Cohesion: 0.05
@@ -2221,44 +2143,32 @@ Cohesion: 0.05
 Nodes (40): Advanced Features Matrix, Agent Lightning Architecture, Agent Lightning (RL Optimization), 📘 AIOX v2.2 - Livro de Ouro (Future Vision), Available Clones (v2.2 Launch), Collaborative Workflows, 📊 COMPARATIVE METRICS: v4.0.4 vs. v2.2, Cost Efficiency (+32 more)
 
 ### Community 73 - "pr-review-ai.js"
-Cohesion: 0.06
-Nodes (14): AIReviewer, CodeQualityAnalyzer, DiffAnalyzer, EventEmitter, { execSync }, fs, path, PerformanceAnalyzer (+6 more)
+Cohesion: 0.11
+Nodes (13): CodeQualityAnalyzer, DiffAnalyzer, EventEmitter, { execSync }, fs, path, PerformanceAnalyzer, PRReviewAI (+5 more)
 
-### Community 74 - "properties"
+### Community 74 - "output"
 Cohesion: 0.06
-Nodes (41): description, items, type, description, type, type, description, type (+33 more)
+Nodes (84): runCommand(), walkDir(), cmdCheckCommit(), cmdCommitToSubrepo(), cmdCurrentTimestamp(), cmdGenerateSlug(), cmdHistoryDigest(), cmdListTodos() (+76 more)
 
 ### Community 75 - "Technical Debt Report — Phase 9 Executive Summary"
-Cohesion: 0.04
-Nodes (48): After Phase A (Week 2), After Phase B (Week 4), After Phase C (Week 6), APPENDIX: GLOSSARY, Backend/API Layer: B+ (Good), Best Case (2 developers, parallel work): 6 weeks, BUSINESS IMPACT ANALYSIS, CONCLUSION & RECOMMENDATION (+40 more)
+Cohesion: 0.05
+Nodes (41): After Phase A (Week 2), After Phase B (Week 4), After Phase C (Week 6), APPENDIX: GLOSSARY, Backend/API Layer: B+ (Good), Best Case (2 developers, parallel work): 6 weeks, BUSINESS IMPACT ANALYSIS, CONCLUSION & RECOMMENDATION (+33 more)
 
-### Community 76 - "index.js"
-Cohesion: 0.06
-Nodes (34): path, RISK_THRESHOLDS, {
-  CircuitBreaker,
-  STATE_CLOSED,
-  STATE_OPEN,
-  STATE_HALF_OPEN,
-  DEFAULT_FAILURE_THRESHOLD,
-  DEFAULT_SUCCESS_THRESHOLD,
-  DEFAULT_RESET_TIMEOUT_MS,
-}, {
-  FrameworkGovernor,
-  TIMEOUT_MS,
-  RISK_THRESHOLDS,
-}, { G1EpicCreationGate }, { G2StoryCreationGate }, { G3StoryValidationGate }, { G4DevContextGate, G4_DEFAULT_TIMEOUT_MS } (+26 more)
+### Community 76 - "ids/index.js"
+Cohesion: 0.03
+Nodes (46): path, RISK_THRESHOLDS, G1EpicCreationGate, path, { VerificationGate }, G2StoryCreationGate, path, { VerificationGate } (+38 more)
 
 ### Community 77 - "loadDomainFile"
-Cohesion: 0.06
-Nodes (20): loadDomainFile(), L0ConstitutionProcessor, LayerProcessor, { loadDomainFile }, path, L1GlobalProcessor, LayerProcessor, { loadDomainFile } (+12 more)
+Cohesion: 0.12
+Nodes (13): loadDomainFile(), L0ConstitutionProcessor, LayerProcessor, { loadDomainFile }, path, L2AgentProcessor, LayerProcessor, { loadDomainFile } (+5 more)
 
 ### Community 78 - "CodeQualityImprover"
 Cohesion: 0.08
 Nodes (3): chalk, CodeQualityImprover, path
 
 ### Community 80 - "Configure CI/CD Pipeline"
-Cohesion: 0.05
-Nodes (39): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Acceptance Criteria, Checklist, CodeRabbit Free: Key Benefits 🆓, Configure CI/CD Pipeline (+31 more)
+Cohesion: 0.06
+Nodes (33): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Acceptance Criteria, Checklist, CodeRabbit Free: Key Benefits 🆓, Configure CI/CD Pipeline (+25 more)
 
 ### Community 81 - "Task: Domain Modeling Session"
 Cohesion: 0.05
@@ -2273,20 +2183,20 @@ Cohesion: 0.05
 Nodes (39): 0. CodeRabbit Full Self-Healing Loop (Story 6.3.3), 0b. Code Intelligence: Reference Impact (Optional), 1. Risk Assessment (Determines Review Depth), 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Comprehensive Analysis, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Active Refactoring, 3. Pre-Flight Planning - Comprehensive Upfront Planning (+31 more)
 
 ### Community 84 - "cicd-discovery.js"
-Cohesion: 0.08
-Nodes (9): CICDDiscovery, ConfigParser, { EventEmitter }, fs, IntegrationSuggester, path, PipelineAnalyzer, ProviderDetector (+1 more)
+Cohesion: 0.11
+Nodes (8): CICDDiscovery, ConfigParser, { EventEmitter }, fs, IntegrationSuggester, path, ProviderDetector, PROVIDERS
 
 ### Community 85 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.05
-Nodes (39): 1. Context7 (highest priority) — Library Questions, 2. Official Docs via WebFetch — Authoritative Sources, 3. WebSearch — Ecosystem Discovery, ARCHITECTURE.md, command: "npx eslint --fix $FILE 2>/dev/null || true", COMPARISON.md (comparison mode only), Confidence Levels, Configuration Scope Blindness (+31 more)
+Cohesion: 0.06
+Nodes (33): 1. Context7 (highest priority) — Library Questions, 2. Official Docs via WebFetch — Authoritative Sources, 3. WebSearch — Ecosystem Discovery, ARCHITECTURE.md, COMPARISON.md (comparison mode only), Confidence Levels, Configuration Scope Blindness, Deprecated Features (+25 more)
 
 ### Community 86 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.05
-Nodes (39): 100% Requirement Coverage, 1. Summary Checklist (under `## Phases`), 2. Detail Sections (under `## Phase Details`), 3. Progress Table, Anti-Enterprise, command: "npx eslint --fix $FILE 2>/dev/null || true", Coverage is Non-Negotiable, Deriving Phase Success Criteria (+31 more)
+Cohesion: 0.06
+Nodes (33): 100% Requirement Coverage, 1. Summary Checklist (under `## Phases`), 2. Detail Sections (under `## Phase Details`), 3. Progress Table, Anti-Enterprise, Coverage is Non-Negotiable, Deriving Phase Success Criteria, Deriving Phases from Requirements (+25 more)
 
 ### Community 87 - "Deployment — Guia de publicação"
 Cohesion: 0.05
-Nodes (40): 1. Configure GitHub secrets, 1. Valide o build localmente, 2. Configure Cloudflare Workers, 2. Teste o bundle localmente (opcional), 3. Defina variáveis de ambiente local, 3. Faça push para main e acompanhe o deploy, Adapter e binding, Checklist de deploy (+32 more)
+Nodes (41): 1. Configure GitHub secrets, 1. Valide o build localmente, 2. Configure Cloudflare Workers, 2. Teste o bundle localmente (opcional), 3. Defina variáveis de ambiente local, 3. Faça push para main e acompanhe o deploy, Adapter e binding, Checklist de deploy (+33 more)
 
 ### Community 88 - "QA Gate Report — 5 Recent Stories (2026-06-22 to 2026-06-23)"
 Cohesion: 0.05
@@ -2297,28 +2207,28 @@ Cohesion: 0.05
 Nodes (39): 1. **Session Token Rotation** (AC1), 2. **RBAC Middleware** (AC2), 3. **Rate Limiter** (AC4), 4. **Session Cleanup** (AC3), 5. **Demo Auth Isolation** (AC5), Acceptance, 🏗️ Architecture Overview, Current State (+31 more)
 
 ### Community 90 - "index.js"
-Cohesion: 0.06
-Nodes (16): { CodeGraphProvider }, { RegistryProvider }, CodeIntelEnricher, { CodeGraphProvider, TOOL_MAP }, { CodeIntelClient }, { CodeIntelEnricher }, { CodeIntelProvider, CAPABILITIES }, { RegistryProvider } (+8 more)
+Cohesion: 0.05
+Nodes (18): { CodeGraphProvider }, { RegistryProvider }, CodeIntelEnricher, { CodeGraphProvider, TOOL_MAP }, { CodeIntelClient }, { CodeIntelEnricher }, { CodeIntelProvider, CAPABILITIES }, enrichWithCodeIntel() (+10 more)
 
-### Community 91 - "index.js"
-Cohesion: 0.08
-Nodes (16): { BaseCheck, CheckSeverity, CheckDomain }, CI_CONFIGS, CiConfigCheck, path, { BaseCheck, CheckSeverity, CheckDomain }, DockerConfigCheck, { execSync }, path (+8 more)
+### Community 91 - "CheckRegistry"
+Cohesion: 0.05
+Nodes (24): CheckRegistry, { BaseCheck, CheckSeverity, CheckDomain }, CI_CONFIGS, CiConfigCheck, path, BuildConfigCheck, CiConfigCheck, DeploymentReadinessCheck (+16 more)
 
 ### Community 92 - "populate-entity-registry.js"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (37): classifyLayer(), LAYER_RULES, ADAPTABILITY_DEFAULTS, AGENT_REF_RE, assignLifecycles(), buildNameIndex(), classifyDependencies(), { classifyLayer } (+29 more)
 
 ### Community 93 - "AIOX Core Module"
-Cohesion: 0.05
-Nodes (37): AIOX Core Module, API Reference, `ConfigCache` / `globalConfigCache`, Configuration, `ContextDetector`, Dependencies, Elicitation Steps, Elicitation System (+29 more)
+Cohesion: 0.07
+Nodes (24): AIOX Core Module, API Reference, `ConfigCache` / `globalConfigCache`, Configuration, `ContextDetector`, Dependencies, Elicitation Steps, Elicitation System (+16 more)
 
 ### Community 94 - "Facilitate Brainstorming Session"
 Cohesion: 0.05
 Nodes (38): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Acceptance Criteria, Checklist, Error Handling, Error Handling (+30 more)
 
 ### Community 95 - "learn-patterns"
-Cohesion: 0.05
-Nodes (38): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Best Practices, Code Transformation Patterns, Command Pattern, Component Registry (+30 more)
+Cohesion: 0.06
+Nodes (33): Acceptance Criteria, Best Practices, Code Transformation Patterns, Command Pattern, Component Registry, Dependency Patterns, Error Handling, Examples (+25 more)
 
 ### Community 96 - "nfr-assess"
 Cohesion: 0.05
@@ -2337,8 +2247,8 @@ Cohesion: 0.05
 Nodes (38): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, ⚠️ Common Pitfalls, 📋 Description, Error Handling, Execution Modes (+30 more)
 
 ### Community 100 - "SEQUENTIAL Task Execution (Do not proceed until current Task is complete)"
-Cohesion: 0.05
-Nodes (38): 0. Load Core Configuration and Inputs, 10. Dev Agent Implementation Readiness, 11. Generate Validation Report, 1.1 Executor Assignment Validation (Story 11.1 - Projeto Bob), 1. Template Completeness Validation, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. File Structure and Source Tree Validation, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]** (+30 more)
+Cohesion: 0.06
+Nodes (34): 0. Load Core Configuration and Inputs, 10. Dev Agent Implementation Readiness, 11. Generate Validation Report, 1.1 Executor Assignment Validation (Story 11.1 - Projeto Bob), 1. Template Completeness Validation, 2. File Structure and Source Tree Validation, 3. UI/Frontend Completeness Validation (if applicable), 4. Acceptance Criteria Satisfaction Assessment (+26 more)
 
 ### Community 101 - "Open-Source vs Service Implementation Differences"
 Cohesion: 0.05
@@ -2349,28 +2259,24 @@ Cohesion: 0.09
 Nodes (3): chalk, path, TestQualityAssessment
 
 ### Community 103 - "Agenda.tsx"
-Cohesion: 0.05
-Nodes (54): GET(), handleGet(), GET(), handleGet(), GET(), handleGet(), GET(), handleGet() (+46 more)
+Cohesion: 0.04
+Nodes (65): GET(), handleGet(), GET(), handleGet(), GET(), handleGet(), GET(), handleGet() (+57 more)
 
 ### Community 104 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.05
-Nodes (38): Claude's Training as Hypothesis, command: "npx eslint --fix $FILE 2>/dev/null || true", Configuration Scope Blindness, Deprecated Features, Detect Test Infrastructure, Enhanced Web Search (Brave API), Exa Semantic Search (MCP), Firecrawl Deep Scraping (MCP) (+30 more)
-
-### Community 105 - "DESIGN.md"
-Cohesion: 0.05
-Nodes (38): 1. Visual Theme & Atmosphere, 2. Color Palette & Roles, 3. Typography Rules, 4. Components, 5. Layout Principles, 6. Depth & Elevation, 7. Do's and Don'ts, 8. Responsive Behavior (+30 more)
+Cohesion: 0.06
+Nodes (32): Claude's Training as Hypothesis, Configuration Scope Blindness, Deprecated Features, Detect Test Infrastructure, Enhanced Web Search (Brave API), Exa Semantic Search (MCP), Firecrawl Deep Scraping (MCP), Honest Reporting (+24 more)
 
 ### Community 106 - "scripts"
-Cohesion: 0.05
-Nodes (42): scripts, analyze, build, build:time-check, build:workers, bundle:check, cf:typegen, css:check (+34 more)
+Cohesion: 0.03
+Nodes (60): scripts, analyze, build, build:time-check, build:verify, build:workers, bundle:check, cf:typegen (+52 more)
 
-### Community 107 - "properties"
-Cohesion: 0.05
-Nodes (38): type, type, type, type, oneOf, type, description, description (+30 more)
+### Community 107 - "core.cjs"
+Cohesion: 0.06
+Nodes (71): checkAgentsInstalled(), clearActiveWorkstreamPointer(), comparePhaseNum(), crypto, detectSubRepos(), { execSync, execFileSync, spawnSync }, extractPhaseToken(), filterPlanFiles() (+63 more)
 
 ### Community 108 - "Session Update Pattern"
 Cohesion: 0.05
-Nodes (37): 1. Command Execution Wrapper, 2. Agent Transition Tracking, 3. Session-Aware Greeting, Architecture, Backward Compatibility, Caching Strategy, Commands Not Tracked, Error Handling (+29 more)
+Nodes (45): 1. Command Execution Wrapper, 2. Agent Transition Tracking, 3. Session-Aware Greeting, Architecture, Backward Compatibility, Caching Strategy, Commands Not Tracked, Error Handling (+37 more)
 
 ### Community 109 - "Document Sharding with Portuguese-to-English Translation"
 Cohesion: 0.05
@@ -2382,35 +2288,31 @@ Nodes (37): Batch Creation Failures, Built-in Help, Check Logs, Component Creati
 
 ### Community 111 - "BuildStateManager"
 Cohesion: 0.13
-Nodes (3): BuildStateManager, main(), validateBuildState()
+Nodes (4): BuildStateManager, main(), validateBuildState(), Integration
 
 ### Community 112 - "engine.js"
 Cohesion: 0.09
 Nodes (25): buildLayerContext(), BRACKETS, calculateBracket(), DEFAULTS, estimateContextPercent(), getActiveLayers(), getTokenBudget(), LAYER_CONFIGS (+17 more)
 
-### Community 113 - "UsageTracker"
-Cohesion: 0.10
-Nodes (3): chalk, path, UsageTracker
-
 ### Community 114 - "create-brownfield-story.md"
-Cohesion: 0.05
-Nodes (37): 0. Documentation Context, 1.1 Identify Story Source, 1.2 Gather Essential Context, 1. Story Identification and Context Gathering, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2.1 From Document-Project Output, 2.2 From Brownfield PRD, 2.3 From User Documentation (+29 more)
+Cohesion: 0.06
+Nodes (33): 0. Documentation Context, 1.1 Identify Story Source, 1.2 Gather Essential Context, 1. Story Identification and Context Gathering, 2.1 From Document-Project Output, 2.2 From Brownfield PRD, 2.3 From User Documentation, 2. Extract Technical Context from Available Sources (+25 more)
 
 ### Community 115 - "github-pr-automation.md"
-Cohesion: 0.05
-Nodes (37): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Configuration for Different Project Types, Configuration Reference, Error Handling, Example Usage (+29 more)
+Cohesion: 0.06
+Nodes (30): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Configuration for Different Project Types, Configuration Reference, Error Handling, Example Usage (+22 more)
 
 ### Community 116 - "improve-self"
 Cohesion: 0.05
 Nodes (37): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Common Improvements, Dependencies, Error Handling, Execution Modes (+29 more)
 
 ### Community 117 - "Contributing Guide — RH Cursos Development"
-Cohesion: 0.05
-Nodes (38): Accessibility Testing, Accessibility (WCAG 2.1 AA), API Calls, Bundle Size, Checklist, Code Comments, Coding Standards, Commit Messages (+30 more)
+Cohesion: 0.06
+Nodes (33): Accessibility Testing, Accessibility (WCAG 2.1 AA), API Calls, Bundle Size, Checklist, Code Comments, Coding Standards, Common Issues (+25 more)
 
 ### Community 118 - "QA Results"
 Cohesion: 0.05
-Nodes (37): Acceptance Criteria, Agent Model Used, Change Log, Code Quality Assessment, 🤖 CodeRabbit Integration, Completion Notes List, Compliance Check, Component Specifications (+29 more)
+Nodes (36): Acceptance Criteria, Agent Model Used, Change Log, Code Quality Assessment, 🤖 CodeRabbit Integration, Completion Notes List, Compliance Check, Component Specifications (+28 more)
 
 ### Community 119 - "EP-11 Execution Plan — Complete Package"
 Cohesion: 0.05
@@ -2418,23 +2320,19 @@ Nodes (37): 1️⃣ @pm (Morgan) — Project Orchestration, 2️⃣ @architect (
 
 ### Community 120 - "config-resolver.js"
 Cohesion: 0.09
-Nodes (33): CONFIG_FILES, { deepMerge }, ensureUserConfigDir(), fs, getAjvInstance(), getConfigAtLevel(), { globalConfigCache }, { interpolateEnvVars, lintEnvPatterns } (+25 more)
+Nodes (33): CONFIG_FILES, { deepMerge }, ensureUserConfigDir(), fs, getConfigAtLevel(), { globalConfigCache }, { interpolateEnvVars, lintEnvPatterns }, isLegacyMode() (+25 more)
 
-### Community 121 - "base-check.js"
-Cohesion: 0.11
-Nodes (11): { CheckStatus, CheckSeverity }, colors, icons, ConsoleReporter, JSONReporter, MarkdownReporter, ReporterManager, { CheckStatus, CheckSeverity } (+3 more)
-
-### Community 122 - ".error"
-Cohesion: 0.08
-Nodes (6): ConflictsCheck, GitRepoCheck, GitStatusCheck, LargeFilesCheck, LockfileIntegrityCheck, HealthCheckEngine
+### Community 121 - "epic22-g3-identidade-rh.md"
+Cohesion: 0.03
+Nodes (57): Ensaio local, Resultado integrado de 08/10/2026, Rollback local da fundação RH UI v3, Estado atual, Procedimento de rollback, Pré-condições de G4, Responsabilidades, Runbook de release — identidade RH Cursos (+49 more)
 
 ### Community 123 - "master-orchestrator.js"
-Cohesion: 0.06
-Nodes (34): EventEmitter, fs, InvocationStatus, path, SUPPORTED_AGENTS, EventEmitter, fs, { getDashboardEmitter } (+26 more)
+Cohesion: 0.04
+Nodes (46): EventEmitter, _path, WaveExecutor, EventEmitter, fs, InvocationStatus, path, SUPPORTED_AGENTS (+38 more)
 
 ### Community 124 - "create-next-story.md"
-Cohesion: 0.05
-Nodes (36): 0. Load Core Configuration and Check Workflow, 1.1 Locate Epic Files and Review Existing Stories, 1.2 Code Intelligence: Duplicate Detection & File Suggestions (Auto-skip if unavailable), 1. Identify Next Story for Preparation, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Gather Story Requirements and Previous Story Context, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3.1 Determine Architecture Reading Strategy (+28 more)
+Cohesion: 0.06
+Nodes (32): 0. Load Core Configuration and Check Workflow, 1.1 Locate Epic Files and Review Existing Stories, 1.2 Code Intelligence: Duplicate Detection & File Suggestions (Auto-skip if unavailable), 1. Identify Next Story for Preparation, 2. Gather Story Requirements and Previous Story Context, 3.1 Determine Architecture Reading Strategy, 3.2 Read Architecture Documents Based on Story Type, 3.3 Extract Story-Specific Technical Details (+24 more)
 
 ### Community 125 - "create-worktree"
 Cohesion: 0.05
@@ -2445,44 +2343,36 @@ Cohesion: 0.05
 Nodes (36): 1. Validate Inputs, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Preview CSV Structure, 3. Create Staging Table, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. COPY Data to Staging, 5. Validate Data (+28 more)
 
 ### Community 127 - "dev-improve-code-quality.md"
-Cohesion: 0.05
-Nodes (36): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Analysis Phase, Application Phase, Backup System, Best Practices (+28 more)
+Cohesion: 0.06
+Nodes (32): Acceptance Criteria, Analysis Phase, Application Phase, Backup System, Best Practices, Code Quality Improver, Command Pattern, Configuration System (+24 more)
 
 ### Community 128 - "Execute Epic Plan Task"
-Cohesion: 0.05
-Nodes (36): 1. YOLO Mode - Autonomous (0-2 prompts), 2. Interactive Mode - Balanced (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Analysis, Acceptance Criteria, Action: `abort`, Action: `continue`, Action: `skip-story`, Action: `start` (+28 more)
+Cohesion: 0.06
+Nodes (32): Acceptance Criteria, Action: `abort`, Action: `continue`, Action: `skip-story`, Action: `start`, Action: `status`, Agent Integration, Change Log (+24 more)
 
 ### Community 129 - "qa-generate-tests.md"
-Cohesion: 0.05
-Nodes (36): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, checklists:, Command Pattern, Coverage Analyzer, Error Handling (+28 more)
+Cohesion: 0.06
+Nodes (32): Acceptance Criteria, checklists:, Command Pattern, Coverage Analyzer, Error Handling, Error Response, Examples, Generate Tests - AIOX Developer Task (+24 more)
 
 ### Community 130 - "security-scan"
 Cohesion: 0.05
 Nodes (36): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Configuration Dependencies, Error Handling, Execution Modes, Fase 1: Setup Automático (+28 more)
 
-### Community 132 - "VisualImpactGenerator"
-Cohesion: 0.11
-Nodes (3): chalk, path, VisualImpactGenerator
-
 ### Community 133 - "App Context Refactor Plan — Performance Optimization"
-Cohesion: 0.05
-Nodes (36): 1. Class Capacity Calculation ✅, 1. Current App Context Architecture, 1. Domain-Based Separation, 2. Memoized Value Objects, 2. Re-Render Trigger Analysis, 2. Real-time Subscription Debouncing ✅, 3. Callback Dependency Chains ✅, 3. Performance Baseline (+28 more)
+Cohesion: 0.06
+Nodes (35): 1. Class Capacity Calculation ✅, 1. Current App Context Architecture, 1. Domain-Based Separation, 2. Memoized Value Objects, 2. Re-Render Trigger Analysis, 2. Real-time Subscription Debouncing ✅, 3. Callback Dependency Chains ✅, 3. Performance Baseline (+27 more)
 
 ### Community 134 - "Story 14.2.1: Home Publica com Fidelidade Total Trust Keith"
-Cohesion: 0.12
-Nodes (15): Acceptance Criteria, ClickUp Sync, CodeRabbit Integration, Epic, Executor Assignment, File List, Prerequisites, Quality Gate Tasks (+7 more)
+Cohesion: 0.14
+Nodes (13): ClickUp Sync, CodeRabbit Integration, Epic, Executor Assignment, File List, Prerequisites, Quality Gate Tasks, Specialized Agent Assignment (+5 more)
 
-### Community 135 - "form-base.tsx"
-Cohesion: 0.08
-Nodes (33): Checkbox, CheckboxProps, Form, FormActions, FormControl, FormControlProps, formControlVariants, FormError (+25 more)
+### Community 135 - "cn"
+Cohesion: 0.03
+Nodes (127): Completion Notes, Tasks / Subtasks, class-variance-authority, @radix-ui/react-avatar, @radix-ui/react-progress, @radix-ui/react-slot, TestimonialCard(), FeatureListItem() (+119 more)
 
 ### Community 136 - "synapse-diagnostics.js"
-Cohesion: 0.09
-Nodes (31): collectHookStatus(), fs, path, collectSessionStatus(), fs, path, _readJsonSafe(), collectUapBridgeStatus() (+23 more)
-
-### Community 137 - "MetricsTracker"
-Cohesion: 0.12
-Nodes (3): chalk, MetricsTracker, path
+Cohesion: 0.11
+Nodes (22): collectHookStatus(), fs, path, collectSessionStatus(), fs, path, _readJsonSafe(), collectUapBridgeStatus() (+14 more)
 
 ### Community 138 - "An"
 Cohesion: 0.06
@@ -2498,11 +2388,11 @@ Nodes (35): 1. Validate Inputs, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2
 
 ### Community 141 - "deprecate-component.md"
 Cohesion: 0.06
-Nodes (35): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, checklists:, Command Pattern, Deprecate Component - AIOX Developer Task, - deprecation-checklist.md (+27 more)
+Nodes (31): Acceptance Criteria, checklists:, Command Pattern, Deprecate Component - AIOX Developer Task, - deprecation-checklist.md, Deprecation Manager, Deprecation Requirements, Error Handling (+23 more)
 
 ### Community 142 - "dev-suggest-refactoring.md"
 Cohesion: 0.06
-Nodes (35): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Analysis Phase, Application Phase, AST Processing, Best Practices (+27 more)
+Nodes (31): Acceptance Criteria, Analysis Phase, Application Phase, AST Processing, Best Practices, Code Metrics, Command Pattern, Continuous Improvement (+23 more)
 
 ### Community 143 - "pre-push-quality-gate.md"
 Cohesion: 0.06
@@ -2521,12 +2411,12 @@ Cohesion: 0.06
 Nodes (35): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Checklist Failure, Error Handling, Example 1: Simple Deterministic Task (No Mode Selection), Example 2: Complex Creative Task (Mode Selection Applicable) (+27 more)
 
 ### Community 147 - "gsd-plan-checker.md"
-Cohesion: 0.06
-Nodes (35): Check 8a — Automated Verify Presence, Check 8b — Feedback Latency Assessment, Check 8c — Sampling Continuity, Check 8d — Wave 0 Completeness, Check 8e — VALIDATION.md Existence (Gate), Dimension 10: CLAUDE.md Compliance, Dimension 11: Research Resolution (#1602), Dimension 12: Pattern Compliance (#1861) (+27 more)
+Cohesion: 0.04
+Nodes (46): Check 8a — Automated Verify Presence, Check 8b — Feedback Latency Assessment, Check 8c — Sampling Continuity, Check 8d — Wave 0 Completeness, Check 8e — VALIDATION.md Existence (Gate), Dimension 10: CLAUDE.md Compliance, Dimension 11: Research Resolution (#1602), Dimension 12: Pattern Compliance (#1861) (+38 more)
 
 ### Community 148 - "global-config-manager.js"
 Cohesion: 0.05
-Nodes (93): {
+Nodes (94): {
   addServer,
   removeServer,
   setServerEnabled,
@@ -2534,19 +2424,19 @@ Nodes (93): {
   getAvailableTemplates,
   getServerTemplate,
   listServers,
-}, { Command }, createAddCommand(), executeAdd(), { getGlobalConfigPath }, { Command }, { createAddCommand }, { createLinkCommand } (+85 more)
+}, { Command }, createAddCommand(), executeAdd(), { getGlobalConfigPath }, { Command }, { createAddCommand }, { createLinkCommand } (+86 more)
 
 ### Community 149 - "Tech Preset Template"
 Cohesion: 0.06
 Nodes (34): Always Test (Critical), Bad Example, Changelog, Code Examples, Coding Standards, Common Errors and Solutions, Consider Testing, Critical Rules (+26 more)
 
-### Community 150 - "decision-recorder.js"
-Cohesion: 0.07
-Nodes (18): DECISION_TYPES, DecisionContext, { execSync }, path, PRIORITY_LEVELS, calculateDuration(), formatDuration(), generateDecisionLog() (+10 more)
+### Community 150 - "DecisionContext"
+Cohesion: 0.13
+Nodes (6): DECISION_TYPES, DecisionContext, { execSync }, path, PRIORITY_LEVELS, initializeDecisionLogging()
 
 ### Community 151 - "dev-optimize-performance.md"
 Cohesion: 0.06
-Nodes (34): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Analysis Categories, Analysis Phase, Best Practices, Command Pattern (+26 more)
+Nodes (30): Acceptance Criteria, Analysis Categories, Analysis Phase, Best Practices, Command Pattern, Continuous Improvement, Detection Phase, Error Handling (+22 more)
 
 ### Community 152 - "environment-bootstrap"
 Cohesion: 0.06
@@ -2554,7 +2444,7 @@ Nodes (34): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode -
 
 ### Community 153 - "Task Execution"
 Cohesion: 0.06
-Nodes (34): 10. Apply Modifications, 11. Post-Modification Validation, 12. Rollback Capability, 1. Workflow Analysis and Backup, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Dependency and Impact Analysis, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Modification Intent Processing (+26 more)
+Nodes (30): 10. Apply Modifications, 11. Post-Modification Validation, 12. Rollback Capability, 1. Workflow Analysis and Backup, 2. Dependency and Impact Analysis, 3. Modification Intent Processing, 4. Phase Sequencing Validation, 5. Mermaid Diagram Update (+22 more)
 
 ### Community 154 - "remove-worktree"
 Cohesion: 0.06
@@ -2562,7 +2452,7 @@ Nodes (34): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode -
 
 ### Community 155 - "Task: Undo Last Component Operation"
 Cohesion: 0.06
-Nodes (34): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Common Errors, Context Required, Dependencies, Description (+26 more)
+Nodes (33): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Common Errors, Context Required, Dependencies, Description (+25 more)
 
 ### Community 156 - "compilerOptions"
 Cohesion: 0.06
@@ -2581,16 +2471,16 @@ Cohesion: 0.06
 Nodes (31): type, type, type, type, type, type, type, properties (+23 more)
 
 ### Community 160 - "AIOX Document Template Specification"
-Cohesion: 0.06
-Nodes (34): Advanced Features, Agent Permissions, Agent Permissions Example, AIOX Document Template Specification, Behavior Flags, Best Practices, Choice Integration, Conditional Sections (+26 more)
-
-### Community 161 - "TestTemplateSystem"
-Cohesion: 0.10
-Nodes (3): chalk, path, TestTemplateSystem
+Cohesion: 0.08
+Nodes (25): Advanced Features, Agent Permissions Example, AIOX Document Template Specification, Best Practices, Choice Integration, Conditional Sections, Content Instructions, Content Types (+17 more)
 
 ### Community 162 - "Brownfield Discovery — CONCLUSÃO FINAL ✅"
 Cohesion: 0.06
 Nodes (34): After Phase A (Week 2), After Phase B (Week 4), After Phase C (Week 6), Brownfield Discovery — CONCLUSÃO FINAL ✅, By Category (17 Debt Items), By Layer, 🎊 Conclusion, 📊 Consolidação de Achados (+26 more)
+
+### Community 163 - "DashboardEmitter"
+Cohesion: 0.10
+Nodes (9): DashboardEmitter, { DashboardEventType }, fs, getDashboardEmitter(), path, { randomUUID }, { DashboardEmitter, getDashboardEmitter }, { DashboardEventType } (+1 more)
 
 ### Community 165 - "Analyze Project Structure"
 Cohesion: 0.06
@@ -2601,24 +2491,24 @@ Cohesion: 0.06
 Nodes (33): 0. Code Intelligence: Codebase Overview (Optional — Auto-skip if unavailable), 1. Project Analysis (Required), 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Epic Creation, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 3. Validation Checklist, 4. Handoff to Story Manager (+25 more)
 
 ### Community 167 - "collaborative-edit"
-Cohesion: 0.06
-Nodes (33): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Actions, collaborative-edit, Collaborative Edit - AIOX Developer Task, Command Pattern (+25 more)
+Cohesion: 0.07
+Nodes (28): Acceptance Criteria, Actions, Collaborative Edit - AIOX Developer Task, Command Pattern, Conflict Manager, Conflict Prevention, Editing Modes, Error Handling (+20 more)
 
 ### Community 168 - "Task: Create Component Suite"
 Cohesion: 0.06
-Nodes (33): 1. Suite Type Selection, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Configure Components, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Analyze Dependencies, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Preview Suite, 5. Create Components (+25 more)
+Nodes (30): 1. Suite Type Selection, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Configure Components, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Analyze Dependencies, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Preview Suite, 5. Create Components (+22 more)
 
 ### Community 169 - "Task: Verify DDL Ordering"
 Cohesion: 0.06
 Nodes (33): 1. Extract DDL Sections, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Analyze Ordering, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 3. Run Heuristic Checks, 4. Report Results, Acceptance Criteria (+25 more)
 
 ### Community 170 - "SEQUENTIAL Task Execution (Do not proceed until current Task is complete)"
-Cohesion: 0.06
-Nodes (33): 0. Load Core Configuration and Inputs, 10. Generate Validation Report, 1. Template Completeness Validation, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. File Structure and Source Tree Validation, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 3. UI/Frontend Completeness Validation (if applicable) (+25 more)
+Cohesion: 0.07
+Nodes (29): 0. Load Core Configuration and Inputs, 10. Generate Validation Report, 1. Template Completeness Validation, 2. File Structure and Source Tree Validation, 3. UI/Frontend Completeness Validation (if applicable), 4. Acceptance Criteria Satisfaction Assessment, 5. Validation and Testing Instructions Review, 6. Security Considerations Assessment (if applicable) (+21 more)
 
 ### Community 171 - "modify-task.md"
-Cohesion: 0.06
-Nodes (33): 10. Post-Modification Testing, 11. Rollback Capability, 1. Task Analysis and Backup, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Usage Impact Analysis, 3. Modification Intent Processing, 3. Pre-Flight Planning - Comprehensive Upfront Planning (+25 more)
+Cohesion: 0.07
+Nodes (29): 10. Post-Modification Testing, 11. Rollback Capability, 1. Task Analysis and Backup, 2. Usage Impact Analysis, 3. Modification Intent Processing, 4. Elicitation Flow Preservation, 5. Generate Modification Diff, 6. Validation Pipeline (+21 more)
 
 ### Community 172 - "Create Fix Request Task"
 Cohesion: 0.06
@@ -2629,19 +2519,15 @@ Cohesion: 0.06
 Nodes (33): 1. Extract Requirements, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Map to Test Cases, 3. Coverage Analysis, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Gap Identification, Acceptance Criteria (+25 more)
 
 ### Community 174 - "CodebaseMapper"
-Cohesion: 0.11
-Nodes (6): CodebaseMapper, CONFIG, fs, main(), path, PatternDetectors
-
-### Community 175 - "CoverageAnalyzer"
-Cohesion: 0.11
-Nodes (3): chalk, CoverageAnalyzer, path
+Cohesion: 0.07
+Nodes (15): CodebaseMapper, CONFIG, fs, main(), path, PatternDetectors, Anti-Patterns, Step 0 -- Banner (+7 more)
 
 ### Community 176 - "UsageAnalytics"
 Cohesion: 0.11
 Nodes (3): chalk, path, UsageAnalytics
 
 ### Community 177 - "index.js"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (28): crypto, DEFAULT_CONFIG, fs, GOTCHA_SCHEMA, path, captureAndStore(), findMatchingPatterns(), getDefaultCapture() (+20 more)
 
 ### Community 178 - "Dimensions"
@@ -2652,20 +2538,20 @@ Nodes (33): 1. Communication Style, 2. Decision Speed, 3. Explanation Depth, 4. 
 Cohesion: 0.06
 Nodes (34): 10. Automated Evidence Added in EP-12.4, 1.1 Authentication & Authorization, 1.2 Data Exposure Assessment, 1.3 SQL Injection Prevention, 1.4 CORS & Connection Security, 1. Security Audit, 2.1 Constraints & Validation, 2.2 Trigger & Function Safety (+26 more)
 
-### Community 180 - "decorators.tsx"
-Cohesion: 0.02
-Nodes (176): AdminLayout(), generateMetadata(), generateStaticParams(), getBlogPosts(), Page(), PageProps, Page(), generateMetadata() (+168 more)
+### Community 180 - "mappers.ts"
+Cohesion: 0.03
+Nodes (111): 2. Arquivos alterados/criados, 1. Problema (FND-08), 2. Decisão de escopo (menor e sólido), 4. Autorização (herdada de REC-303), 5. Limitação de integração com o login HMAC (decisão consciente, NÃO bug), 6. HMAC de produção intocado, 7. Testes, 8. Verificação (evidência fresca) (+103 more)
 
 ### Community 181 - "link.js"
-Cohesion: 0.06
-Nodes (32): Acceptance Criteria, Agent Model Used, Atenção: label "Em breve" ↔ dbValue `EmBreve`, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Concerns (não bloqueiam o código; exigem ação antes/no push), Conclusão (+24 more)
+Cohesion: 0.07
+Nodes (28): Agent Model Used, Atenção: label "Em breve" ↔ dbValue `EmBreve`, Change Log, 🤖 CodeRabbit Integration, Concerns (não bloqueiam o código; exigem ação antes/no push), Conclusão, Contexto (origem: ADR-015 — `docs/architecture/adr-015-course-form-dynamic-fields.md`), Debug Log References (+20 more)
 
 ### Community 182 - "ConsoleReporter"
-Cohesion: 0.12
-Nodes (10): ConsoleReporter, FilenameValidator, fs, isValid, path, PORTUGUESE_TERMS, projectRoot, shouldFix (+2 more)
+Cohesion: 0.14
+Nodes (12): ConsoleReporter, Brad says:, Design Token Best Practices, Multi-Format Exports, Naming Conventions, Semantic > Descriptive, Token Categories, Token Organization (+4 more)
 
 ### Community 183 - "SquadExtender"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (7): COMPONENT_CONFIG, ErrorCodes, MANIFEST_FILES, path, SquadExtender, SquadExtenderError, yaml
 
 ### Community 184 - "Database Integration Analysis for Squad"
@@ -2681,20 +2567,20 @@ Cohesion: 0.06
 Nodes (32): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, CI/CD Integration, Description, Error Handling, Example 1: Execução Completa (YOLO Mode) (+24 more)
 
 ### Community 187 - "sm-create-next-story.md"
-Cohesion: 0.06
-Nodes (32): 0. Load Core Configuration and Check Workflow, 1.1 Locate Epic Files and Review Existing Stories, 1. Identify Next Story for Preparation, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Gather Story Requirements and Previous Story Context, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3.1 Determine Architecture Reading Strategy, 3.2 Read Architecture Documents Based on Story Type (+24 more)
+Cohesion: 0.07
+Nodes (28): 0. Load Core Configuration and Check Workflow, 1.1 Locate Epic Files and Review Existing Stories, 1. Identify Next Story for Preparation, 2. Gather Story Requirements and Previous Story Context, 3.1 Determine Architecture Reading Strategy, 3.2 Read Architecture Documents Based on Story Type, 3.3 Extract Story-Specific Technical Details, 3. Gather Architecture Context (+20 more)
 
 ### Community 188 - "PlanTracker"
 Cohesion: 0.13
 Nodes (10): CONFIG, fs, getPlanProgress(), main(), path, PlanTracker, Status, StatusEmoji (+2 more)
 
 ### Community 189 - "QAReportGenerator"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (11): BuildStatus, Category, CONFIG, createQAReport(), fs, generateAndSaveReport(), main(), path (+3 more)
 
 ### Community 190 - "JavaScript/TypeScript Standards"
-Cohesion: 0.06
-Nodes (32): Black Configuration, CI/CD Quality Gates, Code Review Guidelines, Comments, Common Standards (All Languages), Error Handling, ESLint Configuration, Flake8 Configuration (+24 more)
+Cohesion: 0.07
+Nodes (27): Black Configuration, CI/CD Quality Gates, ESLint Configuration, Flake8 Configuration, Formatting, Formatting, Formatting, Function Guidelines (+19 more)
 
 ### Community 191 - "Database Migration Safety Guide"
 Cohesion: 0.06
@@ -2708,17 +2594,17 @@ Nodes (33): enum, type, type, type, type, enum, type, properties (+25 more)
 Cohesion: 0.06
 Nodes (32): {Agent ID} - {Checklist Title}, Agent-Specific Guidance, Automation Hooks, Balancer (Pax), Builder (Dex), CI/CD Integration, Code Quality (if applicable), Continuous Improvement (+24 more)
 
-### Community 194 - "error-boundary.stories.tsx"
-Cohesion: 0.02
-Nodes (138): CalendarView(), ClassCard(), BlogCard(), EmptyState(), EmptyStateProps, Default, Story, WithAction (+130 more)
+### Community 194 - "Button"
+Cohesion: 0.03
+Nodes (162): Page(), ConfirmContent(), Page(), readRecoveryRole(), RecoveryRole, metadata, Page(), Acceptance Criteria (+154 more)
 
-### Community 195 - "public-layout.tsx"
-Cohesion: 0.07
-Nodes (30): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes, Contexto e valor, Criado, Debug Log / Verificação, Decisão de design: consolidar o roteamento, não construir read models (+22 more)
+### Community 195 - "rh-cursos-api.ts"
+Cohesion: 0.04
+Nodes (78): 5. Fora do escopo (deferido, documentado), Change Log, Criado, File List, Fora do escopo (deliberadamente NÃO feito), Modificado, Referências somente leitura (não modificadas), publicTestBaselineClasses (+70 more)
 
 ### Community 196 - "RLS Policies"
-Cohesion: 0.09
-Nodes (23): Access Patterns, Admin CRM (authenticated + is_admin), Database Schema — site-rh-cursos, Entity-Relationship Diagram, Functions & Triggers, Indexes, Performance Indexes, Performance Notes (+15 more)
+Cohesion: 0.17
+Nodes (12): RLS Policies, Table: `aluno`, Table: `avaliacao`, Table: `curso`, Table: `curso_instrutor`, Table: `inscricao`, Table: `instrutor`, Table: `lead` (+4 more)
 
 ### Community 197 - "Demo Credentials & Security Cleanup Audit"
 Cohesion: 0.06
@@ -2726,31 +2612,23 @@ Nodes (32): 10. Testing & Verification, 1.1 Environment Configuration (`.env.exa
 
 ### Community 198 - "QA Results"
 Cohesion: 0.06
-Nodes (33): Achado de Test Architecture (dívida pré-existente, não bloqueante), Code Quality Assessment, Code Quality Assessment, Code Quality Assessment, Compliance Check, Compliance Check, Compliance Check, Evidências (re-executadas em 2026-07-08 na branch de entrega restaurada) (+25 more)
+Nodes (32): Achado de Test Architecture (dívida pré-existente, não bloqueante), Code Quality Assessment, Code Quality Assessment, Code Quality Assessment, Compliance Check, Compliance Check, Compliance Check, Evidências (re-executadas em 2026-07-08 na branch de entrega restaurada) (+24 more)
 
-### Community 199 - "index.js"
-Cohesion: 0.06
-Nodes (20): AioxDirectoryCheck, { BaseCheck, CheckSeverity, CheckDomain }, EXPECTED_STRUCTURE, path, { BaseCheck, CheckSeverity, CheckDomain }, FrameworkConfigCheck, path, RECOMMENDED_CONFIGS (+12 more)
-
-### Community 201 - "BobStatusWriter"
-Cohesion: 0.11
-Nodes (7): BOB_STATUS_SCHEMA, BobStatusWriter, createDefaultBobStatus(), DEFAULT_PIPELINE_STAGES, fs, os, path
-
-### Community 202 - "index.js"
-Cohesion: 0.09
-Nodes (20): EpicExecutor, fs, path, EpicExecutor, fs, path, RecoveryStrategy, EpicExecutor (+12 more)
+### Community 202 - "Epic5Executor"
+Cohesion: 0.20
+Nodes (5): Epic5Executor, EpicExecutor, fs, path, RecoveryStrategy
 
 ### Community 204 - "create-workflow.md"
-Cohesion: 0.06
-Nodes (31): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, checklists:, Create Workflow, Error Handling, Error Handling (+23 more)
+Cohesion: 0.07
+Nodes (27): Acceptance Criteria, checklists:, Create Workflow, Error Handling, Error Handling, Implementation Steps, Interactive Elicitation Process, Metadata (+19 more)
 
 ### Community 205 - "Task: Apply Migration (with snapshot + advisory lock)"
 Cohesion: 0.06
 Nodes (31): 1. Pre-Flight Checks, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Acquire Advisory Lock, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 3. Pre-Migration Snapshot, 4. Apply Migration, 5. Post-Migration Snapshot (+23 more)
 
 ### Community 206 - "modify-agent.md"
-Cohesion: 0.06
-Nodes (31): 1. Agent Analysis and Backup, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Modification Intent Processing, 3. Dependency Resolution, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Generate Modification Diff, 5. Validation Pipeline (+23 more)
+Cohesion: 0.07
+Nodes (27): 1. Agent Analysis and Backup, 2. Modification Intent Processing, 3. Dependency Resolution, 4. Generate Modification Diff, 5. Validation Pipeline, 6. User Approval Flow, 7. Apply Modifications, 8. Post-Modification Validation (+19 more)
 
 ### Community 207 - "Step-by-Step Execution Flow"
 Cohesion: 0.06
@@ -2766,27 +2644,27 @@ Nodes (31): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode -
 
 ### Community 210 - "Quality Gates Specification v4.2"
 Cohesion: 0.06
-Nodes (33): Adjusting Thresholds, After Quality Gates (v4.2), Architecture Diagram, Before Quality Gates (v2.0), Checks, CODEOWNERS Configuration, CodeRabbit Self-Healing, Configuration (+25 more)
+Nodes (32): Adjusting Thresholds, After Quality Gates (v4.2), Architecture Diagram, Before Quality Gates (v2.0), Checks, CODEOWNERS Configuration, CodeRabbit Self-Healing, Configuration (+24 more)
 
 ### Community 211 - "Section Specifications"
 Cohesion: 0.06
 Nodes (32): Acceptance Criteria, 🐛 Bug Fix, CodeRabbit Integration (NEW in v2.0), Complete Template, Cross-Story Decisions (NEW in v2.0), Design Principles, Dev Agent Record (NEW in v2.0), 📖 Documentation (+24 more)
 
 ### Community 212 - "RecoveryTracker"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (12): ATTEMPTS_SCHEMA, AttemptStatus, completeAttempt(), CONFIG, fs, getAttemptHistory(), main(), path (+4 more)
 
 ### Community 213 - "Spec: {{story-title}}"
 Cohesion: 0.06
 Nodes (31): 1.1 Summary, 1.2 Goals, 1.3 Non-Goals, 1. Overview, 2.1 Functional Requirements, 2.2 Non-Functional Requirements, 2.3 Constraints, 2.4 Assumptions (+23 more)
 
-### Community 214 - "type"
-Cohesion: 0.07
-Nodes (32): items, type, description, items, type, description, items, type (+24 more)
+### Community 214 - "api-auth.ts"
+Cohesion: 0.08
+Nodes (52): PATCH(), POST(), Context, GET(), PATCH(), resolveId(), POST(), GET() (+44 more)
 
 ### Community 215 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.06
-Nodes (31): API Route Stubs, command: "npx eslint --fix $FILE 2>/dev/null || true", Create VERIFICATION.md, Final Artifact Status, hooks:, hooks:, - matcher: "Write|Edit", Pattern: API → Database (+23 more)
+Cohesion: 0.08
+Nodes (25): API Route Stubs, Create VERIFICATION.md, Final Artifact Status, Pattern: API → Database, Pattern: Component → API, Pattern: Form → Handler, Pattern: State → Render, React Component Stubs (+17 more)
 
 ### Community 216 - "AI-SPEC — Phase {N}: {phase_name}"
 Cohesion: 0.06
@@ -2801,8 +2679,8 @@ Cohesion: 0.06
 Nodes (31): Acceptance Criteria, Agent Model Used, Change Log, Code Quality Assessment, Completion Notes, Compliance Check, Contexto, Debug Log References (+23 more)
 
 ### Community 219 - "Story EP-11.2: RBAC unificado no app e no Supabase"
-Cohesion: 0.06
-Nodes (31): Acceptance Criteria, Agent Model Used, Change Log, Code Quality Assessment, Completion Notes, Compliance Check, Contexto, Debug Log References (+23 more)
+Cohesion: 0.07
+Nodes (32): Acceptance Criteria, Agent Model Used, Change Log, Code Quality Assessment, Completion Notes, Compliance Check, Contexto, Debug Log References (+24 more)
 
 ### Community 220 - "Story EP-11.3: Isolamento definitivo de demo auth e logout global"
 Cohesion: 0.06
@@ -2813,36 +2691,32 @@ Cohesion: 0.06
 Nodes (31): Acceptance Criteria, Agent Model Used, Change Log, Code Quality Assessment, Completion Notes, Compliance Check, Contexto, Debug Log References (+23 more)
 
 ### Community 222 - "dependencies"
-Cohesion: 0.06
-Nodes (32): dependencies, class-variance-authority, clsx, date-fns, dompurify, framer-motion, @hookform/resolvers, lucide-react (+24 more)
+Cohesion: 0.05
+Nodes (41): dependencies, class-variance-authority, clsx, date-fns, dompurify, @fontsource-variable/fraunces, @fontsource-variable/inter, @fontsource-variable/merriweather (+33 more)
 
-### Community 223 - "index.ts"
-Cohesion: 0.09
-Nodes (28): LeadPayload, ACTIVE_VALUES, isLockdownActive(), LOCKDOWN_RESPONSE_BODY, checkFallback(), checkPostgres(), checkRateLimit(), clientIp() (+20 more)
+### Community 223 - "enrollments/index.ts"
+Cohesion: 0.05
+Nodes (57): AdminSession, buildTrustedAdminRateLimitKey(), DashboardRole, hasTrustedServiceRoleChannel(), CorsConfig, corsHeaders(), getAllowedOrigins(), getCorsConfigFromEnv() (+49 more)
 
 ### Community 224 - "Template Variable Syntax Guide"
 Cohesion: 0.06
 Nodes (30): Advanced Features, Agent Templates:, Basic Variable Substitution, Best Practices, Common Issues:, Common Template Variables, Complete Agent Template Example:, Complex Object Arrays (+22 more)
-
-### Community 225 - "index.js"
-Cohesion: 0.06
-Nodes (20): { BaseCheck, CheckSeverity, CheckDomain }, IDE_INDICATORS, IdeDetectionCheck, path, DiskSpaceCheck, EnvironmentVarsCheck, GitInstallCheck, IdeDetectionCheck (+12 more)
 
 ### Community 226 - "Task: Analyze Performance"
 Cohesion: 0.06
 Nodes (30): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, After Hotpaths Analysis, After Interactive Optimization, After Query Analysis, Elicitation (+22 more)
 
 ### Community 227 - "audit-utilities"
-Cohesion: 0.06
-Nodes (30): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, audit-utilities, Classification Criteria, Configuration Dependencies, 🗑️ DEPRECATED (+22 more)
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Classification Criteria, Configuration Dependencies, 🗑️ DEPRECATED, Error Handling, Execution Steps, 🔧 FIXABLE, Metadata (+17 more)
 
 ### Community 228 - "brownfield-create-story.md"
-Cohesion: 0.06
-Nodes (30): 1. Quick Project Assessment, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Story Creation, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 3. Risk and Compatibility Check, 4. Validation Checklist, Acceptance Criteria (+22 more)
+Cohesion: 0.07
+Nodes (26): 1. Quick Project Assessment, 2. Story Creation, 3. Risk and Compatibility Check, 4. Validation Checklist, Acceptance Criteria, Acceptance Criteria, Create Brownfield Story Task, Definition of Done (+18 more)
 
 ### Community 229 - "create-deep-research-prompt.md"
-Cohesion: 0.06
-Nodes (30): 1. Research Focus Options, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Input Processing, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 3. Research Prompt Structure, 4. Prompt Generation, 5. Review and Refinement (+22 more)
+Cohesion: 0.07
+Nodes (26): 1. Research Focus Options, 2. Input Processing, 3. Research Prompt Structure, 4. Prompt Generation, 5. Review and Refinement, 6. Next Steps Guidance, A. Research Objectives, Acceptance Criteria (+18 more)
 
 ### Community 230 - "Task: RLS Audit"
 Cohesion: 0.06
@@ -2865,16 +2739,12 @@ Cohesion: 0.06
 Nodes (30): autoClaude, Command Integration (@architect), Data Sources, Error Handling, Example 1: Basic Story Context Generation, Example 2: Story with Spec Available, Examples, Execution Flow (+22 more)
 
 ### Community 235 - "qa-review-proposal.md"
-Cohesion: 0.06
-Nodes (30): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Command Pattern, Diff Generator, Error Handling, Examples (+22 more)
+Cohesion: 0.07
+Nodes (26): Acceptance Criteria, Command Pattern, Diff Generator, Error Handling, Examples, Impact Analysis, Implementation, Integration Points (+18 more)
 
 ### Community 236 - "setup-github"
 Cohesion: 0.06
 Nodes (30): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Elicitation, Error Handling, Execution Modes, Issue 1: Branch protection API returns 403 (+22 more)
-
-### Community 237 - "DependencyImpactAnalyzer"
-Cohesion: 0.11
-Nodes (3): chalk, DependencyImpactAnalyzer, path
 
 ### Community 238 - "terminal-spawner.js"
 Cohesion: 0.10
@@ -2889,8 +2759,8 @@ Cohesion: 0.07
 Nodes (29): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Basic Analysis, Categories, Complexity, Dependencies (+21 more)
 
 ### Community 241 - "create-task.md"
-Cohesion: 0.07
-Nodes (29): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, checklists:, Create Task, Error Handling, Error Handling (+21 more)
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, checklists:, Create Task, Error Handling, Error Handling, Implementation Steps, Interactive Elicitation Process, Metadata (+17 more)
 
 ### Community 242 - "Document Gotchas Task"
 Cohesion: 0.07
@@ -2901,16 +2771,16 @@ Cohesion: 0.07
 Nodes (29): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Critical References, Description, Error Handling, Error Handling (+21 more)
 
 ### Community 244 - "propose-modification.md"
-Cohesion: 0.07
-Nodes (29): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Command Pattern, Error Handling, Examples, Execution Modes (+21 more)
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Command Pattern, Error Handling, Examples, Impact Analysis, Implementation, Input Validation, Integration Points (+17 more)
 
 ### Community 245 - "qa-test-design.md"
 Cohesion: 0.07
 Nodes (29): 1. Analyze Story Requirements, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Apply Test Level Framework, 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Assign Priorities, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Design Test Scenarios, 5. Validate Coverage (+21 more)
 
-### Community 246 - "properties"
-Cohesion: 0.08
-Nodes (30): default, type, type, minimum, type, items, type, items (+22 more)
+### Community 246 - "state.cjs"
+Cohesion: 0.09
+Nodes (56): atomicWriteFileSync(), escapeRegex(), extractOneLinerFromBody(), getMilestonePhaseFilter(), isDirInMilestone(), normalizeMd(), planningPaths(), reconstructFrontmatter() (+48 more)
 
 ### Community 247 - "PatternExtractor"
 Cohesion: 0.12
@@ -2928,20 +2798,16 @@ Nodes (29): 1. New Session (Minimal Context), 2. Existing Context (Active Sessio
 Cohesion: 0.07
 Nodes (30): description, type, type, type, type, type, properties, description (+22 more)
 
-### Community 251 - "type"
+### Community 251 - "checkout/route.ts"
 Cohesion: 0.08
-Nodes (30): items, type, description, type, description, items, type, items (+22 more)
+Nodes (39): AdminClient, checkoutStartResultSchema, firstRpcRow(), identityKey(), json(), markCreationUnknown(), markDeterministicFailure(), POST() (+31 more)
 
-### Community 252 - "index.js"
-Cohesion: 0.05
-Nodes (23): ApiEndpointsCheck, { BaseCheck, CheckSeverity, CheckDomain }, COMMON_ENDPOINTS, https, { BaseCheck, CheckSeverity, CheckDomain }, ClaudeCodeCheck, { execSync }, os (+15 more)
-
-### Community 253 - "index.js"
-Cohesion: 0.07
-Nodes (27): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Concern residual, Conclusão, Contexto (origem: ADR-015 — `docs/architecture/adr-015-course-form-dynamic-fields.md`, Fase 2) (+19 more)
+### Community 253 - "ingestion.ts"
+Cohesion: 0.08
+Nodes (38): json(), POST(), runtime, json(), POST(), runtime, json(), POST() (+30 more)
 
 ### Community 254 - "TemplateEngine"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (8): fs, _path, TemplateEngine, fs, _path, TemplateEngine, TemplateValidator, _yaml
 
 ### Community 255 - "Audit Codebase for UI Pattern Redundancy"
@@ -2981,16 +2847,8 @@ Cohesion: 0.09
 Nodes (20): Bem-vindo ao AIOX v4.2 - Vamos Encontrar Seu Caminho, Clone all repos, Core framework, Create your first story, Execute a task, Existing project (Brownfield), Get worker details, 🚀 LAYER 0: DISCOVERY ROUTER (+12 more)
 
 ### Community 264 - "AIOX Task Format Specification V1.0"
-Cohesion: 0.07
-Nodes (29): Agente (AI-Powered), AIOX Task Format Specification V1.0, Basic Types, Checklist Quality, Clone (Mind Emulation), Complex Types, Custom Types (Reference Schemas), Examples by Executor Type (+21 more)
-
-### Community 265 - "BackupManager"
-Cohesion: 0.12
-Nodes (10): BackupManager, chalk, crypto, fs, gunzip, gzip, path, { promisify } (+2 more)
-
-### Community 266 - "ModificationRiskAssessment"
-Cohesion: 0.14
-Nodes (3): chalk, ModificationRiskAssessment, path
+Cohesion: 0.04
+Nodes (45): 10. `Scripts`, 11. `Performance`, 12. `Error Handling`, 13. `Metadata`, 1. `task`, 2. `responsável`, 3. `responsavel_type`, 4. `atomic_layer` (+37 more)
 
 ### Community 267 - "Database Best Practices Guide"
 Cohesion: 0.07
@@ -2998,39 +2856,35 @@ Nodes (28): Access Control, BACKUP & RECOVERY, Backup Strategy, Best Practices, 
 
 ### Community 268 - "GSD Intel Updater"
 Cohesion: 0.07
-Nodes (28): Anti-Patterns, apis.json -- API Surfaces, arch.md -- Architecture Summary, Completion Protocol, Config Gate, Context Quality Tiers, Core Principle, deps.json -- Dependency Chains (+20 more)
+Nodes (27): Anti-Patterns, apis.json -- API Surfaces, arch.md -- Architecture Summary, Completion Protocol, Config Gate, Context Quality Tiers, Core Principle, deps.json -- Dependency Chains (+19 more)
 
 ### Community 269 - "Análise Estratégica Aprofundada (elicitação)"
 Cohesion: 0.07
 Nodes (28): Análise de Sensibilidade do Dimensionamento, Análise Estratégica Aprofundada (elicitação), Cenários Estratégicos, Customer Analysis, Customer Journey Mapping, Estresse de Premissas, Growth Drivers, Insight Subestimado (go-to-market) (+20 more)
 
-### Community 270 - "properties"
-Cohesion: 0.07
-Nodes (28): description, type, description, type, description, type, description, type (+20 more)
+### Community 270 - "sales-reactivation-orchestrator/src/types.ts"
+Cohesion: 0.08
+Nodes (27): Acceptance Criteria, aggregateCountOrThrow(), dataOrThrow(), isSameLocalDate(), QueryResult, snakeToCampaign(), SupabaseSalesStore, CampaignRecord (+19 more)
 
-### Community 271 - "SubagentDispatcher"
-Cohesion: 0.06
-Nodes (33): 10-Point Validation (@po, 2026-07-13), Acceptance Criteria, 🔴 Achado Crítico (HIGH · REL-001) — root cause da Épica 16, Achado secundário (LOW · REL-002 · AC5), Change Log, Completion Notes, Current State Observed (do diagnóstico @architect, confirmado por leitura direta do código), Debug Log References (+25 more)
-
-### Community 272 - "BackupManager"
-Cohesion: 0.13
-Nodes (9): BackupManager, chalk, crypto, _gunzip, _gzip, path, { promisify }, tar (+1 more)
+### Community 271 - "Button"
+Cohesion: 0.03
+Nodes (89): Button(), Input(), Componentes centrais reaproveitados, 3. Resultado por jornada, Jornada 1 — Login (`src/views/public/Login.tsx`), Jornada 2 — Pré-inscrição / checkout (`src/views/public/CourseCheckout.tsx`), Jornada 3 — Navegação administrativa (`src/features/admin-shell/components/admin-mobile-drawer.tsx`), Jornada 4 — Catálogo público (`Courses.tsx`, `CourseDetail.tsx`) (+81 more)
 
 ### Community 273 - "ProjectStatusLoader"
-Cohesion: 0.09
-Nodes (11): execa, fsSync, loader, path, ProjectStatusLoader, WorktreeManager, yaml, os (+3 more)
+Cohesion: 0.14
+Nodes (3): execa, ProjectStatusLoader, WorktreeManager
 
 ### Community 274 - "Implementation Steps"
 Cohesion: 0.07
 Nodes (27): 1. Search Catalog, 2. Get MCP Details, 3.1 Configure Credentials (CRITICAL - Known Bug Workaround), 3. Add MCP Server, 4. Update Gordon Config (Optional), 5. Verify Addition, 6. Add to Preset (Optional), 7. Update AIOX Documentation (REQUIRED) (+19 more)
 
 ### Community 275 - "analyze-brownfield.md"
-Cohesion: 0.07
-Nodes (27): 1. Run Project Analysis, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Review Analysis Results, 3. Display Migration Report, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Interpret Merge Strategy, 5. Address Manual Review Items (+19 more)
+Cohesion: 0.08
+Nodes (23): 1. Run Project Analysis, 2. Review Analysis Results, 3. Display Migration Report, 4. Interpret Merge Strategy, 5. Address Manual Review Items, 6. Handle Conflicts, 7. Proceed with Integration, Acceptance Criteria (+15 more)
 
 ### Community 276 - "Create Document from Template (YAML Driven)"
-Cohesion: 0.07
-Nodes (27): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Agent Permissions, Code Intelligence: Codebase Intelligence Section (Optional — Auto-skip if unavailable), Create Document from Template (YAML Driven), ⚠️ CRITICAL EXECUTION NOTICE ⚠️ (+19 more)
+Cohesion: 0.08
+Nodes (25): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Agent Permissions, Code Intelligence: Codebase Intelligence Section (Optional — Auto-skip if unavailable), Create Document from Template (YAML Driven), ⚠️ CRITICAL EXECUTION NOTICE ⚠️ (+17 more)
 
 ### Community 277 - "Task: DB Smoke Test"
 Cohesion: 0.07
@@ -3042,19 +2896,15 @@ Nodes (27): 1. Supabase, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Inter
 
 ### Community 279 - "Document Sharding Task"
 Cohesion: 0.07
-Nodes (27): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Create Individual Files, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Create Index File, 5. Preserve Special Content, 6. Validation, 7. Report Results (+19 more)
+Nodes (26): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Create Individual Files, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Create Index File, 5. Preserve Special Content, 6. Validation, 7. Report Results (+18 more)
 
 ### Community 280 - "Extend Squad Task"
 Cohesion: 0.07
 Nodes (27): Backup Before Update, Component Templates, Dependencies, Direct Mode (Flags), Elicitation Flow (Interactive Mode), Error 1: Squad Not Found, Error 2: Invalid Component Name, Error 3: Component Already Exists (+19 more)
 
 ### Community 281 - "ApproachManager"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (8): ApproachManager, clearApproach(), CONFIG, fs, getSuggestions(), main(), path, startApproach()
-
-### Community 282 - "ApprovalWorkflow"
-Cohesion: 0.12
-Nodes (5): ApprovalWorkflow, chalk, fs, inquirer, path
 
 ### Community 283 - "agent-parser.js"
 Cohesion: 0.13
@@ -3072,36 +2922,32 @@ Nodes (28): type, type, enum, type, properties, type, type, type (+20 more)
 Cohesion: 0.07
 Nodes (27): Agent Capability Matrix, Agent V3 Schema, AIOX V3 Schemas, Current Status, Existing V2 Fields (Preserved), Existing V2 Fields (Preserved), Files, JSON Output (+19 more)
 
-### Community 287 - "properties"
-Cohesion: 0.07
-Nodes (28): properties, default, description, enum, type, default, description, type (+20 more)
+### Community 287 - "contact-import-plan.mjs"
+Cohesion: 0.10
+Nodes (33): repositoryRoot, addValue(), buildContactImportCandidates(), buildContactImportPlan(), countEvidence(), detectSchema(), emptyEvidence(), firstValue() (+25 more)
 
 ### Community 288 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.07
-Nodes (27): 6-Pillar Scoring (1-4 per pillar), Automated Screenshot Capture via Playwright-MCP (preferred when available), command: "npx eslint --fix $FILE 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", Output: UI-REVIEW.md, Pillar 1: Copywriting (+19 more)
+Cohesion: 0.09
+Nodes (21): 6-Pillar Scoring (1-4 per pillar), Automated Screenshot Capture via Playwright-MCP (preferred when available), Output: UI-REVIEW.md, Pillar 1: Copywriting, Pillar 2: Visuals, Pillar 3: Color, Pillar 4: Typography, Pillar 5: Spacing (+13 more)
 
 ### Community 289 - "Core Workflow"
-Cohesion: 0.07
-Nodes (27): Common Workflows, Configuration, Core Workflow, Debugging, Execution, Files & Structure, Getting Help, GSD Command Reference (+19 more)
+Cohesion: 0.11
+Nodes (18): Configuration, Core Workflow, Debugging, Execution, Milestone Auditing, Milestone Management, Phase Planning, Progress Tracking (+10 more)
 
 ### Community 290 - "QA Wave 1 Completion Report"
 Cohesion: 0.07
 Nodes (27): Accessibility Audit Findings (Detailed), Accessibility Compliance, Accessibility Test Results, CI/CD Coverage, CI Pipeline Status, Conclusion, Critical Path for Wave 3 QA Gate, Critical Risks (+19 more)
 
-### Community 291 - "workflow-orchestrator.js"
-Cohesion: 0.10
-Nodes (20): fs, path, normalizeContext(), normalizeProfile(), PROFILE_POLICIES, resolveExecutionProfile(), VALID_CONTEXTS, VALID_PROFILES (+12 more)
+### Community 291 - "Épica 19 — Integridade dos Contratos dos Formulários Administrativos"
+Cohesion: 0.05
+Nodes (41): 11. Dependências e sequenciamento, 12. Critérios de sucesso da épica, 13. Compatibilidade, 14. Riscos e mitigações, 15. Rollback, 16. Quality gates, 17. Definition of Done, 18. Handoff para validação do `@po` (+33 more)
 
 ### Community 293 - "Tier System Framework"
 Cohesion: 0.07
 Nodes (26): 1. Overview, 2. Tier Definitions, 3. Config.yaml Structure, 4. Orchestration Workflow, 5. Agent Selection Criteria, 6. Tier Collaboration Patterns, 7. Adding New Agents, 8. Quality Gates by Tier (+18 more)
 
-### Community 294 - "ApprovalWorkflow"
-Cohesion: 0.13
-Nodes (4): ApprovalWorkflow, chalk, inquirer, path
-
 ### Community 295 - "SquadAnalyzer"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (8): COMPONENT_DIRECTORIES, CONFIG_FILES, ErrorCodes, MANIFEST_FILES, path, SquadAnalyzer, SquadAnalyzerError, yaml
 
 ### Community 296 - "Task: Apply Seed Data"
@@ -3121,40 +2967,40 @@ Cohesion: 0.07
 Nodes (25): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Dependencies, Email Removal — User Feedback Mid-Session, Error Handling, Execution Modes (+17 more)
 
 ### Community 300 - "update-manifest.md"
-Cohesion: 0.07
-Nodes (26): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Error Handling, Error Handling, Execution Modes, Implementation Steps (+18 more)
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Error Handling, Error Handling, Implementation Steps, Interactive Elicitation Process, Metadata, Performance, Post-Conditions (+14 more)
 
-### Community 301 - "properties"
-Cohesion: 0.07
-Nodes (27): description, type, description, type, description, type, description, type (+19 more)
+### Community 301 - "Hotfix: tratar falha de transporte do BFF e guardar logs do CRUD de cursos"
+Cohesion: 0.05
+Nodes (38): Acceptance Criteria, Agent Model Used, Ajustes aplicados durante a validação, Alterado/gerado pelo executor, Arquivos principais previstos, Change Log, 🤖 CodeRabbit Integration, Completion Notes List (+30 more)
 
 ### Community 302 - "WorktreeManager"
-Cohesion: 0.07
-Nodes (30): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes, Contexto e diagnóstico confirmado, Criado, Debug Log References, Dependências (+22 more)
+Cohesion: 0.06
+Nodes (32): Acceptance Criteria, Adicionado, Agent Model Used, Change Log, Completion Notes, Contexto e diagnóstico confirmado, Criado, Debug Log References (+24 more)
 
 ### Community 303 - "AIOX Tools - Integrations Directory"
 Cohesion: 0.07
 Nodes (26): Adding New Tools, AIOX Tools - Integrations Directory, Authentication Issues, Automation, Available CLI Tools, Available Local Tools, Available MCP Servers, Backend Services (+18 more)
 
-### Community 304 - "default"
-Cohesion: 0.08
-Nodes (30): default, description, enum, type, description, type, default, type (+22 more)
+### Community 304 - "Story: CRM — linha do tempo unificada de interações por lead"
+Cohesion: 0.05
+Nodes (37): Acceptance Criteria, Agent Model Used, Arquitetura frontend e leitura administrativa, Arquivos prováveis, Cenários obrigatórios, Change Log, 🤖 CodeRabbit Integration, Completion Notes List (+29 more)
 
 ### Community 305 - "index.js"
-Cohesion: 0.13
-Nodes (21): createConfidenceScorer(), SCORING_WEIGHTS, {
+Cohesion: 0.17
+Nodes (18): {
   ConfidenceScorer,
   createConfidenceScorer,
   SCORING_WEIGHTS,
-}, findCurrentState(), formatSuggestions(), getDefaultRegistry(), getDefaultScorer(), getNextSteps() (+13 more)
+}, findCurrentState(), formatSuggestions(), getDefaultRegistry(), getNextSteps(), getStats(), getSuggestions(), getTransitions() (+10 more)
 
 ### Community 306 - "audit-milestone.md"
 Cohesion: 0.07
 Nodes (26): 0. Initialize Milestone Context, 1. Determine Milestone Scope, 2. Read All Phase Verifications, 3. Spawn Integration Checker, 4. Collect Results, 5.5. Nyquist Compliance Discovery, 5. Check Requirements Coverage (3-Source Cross-Reference), 5a. Parse REQUIREMENTS.md Traceability Table (+18 more)
 
 ### Community 307 - "_ds_bundle.js"
-Cohesion: 0.16
-Nodes (24): App(), Arrow(), Avatar(), Badge(), Button(), Card(), Checkbox(), ContactModal() (+16 more)
+Cohesion: 0.17
+Nodes (20): App(), Arrow(), Avatar(), Badge(), Card(), Checkbox(), ContactModal(), CtaBand() (+12 more)
 
 ### Community 308 - "Accessibility Audit Report — WCAG 2.1 A/AA Compliance"
 Cohesion: 0.07
@@ -3173,12 +3019,12 @@ Cohesion: 0.13
 Nodes (25): BOX, formatInfo(), formatInfoJSON(), formatInfoPretty(), formatInfoYAML(), formatNotFoundError(), wrapText(), yaml (+17 more)
 
 ### Community 312 - "ElicitationEngine"
-Cohesion: 0.11
-Nodes (8): BasicInputValidator, chalk, ElicitationEngine, ElicitationSessionManager, fs, inquirer, isSafePattern(), path
+Cohesion: 0.09
+Nodes (12): BasicInputValidator, chalk, ElicitationEngine, enhanced, ElicitationSessionManager, fs, inquirer, isSafePattern() (+4 more)
 
-### Community 314 - "WorkflowOrchestrator"
-Cohesion: 0.06
-Nodes (38): fraunces, inter, merriweather, metadata, ErrorFallback(), ErrorFallbackProps, Custom, Default (+30 more)
+### Community 314 - "app/layout.tsx"
+Cohesion: 0.04
+Nodes (43): fraunces, inter, merriweather, metadata, RootLayout(), 3.1. Migração incremental com tema isolado, 3. Fases, stories, agentes e modelos, FASE 0 — Fundação do Design System (+35 more)
 
 ### Community 315 - "3. Dimension Details"
 Cohesion: 0.08
@@ -3186,7 +3032,7 @@ Nodes (25): 1. Overview, 2. Standard Quality Dimensions, 3.10 Adaptability (Weig
 
 ### Community 316 - "greeting-builder.js"
 Cohesion: 0.05
-Nodes (42): 2026-07-14 — Re-gate final após ambiente isolado, 2026-07-14 — Revisão independente do patch local, Acceptance Criteria, Agent Model Used, Caller contract, Change Log, 🤖 CodeRabbit Integration, Completion Notes (+34 more)
+Nodes (41): 2026-07-14 — Re-gate final após ambiente isolado, 2026-07-14 — Revisão independente do patch local, Acceptance Criteria, Agent Model Used, Caller contract, Change Log, 🤖 CodeRabbit Integration, Completion Notes (+33 more)
 
 ### Community 317 - "PerformanceAnalyzer"
 Cohesion: 0.15
@@ -3205,8 +3051,8 @@ Cohesion: 0.08
 Nodes (25): CLI Script, Error Handling, Extract (Default), Extract Patterns, Help Text, Implementation Steps, Integration with Spec Writer, JSON Output (+17 more)
 
 ### Community 321 - "index-docs.md"
-Cohesion: 0.08
-Nodes (25): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Error Handling, Execution Modes, Handling Missing Files, Index Documentation Task (+17 more)
+Cohesion: 0.09
+Nodes (21): Acceptance Criteria, Error Handling, Handling Missing Files, Index Documentation Task, Index Entry Format, Index Structure Format, Metadata, No checklists needed - this task maintains documentation index, validation is through file system checks (+13 more)
 
 ### Community 322 - "Integrate with Squad"
 Cohesion: 0.08
@@ -3225,52 +3071,48 @@ Cohesion: 0.08
 Nodes (25): 1. Elicit Follow-up Details, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Validate Related Story, 3. Add to Backlog, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Update Story QA Results (Optional), 5. Regenerate Backlog (+17 more)
 
 ### Community 326 - "run-workflow.md"
-Cohesion: 0.08
-Nodes (25): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Action: `abort`, Action: `continue` (default), Action: `skip`, Action: `start` (+17 more)
+Cohesion: 0.10
+Nodes (20): Acceptance Criteria, Action: `abort`, Action: `continue` (default), Action: `skip`, Action: `start`, Action: `status`, Elicitation Points, Error Handling (+12 more)
 
 ### Community 327 - "setup-llm-routing"
 Cohesion: 0.08
 Nodes (25): 1. YOLO Mode - Fast, Autonomous, 2. Interactive Mode **[DEFAULT]**, Acceptance Criteria, API key error, claude-free, claude-max, Command not found, Cost Comparison (+17 more)
 
 ### Community 328 - "setup-project-docs.md"
-Cohesion: 0.08
-Nodes (25): 1. Detect Installation Mode, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Elicit Deployment Configuration (Greenfield/Brownfield), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Generate Documentation, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Generate Core Configuration, 5. Generate/Merge .gitignore (+17 more)
+Cohesion: 0.09
+Nodes (21): 1. Detect Installation Mode, 2. Elicit Deployment Configuration (Greenfield/Brownfield), 3. Generate Documentation, 4. Generate Core Configuration, 5. Generate/Merge .gitignore, 6. Verify Configuration-Driven Architecture, Acceptance Criteria, Error Handling (+13 more)
 
 ### Community 329 - "Spec Pipeline: Critique Specification"
 Cohesion: 0.08
 Nodes (25): autoClaude, Command Integration (@qa), Critique Dimensions, Dimension 1: Accuracy, Dimension 2: Completeness, Dimension 3: Consistency, Dimension 4: Feasibility, Dimension 5: Alignment (+17 more)
 
 ### Community 330 - "PMAdapter"
-Cohesion: 0.09
-Nodes (15): { execSync }, fs, { PMAdapter }, NOTE: Currently limited - GitHub Projects doesn't store full story content., yaml, fs, https, { PMAdapter } (+7 more)
+Cohesion: 0.07
+Nodes (19): { execSync }, fs, { PMAdapter }, yaml, fs, https, { PMAdapter }, yaml (+11 more)
 
-### Community 331 - "properties"
-Cohesion: 0.09
-Nodes (28): items, type, items, type, properties, type, type, checklists (+20 more)
-
-### Community 333 - "PerformanceAnalyzer"
-Cohesion: 0.15
-Nodes (3): chalk, path, PerformanceAnalyzer
+### Community 331 - "Hotfix: smoke com catálogo dinâmico"
+Cohesion: 0.06
+Nodes (35): Acceptance Criteria, Adoção constitucional, Agent Model Used, Avaliação por dimensão, Cenários obrigatórios, Change Log, 🤖 CodeRabbit Integration, Completion Notes List (+27 more)
 
 ### Community 335 - "enrich_event"
-Cohesion: 0.14
-Nodes (17): detect_agent_from_prompt(), detect_project(), enrich_event(), Any, Add AIOX context to event data., Detect project name from cwd., Detect AIOX agent activation from prompt., Any (+9 more)
+Cohesion: 0.12
+Nodes (11): detect_agent_from_prompt(), detect_project(), enrich_event(), send_event(), main(), main(), main(), main() (+3 more)
 
 ### Community 336 - "AIOX Presets"
 Cohesion: 0.08
 Nodes (25): AIOX Presets, Available Presets, Best Practices, Core Presets, Creating a New Preset, Creating Custom Presets, Domain-Specific Presets, Example: Layered Configuration (+17 more)
 
 ### Community 337 - "properties"
-Cohesion: 0.09
-Nodes (23): description, type, description, type, default, description, type, description (+15 more)
+Cohesion: 0.08
+Nodes (26): description, minLength, type, description, type, description, type, default (+18 more)
 
 ### Community 338 - "QA Report: {{storyId}}"
 Cohesion: 0.08
 Nodes (25): Critical (Blocks Release), Critical (Blocks Release), E2E Tests, {{id}}: {{title}}, {{id}}: {{title}}, {{id}}: {{title}}, Integration Tests, Issues Found (+17 more)
 
-### Community 339 - "properties"
-Cohesion: 0.09
-Nodes (22): description, type, description, $id, description, type, description, type (+14 more)
+### Community 339 - "Story: Remediar P1 e integridade comercial da auditoria ECC com release segura"
+Cohesion: 0.06
+Nodes (33): Agent Model Used, Arquitetura de identidade e autorização, Cenários mínimos de regressão, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor, Dados, migrations e privacidade (+25 more)
 
 ### Community 340 - "MCP Server Usage Rules - AIOX Architecture"
 Cohesion: 0.08
@@ -3285,16 +3127,16 @@ Cohesion: 0.08
 Nodes (25): 1. **@pm (Morgan)** — Project Coordination & Planning, 2. **@architect (Aria)** — Auth Architecture & Design, 3. **@dev (Dex)** — Implementation, 4. **@security-reviewer (Security Specialist)** — Security Audit & Hardening, 👥 5-Agent Team & Responsibilities, 5. **@qa (Quinn)** — Testing & Validation, 🎯 Acceptance Criteria (7 total), @architect → @dev (Day 1, 3:00 PM) (+17 more)
 
 ### Community 343 - "devDependencies"
-Cohesion: 0.08
-Nodes (26): devDependencies, autoprefixer, @axe-core/playwright, eslint, eslint-config-next, happy-dom, @lhci/cli, @playwright/test (+18 more)
+Cohesion: 0.07
+Nodes (30): devDependencies, autoprefixer, @axe-core/playwright, eslint, eslint-config-next, happy-dom, @lhci/cli, @playwright/test (+22 more)
 
 ### Community 344 - "index.js"
 Cohesion: 0.16
 Nodes (24): { Command }, computeDiff(), configResolverPath, createConfigCommand(), diffAction(), ensureGitignore(), envInterpolatorPath, formatValue() (+16 more)
 
-### Community 345 - "user-config.schema.json"
-Cohesion: 0.08
-Nodes (24): additionalProperties, description, type, description, type, description, type, description (+16 more)
+### Community 345 - "sales-reactivation-orchestrator/package.json"
+Cohesion: 0.06
+Nodes (32): dependencies, @aws-sdk/client-secrets-manager, @aws-sdk/client-sesv2, @supabase/supabase-js, zod, devDependencies, esbuild, @types/aws-lambda (+24 more)
 
 ### Community 346 - "build-orchestrator.js"
 Cohesion: 0.09
@@ -3305,20 +3147,29 @@ Cohesion: 0.11
 Nodes (4): CircuitBreaker, { CircuitBreaker }, createGateResult(), VerificationGate
 
 ### Community 348 - "RegistryHealer"
-Cohesion: 0.15
-Nodes (3): buildEntityIndex(), daysSince(), RegistryHealer
+Cohesion: 0.09
+Nodes (13): buildEntityIndex(), {
+  computeChecksum,
+  extractKeywords,
+  REPO_ROOT,
+  REGISTRY_PATH,
+}, crypto, daysSince(), fs, HEALING_BACKUP_DIR, HEALING_LOG_PATH, HEALING_RULES (+5 more)
+
+### Community 349 - "BobOrchestrator"
+Cohesion: 0.08
+Nodes (3): BobOrchestrator, loadSessionState(), ObservabilityPanel
 
 ### Community 351 - "safeReadJson"
-Cohesion: 0.13
-Nodes (21): _checkAgent(), _checkBracket(), _checkQuality(), _checkTimestamp(), collectConsistencyMetrics(), path, { safeReadJson }, _analyzeHookOutput() (+13 more)
+Cohesion: 0.07
+Nodes (39): _checkAgent(), _checkBracket(), _checkQuality(), _checkTimestamp(), collectConsistencyMetrics(), path, { safeReadJson }, _analyzeHookOutput() (+31 more)
 
 ### Community 352 - "MemoryBridge"
 Cohesion: 0.11
 Nodes (10): BRACKET_LAYER_MAP, DEFAULT_SECTORS, { estimateTokens }, MemoryBridge, AGENT_SECTOR_PREFERENCES, BRACKET_CONFIG, DEFAULT_SECTORS, { estimateTokens } (+2 more)
 
 ### Community 353 - "WorkflowStateManager"
-Cohesion: 0.18
-Nodes (4): verifyGap3(), path, WorkflowStateManager, yaml
+Cohesion: 0.14
+Nodes (4): path, WorkflowStateManager, yaml, Multi-Session Continuity
 
 ### Community 354 - "repository-cleanup.md"
 Cohesion: 0.08
@@ -3342,27 +3193,27 @@ Nodes (24): autoClaude, Classification Thresholds, Command Integration (@archite
 
 ### Community 359 - "validate-workflow.md"
 Cohesion: 0.08
-Nodes (24): 1. Resolve Target Path(s), 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Run Validation, 3. Consolidate Results, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Display Report, 5. Return Exit Code (+16 more)
+Nodes (20): 1. Resolve Target Path(s), 2. Run Validation, 3. Consolidate Results, 4. Display Report, 5. Return Exit Code, Acceptance Criteria, Elicitation Points, Error Handling (+12 more)
 
 ### Community 360 - "AIOX Documentation Template"
 Cohesion: 0.08
 Nodes (24): AIOX Documentation Template, API/Reference Template, Architecture Decision Record (ADR), Code Blocks, Creating New Documentation, Example 1: Creating an Agent Guide, Examples, File Structure (+16 more)
 
 ### Community 361 - "properties"
-Cohesion: 0.08
-Nodes (25): description, minLength, type, description, type, description, type, description (+17 more)
+Cohesion: 0.07
+Nodes (30): description, minLength, type, description, type, description, type, description (+22 more)
 
 ### Community 362 - "type"
 Cohesion: 0.12
 Nodes (16): required, description, items, minItems, type, description, items, minItems (+8 more)
 
 ### Community 363 - "Usage Examples"
-Cohesion: 0.08
-Nodes (24): Example 10: Operator (Pragmatic Tone), Example 11: Orchestrator (Collaborative Tone), Example 1: Builder (Pragmatic Tone), Example 2: Guardian (Analytical Tone), Example 3: Balancer (Collaborative Tone), Example 4: Flow Master (Empathetic Tone), Example 5: Architect (Analytical Tone), Example 6: Visionary (Pragmatic Tone) (+16 more)
+Cohesion: 0.07
+Nodes (25): OutputPatternValidator, Example 10: Operator (Pragmatic Tone), Example 11: Orchestrator (Collaborative Tone), Example 1: Builder (Pragmatic Tone), Example 2: Guardian (Analytical Tone), Example 3: Balancer (Collaborative Tone), Example 4: Flow Master (Empathetic Tone), Example 5: Architect (Analytical Tone) (+17 more)
 
 ### Community 364 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.08
-Nodes (24): Color, command: "npx eslint --fix $FILE 2>/dev/null || true", Copywriting, hooks:, hooks:, - matcher: "Write|Edit", Output: UI-SPEC.md, PostToolUse: (+16 more)
+Cohesion: 0.11
+Nodes (18): Color, Copywriting, Output: UI-SPEC.md, Registry (only if shadcn initialized), shadcn Initialization Gate, Spacing, Step 1: Load Context, Step 2: Scout Existing UI (+10 more)
 
 ### Community 365 - "Épica 10 — Admin Dashboard Optimization"
 Cohesion: 0.08
@@ -3385,31 +3236,35 @@ Cohesion: 0.08
 Nodes (24): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto, Debug Log References, Dependencies (+16 more)
 
 ### Community 370 - "Story 14.0.1: Inventario do Design System Trust Keith"
-Cohesion: 0.08
-Nodes (25): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Complexity Estimate, Debug Log References, Dependencies (+17 more)
+Cohesion: 0.09
+Nodes (21): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Complexity Estimate, Dependencies, Dev Notes, Epic, Executor Assignment (+13 more)
 
 ### Community 371 - "index.js"
-Cohesion: 0.12
-Nodes (22): { Command }, createGenerateCommand(), generateDocument(), getTemplateEngine(), listTemplates(), path, showTemplateInfo(), { Command } (+14 more)
+Cohesion: 0.08
+Nodes (38): { Command }, createGenerateCommand(), generateDocument(), getTemplateEngine(), listTemplates(), path, showTemplateInfo(), activateAction() (+30 more)
+
+### Community 372 - "BuildOrchestrator"
+Cohesion: 0.15
+Nodes (6): BuildOrchestrator, main(), Step 2 -- Parse Argument, Step 2a -- Query, Step 2b -- Status, Step 2c -- Diff
 
 ### Community 373 - "diagnose-installation.js"
-Cohesion: 0.08
-Nodes (18): DependenciesCheck, exec(), { execSync, spawnSync: _spawnSync }, fs, gitVersion, nodeVersion, npmCache, npmPrefix (+10 more)
+Cohesion: 0.10
+Nodes (16): { execSync, spawnSync: _spawnSync }, fs, gitVersion, nodeVersion, npmCache, npmPrefix, npmRegistry, npmVersion (+8 more)
 
 ### Community 375 - "quality-gate-manager.js"
-Cohesion: 0.11
-Nodes (12): FocusAreaRecommender, { FocusAreaRecommender }, { NotificationManager }, path, path, { HumanReviewOrchestrator }, { Layer1PreCommit }, { Layer2PRAutomation } (+4 more)
+Cohesion: 0.21
+Nodes (4): FocusAreaRecommender, { FocusAreaRecommender }, { NotificationManager }, path
 
 ### Community 376 - "session-manager.js"
-Cohesion: 0.19
-Nodes (16): { atomicWriteSync }, buildDefaultSession(), cleanStaleSessions(), createSession(), deleteSession(), ensureDir(), ensureGitignore(), fs (+8 more)
+Cohesion: 0.14
+Nodes (20): { atomicWriteSync }, fs, path, SESSION_STATE_PATH, { atomicWriteSync }, buildDefaultSession(), cleanStaleSessions(), createSession() (+12 more)
 
-### Community 377 - "unified-activation-pipeline.js"
-Cohesion: 0.13
-Nodes (15): Acceptance Criteria, Contexto e valor, Criados, Decisão de segurança (No Invention — Article IV), Escopo, Executor Assignment, File List, Fora do escopo (+7 more)
+### Community 377 - "crm-page.tsx"
+Cohesion: 0.04
+Nodes (78): Page(), Acceptance Criteria, Contexto e valor, Criados, Decisão de segurança (No Invention — Article IV), Escopo, Executor Assignment, File List (+70 more)
 
 ### Community 378 - "AgentConfigLoader"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (9): AgentConfigLoader, { globalConfigCache }, loadAgentConfig(), loadAgentRequirements(), path, preloadAgents(), { trackConfigLoad }, yaml (+1 more)
 
 ### Community 379 - "advanced-elicitation"
@@ -3417,8 +3272,8 @@ Cohesion: 0.08
 Nodes (23): 1. Intelligent Method Selection, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. Section Context and Review, 3. Pre-Flight Planning - Comprehensive Upfront Planning, 3. Present Elicitation Options, 4. Method Execution Framework, Acceptance Criteria (+15 more)
 
 ### Community 380 - "Facilitate Brainstorming Session Task"
-Cohesion: 0.08
-Nodes (23): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Advanced Engagement Strategies, Error Handling, Execution Modes, Facilitate Brainstorming Session Task (+15 more)
+Cohesion: 0.09
+Nodes (22): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Advanced Engagement Strategies, Error Handling, Execution Modes, Facilitate Brainstorming Session Task (+14 more)
 
 ### Community 381 - "Create Service"
 Cohesion: 0.08
@@ -3452,17 +3307,17 @@ Nodes (23): 10 Review Phases, autoClaude, Command Integration, Error Handling, I
 Cohesion: 0.08
 Nodes (24): Agent Standards, AIOX Standards Documentation Index, Architecture Documentation, 📜 Change Log, Concepts Added, Core Framework Standards (Current v4.2), 📂 Document Organization, 📝 Document Status Legend (+16 more)
 
-### Community 389 - "properties"
-Cohesion: 0.10
-Nodes (20): description, type, required, type, description, items, type, description (+12 more)
+### Community 389 - "status.ts"
+Cohesion: 0.11
+Nodes (19): GET(), handleGet(), readCampaignKey(), campaignSchema, controlSchema, createSalesStatusDataSource(), DEFAULT_SALES_CAMPAIGN_KEY, getReactivationStatus() (+11 more)
 
-### Community 390 - "properties"
-Cohesion: 0.08
-Nodes (24): minimum, type, description, items, minimum, type, type, description (+16 more)
+### Community 390 - "Story: Remediar P2 e fechar gates operacionais da auditoria ECC"
+Cohesion: 0.06
+Nodes (30): Agent Model Used, Arquitetura e operação que devem ser preservadas, Arquivos candidatos, Cenários mínimos de regressão, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e valor (+22 more)
 
-### Community 391 - "modification-validator.js"
-Cohesion: 0.08
-Nodes (19): chalk, fs, { parse }, path, SecurityChecker, chalk, crypto, DependencyManager (+11 more)
+### Community 391 - "infrastructure/scripts/modification-validator.js"
+Cohesion: 0.13
+Nodes (11): { createHash }, DiffGenerator, ModificationValidator, yaml, DependencyAnalyzer, path, SecurityChecker, { validateYAML } (+3 more)
 
 ### Community 392 - "generate-optimization-report.js"
 Cohesion: 0.13
@@ -3473,12 +3328,12 @@ Cohesion: 0.16
 Nodes (3): chalk, ImprovementEngine, path
 
 ### Community 395 - "properties"
-Cohesion: 0.08
-Nodes (24): description, type, description, type, description, minLength, type, description (+16 more)
+Cohesion: 0.07
+Nodes (28): description, type, description, type, description, type, description, items (+20 more)
 
-### Community 396 - "properties"
-Cohesion: 0.08
-Nodes (24): description, maxLength, minLength, pattern, type, description, maxItems, type (+16 more)
+### Community 396 - "runtime.ts"
+Cohesion: 0.11
+Nodes (20): main(), option(), loadConfig(), handler(), ScheduleDetail, errorFields(), log, LogLevel (+12 more)
 
 ### Community 397 - "Decision Log — custom-1.1 (Trust Keith Design System)"
 Cohesion: 0.08
@@ -3493,32 +3348,32 @@ Cohesion: 0.17
 Nodes (11): Acceptance Criteria, Change Log, Complexity Estimate, Dependencies, Epic, Executor Assignment, File List, Status (+3 more)
 
 ### Community 400 - "Story 14.2.2: Catalogo Publico com Fidelidade Total Trust Keith"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Dev Agent Record, Dev Notes, Epic, Executor Assignment (+14 more)
 
 ### Community 401 - "Story 14.2.3: Agenda Publica com Fidelidade Total Trust Keith"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.09
+Nodes (21): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Dev Notes, Epic, Executor Assignment, Expected File List (+13 more)
 
 ### Community 402 - "Story 14.2.4: In-company Publica com Fidelidade Total Trust Keith"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.10
+Nodes (19): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Dev Agent Record, Epic, Executor Assignment, Expected File List (+11 more)
 
 ### Community 403 - "Story 14.2.5: Quem Somos com Fidelidade Total Trust Keith"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Dev Agent Record, Dev Notes, Epic, Executor Assignment (+14 more)
 
 ### Community 404 - "Story 14.2.6: Blog e Post com Fidelidade Trust Keith"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Dev Agent Record, Dev Notes, Epic, Executor Assignment (+14 more)
 
 ### Community 405 - "Story 14.2.7: Paginas Sem Canvas com Coerencia Trust Keith"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Dev Agent Record, Dev Notes, Epic, Executor Assignment (+14 more)
 
 ### Community 406 - "Story 14.3.1: Auditoria Visual Final, A11y e Lighthouse"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Notes, Epic, Executor Assignment (+14 more)
 
 ### Community 407 - "Story 14.3.2: Regressao Funcional Final do Epic 14"
 Cohesion: 0.08
@@ -3529,12 +3384,12 @@ Cohesion: 0.08
 Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
 
 ### Community 409 - "Story 14.3.4: DevOps Commit, Push, PR e CI Verde"
-Cohesion: 0.08
-Nodes (23): Acceptance Criteria, Change Log, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic (+15 more)
+Cohesion: 0.09
+Nodes (21): Acceptance Criteria, ClickUp Sync, CodeRabbit Integration, Current State Observed by @sm, Dev Agent Record, Dev Notes, Epic, Executor Assignment (+13 more)
 
-### Community 410 - "index.ts"
-Cohesion: 0.12
-Nodes (21): AdminMutation, ResourceKey, sanitizePayloadForAudit(), SENSITIVE_FIELDS, blogPostSchema, classSchema, courseLevelEnum, courseSchema (+13 more)
+### Community 410 - "admin-resources/index.ts"
+Cohesion: 0.05
+Nodes (63): Change Log, Code Quality Assessment, File List, fromDbCategories(), AdminMutation, applyMutation(), resolveCourseId(), resolveCourseIdOrThrow() (+55 more)
 
 ### Community 411 - "status.js"
 Cohesion: 0.15
@@ -3545,7 +3400,7 @@ Cohesion: 0.06
 Nodes (33): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução, Debug Log References (+25 more)
 
 ### Community 415 - "BacklogManager"
-Cohesion: 0.12
+Cohesion: 0.15
 Nodes (7): BacklogItem, BacklogManager, ITEM_TYPES, _path, PRIORITIES, PRIORITY_EMOJI, TYPE_EMOJI
 
 ### Community 417 - "Compose Molecule from Atoms"
@@ -3553,8 +3408,8 @@ Cohesion: 0.09
 Nodes (22): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Compose Molecule from Atoms, Description, Error Handling, Example (+14 more)
 
 ### Community 418 - "correct-course.md"
-Cohesion: 0.09
-Nodes (22): 1. Initial Setup & Mode Selection, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Execute Checklist Analysis (Iteratively or Batched, per Interaction Mode), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Draft Proposed Changes (Iteratively or Batched), 3. Pre-Flight Planning - Comprehensive Upfront Planning, 4. Generate "Sprint Change Proposal" with Edits, 5. Finalize & Determine Next Steps (+14 more)
+Cohesion: 0.11
+Nodes (18): 1. Initial Setup & Mode Selection, 2. Execute Checklist Analysis (Iteratively or Batched, per Interaction Mode), 3. Draft Proposed Changes (Iteratively or Batched), 4. Generate "Sprint Change Proposal" with Edits, 5. Finalize & Determine Next Steps, Acceptance Criteria, Correct Course Task, Error Handling (+10 more)
 
 ### Community 419 - "Task: Migration Dry-Run"
 Cohesion: 0.09
@@ -3584,17 +3439,17 @@ Nodes (23): ♿ Accessibility, AIOX Color Palette v4.2, Brand Colors, 🎨 Brand
 Cohesion: 0.09
 Nodes (22): Build Tools, Code Quality, Configuration Files, Core Technologies, Database (if applicable), Dependencies, Dependency Updates, Deployment (+14 more)
 
-### Community 427 - "manifest-schema.json"
-Cohesion: 0.09
-Nodes (22): columns, description, header, type, definitions, agents, tasks, workers (+14 more)
+### Community 427 - "Everything you need to run privacy _properly_ in any jurisdiction"
+Cohesion: 0.06
+Nodes (31): Actually reduce risk and prove it, Automated Data Discovery →, Companies that are doing privacy _properly_, Confidently and continuously comply, Dedicated DPO, Everything you need to run privacy _properly_ in any jurisdiction, Featured resources, Global Risks & Controls → (+23 more)
 
 ### Community 428 - "properties"
 Cohesion: 0.09
-Nodes (23): default, description, type, type, description, type, description, type (+15 more)
+Nodes (26): description, items, minItems, type, default, description, type, type (+18 more)
 
 ### Community 429 - "rules"
-Cohesion: 0.09
-Nodes (22): env, es2021, node, extends, parserOptions, ecmaVersion, sourceType, plugins (+14 more)
+Cohesion: 0.08
+Nodes (23): env, es2021, node, extends, parserOptions, ecmaVersion, sourceType, plugins (+15 more)
 
 ### Community 430 - "{Task Name}"
 Cohesion: 0.09
@@ -3606,7 +3461,7 @@ Nodes (22): Ambiguity Resolution, At Milestone Completion, Check Order, Cleanup,
 
 ### Community 432 - "Decision Log — EP-10: Admin Dashboard Optimization"
 Cohesion: 0.09
-Nodes (22): 1. Real-Time Metrics Strategy, 2. Hook-Based Performance Optimization, 3. Search Optimization, 4. CSV Export Implementation, 5. Advanced Filter Approach (Phase 2), Acceptance Criteria Status, Architecture Decisions, Build & Tests (+14 more)
+Nodes (21): 1. Real-Time Metrics Strategy, 2. Hook-Based Performance Optimization, 3. Search Optimization, 4. CSV Export Implementation, 5. Advanced Filter Approach (Phase 2), Acceptance Criteria Status, Architecture Decisions, Build & Tests (+13 more)
 
 ### Community 433 - "Plano de Execução: Diagnóstico de Design - Páginas de Cursos"
 Cohesion: 0.09
@@ -3617,20 +3472,20 @@ Cohesion: 0.09
 Nodes (23): Code Quality Assessment, Code Quality Assessment, Compliance Check, Compliance Check, Files Modified During Review, Files Modified During Review, Final Review Date: 2026-07-04, Gate Status (+15 more)
 
 ### Community 435 - "index.js"
-Cohesion: 0.11
-Nodes (20): { Command }, createManifestCommand(), { createRegenerateCommand }, { createValidateCommand }, { Command }, { createManifestGenerator }, createRegenerateCommand(), path (+12 more)
+Cohesion: 0.07
+Nodes (24): { Command }, createManifestCommand(), { createRegenerateCommand }, { createValidateCommand }, { Command }, { createManifestGenerator }, createRegenerateCommand(), path (+16 more)
 
 ### Community 436 - "ContextInjector"
 Cohesion: 0.15
 Nodes (3): ContextInjector, fs, path
 
-### Community 438 - "VersionTracker"
-Cohesion: 0.15
-Nodes (4): chalk, path, semver, VersionTracker
+### Community 437 - "reactivation/types.ts"
+Cohesion: 0.10
+Nodes (27): buildReactivationScorecard(), estimateSesBaseCost(), ReactivationMetricInput, SES_BASE_COST_ASSUMPTIONS, evaluateReactivationEligibility(), hourInTimezone(), formatTelegramAlert(), LABELS (+19 more)
 
-### Community 439 - "WorkflowValidator"
-Cohesion: 0.16
-Nodes (4): path, WorkflowValidationErrorCodes, WorkflowValidator, yaml
+### Community 438 - "VersionTracker"
+Cohesion: 0.14
+Nodes (5): chalk, path, semver, VersionTracker, semver
 
 ### Community 440 - "Bootstrap Shadcn/Radix Component Library"
 Cohesion: 0.09
@@ -3645,8 +3500,8 @@ Cohesion: 0.09
 Nodes (21): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Description, Error Handling, Error Handling, Execution Modes (+13 more)
 
 ### Community 443 - "generate-ai-frontend-prompt.md"
-Cohesion: 0.09
-Nodes (21): 1. Core Prompting Principles, 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 2. The Structured Prompting Framework, 3. Assembling the Master Prompt, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Create AI Frontend Prompt Task (+13 more)
+Cohesion: 0.11
+Nodes (17): 1. Core Prompting Principles, 2. The Structured Prompting Framework, 3. Assembling the Master Prompt, Acceptance Criteria, Create AI Frontend Prompt Task, Error Handling, Inputs, Key Activities & Instructions (+9 more)
 
 ### Community 444 - "Learned Patterns Management"
 Cohesion: 0.09
@@ -3672,9 +3527,9 @@ Nodes (21): Agent (`*command agent {name}`), .aiox-sync.yaml, Changelog, \*comma
 Cohesion: 0.09
 Nodes (21): Complementary (Has Local Knowledge), Comprehensive (No Local Knowledge), Copywriting, Copywriting (Specialist-Based), Deep Research Prompt Template, Deliverables Templates, Example: Fully Rendered Prompt, Extended Deliverables (Deep Research) (+13 more)
 
-### Community 450 - "properties"
-Cohesion: 0.11
-Nodes (19): properties, description, type, description, type, description, type, description (+11 more)
+### Community 450 - "QA Results"
+Cohesion: 0.06
+Nodes (30): Arquivos candidatos, Change Log, Code Quality Assessment, CodeRabbit Integration, Compliance Check, Contexto, Critérios de aceitação, Dependências (+22 more)
 
 ### Community 451 - "validate-agents.js"
 Cohesion: 0.13
@@ -3684,9 +3539,9 @@ Nodes (21): AGENTS_DIR, CHECKLISTS_DIR, DATA_DIR, extractYamlFromMarkdown(), fil
 Cohesion: 0.13
 Nodes (19): diffCompatibilityContracts(), escapeRegex(), formatHumanReport(), fs, getDefaultContractPath(), main(), normalizeResult(), parseArgs() (+11 more)
 
-### Community 453 - "properties"
-Cohesion: 0.09
-Nodes (22): properties, required, type, description, maxItems, type, agentRecommendation, description (+14 more)
+### Community 453 - "Story: Construir landing page de venda — Departamento Pessoal do Zero"
+Cohesion: 0.06
+Nodes (30): Acceptance Criteria, Agent Model Used, Arquitetura, Change Log, Checkout, CodeRabbit Integration, Completion Notes List, Contexto e valor (+22 more)
 
 ### Community 454 - "Verification Patterns"
 Cohesion: 0.09
@@ -3709,8 +3564,8 @@ Cohesion: 0.09
 Nodes (22): compilerOptions, allowImportingTsExtensions, allowJs, baseUrl, esModuleInterop, incremental, isolatedModules, jsx (+14 more)
 
 ### Community 459 - "formatter.js"
-Cohesion: 0.11
-Nodes (12): protected, description, type, enforceTokenBudget(), { estimateTokens }, formatContextBracket(), formatDevmode(), formatSummary() (+4 more)
+Cohesion: 0.14
+Nodes (9): enforceTokenBudget(), { estimateTokens }, formatContextBracket(), formatDevmode(), formatSummary(), formatSynapseRules(), LAYER_TO_SECTION, SECTION_FORMATTERS (+1 more)
 
 ### Community 464 - "Audit Tailwind v4 Configuration & Utility Health"
 Cohesion: 0.10
@@ -3740,13 +3595,9 @@ Nodes (20): ASSET_PATHS, ASSET_PATTERNS, countDependencies(), detectVersion(), e
 Cohesion: 0.23
 Nodes (3): main(), path, SubtaskVerifier
 
-### Community 471 - "ToolResolver"
-Cohesion: 0.12
-Nodes (8): fg, fs, path, resolveTool(), ToolResolver, toolResolverInstance, yaml, yamlBasedResolveTool
-
 ### Community 472 - "type"
 Cohesion: 0.11
-Nodes (21): description, items, type, description, items, type, required, type (+13 more)
+Nodes (21): description, items, type, items, required, type, alternatives, relatedPMDRs (+13 more)
 
 ### Community 473 - "properties"
 Cohesion: 0.10
@@ -3788,25 +3639,33 @@ Nodes (18): Affected Files, Consequences & Rollback, Context, Decision 1: Use to
 Cohesion: 0.12
 Nodes (24): COLUMNS, formatCount(), formatJSON(), formatList(), formatPaginationLine(), formatTable(), formatYAML(), truncate() (+16 more)
 
-### Community 486 - "registry-syncer.js"
-Cohesion: 0.15
-Nodes (8): fs, { getClient, isCodeIntelAvailable }, inferRole(), path, { RegistryLoader, DEFAULT_REGISTRY_PATH }, RegistrySyncer, ROLE_MAP, yaml
+### Community 485 - "Story: Orquestrador seguro de reativação por e-mail e alertas Telegram"
+Cohesion: 0.07
+Nodes (29): Acceptance Criteria, Agent Model Used, Arquitetura e governança, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto, Debug Log References (+21 more)
 
-### Community 487 - "properties"
-Cohesion: 0.10
-Nodes (20): type, minimum, type, additionalProperties, properties, type, minimum, type (+12 more)
+### Community 486 - "registry-syncer.js"
+Cohesion: 0.14
+Nodes (9): fs, { getClient, isCodeIntelAvailable }, inferRole(), path, { RegistryLoader, DEFAULT_REGISTRY_PATH }, RegistrySyncer, ROLE_MAP, yaml (+1 more)
+
+### Community 487 - "overrides"
+Cohesion: 0.07
+Nodes (30): undici, body-parser, body-parser, overrides, basic-ftp, brace-expansion, braces, browserslist (+22 more)
 
 ### Community 489 - "ResultAggregator"
 Cohesion: 0.16
 Nodes (4): EventEmitter, fs, path, ResultAggregator
+
+### Community 490 - "RegistryLoader"
+Cohesion: 0.13
+Nodes (3): { RegistryLoader }, RegistrySource, RegistryLoader
 
 ### Community 493 - "AIOX Task Blocks System"
 Cohesion: 0.10
 Nodes (19): 1. Single Responsibility, 2. Idempotent, 3. Fail Gracefully, 4. Under 50 Lines, 5. Clear Contract, AIOX Task Blocks System, Available Blocks, Block Anatomy (+11 more)
 
 ### Community 494 - "Checklist Validation Task"
-Cohesion: 0.10
-Nodes (19): 1. YOLO Mode - Fast, Autonomous (0-1 prompts) **[DEFAULT]**, 2. Interactive Mode - Balanced, Educational (5-10 prompts), 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Available Checklists, Checklist Execution Methodology, Checklist Validation Task, Error Handling (+11 more)
+Cohesion: 0.11
+Nodes (18): 1. YOLO Mode - Fast, Autonomous (0-1 prompts) **[DEFAULT]**, 2. Interactive Mode - Balanced, Educational (5-10 prompts), 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Available Checklists, Checklist Execution Methodology, Checklist Validation Task, Error Handling (+10 more)
 
 ### Community 495 - "AIOX Color Palette - Quick Reference"
 Cohesion: 0.10
@@ -3815,6 +3674,10 @@ Nodes (20): AIOX Color Palette - Quick Reference, Brand Colors, 🔗 Brand Refer
 ### Community 496 - "🎨 LAYER 2: COMPONENT LIBRARY"
 Cohesion: 0.10
 Nodes (20): Agent Assignment, Arquitetura Modular v4.2, 🤖 CodeRabbit Integration, Configuração, 🧑‍💻 Dev Agent Record, Estrutura Completa, Estrutura de Squad, Execution Log (+12 more)
+
+### Community 497 - "ChangelogGenerator"
+Cohesion: 0.17
+Nodes (4): ChangelogGenerator, { execSync }, fs, path
 
 ### Community 498 - "Self-Critique Checklist"
 Cohesion: 0.10
@@ -3832,33 +3695,33 @@ Nodes (19): Added, Added, Changed, Changed, Changelog, Commit Message Convention
 Cohesion: 0.10
 Nodes (19): Agent-Specific Tasks, Context Required, Description, Error Handling, Example {{EXAMPLE_NUMBER}}: {{EXAMPLE_TITLE}}, Examples, How to Apply, Interactive Elicitation (+11 more)
 
-### Community 502 - "properties"
-Cohesion: 0.10
-Nodes (20): default, description, type, default, description, type, default, description (+12 more)
+### Community 502 - "Extract Design Tokens from Consolidated Patterns"
+Cohesion: 0.07
+Nodes (28): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Description, Error Handling, Error Handling, Example 1: Full Token Generation (+20 more)
 
-### Community 503 - "properties"
-Cohesion: 0.10
-Nodes (20): default, description, type, default, description, type, default, description (+12 more)
+### Community 503 - "profile-output.cjs"
+Cohesion: 0.12
+Nodes (28): safeReadFile(), buildSection(), CLAUDE_INSTRUCTIONS, CLAUDE_MD_FALLBACKS, CLAUDE_MD_PROFILE_PLACEHOLDER, CLAUDE_MD_WORKFLOW_ENFORCEMENT, cmdGenerateClaudeMd(), cmdProfileQuestionnaire() (+20 more)
 
-### Community 504 - "properties"
-Cohesion: 0.10
-Nodes (20): default, description, type, default, description, type, default, description (+12 more)
+### Community 504 - "Story: Prospecção inicial da base fornecida por decisão do controlador"
+Cohesion: 0.07
+Nodes (27): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e decisão de produto, Conteúdo aprovado da campanha, Debug Log References (+19 more)
 
-### Community 505 - "properties"
-Cohesion: 0.10
-Nodes (20): default, description, type, default, description, type, default, description (+12 more)
+### Community 505 - "Hotfix: desbloquear deploy da correção de pré-inscrições"
+Cohesion: 0.07
+Nodes (27): Acceptance Criteria, Agent Model Used, Candidate SHA, Cenários obrigatórios, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Debug Log References (+19 more)
 
-### Community 506 - "properties"
-Cohesion: 0.10
-Nodes (20): description, properties, type, default, description, type, default, description (+12 more)
+### Community 506 - "Story: Unificar pré-inscrições e matrículas na área administrativa"
+Cohesion: 0.07
+Nodes (26): Acceptance Criteria, Agent Model Used, @architect (Aria) — 2026-08-19, Arquivos prováveis, Cenários obrigatórios, Change Log, 🤖 CodeRabbit Integration, Completion Notes List (estado original de 19/08/2026) (+18 more)
 
-### Community 507 - "package.json"
-Cohesion: 0.10
-Nodes (19): dependencies, react, react-dom, react-router-dom, recharts, description, devDependencies, eslint (+11 more)
+### Community 507 - "health-dashboard/package.json"
+Cohesion: 0.12
+Nodes (16): dependencies, react, react-dom, react-router-dom, recharts, description, eslint, react (+8 more)
 
 ### Community 509 - "checkpoints.md"
-Cohesion: 0.10
-Nodes (19): Automatable Quick Reference, ❌ BAD: Asking human to deploy / ✅ GOOD: Claude automates, ❌ BAD: Asking user to copy values between services, ❌ BAD: Asking user to run CLI commands, ❌ BAD: Asking user to start dev server, ❌ BAD: Too many checkpoints / ✅ GOOD: Single checkpoint, ❌ BAD: Vague verification / ✅ GOOD: Specific steps, checkpoint:decision (9%) (+11 more)
+Cohesion: 0.11
+Nodes (18): Automatable Quick Reference, ❌ BAD: Asking human to deploy / ✅ GOOD: Claude automates, ❌ BAD: Asking user to copy values between services, ❌ BAD: Asking user to run CLI commands, ❌ BAD: Asking user to start dev server, ❌ BAD: Too many checkpoints / ✅ GOOD: Single checkpoint, ❌ BAD: Vague verification / ✅ GOOD: Specific steps, checkpoint:decision (9%) (+10 more)
 
 ### Community 510 - "Squad Creation Guide — Complete Structure & Template"
 Cohesion: 0.10
@@ -3873,8 +3736,8 @@ Cohesion: 0.10
 Nodes (19): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes, Contexto, Debug Log References, Dependencies, Dev Agent Record (+11 more)
 
 ### Community 513 - "Story 14.1.5: Remoção Mantine — Purge package.json e Smoke Tests"
-Cohesion: 0.10
-Nodes (19): ACs, Ao concluir, Change Log, Complexity Estimate, Contexto, Dev Notes, Epic, 📋 Escopo (+11 more)
+Cohesion: 0.11
+Nodes (18): ACs, Ao concluir, Change Log, Complexity Estimate, Contexto, Epic, 📋 Escopo, Executor Assignment (+10 more)
 
 ### Community 514 - "Framework Map — Complete Navigation Reference"
 Cohesion: 0.11
@@ -3882,22 +3745,26 @@ Nodes (19): 4-Layer Boundary System, AFS (AIOS Forge Squad), AIOS Core Squad, Br
 
 ### Community 515 - "1. Story Development Cycle (SDC) — PRIMARY"
 Cohesion: 0.11
-Nodes (18): 1. Story Development Cycle (SDC) — PRIMARY, 2. QA Loop — ITERATIVE REVIEW, 4. Brownfield Discovery — LEGACY ASSESSMENT, Bug Fix (Fast Track), Data Collection (Phases 1-3), Draft & Validation (Phases 4-7), Finalization (Phases 8-10), New Feature (End-to-End) (+10 more)
+Nodes (17): 1. Story Development Cycle (SDC) — PRIMARY, 2. QA Loop — ITERATIVE REVIEW, 3. Spec Pipeline — PRE-IMPLEMENTATION, 4. Brownfield Discovery — LEGACY ASSESSMENT, Complexity Scoring, Critique Verdicts, Data Collection (Phases 1-3), Draft & Validation (Phases 4-7) (+9 more)
 
 ### Community 516 - "status.js"
 Cohesion: 0.09
 Nodes (22): 1. Portfólio e PRD, 2. Linha canônica do redesign, 3. Evidência atual do redesign, 4. Gates gerais quebrados no worktree, Compatibilidade, Contexto do sistema existente, Critérios de sucesso da épica, Definition of Done (+14 more)
 
-### Community 517 - "index.js"
-Cohesion: 0.08
-Nodes (47): formatMigrationPlan(), calculateChecksum(), copyFileWithMetadata(), createBackup(), createBackupDirName(), crypto, findLatestBackup(), fs (+39 more)
+### Community 517 - "migrate/index.js"
+Cohesion: 0.15
+Nodes (20): formatMigrationPlan(), listBackups(), askConfirmation(), { Command }, { createBackup, verifyBackup, listBackups }, createMigrateCommand(), createProgressReporter(), { detectV2Structure, analyzeMigrationPlan, formatMigrationPlan } (+12 more)
 
-### Community 518 - "logging"
-Cohesion: 0.11
-Nodes (19): additionalProperties, properties, type, additionalProperties, type, additionalProperties, properties, type (+11 more)
+### Community 518 - "lead-timeline.tsx"
+Cohesion: 0.14
+Nodes (20): DIRECTION_LABEL, formatTimestamp(), ICONS, LeadTimeline(), readInitialFilters(), filterTimeline(), isTerminalInteraction(), LEAD_INTERACTION_LABELS (+12 more)
+
+### Community 519 - "ParallelMonitor"
+Cohesion: 0.17
+Nodes (3): EventEmitter, getMonitor(), ParallelMonitor
 
 ### Community 520 - "GeminiModelSelector"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (6): AGENT_OVERRIDES, GeminiModelSelector, MODELS, { TaskComplexityClassifier }, COMPLEXITY_INDICATORS, TaskComplexityClassifier
 
 ### Community 521 - "SurfaceChecker"
@@ -3928,40 +3795,44 @@ Nodes (18): 1. Assumptions Verification, 2. Causation Tests, 3. Confirmation Bia
 Cohesion: 0.11
 Nodes (18): Agent Integration, Arguments, Change Log, Circular Dependency Handling, Examples, Implementation, Integration, JSON Output (--json) (+10 more)
 
-### Community 530 - "properties"
-Cohesion: 0.12
-Nodes (16): description, type, description, type, description, type, description, type (+8 more)
+### Community 530 - "infrastructure/scripts/backup-manager.js"
+Cohesion: 0.08
+Nodes (19): DependenciesCheck, chalk, crypto, _gunzip, _gzip, path, { promisify }, tar (+11 more)
 
-### Community 532 - "index.js"
-Cohesion: 0.17
-Nodes (18): calculateCost(), DATA_DIR, ensureDataDir(), fs, getUsageSummary(), http, https, loadUsageData() (+10 more)
+### Community 532 - "validate-design-system.mjs"
+Cohesion: 0.06
+Nodes (50): calculateCost(), DATA_DIR, ensureDataDir(), fs, getUsageSummary(), http, https, loadUsageData() (+42 more)
+
+### Community 533 - "SandboxTester"
+Cohesion: 0.18
+Nodes (3): path, SandboxTester, walk()
 
 ### Community 534 - "properties"
-Cohesion: 0.11
-Nodes (19): description, type, description, type, description, pattern, type, description (+11 more)
+Cohesion: 0.09
+Nodes (23): description, type, description, type, description, pattern, type, description (+15 more)
 
-### Community 535 - "properties"
-Cohesion: 0.11
-Nodes (19): description, format, type, properties, description, maximum, minimum, type (+11 more)
+### Community 535 - "gsd-tools.cjs"
+Cohesion: 0.08
+Nodes (24): commands, config, core, docs, extractField(), frontmatter, fs, init (+16 more)
 
-### Community 536 - "task"
-Cohesion: 0.11
-Nodes (19): description, enum, type, description, type, atomic_layer, name, responsavel (+11 more)
+### Community 536 - "email-imap-collector/package.json"
+Cohesion: 0.08
+Nodes (25): devDependencies, esbuild, @types/aws-lambda, @types/node, typescript, vitest, engines, node (+17 more)
 
 ### Community 537 - "pm.sh"
 Cohesion: 0.25
-Nodes (17): log_debug(), log_error(), log_info(), main(), parse_args(), SCRIPT_NAME, setup_paths(), pm.sh script (+9 more)
+Nodes (18): detect_os(), log_debug(), log_error(), log_info(), main(), parse_args(), SCRIPT_NAME, setup_paths() (+10 more)
 
 ### Community 538 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.11
-Nodes (18): API.md, ARCHITECTURE.md, command: "npx eslint --fix $FILE 2>/dev/null || true", CONFIGURATION.md, CONTRIBUTING.md, Custom Documentation (gap-detected), DEPLOYMENT.md, DEVELOPMENT.md (+10 more)
+Cohesion: 0.18
+Nodes (10): ARCHITECTURE.md, CONFIGURATION.md, CONTRIBUTING.md, Custom Documentation (gap-detected), DEVELOPMENT.md, Doc Tooling Adaptation, GETTING-STARTED.md, Per-Package README (monorepo scope) (+2 more)
 
 ### Community 539 - "Framework Profiles"
 Cohesion: 0.11
 Nodes (18): AI Framework Decision Matrix, Anti-Patterns, AutoGen / AG2 / Microsoft Agent Framework, By Model Commitment, By System Type, By Team Size and Stage, Claude Agent SDK (Anthropic), Combination Plays (Multi-Framework Stacks) (+10 more)
 
 ### Community 540 - "Core Artifacts"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (18): CONTEXT.md (per-phase), Core Artifacts, DISCUSSION-LOG.md (per-phase), Extended Artifacts, GSD Artifact Types, HANDOFF.json / .continue-here.md, METHODOLOGY.md, PLAN.md (per-plan) (+10 more)
 
 ### Community 541 - "Variants"
@@ -3973,12 +3844,12 @@ Cohesion: 0.11
 Nodes (19): 4-Layer Boundary System, AFS (AIOS Forge Squad), AIOS Core Squad, BrandCraft Squad, Checklists, CLI Commands, Component Locator, Configuration (+11 more)
 
 ### Community 543 - "1. Story Development Cycle (SDC) — PRIMARY"
-Cohesion: 0.11
-Nodes (18): 1. Story Development Cycle (SDC) — PRIMARY, 2. QA Loop — ITERATIVE REVIEW, 4. Brownfield Discovery — LEGACY ASSESSMENT, Bug Fix (Fast Track), Data Collection (Phases 1-3), Draft & Validation (Phases 4-7), Finalization (Phases 8-10), New Feature (End-to-End) (+10 more)
+Cohesion: 0.08
+Nodes (23): 1. Story Development Cycle (SDC) — PRIMARY, 2. QA Loop — ITERATIVE REVIEW, 3. Spec Pipeline — PRE-IMPLEMENTATION, 4. Brownfield Discovery — LEGACY ASSESSMENT, Bug Fix (Fast Track), Complexity Scoring, Critique Verdicts, Data Collection (Phases 1-3) (+15 more)
 
-### Community 544 - "Route Handlers — RH Cursos"
-Cohesion: 0.11
-Nodes (18): Autenticação & Cookies, Convenções, DELETE /api/auth/session, Endpoints, Exemplo de Fluxo Completo, Fluxo de Autenticação, GET /api/auth/session, Login (POST) (+10 more)
+### Community 544 - "intel.cjs"
+Cohesion: 0.16
+Nodes (19): crypto, disabledResponse(), ensureIntelDir(), fs, hashFile(), INTEL_FILES, intelDiff(), intelFilePath() (+11 more)
 
 ### Community 545 - "Seed Data - RH Cursos & Soluções"
 Cohesion: 0.11
@@ -3989,12 +3860,12 @@ Cohesion: 0.11
 Nodes (18): Acceptance Criteria da Épica, Dependências, Escopo, Fase 0: Harness e evidência, Fase 1: Jornadas críticas, Fase 2: Contratos, Fase 3: Banco e confiabilidade, IN SCOPE (+10 more)
 
 ### Community 547 - "EPIC 14 — Redesign Trust Keith: Fidelidade Total + Remoção do Mantine"
-Cohesion: 0.11
-Nodes (18): 1. Contexto, 2. Decisões arquiteturais (para ratificação por @architect), 3. Fases, stories, agentes e modelos, 4. Protocolo de handoff para o Codex, 5. Resumo de alocação de modelos (gestão de tokens), 6. Riscos e mitigações, 7. Sequência de execução, Dependência cruzada — Épico 1 (Consultoria + Portais) (+10 more)
+Cohesion: 0.14
+Nodes (13): 1. Contexto, 2. Decisões arquiteturais (para ratificação por @architect), 4. Protocolo de handoff para o Codex, 5. Resumo de alocação de modelos (gestão de tokens), 6. Riscos e mitigações, 7. Sequência de execução, Dependência cruzada — Épico 1 (Consultoria + Portais), EPIC 14 — Redesign Trust Keith: Fidelidade Total + Remoção do Mantine (+5 more)
 
 ### Community 548 - "PRD — Modernização de UI/UX do Site RH Cursos (2026)"
-Cohesion: 0.14
-Nodes (14): 2.1 Já implementado e ligado (NÃO recriar), 2.2 Fundações aproveitáveis (evoluir, não substituir), 2.3 Lacunas reais (o que este PRD endereça), 2. Estado Real Verificado (baseline factual), 3.1 Objetivos, 3.2 Critérios de sucesso (mensuráveis), 3. Objetivos e Métricas de Sucesso, 4.1 Fora de escopo (+6 more)
+Cohesion: 0.11
+Nodes (18): 1.1 Por que agora, 1.2 Dependência de produto, 1.3 Fontes (Article IV — No Invention), 1.4 Estado de implementação — 2026-08-12, 1. Contexto e Driver, 2.2 Fundações aproveitáveis (evoluir, não substituir), 2.3 Lacunas reais (o que este PRD endereça), 2. Estado Real Verificado (baseline factual) (+10 more)
 
 ### Community 549 - "Story EP-8.final: Fechamento verificável da Épica 8"
 Cohesion: 0.11
@@ -4012,36 +3883,36 @@ Nodes (17): 1. Checklist Creation, 2. Template Creation, 4. Rule Creation, Compo
 Cohesion: 0.11
 Nodes (18): Agent Routing Engine, AIOS God Mode v3.0 — Supreme Creator Edition, Anti-Patterns (NEVER), Constitutional Enforcement, Creation Command Details, Creation Commands (NEW), Creation Engine, Creation Validation Checklist (+10 more)
 
-### Community 553 - "index.js"
-Cohesion: 0.22
-Nodes (16): activateAction(), { Command }, confirm(), createProCommand(), deactivateAction(), featuresAction(), formatDate(), fs (+8 more)
+### Community 553 - "Story: Design System v2 — Remediação de build e dívidas de tokens/estilo"
+Cohesion: 0.08
+Nodes (24): Acceptance Criteria, Agent Model Used, Arquivos modificados, Change Log, Completion Notes, Contexto e decisão de escopo, Debug Log References, Definition of Done (+16 more)
 
 ### Community 554 - "search.js"
-Cohesion: 0.09
-Nodes (25): { applyFilters }, { calculateScores, sortByScore }, { Command }, executeSearch(), applyFilters(), applyMultipleFilters(), filterByAnyTag(), filterByCategory() (+17 more)
+Cohesion: 0.08
+Nodes (26): { Command }, { createInfoCommand }, { createListCommand }, { createSearchCommand }, createWorkersCommand(), createInfoCommand(), createListCommand(), { applyFilters } (+18 more)
 
-### Community 555 - "utility_scripts_registry"
-Cohesion: 0.12
-Nodes (18): description, items, type, description, items, type, description, items (+10 more)
+### Community 555 - "Story 22.10 — Pré-inscrição e confirmação na identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
 
-### Community 556 - "optional_sections"
-Cohesion: 0.11
-Nodes (18): default, description, items, type, optional_sections, sections_order, story, template_overrides (+10 more)
+### Community 556 - "Story 22.20 — Readiness local e rollback; release sob autorização futura"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes da story original (08/10/2026), Contexto e valor, Criado nesta preparação (+17 more)
 
-### Community 557 - "enabled"
-Cohesion: 0.13
-Nodes (18): properties, type, additionalProperties, properties, type, format, type, enabled (+10 more)
+### Community 557 - "Story 22.2 — Primitivas e padrões da identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
 
-### Community 558 - "properties"
-Cohesion: 0.12
-Nodes (17): properties, type, additionalProperties, properties, type, fallback_message, graceful_degradation, report_location (+9 more)
+### Community 558 - "Story 22.4 — Home pública na identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
 
-### Community 559 - "index.js"
-Cohesion: 0.11
-Nodes (15): agentMemory, claudeMd, codeIntel, commandsCount, coreConfig, entityRegistry, gitHooks, graphDashboard (+7 more)
+### Community 559 - "ref_fs"
+Cohesion: 0.03
+Nodes (68): EXPECTED_AGENTS, fs, path, fs, path, REQUIRED_SECTIONS, fs, path (+60 more)
 
 ### Community 561 - "ParallelExecutor"
-Cohesion: 0.21
+Cohesion: 0.22
 Nodes (3): EventEmitter, ParallelExecutor, ParallelMode
 
 ### Community 562 - "BackupManager"
@@ -4053,25 +3924,29 @@ Cohesion: 0.20
 Nodes (17): buildCategorySummary(), buildRegistry(), buildWorkerEntry(), estimatePerformance(), extractAgents(), extractJSDescription(), extractMarkdownDescription(), extractTags() (+9 more)
 
 ### Community 565 - "domain-loader.js"
-Cohesion: 0.15
-Nodes (15): collectManifestIntegrity(), fs, { parseManifest }, path, domainNameToFile(), extractDomainInfo(), fs, GLOBAL_KEYS (+7 more)
+Cohesion: 0.13
+Nodes (17): collectManifestIntegrity(), fs, { parseManifest }, path, domainNameToFile(), extractDomainInfo(), fs, GLOBAL_KEYS (+9 more)
 
 ### Community 566 - "Brownfield Compatibility Checklist"
 Cohesion: 0.11
 Nodes (17): 10. Rollback Verification, 1. Source Control Status, 2. Existing Configuration Preservation, 3. Dependency Compatibility, 4. Directory Structure Analysis, 5. Non-Destructive Operations, 6. Configuration Merge Strategy, 7. Rollback Points (+9 more)
 
 ### Community 567 - "greeting-preference-manager.js"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (9): GreetingPreferenceManager, BACKUP_PATH, BOB_MODE_ALLOWED_PREFERENCES, CONFIG_PATH, fs, GreetingPreferenceManager, path, VALID_PREFERENCES (+1 more)
 
 ### Community 568 - "clickup-adapter.js"
-Cohesion: 0.20
-Nodes (15): syncStoryToClickUp(), fs, _path, { PMAdapter }, NOTE: Currently returns no updates (local file is source of truth)., {
+Cohesion: 0.13
+Nodes (15): syncStoryToClickUp(), fs, _path, { PMAdapter }, {
   updateStoryStatus,
   updateTaskDescription,
   addTaskComment,
   verifyEpicExists,
-}, yaml, addTaskComment() (+7 more)
+}, yaml, addTaskComment(), getClickUpTool() (+7 more)
+
+### Community 569 - "TransactionManager"
+Cohesion: 0.12
+Nodes (6): chalk, ComponentMetadata, crypto, fs, path, TransactionManager
 
 ### Community 570 - "Task: Review External Contributor PR"
 Cohesion: 0.11
@@ -4089,16 +3964,16 @@ Nodes (17): Analysis Pipeline, *design-squad, Error Handling, Implementation, In
 Cohesion: 0.11
 Nodes (17): ABORT Action: Stop Epic, Actions, Error Handling, Execution, GO Action: Suggest Next Story, Inputs, Metadata, Output (+9 more)
 
-### Community 574 - "properties"
-Cohesion: 0.11
-Nodes (18): properties, default, type, description, type, description, enum, type (+10 more)
+### Community 574 - "Story 22.5 — Catálogo e agenda na identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
 
 ### Community 575 - "config-generator.js"
 Cohesion: 0.14
 Nodes (15): buildConfigContext(), ConfigTemplates, DEFAULT_DEPLOYMENT_CONFIG, DeploymentPlatform, DeploymentWorkflow, escapeYamlString(), formatArrayAsYaml(), fs (+7 more)
 
 ### Community 577 - "gemini-commands.js"
-Cohesion: 0.22
+Cohesion: 0.21
 Nodes (17): buildAgentCommandFile(), buildAgentCommandPrompt(), buildAgentDescription(), buildGeminiCommandFiles(), buildMenuCommandFile(), buildMenuPrompt(), commandSlugForAgent(), escapeTomlString() (+9 more)
 
 ### Community 578 - "IDE Sync"
@@ -4110,16 +3985,16 @@ Cohesion: 0.18
 Nodes (4): fs, path, PersonalizedOutputFormatter, yaml
 
 ### Community 581 - "Integration Patterns with Squads"
-Cohesion: 0.11
-Nodes (17): Components Generated, Components Generated, Components Generated, CreatorOS Integration, InnerLens Integration, Integration Architecture, Integration Checklist, Integration Patterns with Squads (+9 more)
+Cohesion: 0.13
+Nodes (14): Components Generated, Components Generated, InnerLens Integration, Integration Architecture, Integration Checklist, Integration Patterns with Squads, Integration Workflow, MMOS Integration (+6 more)
 
 ### Community 582 - "Command Rationalization Matrix Template"
 Cohesion: 0.11
 Nodes (17): Analysis Checklist, Command Analysis Matrix, Command Consolidation Patterns, Command Rationalization Matrix Template, Decision Criteria, Decision Rules, Detailed Recommendations, Notes (+9 more)
 
 ### Community 583 - "properties"
-Cohesion: 0.11
-Nodes (18): enum, type, default, type, properties, type, action, completed (+10 more)
+Cohesion: 0.12
+Nodes (17): enum, type, default, type, properties, description, type, type (+9 more)
 
 ### Community 584 - "Synkra AIOX Development Rules for AntiGravity"
 Cohesion: 0.11
@@ -4129,13 +4004,13 @@ Nodes (17): Agent Integration, AIOX Framework Structure, Async/Await, Best Pract
 Cohesion: 0.11
 Nodes (17): Agent Integration, AIOX Framework Structure, Async/Await, Best Practices, Code Quality Standards, Common Patterns, Core Development Rules, Development Workflow (+9 more)
 
-### Community 586 - "properties"
-Cohesion: 0.11
-Nodes (18): description, type, description, properties, type, default, description, enum (+10 more)
+### Community 586 - "Story 22.6 — Detalhe de curso na identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
 
-### Community 587 - "properties"
-Cohesion: 0.11
-Nodes (18): description, type, description, type, command, expectedOutput, timeout, type (+10 more)
+### Community 587 - "Story 22.7 — Serviços e contato na identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
 
 ### Community 588 - "validate-v3-schema.js"
 Cohesion: 0.18
@@ -4146,48 +4021,60 @@ Cohesion: 0.11
 Nodes (17): Advanced Fields, Complete Field Reference, Core Fields, Example Configurations, Features Fields, Field Interactions, Git Fields, Hook Fields (+9 more)
 
 ### Community 590 - "Component Templates Guide — Checklists, Templates, Data Files & Rules"
-Cohesion: 0.11
-Nodes (17): 1. Checklist Creation, 2. Template Creation, 4. Rule Creation, Component Templates Guide — Checklists, Templates, Data Files & Rules, Conditional Loading, Markdown Template Schema, Minimal Rule Template, Minimal Template (+9 more)
+Cohesion: 0.09
+Nodes (22): 1. Checklist Creation, 2. Template Creation, 3. Data File Creation, 4. Rule Creation, Component Templates Guide — Checklists, Templates, Data Files & Rules, Conditional Loading, Heuristics Format, Markdown Template Schema (+14 more)
 
 ### Community 591 - "AIOS God Mode v3.0 — Supreme Creator Edition"
 Cohesion: 0.11
 Nodes (18): Agent Routing Engine, AIOS God Mode v3.0 — Supreme Creator Edition, Anti-Patterns (NEVER), Constitutional Enforcement, Creation Command Details, Creation Commands (NEW), Creation Engine, Creation Validation Checklist (+10 more)
 
-### Community 592 - "Edge Functions — RH Cursos"
-Cohesion: 0.12
-Nodes (17): Autenticação, Comparação: Route Handlers vs Edge Functions, Convenções Compartilhadas, CORS e Origin Validation, DELETE /functions/v1/auth-session, Edge Functions — RH Cursos, Endpoints, Fluxo de Autenticação Administrativo (+9 more)
+### Community 592 - "requireTrustedSsrAdmin"
+Cohesion: 0.07
+Nodes (31): Autenticação, Comparação: Route Handlers vs Edge Functions, Convenções Compartilhadas, CORS e Origin Validation, Edge Functions — RH Cursos, Endpoints, Fluxo de Autenticação Administrativo, Overview (+23 more)
 
 ### Community 593 - "Brainstorm — Descoberta, Conversão & Visibilidade (RH Cursos 2026)"
-Cohesion: 0.11
-Nodes (17): 1. Objetivo da Sessão, 2.1 Achados críticos da auditoria, 2. Estado Atual Verificado (baseline factual — auditoria de código 2026-06-27), 3. Decisões de Negócio Capturadas na Sessão, 4. Ideias Geradas (por pilar), 5. Requisitos Transversais (emergentes), 6. Modelo Mental — Funil Único, 7. Roadmap Proposto — 3 Ondas (3-6 meses) (+9 more)
+Cohesion: 0.22
+Nodes (9): 1. Objetivo da Sessão, 2.1 Achados críticos da auditoria, 2. Estado Atual Verificado (baseline factual — auditoria de código 2026-06-27), 3. Decisões de Negócio Capturadas na Sessão, 5. Requisitos Transversais (emergentes), 6. Modelo Mental — Funil Único, 8. Questões em Aberto (para o @pm endereçar no PRD), 9. Handoff para @pm (Morgan) (+1 more)
 
 ### Community 594 - "Épica 13 — API Documentation"
 Cohesion: 0.11
 Nodes (17): Acceptance Criteria da Épica, Dependências, Escopo, Fase 0: Inventário e contrato, Fase 1: Spec OpenAPI, Fase 2: Publicação, Fase 3: Governança, IN SCOPE (+9 more)
 
 ### Community 595 - "check-openapi-drift.mjs"
-Cohesion: 0.19
-Nodes (16): allowedMethods, appApiRoot, buildSpecEndpoints(), detectMethods(), diffEndpoints(), fail(), listCodeEndpoints(), main() (+8 more)
+Cohesion: 0.20
+Nodes (17): Completion Notes List, allowedMethods, appApiRoot, buildSpecEndpoints(), detectMethods(), diffEndpoints(), fail(), listCodeEndpoints() (+9 more)
 
 ### Community 596 - "devops-post-push.mjs"
 Cohesion: 0.12
 Nodes (15): aheadBehind, [behind = "0", ahead = "0"], branch, capture(), commandExists(), defaultBranch, fetchResult, latestLocal (+7 more)
 
 ### Community 597 - "RateLimitManager"
-Cohesion: 0.20
-Nodes (3): EventEmitter, RateLimitManager, withRateLimit()
+Cohesion: 0.21
+Nodes (4): EventEmitter, getGlobalManager(), RateLimitManager, withRateLimit()
 
 ### Community 598 - "active-modules.verify.js"
 Cohesion: 0.12
 Nodes (11): CATEGORY_KEYWORDS, CONFIG, EventEmitter, Events, fs, GotchaCategory, path, Severity (+3 more)
 
+### Community 599 - "Story 22.8 — Institucional e editorial na identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
+
 ### Community 601 - "mcp-discipline.js"
-Cohesion: 0.20
-Nodes (16): apply(), args, BACKUP_PATH, backupConfig(), CAPABILITIES_PATH, enableServer(), fs, getEssentialServers() (+8 more)
+Cohesion: 0.19
+Nodes (15): apply(), args, BACKUP_PATH, backupConfig(), CAPABILITIES_PATH, enableServer(), fs, getEssentialServers() (+7 more)
+
+### Community 602 - "ElicitationEngine"
+Cohesion: 0.07
+Nodes (12): chalk, ElicitationEngine, enhanced, ElicitationSessionManager, fs, inquirer, path, SecurityChecker (+4 more)
+
+### Community 603 - "Story 22.9 — Autenticação e recuperação na identidade RH"
+Cohesion: 0.08
+Nodes (25): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+17 more)
 
 ### Community 604 - "section"
-Cohesion: 0.17
-Nodes (14): assert(), fail(), failures, fs, main(), pass(), path, ROOT (+6 more)
+Cohesion: 0.20
+Nodes (18): workflowElicitationSteps, assert(), fail(), failures, fs, main(), pass(), path (+10 more)
 
 ### Community 605 - "WorkflowNavigator"
 Cohesion: 0.15
@@ -4215,15 +4102,15 @@ Nodes (16): API Integration, Autenticação, Changelog, Error Handling, Flags, F
 
 ### Community 611 - "Key Components"
 Cohesion: 0.12
-Nodes (16): Analysis, Dependency Direction, Git Integration, Infrastructure Module, Key Components, Migration Reference, Performance, PM Adapters (+8 more)
+Nodes (15): Analysis, Dependency Direction, Git Integration, Infrastructure Module, Key Components, Migration Reference, Performance, PM Adapters (+7 more)
 
-### Community 612 - "properties"
-Cohesion: 0.12
-Nodes (17): type, type, type, description, type, default, description, type (+9 more)
+### Community 612 - "learnings.cjs"
+Cohesion: 0.15
+Nodes (23): cmdLearningsCopy(), cmdLearningsDelete(), cmdLearningsList(), cmdLearningsPrune(), cmdLearningsQuery(), contentHash(), crypto, DEFAULT_STORE_DIR (+15 more)
 
-### Community 613 - "type"
-Cohesion: 0.12
-Nodes (17): description, properties, type, required, type, items, type, inputs (+9 more)
+### Community 613 - "gsd2-import.cjs"
+Cohesion: 0.18
+Nodes (22): buildContextMd(), buildPlanMd(), buildPlanningArtifacts(), buildPreview(), buildRoadmapMd(), buildStateMd(), buildSummaryMd(), cmdFromGsd2() (+14 more)
 
 ### Community 616 - "config-loader.js"
 Cohesion: 0.17
@@ -4235,31 +4122,31 @@ Nodes (17): type, description, items, type, description, items, type, descriptio
 
 ### Community 618 - "properties"
 Cohesion: 0.12
-Nodes (17): description, type, description, type, description, type, properties, assignee (+9 more)
+Nodes (16): description, type, description, type, description, type, description, type (+8 more)
 
 ### Community 619 - "GitHub Copilot-Specific Configuration"
 Cohesion: 0.12
 Nodes (16): Agent Activation (Chat Modes), Agent Context, Agent System, AIOX Framework Structure, Available Agent Modes, Chat Modes Location, Code Standards, Core Framework Understanding (+8 more)
 
-### Community 620 - "properties"
-Cohesion: 0.12
-Nodes (17): properties, description, type, description, type, description, pattern, type (+9 more)
+### Community 620 - "Origem de inscrições — parecer de QA local"
+Cohesion: 0.09
+Nodes (19): Achados corrigidos, Origem de inscrições — parecer de QA local, Rastreabilidade dos critérios, Ressalvas e publicação, Triagem das sete verificações do CodeRabbit, Triagem do CodeRabbit final, Agenda, Alertas que permanecem no inventário (+11 more)
 
-### Community 621 - "properties"
-Cohesion: 0.12
-Nodes (17): properties, description, maxItems, type, description, maxItems, type, entities (+9 more)
+### Community 621 - "Story 19.6: Provar persistência campo a campo e fechar a Epic 19"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Arquivos previstos para implementação (a confirmar pelo executor), Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado nesta preparação, Critério de fechamento, Dependências, riscos e rollback (+15 more)
 
-### Community 622 - "name"
-Cohesion: 0.12
-Nodes (17): description, maxLength, type, description, maxLength, minLength, pattern, type (+9 more)
+### Community 622 - "Story 22.11 — Shell administrativo e base visual dos portais"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
 ### Community 623 - "Guia do Usuário Synkra AIOX"
-Cohesion: 0.14
-Nodes (14): aiox-developer, aiox-master, aiox-orchestrator, As Duas Inovações Chave, Como os Agentes Usam as Preferências, Definir Preferências, Fase 1: Planejamento (Interface Web), Fase 2: Desenvolvimento (IDE) (+6 more)
+Cohesion: 0.03
+Nodes (63): 1. Análise Inicial, 1. Ideação e Planejamento (Interface Web), 1. Perfil de Risco e Priorização, 2. Documentação Retroativa, 2. Geração Automática de Testes, 2. Preparação para Desenvolvimento (IDE), 3. Desenvolvimento Iterativo (IDE), 3. Estratégias de Teste (+55 more)
 
 ### Community 626 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.12
-Nodes (16): command: "npx eslint --fix $FILE 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, Step 1: Read Research Files, Step 2: Synthesize Executive Summary, Step 3: Extract Key Findings (+8 more)
+Cohesion: 0.18
+Nodes (10): Step 1: Read Research Files, Step 2: Synthesize Executive Summary, Step 3: Extract Key Findings, Step 4: Derive Roadmap Implications, Step 5: Assess Confidence, Step 6: Write SUMMARY.md, Step 7: Commit All Research, Step 8: Return Summary (+2 more)
 
 ### Community 627 - "Gate Prompt Patterns"
 Cohesion: 0.12
@@ -4287,79 +4174,83 @@ Nodes (16): Acceptance Criteria, Change Log, Contexto, Dependencies, Executor As
 
 ### Community 633 - "Story 14.1.2: Remoção Mantine — Sistema de Forms (react-hook-form + zod)"
 Cohesion: 0.12
-Nodes (16): Acceptance Criteria, Ao concluir, Change Log, Complexity Estimate, Contexto, Epic, Executor Assignment, File List (+8 more)
+Nodes (15): Acceptance Criteria, Ao concluir, Change Log, Complexity Estimate, Contexto, Epic, Executor Assignment, File List (+7 more)
 
 ### Community 634 - "Story 14.1.3: Remoção Mantine — Admin Shell (Re-skin Trust Keith)"
-Cohesion: 0.12
-Nodes (16): ACs, Ao concluir, Change Log, Complexity Estimate, Contexto, Epic, 📋 Escopo, Executor Assignment (+8 more)
+Cohesion: 0.20
+Nodes (9): Complexity Estimate, Epic, Executor Assignment, File List, Nota de escopo (nomes de arquivo), PO Validation, Status, Story 14.1.3: Remoção Mantine — Admin Shell (Re-skin Trust Keith) (+1 more)
 
 ### Community 635 - "Story 14.1.4: Remoção Mantine — Portals (StudentPortal, InstructorPortal)"
 Cohesion: 0.12
-Nodes (16): ACs, Ao concluir, Change Log, Complexity Estimate, Contexto, Dev Notes, Epic, 📋 Escopo (+8 more)
+Nodes (15): ACs, Ao concluir, Change Log, Complexity Estimate, Contexto, Epic, 📋 Escopo, Executor Assignment (+7 more)
 
 ### Community 636 - "EP-11 Agent Coordination Guide"
 Cohesion: 0.12
 Nodes (16): 1. **@pm (Morgan)** — Project Orchestration, 2. **@architect (Aria)** — Auth Architecture, 3. **@dev (Dex)** — Implementation, 4. **@security-reviewer** — Security Audit, 5. **@qa (Quinn)** — Testing & Validation, Blocker Escalation, 🚨 Communication Protocol, 📅 Critical Milestones (+8 more)
 
-### Community 638 - "admin-mappers.ts"
+### Community 637 - "enrollment-class-resolution.ts"
 Cohesion: 0.17
-Nodes (20): applyMutation(), resolveTrilhaNome(), AnyPayload, blogPostToUpsert(), classToUpsert(), courseToUpsert(), instructorToUpsert(), Modality (+12 more)
+Nodes (7): escapeXml(), formatAsXml(), getProvider(), path, { RegistryProvider }, resolveCodeIntel(), RegistryProvider
+
+### Community 638 - "Story 22.12 — Recursos administrativos e editor lateral sem perda funcional"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
 ### Community 639 - "Step 2: Execute Operation"
 Cohesion: 0.12
 Nodes (15): Command Template, complete, create, /gsd-workstreams, list, progress, resume, source-command-gsd-workstreams (+7 more)
 
-### Community 640 - "properties"
-Cohesion: 0.12
-Nodes (15): additionalProperties, description, $id, default, description, type, properties, markdownExploder (+7 more)
+### Community 640 - "Story 22.13 — Dashboard administrativo e prioridades derivadas"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
-### Community 641 - "properties"
-Cohesion: 0.10
-Nodes (19): additionalProperties, additionalProperties, description, type, additionalProperties, description, type, description (+11 more)
+### Community 641 - "Story 22.14 — Leads e funil sobre o domínio existente"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
-### Community 642 - "properties"
-Cohesion: 0.12
-Nodes (16): type, additionalProperties, properties, type, type, type, additionalProperties, properties (+8 more)
+### Community 642 - "Story 22.15 — Pré-inscrições e matrículas administrativas"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
-### Community 643 - "properties"
-Cohesion: 0.12
-Nodes (16): type, type, type, minimum, type, auto_cleanup, auto_create, branch_prefix (+8 more)
+### Community 643 - "Story 22.16 — Conteúdo, sistema e Processo da RH"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
-### Community 644 - "template_overrides"
-Cohesion: 0.12
-Nodes (16): description, items, type, optional_sections, sections_order, story, template_overrides, description (+8 more)
+### Community 644 - "Story 22.17 — Portal do aluno na identidade RH"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
-### Community 645 - "fix-handler.js"
-Cohesion: 0.14
-Nodes (11): EXPECTED_AGENTS, fs, path, EXPECTED_RULES, fs, path, { EXPECTED_AGENTS }, { EXPECTED_RULES } (+3 more)
+### Community 645 - "Story 22.18 — Portal do instrutor na identidade RH"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
 ### Community 647 - "os-detector.js"
-Cohesion: 0.05
-Nodes (36): Acceptance Criteria, Adendo — Captura visual comparativa (canvas ≥1280px) e contraste do chip ativo, Change Log, Checklist de 10 pontos, Completion Notes, Condição de acompanhamento (não bloqueante), Current State Observed, Debug Log References (+28 more)
+Cohesion: 0.08
+Nodes (24): Acceptance Criteria, Change Log, Checklist de 10 pontos, Completion Notes, Condição de acompanhamento (não bloqueante), Debug Log References, Dev Agent Record, Dev Notes (+16 more)
 
 ### Community 648 - "cli-commands.js"
-Cohesion: 0.22
+Cohesion: 0.24
 Nodes (14): calculateProgress(), displayResult(), formatDate(), formatEpicStatus(), formatProgress(), formatState(), fs, MasterOrchestrator (+6 more)
 
 ### Community 649 - "AIOX Service Registry"
 Cohesion: 0.12
 Nodes (15): AIOX Service Registry, Building the Registry, Caching, Categories, Files, Integration, Loading the Registry, Overview (+7 more)
 
-### Community 650 - "description"
-Cohesion: 0.12
-Nodes (16): properties, required, type, additionalProperties, description, minimum, type, description (+8 more)
+### Community 650 - "Story 22.19 — Regressão integrada, documentação e aprovação visual"
+Cohesion: 0.09
+Nodes (23): Acceptance Criteria, Agent Model Used, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta preparação (+15 more)
 
-### Community 651 - "properties"
-Cohesion: 0.12
-Nodes (16): description, type, description, format, type, properties, categories, generated (+8 more)
+### Community 651 - "Story 19.2: Estabelecer contratos canônicos de mutação administrativa"
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Arquivos previstos para implementação (a confirmar pelo executor), Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado nesta preparação, Dependências, riscos e rollback, Dev Notes (+14 more)
 
 ### Community 652 - "Agent Quality Gate Checklist"
 Cohesion: 0.12
 Nodes (15): Agent Quality Gate Checklist, Integration with Workflow, Level 0: Loader Configuration (All Required - NEW), Level 1: Identity (All Required), Level 2: Operational (All Required), Level 3: Voice DNA (All Required), Level 4: Quality Assurance (All Required), Level 5: Credibility (Domain-Specific) (+7 more)
 
 ### Community 653 - "Develop Story Task"
-Cohesion: 0.12
-Nodes (15): Acceptance Criteria, Decision Log Format (ADR Compliant), Dependencies, Develop Story Task, Error Handling, Handoff, Metadata, Notes (+7 more)
+Cohesion: 0.08
+Nodes (23): Acceptance Criteria, Constitutional Gates, Dependencies, Develop Story Task, Error Handling, Gate 1: Story-Driven Development (Article III), Gate 2: CLI First (Article I), Handoff (+15 more)
 
 ### Community 654 - "Browser Console Check Task"
 Cohesion: 0.12
@@ -4370,84 +4261,84 @@ Cohesion: 0.12
 Nodes (15): Bug Fix Evidence, Command, Dependency Update Evidence, Evidence Checklist Template, Evidence Checklists by Issue Type, Evidence Requirements Task, Feature Implementation Evidence, Integration with QA Review (+7 more)
 
 ### Community 656 - "Verify Subtask"
-Cohesion: 0.12
-Nodes (15): API Verification, autoClaude, Browser Verification, Command Integration (@dev), Command Verification, Error Handling, Examples, Execution (+7 more)
+Cohesion: 0.13
+Nodes (14): API Verification, autoClaude, Browser Verification, Command Integration (@dev), Command Verification, Error Handling, Examples, Execution (+6 more)
 
 ### Community 657 - "package.json"
-Cohesion: 0.12
-Nodes (15): author, description, devDependencies, @aiox/testing, eslint, jest, keywords, license (+7 more)
+Cohesion: 0.10
+Nodes (18): author, description, devDependencies, @aiox/testing, eslint, jest, eslint, keywords (+10 more)
 
-### Community 658 - "Optional Fields"
-Cohesion: 0.12
-Nodes (16): 10. `Scripts`, 11. `Performance`, 12. `Error Handling`, 13. `Metadata`, 1. `task`, 2. `responsável`, 3. `responsavel_type`, 4. `atomic_layer` (+8 more)
+### Community 658 - "Story 19.3: Implementar inscrição administrativa transacional"
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Arquivos previstos para implementação (a confirmar pelo executor), Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado nesta preparação, Dependências, riscos e rollback, Dev Notes (+14 more)
 
-### Community 659 - "properties"
-Cohesion: 0.11
-Nodes (19): description, type, description, type, description, type, description, type (+11 more)
+### Community 659 - "Story 19.4: Corrigir fonte de verdade e integridade de alunos"
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Arquivos previstos para implementação (a confirmar pelo executor), Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado nesta preparação, Dependências, riscos e rollback, Dev Notes (+14 more)
 
-### Community 660 - "properties"
-Cohesion: 0.12
-Nodes (16): default, type, default, type, description, properties, type, default (+8 more)
+### Community 660 - "Story 19.5: Alinhar catálogo, instrutores, leads e turmas"
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Arquivos previstos para implementação (a confirmar pelo executor), Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado nesta preparação, Dependências, riscos e rollback, Dev Notes (+14 more)
 
-### Community 661 - "properties"
-Cohesion: 0.12
-Nodes (16): description, enum, type, description, type, type, description, type (+8 more)
+### Community 661 - "Story: Integrar checkout hospedado Asaas à LP Departamento Pessoal do Zero"
+Cohesion: 0.09
+Nodes (21): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes List, Contexto e decisões, Debug Log References, Dev Agent Record, Escopo (+13 more)
 
 ### Community 662 - "aiox-validator.js"
 Cohesion: 0.29
 Nodes (14): colors, { execaSync }, fs, path, printError(), printHeader(), printInfo(), printSuccess() (+6 more)
 
 ### Community 663 - "type"
-Cohesion: 0.13
-Nodes (16): items, type, properties, items, type, type, blocks, dependsOn (+8 more)
+Cohesion: 0.11
+Nodes (19): items, type, description, properties, type, items, type, type (+11 more)
 
 ### Community 664 - "properties"
 Cohesion: 0.12
-Nodes (16): description, type, description, minLength, type, properties, functional_requirements, owner (+8 more)
+Nodes (16): description, type, description, minLength, type, description, minLength, type (+8 more)
 
 ### Community 665 - "type"
 Cohesion: 0.14
 Nodes (15): items, type, description, items, type, description, properties, type (+7 more)
 
-### Community 666 - "properties"
-Cohesion: 0.22
-Nodes (5): { BaseCheck, CheckSeverity, CheckDomain }, GitignoreCheck, path, RECOMMENDED_PATTERNS, REQUIRED_PATTERNS
+### Community 667 - "Story: Persistência transacional do checkout Asaas — DP Zero"
+Cohesion: 0.09
+Nodes (21): Acceptance Criteria, Agent Model Used, Change Log, CodeRabbit Integration, Completion Notes List, Contratos normativos, Debug Log References, Dependências e limites (+13 more)
 
-### Community 667 - "properties"
-Cohesion: 0.12
-Nodes (16): default, description, type, default, description, type, default, description (+8 more)
+### Community 668 - "Story 22.0 — Decisões de marca, escopo e matriz de equivalência"
+Cohesion: 0.09
+Nodes (22): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Debug Log References, Definition of Done (+14 more)
 
-### Community 668 - "canCleanup"
-Cohesion: 0.12
-Nodes (16): default, description, type, default, description, type, default, description (+8 more)
+### Community 669 - "orchestrator.ts"
+Cohesion: 0.16
+Nodes (20): asCourse(), firstName(), requireCampaign(), runLiveBatch(), sendFailureStatus(), unsubscribeUrl(), DryRunSummary, interpolate() (+12 more)
 
-### Community 669 - "properties"
-Cohesion: 0.12
-Nodes (16): type, type, description, properties, required, type, focus, identity (+8 more)
+### Community 670 - "build-fidelity-references.mjs"
+Cohesion: 0.14
+Nodes (20): ADMIN_SCREENS, adminScreens, buildAdminScreenReferences(), buildReference(), DESIGN_LINKS, hydratePlaceholders(), hydrateReferenceComponents(), inlineDesignSystemCss() (+12 more)
 
-### Community 670 - "properties"
-Cohesion: 0.12
-Nodes (16): description, type, description, maxLength, type, additionalProperties, description, type (+8 more)
+### Community 671 - "profile-pipeline.cjs"
+Cohesion: 0.21
+Nodes (20): ensureGsdTempDir(), reapStaleTempFiles(), cmdExtractMessages(), cmdProfileSample(), cmdScanSessions(), formatBytes(), formatProjectTable(), formatSessionTable() (+12 more)
 
-### Community 671 - "properties"
-Cohesion: 0.12
-Nodes (16): description, items, type, description, properties, type, checklists, frontmatter (+8 more)
-
-### Community 672 - "maxRetries"
-Cohesion: 0.12
-Nodes (16): default, description, type, maxRetries, recovery, rollbackOnFailure, trackAttempts, description (+8 more)
+### Community 672 - "Story 19.1: Conter controles administrativos sem persistência"
+Cohesion: 0.10
+Nodes (21): Acceptance Criteria, Arquivos previstos para implementação (a confirmar pelo executor), Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado nesta preparação, Dependências, riscos e rollback, Dev Notes (+13 more)
 
 ### Community 674 - "capture-hook.js"
-Cohesion: 0.21
-Nodes (13): clearSession(), { createPatternCapture }, { createPatternStore }, { createPatternValidator }, getInstances(), isEnabled(), markSessionFailed(), onTaskComplete() (+5 more)
+Cohesion: 0.11
+Nodes (20): clearSession(), { createPatternCapture }, { createPatternStore }, { createPatternValidator }, getInstances(), isEnabled(), markSessionFailed(), onTaskComplete() (+12 more)
+
+### Community 675 - "PatternStore"
+Cohesion: 0.19
+Nodes (3): PatternStore, Resposta ao Gate FAIL (REL-001) — @dev, 2026-07-13, wrapQueryMethod()
 
 ### Community 676 - "gsd-debug-session-manager.md"
-Cohesion: 0.12
-Nodes (15): 3a. ROOT CAUSE FOUND, 3b. TDD CHECKPOINT, 3c. DEBUG COMPLETE, 3d. CHECKPOINT REACHED, 3e. INVESTIGATION INCONCLUSIVE, command: "npx eslint --fix $FILE 2>/dev/null || true", hooks:, hooks: (+7 more)
+Cohesion: 0.20
+Nodes (9): 3a. ROOT CAUSE FOUND, 3b. TDD CHECKPOINT, 3c. DEBUG COMPLETE, 3d. CHECKPOINT REACHED, 3e. INVESTIGATION INCONCLUSIVE, Step 1: Read Debug File, Step 2: Spawn gsd-debugger Agent, Step 3: Handle Agent Return (+1 more)
 
 ### Community 677 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.12
-Nodes (15): command: "npx eslint --fix $FILE 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", Pattern Mapping Complete, PATTERNS.md Structure, PostToolUse:, Step 1: Receive Scope and Load Context (+7 more)
+Cohesion: 0.20
+Nodes (9): Pattern Mapping Complete, PATTERNS.md Structure, Step 1: Receive Scope and Load Context, Step 2: Classify Files, Step 3: Find Closest Analogs, Step 4: Extract Patterns from Analogs, Step 5: Identify Shared Patterns, Step 6: Write PATTERNS.md (+1 more)
 
 ### Community 678 - "tdd.md"
 Cohesion: 0.12
@@ -4457,17 +4348,17 @@ Nodes (15): Commit Pattern for TDD Plans, Context Budget, End-of-Phase TDD Revie
 Cohesion: 0.12
 Nodes (15): Check env var, Check env vars, Check env vars are set, File Template, Frontmatter Schema, Guidelines, Service-Specific Examples, Test email sending (replace with your test email) (+7 more)
 
-### Community 680 - "gsd-check-update.js"
-Cohesion: 0.12
-Nodes (14): cacheDir, cacheFile, child, cwd, fs, globalConfigDir, globalVersionFile, homeDir (+6 more)
+### Community 680 - "ref_os"
+Cohesion: 0.03
+Nodes (62): fs, getInstallDir(), installLLMRouting(), isLLMRoutingInstalled(), os, path, updateClaudeConfig(), buildAgentSkillsBlock() (+54 more)
 
 ### Community 681 - "Verification Gates G1-G6"
 Cohesion: 0.12
 Nodes (15): ADAPT (Relevance 60-89%), Article IV-A: Incremental Development (Constitution Amendment), CREATE (No suitable match), Decision Hierarchy: REUSE > ADAPT > CREATE, G1: Epic Creation (@pm), G2: Story Creation (@sm), G3: Story Validation (@po), G4: Dev Context (@dev) (+7 more)
 
-### Community 682 - "gsd-check-update.js"
-Cohesion: 0.12
-Nodes (14): cacheDir, cacheFile, child, cwd, fs, globalConfigDir, globalVersionFile, homeDir (+6 more)
+### Community 682 - "SalesStore"
+Cohesion: 0.13
+Nodes (6): countReasons(), deliverNotifications(), discoverLiveSequences(), runDryRun(), toPolicyCandidate(), SalesStore
 
 ### Community 683 - "Story: Finalização da Documentação — README + API Docs (D-4.1)"
 Cohesion: 0.12
@@ -4481,17 +4372,21 @@ Nodes (15): Acceptance Criteria, Ao concluir, Change Log, Complexity Estimate, C
 Cohesion: 0.13
 Nodes (14): Amendment Process, Compliance, Core Principles, Gate Severity Levels, Governance, I. CLI First (NON-NEGOTIABLE), II. Agent Authority (NON-NEGOTIABLE), III. Story-Driven Development (MUST) (+6 more)
 
+### Community 686 - "core/index.esm.js"
+Cohesion: 0.18
+Nodes (18): agentRequirements, ALWAYS_LOADED, clearCache(), configCache, getConfigSection(), getPerformanceMetrics(), isCacheValid(), loadAgentConfig() (+10 more)
+
 ### Community 687 - "migrate-config.js"
 Cohesion: 0.19
 Nodes (13): createBackup(), ensureUserConfigDir(), extractProjectFields(), extractUserFields(), fs, migrateConfig(), os, path (+5 more)
 
-### Community 688 - "performance_defaults"
-Cohesion: 0.13
-Nodes (15): minimum, type, additionalProperties, properties, type, additionalProperties, description, properties (+7 more)
+### Community 689 - "SemanticMergeEngine"
+Cohesion: 0.18
+Nodes (3): SemanticMergeEngine, Anti-Patterns, Ingest Docs Workflow
 
-### Community 690 - "SubagentPromptBuilder"
-Cohesion: 0.06
-Nodes (36): Acceptance Criteria, Agent Model Used, Alterado nesta execução, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução (+28 more)
+### Community 690 - "Operação do time autônomo de reativação e prospecção inicial"
+Cohesion: 0.10
+Nodes (17): Checklist de go-live — time autônomo de vendas, Critérios de rollback, Estado externo e operacional, Estado preparado localmente, Ordem obrigatória e autorização vigente, Aprovação agregada do primeiro contato, Comandos, Escopo (+9 more)
 
 ### Community 691 - "ChecklistGenerator"
 Cohesion: 0.20
@@ -4505,9 +4400,17 @@ Nodes (14): detectDeferLoading(), detectDockerGateway(), detectGlobalMcps(), det
 Cohesion: 0.13
 Nodes (14): Activation, Agent Teams (5 files), Agents (11 files), Categories, Dependencies, Development Module, Example Usage, Key APIs (+6 more)
 
+### Community 694 - "RollbackHandler"
+Cohesion: 0.13
+Nodes (6): chalk, inquirer, ModificationValidator, path, RollbackHandler, TransactionManager
+
 ### Community 695 - "SkillValidator"
-Cohesion: 0.20
+Cohesion: 0.21
 Nodes (4): fs, path, SkillValidator, yaml
+
+### Community 696 - ".resolve"
+Cohesion: 0.20
+Nodes (4): SquadLoader, SquadLoaderError, query(), builder
 
 ### Community 697 - "Block: Finalization"
 Cohesion: 0.13
@@ -4541,13 +4444,13 @@ Nodes (14): Dependencies, Error Handling, Execution Steps, Parameters, Purpose, 
 Cohesion: 0.13
 Nodes (15): A Filosofia, A Solução, Agent Activation, Essay 1: Por Que AIOX Existe, Essay 2: Estrutura é Sagrada, Essay 3: Business Model v4.2, Essay 4: Agent System, Essay 5: Task-First Architecture (+7 more)
 
-### Community 705 - "properties"
-Cohesion: 0.13
-Nodes (15): description, type, description, type, default, type, canRollback, canTrack (+7 more)
+### Community 705 - "Story: Checkout hospedado Asaas e callbacks — DP Zero"
+Cohesion: 0.10
+Nodes (19): Acceptance Criteria, Agent Model Used, Change Log, CodeRabbit Integration, Completion Notes List, Debug Log References, Dependência, Dev Agent Record (+11 more)
 
-### Community 706 - "conflict-resolver.js"
-Cohesion: 0.13
-Nodes (12): chalk, GitWrapper, inquirer, path, chalk, diffLib, GitWrapper, inquirer (+4 more)
+### Community 706 - "infrastructure/scripts/conflict-resolver.js"
+Cohesion: 0.29
+Nodes (5): chalk, diffLib, GitWrapper, inquirer, path
 
 ### Community 708 - "index.js"
 Cohesion: 0.23
@@ -4566,8 +4469,8 @@ Cohesion: 0.22
 Nodes (14): expandExceptionPaths(), expandOneLevel(), expandProtectedPaths(), expandSubdirWithExceptions(), fs, generate(), generatePermissions(), isChildOf() (+6 more)
 
 ### Community 712 - "package.json"
-Cohesion: 0.13
-Nodes (14): author, bin, aiox-core, bugs, url, description, files, homepage (+6 more)
+Cohesion: 0.07
+Nodes (28): author, bin, aiox-core, bugs, url, description, files, homepage (+20 more)
 
 ### Community 713 - "dependencies"
 Cohesion: 0.13
@@ -4582,8 +4485,8 @@ Cohesion: 0.13
 Nodes (14): Continuous Adjustment, Decrease Priority When:, Increase Priority When:, P0 - Critical (Must Test), P1 - High (Should Test), P2 - Medium (Nice to Test), P3 - Low (Test if Time Permits), Priority Assignment Rules (+6 more)
 
 ### Community 716 - "properties"
-Cohesion: 0.13
-Nodes (15): description, type, description, type, description, minLength, type, properties (+7 more)
+Cohesion: 0.10
+Nodes (21): description, type, description, minLength, type, description, minLength, type (+13 more)
 
 ### Community 717 - "properties"
 Cohesion: 0.13
@@ -4594,28 +4497,28 @@ Cohesion: 0.14
 Nodes (15): items, type, items, type, description, items, type, type (+7 more)
 
 ### Community 719 - "TemplateValidator"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (4): addFormats, Ajv, path, TemplateValidator
 
-### Community 720 - "properties"
-Cohesion: 0.13
-Nodes (15): description, type, description, type, enum, properties, description, type (+7 more)
+### Community 720 - "Origem de inscrições por turma"
+Cohesion: 0.10
+Nodes (20): Agent Model Used, Change Log, CodeRabbit Integration, Completion Notes List, Debug Log References, Dependências e riscos, Dev Agent Record, Dev Notes (+12 more)
 
-### Community 721 - "properties"
-Cohesion: 0.13
-Nodes (15): type, type, description, properties, type, type, blocking, completion (+7 more)
+### Community 721 - "alarm-forwarder.ts"
+Cohesion: 0.16
+Nodes (15): AlarmForwarderDependencies, alarmForwarderInternals, AlarmSummary, boundedString(), formatAlarmMessage(), forwardAlarmMessage(), handler(), parseSummary() (+7 more)
 
-### Community 722 - "properties"
-Cohesion: 0.13
-Nodes (15): properties, enum, type, properties, type, emoji_frequency, greeting_levels, signature_closing (+7 more)
+### Community 722 - "hygienize-sales-emails.mjs"
+Cohesion: 0.22
+Nodes (17): analyzeRows(), APPLY_CONFIRMATION, applyCohort(), callBatches(), classifyDomainChecks(), dohDnsCheck(), fetchActiveSequences(), fetchDoh() (+9 more)
 
-### Community 723 - "config_mode"
-Cohesion: 0.13
-Nodes (15): default, description, enum, type, config_mode, recommendations, template, description (+7 more)
+### Community 723 - "Process by Database Type"
+Cohesion: 0.11
+Nodes (19): Process by Database Type, Step 1: Create Project Structure, Step 1: Create Project Structure, Step 1: Create Project Structure, Step 1: Create Project Structure, Step 2: Create Connection Config, Step 2: Create Connection Config, Step 2: Create Connection Config (+11 more)
 
-### Community 724 - "phases"
-Cohesion: 0.13
-Nodes (15): description, type, description, items, type, checklistRef, phases, required (+7 more)
+### Community 724 - "graphify.cjs"
+Cohesion: 0.21
+Nodes (17): applyBudget(), { atomicWriteFileSync }, buildAdjacencyMap(), checkGraphifyInstalled(), checkGraphifyVersion(), childProcess, disabledResponse(), fs (+9 more)
 
 ### Community 725 - "Working in the Brownfield: A Complete Guide"
 Cohesion: 0.08
@@ -4646,79 +4549,83 @@ Cohesion: 0.13
 Nodes (14): ADR-5 Compliance, browser — Web Testing, code-graph — Dependency Analysis (Essential), coderabbit — Automated Code Review, context7 — Library Documentation Lookup, docker-gateway — MCP Infrastructure, git — Version Control, github-cli — GitHub Operations (+6 more)
 
 ### Community 732 - "Decisões"
-Cohesion: 0.13
-Nodes (14): ADR-014 — Arquitetura do Redesign Trust Keith (Epic 14), Alternativas rejeitadas, Consequências, Contexto, D1 — UI: Radix + Tailwind + cva (RATIFICADA), D2 — Forms: react-hook-form + zod (RATIFICADA), D3 — Notificações: sonner (RATIFICADA), D4 — Hooks: useDisclosure local (RATIFICADA) (+6 more)
+Cohesion: 0.15
+Nodes (13): ADR-014 — Arquitetura do Redesign Trust Keith (Epic 14), Alternativas rejeitadas, Consequências, Contexto, D1 — UI: Radix + Tailwind + cva (RATIFICADA), D2 — Forms: react-hook-form + zod (RATIFICADA), D3 — Notificações: sonner (RATIFICADA), D4 — Hooks: useDisclosure local (RATIFICADA) (+5 more)
 
-### Community 733 - "rollback.js"
+### Community 733 - "Análise — Débito de Prova de Fidelidade (specs, canvas, fixtures)"
 Cohesion: 0.11
-Nodes (18): Acceptance Criteria, Contexto e valor, Contrato (No Invention — Article IV), Criados, Decisão arquitetural (herdada de REC-303, não questionada), Decisão de escopo (menor e sólido — mesma lógica de REC-206), Escopo, Executor Assignment (+10 more)
+Nodes (18): 1. Pergunta desta análise, 2. Baseline de cobertura, 3. Os seis findings, reagrupados por natureza, 4.1 Evidência reproduzível da contagem, 4. Achado principal — a prioridade está invertida, 5.1 F-CAP-02 já tem a ferramenta pronta — falta só o dado, 5.2 F-AUTH-03 foi resolvido na suíte de testes, não no harness de captura, 5.3 A única spec existente é um template pronto (+10 more)
 
-### Community 734 - "local-config.schema.json"
+### Community 734 - "checkpoint-store.ts"
 Cohesion: 0.14
-Nodes (13): additionalProperties, description, $id, description, type, description, type, properties (+5 more)
+Nodes (8): baseClient, documentClient, DynamoCheckpointStore, Checkpoint, CheckpointStore, MemoryStore, @aws-sdk/client-dynamodb, @aws-sdk/lib-dynamodb
 
-### Community 735 - "boundary"
+### Community 735 - "imap-source.ts"
+Cohesion: 0.16
+Nodes (10): addresses(), ImapFlowMailSource, imapInternals, messageIds(), numberValue(), parseHeaderBlock(), toHeaders(), ImapMessageHeaders (+2 more)
+
+### Community 736 - "backup.js"
+Cohesion: 0.16
+Nodes (14): analyzeMigrationPlan(), categorizeFile(), detectV2Structure(), formatSize(), fs, { getAllFiles }, MODULE_MAPPING, path (+6 more)
+
+### Community 737 - "createSupabaseServerClient"
+Cohesion: 0.02
+Nodes (143): 1. Resumo do estado final, 2. Arquivos alterados/criados, 4. Lint / typecheck, 5. AC → evidência, 6. Observações e limites, Relatório — REC-102: Revogar insert anônimo de leads, 1. Resumo do estado final, 2. Arquivos criados/modificados (+135 more)
+
+### Community 738 - "layer-processor.js"
 Cohesion: 0.14
-Nodes (14): additionalProperties, description, properties, required, type, description, items, type (+6 more)
+Nodes (7): L1GlobalProcessor, LayerProcessor, { loadDomainFile }, path, L4TaskProcessor, LayerProcessor, LayerProcessor
 
-### Community 736 - "properties"
-Cohesion: 0.14
-Nodes (14): type, additionalProperties, properties, type, type, type, type, communication_style (+6 more)
-
-### Community 737 - "pv_mind_context"
-Cohesion: 0.05
-Nodes (39): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução, Criado nesta preparação (+31 more)
-
-### Community 738 - "type"
-Cohesion: 0.18
-Nodes (11): minimum, type, max_iterations, timeout_minutes, type, properties, minimum, type (+3 more)
-
-### Community 739 - "index.js"
-Cohesion: 0.21
-Nodes (11): loadChecks(), applyFixes(), formatJson(), formatText(), STATUS_PREFIX, { applyFixes }, { formatJson }, { formatText } (+3 more)
+### Community 739 - "project-status-loader.js"
+Cohesion: 0.13
+Nodes (14): fsSync, loader, path, yaml, chalk, path, os, path (+6 more)
 
 ### Community 740 - "semantic-merge-engine.js"
 Cohesion: 0.16
 Nodes (10): AutoMerger, ChangeType, ConflictSeverity, EventEmitter, { execSync }, fs, MergeDecision, MergeStrategy (+2 more)
 
-### Community 741 - "WaveExecutor"
-Cohesion: 0.21
-Nodes (3): EventEmitter, _path, WaveExecutor
+### Community 741 - "unified-activation-pipeline.js"
+Cohesion: 0.15
+Nodes (15): { AgentConfigLoader }, ALL_AGENT_IDS, { atomicWriteSync }, _BOOT_TIME, ContextDetector, fsSync, GitConfigDetector, GreetingBuilder (+7 more)
 
-### Community 742 - "code-intel-source.js"
-Cohesion: 0.24
-Nodes (5): _classifyScript(), CodeIntelSource, _detectCategory(), { getClient, isCodeIntelAvailable }, { RegistryLoader }
+### Community 742 - "Design System v3 — Contrato de evolução visual RH Cursos"
+Cohesion: 0.12
+Nodes (17): 1. Escopo e fronteiras, 2. Fontes de verdade e precedência, 3.1 Direção visual alvo, 3.2 Escopo e adoção dos tokens, 3. Contrato de tokens, 4.1 Composição por experiência, 4. Componentes e composição, 5. Invariantes de acessibilidade e interação (+9 more)
 
-### Community 743 - "JSONReporter"
-Cohesion: 0.23
-Nodes (3): { CheckStatus, CheckSeverity }, JSONReporter, SENSITIVE_PATTERNS
+### Community 744 - "EpicExecutor"
+Cohesion: 0.08
+Nodes (12): Epic3Executor, EpicExecutor, fs, path, SPEC_PHASES, Epic6Executor, EpicExecutor, fs (+4 more)
 
-### Community 747 - "type"
-Cohesion: 0.14
-Nodes (14): description, items, type, description, items, type, description, items (+6 more)
+### Community 747 - "Story 22.3 — Shell público da identidade RH"
+Cohesion: 0.12
+Nodes (17): Acceptance Criteria, Alvos previstos para a implementação da story, Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado nesta preparação, Definition of Done, Dependências e fontes (+9 more)
 
-### Community 748 - "properties"
-Cohesion: 0.14
-Nodes (14): description, pattern, type, type, id, performance, subcategory, taskFormat (+6 more)
+### Community 748 - "collector.test.ts"
+Cohesion: 0.22
+Nodes (8): HttpEventSink, RetriableDeliveryError, DeliveryResult, EventSink, NormalizedImapEvent, config, FakeSink, event
 
 ### Community 749 - "PersonalizedOutputFormatter"
 Cohesion: 0.18
 Nodes (4): fs, path, PersonalizedOutputFormatter, yaml
 
-### Community 750 - "modification-validator.js"
-Cohesion: 0.14
-Nodes (11): chalk, fs, path, _yaml, DependencyAnalyzer, path, SecurityChecker, { validateYAML } (+3 more)
+### Community 750 - "js-yaml"
+Cohesion: 0.07
+Nodes (20): AgentConfigCheck, WorkflowDependenciesCheck, chalk, fs, path, _yaml, DependencyAnalyzer, path (+12 more)
+
+### Community 751 - "DependencyAnalyzer"
+Cohesion: 0.12
+Nodes (9): chalk, inquirer, path, DependencyAnalyzer, chalk, fs, inquirer, path (+1 more)
 
 ### Community 752 - "DevContextLoader"
-Cohesion: 0.22
+Cohesion: 0.24
 Nodes (4): CACHE_DIR, DevContextLoader, path, yaml
 
-### Community 753 - "elicitation-engine.js"
-Cohesion: 0.14
-Nodes (11): chalk, ElicitationSessionManager, fs, inquirer, path, SecurityChecker, crypto, fs (+3 more)
+### Community 753 - "AIOX Scripts - Legacy Directory"
+Cohesion: 0.12
+Nodes (14): Active Scripts, AIOX Scripts - Legacy Directory, Configuration, Current Structure, Loading Core Scripts, Loading Development Scripts, Loading Infrastructure Scripts, Loading Legacy Scripts (this directory) (+6 more)
 
 ### Community 754 - "ManifestPreview"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (6): chalk, ComponentPreview, fs, ManifestPreview, path, yaml
 
 ### Community 756 - "Squad Scripts Module"
@@ -4734,8 +4641,8 @@ Cohesion: 0.14
 Nodes (13): Analysis Phase, Dry-Run Mode, Error Codes, Flow, Implementation, *migrate-squad, Migration Detection, Migration Result (+5 more)
 
 ### Community 759 - "test-validation-task.md"
-Cohesion: 0.14
-Nodes (13): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Acceptance Criteria, Error Handling, Execution Modes, Implementation, Metadata (+5 more)
+Cohesion: 0.20
+Nodes (9): Acceptance Criteria, Error Handling, Implementation, Metadata, Performance, Post-Conditions, Pre-Conditions, Purpose (+1 more)
 
 ### Community 760 - "{{COMPONENTNAME}}"
 Cohesion: 0.14
@@ -4749,13 +4656,13 @@ Nodes (13): {{COMPONENTNAME}} Template, Example 1: Basic Usage, Example 2: With 
 Cohesion: 0.14
 Nodes (13): AIOX Workflows, Available Workflows, Best Practices, Configuration Workflows, Creating New Workflows, Development Workflows, Features, IDE Rule Locations (+5 more)
 
-### Community 763 - "properties"
-Cohesion: 0.14
-Nodes (14): description, properties, required, type, format, type, autoClaude, migratedAt (+6 more)
+### Community 763 - "validate-filenames.js"
+Cohesion: 0.16
+Nodes (9): FilenameValidator, fs, isValid, path, PORTUGUESE_TERMS, projectRoot, shouldFix, STANDARD_FILES (+1 more)
 
-### Community 764 - "properties"
-Cohesion: 0.17
-Nodes (12): items, type, type, type, properties, core_principles, focus, identity (+4 more)
+### Community 764 - "telegram-sender.ts"
+Cohesion: 0.19
+Nodes (10): Tasks / Subtasks, errorForResponse(), HttpTelegramSender, isTelegramApiPayload(), retryAfterSeconds(), TelegramApiPayload, TelegramDeliveryDisposition, TelegramDeliveryError (+2 more)
 
 ### Community 767 - "deployment-config-loader.js"
 Cohesion: 0.16
@@ -4783,7 +4690,7 @@ Nodes (13): Anti-patterns to Avoid, Duplicate Coverage Guard, End-to-End Tests, 
 
 ### Community 774 - "stories"
 Cohesion: 0.14
-Nodes (14): required, risks, stories, successCriteria, description, items, type, description (+6 more)
+Nodes (14): description, items, type, required, documentation, sprints, stories, description (+6 more)
 
 ### Community 775 - "userStory"
 Cohesion: 0.14
@@ -4798,8 +4705,8 @@ Cohesion: 0.14
 Nodes (14): Approach A: PRD-First (Recommended if adding very large and complex new features, single or multiple epics or massive changes), Approach A: PRD-First Workflow (Recommended), Approach B: Document-First (Good for Smaller Projects), Approach B: Document-First Workflow, Choose Your Approach, Option A: Full Brownfield Workflow (Recommended for Major Changes), Option B: Quick Enhancement (For Focused Changes), Phase 1: Define Requirements First (+6 more)
 
 ### Community 779 - "command: "npx eslint --fix $FILE 2>/dev/null || true""
-Cohesion: 0.14
-Nodes (13): ARCHITECTURE.md Template (arch focus), command: "npx eslint --fix $FILE 2>/dev/null || true", CONCERNS.md Template (concerns focus), CONVENTIONS.md Template (quality focus), hooks:, hooks:, INTEGRATIONS.md Template (tech focus), - matcher: "Write|Edit" (+5 more)
+Cohesion: 0.25
+Nodes (7): ARCHITECTURE.md Template (arch focus), CONCERNS.md Template (concerns focus), CONVENTIONS.md Template (quality focus), INTEGRATIONS.md Template (tech focus), STACK.md Template (tech focus), STRUCTURE.md Template (arch focus), TESTING.md Template (quality focus)
 
 ### Community 780 - "Step 2: Execute Operation"
 Cohesion: 0.14
@@ -4814,8 +4721,8 @@ Cohesion: 0.14
 Nodes (13): 0. Initialize, 1. Detect Input State, 2. Discovery, 2a. Read Phase Artifacts, 2b. Build Requirement-to-Task Map, 2c. Detect Test Infrastructure, 2d. Cross-Reference, 3. Gap Analysis (+5 more)
 
 ### Community 783 - "Database Specialist Review — Phase 5 Brownfield Discovery"
-Cohesion: 0.14
-Nodes (13): 10. Handoff to Phase 6, 8. Integration with Phase 4 Technical Debt, 9. Phase 5 Conclusion, Appendix B: Testing Recommendations, B.1 RLS Policy Tests (Pseudocode), Database Specialist Review — Phase 5 Brownfield Discovery, Document Metadata, Executive Summary (+5 more)
+Cohesion: 0.13
+Nodes (14): 10. Handoff to Phase 6, 6.1 Monitoring Readiness, 6.2 Backup & Recovery, 6.3 Migration Readiness, 6. Operational Readiness, 8. Integration with Phase 4 Technical Debt, 9. Phase 5 Conclusion, Appendix B: Testing Recommendations (+6 more)
 
 ### Community 784 - "Analise do modelo de dados RH Cursos"
 Cohesion: 0.14
@@ -4837,9 +4744,9 @@ Nodes (13): Accessibility (Task #2), CI/CD Pipeline (Task #9), Confidence Level,
 Cohesion: 0.14
 Nodes (13): Auth Security Audit — EP-11.4, External references reviewed, Findings, PASS-01 — Authorization input uses `app_metadata.role`, PASS-02 — Session cookie is short-lived and rotates before expiry, PASS-03 — Logout is fail-safe locally, Recommendation, Residual risks (+5 more)
 
-### Community 789 - "Story 14.0.2: Specs de Fidelidade por Página"
-Cohesion: 0.07
-Nodes (21): deploymentChecks, localChecks, projectChecks, repositoryChecks, servicesChecks, { BaseCheck, CheckSeverity, CheckDomain }, BranchProtectionCheck, { execSync } (+13 more)
+### Community 789 - "collector.ts"
+Cohesion: 0.23
+Nodes (12): collectorInternals, initialCheckpoint(), nextCheckpoint(), runCollector(), subjectHash(), toEvent(), loadCollectorConfig(), handler() (+4 more)
 
 ### Community 790 - "devops-run-all.mjs"
 Cohesion: 0.15
@@ -4851,23 +4758,23 @@ Nodes (13): Agent Matrix — Complete Command Reference, @aios-master (Orion) �
 
 ### Community 792 - "RegistryProvider"
 Cohesion: 0.03
-Nodes (88): ArrayInput(), ModulesBuilder(), ModuleValue, MultiSelectField(), ArrayList, Modules, MultiSelect, Story (+80 more)
+Nodes (131): metadata, Page(), metadata, Page(), metadata, Page(), Critérios de aceite da épica, Estado real (importante) (+123 more)
 
-### Community 793 - "scripts"
-Cohesion: 0.15
-Nodes (13): type, type, type, type, core, development, infrastructure, legacy (+5 more)
+### Community 793 - "worker-origin-runtime.test.mjs"
+Cohesion: 0.16
+Nodes (6): createOriginRuntime(), fetch(), get(), waitUntil(), OriginRuntime, runtime
 
-### Community 794 - "properties"
-Cohesion: 0.15
-Nodes (13): enum, type, enum, type, enum, type, enum, type (+5 more)
+### Community 794 - "generate-story-index.mjs"
+Cohesion: 0.12
+Nodes (10): active, closedStatuses, counts, files, generatedAt, lines, outputPath, storiesDir (+2 more)
 
-### Community 795 - "project"
-Cohesion: 0.15
-Nodes (13): description, format, type, additionalProperties, description, properties, required, type (+5 more)
+### Community 795 - "Plano de implementação — Identidade RH Cursos nos sites e painéis"
+Cohesion: 0.13
+Nodes (15): 1. Resultado esperado e limite desta entrega, 2. Evidências e precedência, 3.2. Marca, tipografia e conteúdo, 3. Arquitetura proposta, 4. Cobertura de rotas e equivalência de jornadas, 5. Fases, dependências e entregas, 6. Qualidade e evidências obrigatórias, 7. Gates de execução e release (+7 more)
 
-### Community 797 - "HealerManager"
-Cohesion: 0.17
-Nodes (4): BackupManager, { CheckStatus }, HealerManager, HealingTier
+### Community 796 - "Arquitetura de um Time Autônomo de Agentes de IA para Vendas"
+Cohesion: 0.13
+Nodes (14): 11. Memória e knowledge base, 14. Casos reais e benchmarks, 16. Critérios para os níveis de maturidade, 17. Exemplo ponta a ponta: venda consultiva de R$ 180 mil, 18. Dashboard executivo mínimo, 19. Decisões arquiteturais recomendadas, 1. Resumo executivo, 20. Referências principais (+6 more)
 
 ### Community 799 - "ChecklistRunner"
 Cohesion: 0.24
@@ -4875,19 +4782,27 @@ Nodes (4): ChecklistRunner, fs, path, yaml
 
 ### Community 800 - "ConditionEvaluator"
 Cohesion: 0.10
-Nodes (20): 10. Considerações de Performance, 11. Próximos Passos, 12. Resultados do Checklist, 1.1 Metas e Princípios de UX, 1. Introdução, 2. Arquitetura de Informação (escopo de página única), 3. Fluxo do Usuário, 4. Wireframes & Mockups (+12 more)
+Nodes (19): 10. Considerações de Performance, 11. Próximos Passos, 12. Resultados do Checklist, 1.1 Metas e Princípios de UX, 1. Introdução, 2. Arquitetura de Informação (escopo de página única), 3. Fluxo do Usuário, 4. Wireframes & Mockups (+11 more)
 
 ### Community 801 - "ParallelExecutor"
-Cohesion: 0.10
-Nodes (19): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto, Debug Log References, Dev Agent Record (+11 more)
+Cohesion: 0.11
+Nodes (18): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto, Debug Log References, Dev Agent Record (+10 more)
 
-### Community 803 - "properties"
+### Community 803 - "CRM-01 — oportunidades, atividades e visão comercial"
+Cohesion: 0.13
+Nodes (15): Acceptance Criteria, Change Log, Completion Notes, CRM-01 — oportunidades, atividades e visão comercial, Dev Agent Record, Evidence, Executor Assignment, File List (+7 more)
+
+### Community 804 - "SessionContextLoader"
 Cohesion: 0.15
-Nodes (13): description, type, description, format, type, properties, type, addedVersion (+5 more)
+Nodes (6): ContextDetector, fs, path, SESSION_STATE_PATH, SessionContextLoader, SessionContextLoader
 
 ### Community 805 - "security-utils.js"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (6): getObjectDepth(), path, RateLimiter, safePath(), validateJSON(), validatePath()
+
+### Community 806 - "YAMLValidator"
+Cohesion: 0.20
+Nodes (4): fs, validateYAML(), yaml, YAMLValidator
 
 ### Community 807 - "AIOX Knowledge Base"
 Cohesion: 0.15
@@ -4897,8 +4812,12 @@ Nodes (12): AIOX Knowledge Base, Contributing to AIOX-Method, Cost-Effective Doc
 Cohesion: 0.15
 Nodes (13): 1. Agents (`aiox-core/agents/`), 2. Agent Teams (`aiox-core/agent-teams/`), 3. Workflows (`aiox-core/workflows/`), 4. Reusable Resources, Build and Delivery Process, Core Architecture, Dual Environment Architecture, IDE Environment (+5 more)
 
+### Community 809 - "SquadDownloader"
+Cohesion: 0.23
+Nodes (5): DownloaderErrorCodes, https, path, SquadDownloader, SquadDownloaderError
+
 ### Community 810 - "SquadPublisher"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (7): { execSync, spawnSync }, isValidName(), path, PublisherErrorCodes, sanitizeForShell(), SquadPublisher, SquadPublisherError
 
 ### Community 812 - "Task: Build Autonomous"
@@ -4906,8 +4825,8 @@ Cohesion: 0.15
 Nodes (12): Arguments, Error Handling, Events Emitted, Handoff, Integration, Options, Output Example, Purpose (+4 more)
 
 ### Community 813 - "Task: Build Status"
-Cohesion: 0.15
-Nodes (12): All Builds, Arguments, Health Indicators, Integration, Output Example, Purpose, Related Commands, Single Build (+4 more)
+Cohesion: 0.17
+Nodes (11): All Builds, Arguments, Health Indicators, Output Example, Purpose, Related Commands, Single Build, Status Icons (+3 more)
 
 ### Community 814 - "document-project.md"
 Cohesion: 0.15
@@ -4930,12 +4849,12 @@ Cohesion: 0.15
 Nodes (12): 1. Metadata Validation, 2. Required Sections Validation, 3. Content Quality Checks, Error Codes, Fix Story Generation, Flow, Output Example, Parameters (+4 more)
 
 ### Community 819 - "Code Intelligence Integration Pattern"
-Cohesion: 0.15
-Nodes (12): Available Capabilities, Client (primitive — via `getClient()`), Code Intelligence Integration Pattern, Complete Example, Enricher (composite — via `getEnricher()`), Existing Helpers (Reference), Mock Strategy, Partial Results Pattern (+4 more)
+Cohesion: 0.20
+Nodes (9): Code Intelligence Integration Pattern, Complete Example, Existing Helpers (Reference), Mock Strategy, Partial Results Pattern, Pattern Overview, Required Test Scenarios, Test Helper Setup (+1 more)
 
-### Community 821 - "properties"
-Cohesion: 0.15
-Nodes (13): properties, enum, type, type, emoji_frequency, greeting_levels, signature_closing, tone (+5 more)
+### Community 821 - "Decisões"
+Cohesion: 0.14
+Nodes (14): ADR-017 — Identidade visual RH Cursos no site, admin e portais, Consequências, Contexto, D1 — Evoluir a identidade preservando o stack, D2 — Um sistema, composições adequadas ao uso, D3 — Contrato alvo separado do estado implementado, D4 — Migração com escopo e compatibilidade, D5 — Fontes e marca com proveniência (+6 more)
 
 ### Community 822 - "path-analyzer.js"
 Cohesion: 0.26
@@ -4946,28 +4865,28 @@ Cohesion: 0.06
 Nodes (35): Acceptance Criteria, Agent Model Used, Baseline real medido em 2026-07-16, Cenários mínimos, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor (+27 more)
 
 ### Community 825 - "VariableElicitation"
-Cohesion: 0.23
-Nodes (4): createQuestion(), inquirer, mapQuestionType(), VariableElicitation
+Cohesion: 0.14
+Nodes (10): createQuestion(), inquirer, mapQuestionType(), VariableElicitation, path, SUPPORTED_TYPES, { TemplateLoader }, { TemplateRenderer } (+2 more)
 
 ### Community 826 - "TemplateLoader"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (5): parseTemplate(), path, TemplateLoader, validateMetadata(), yaml
 
 ### Community 827 - "TemplateRenderer"
-Cohesion: 0.26
+Cohesion: 0.21
 Nodes (3): Handlebars, registerDefaultHelpers(), TemplateRenderer
 
 ### Community 828 - "required"
 Cohesion: 0.15
-Nodes (13): description, items, type, required, indexes, relatedADRs, rollbackTriggers, description (+5 more)
+Nodes (13): description, items, type, required, description, items, type, indexes (+5 more)
 
-### Community 829 - "required"
-Cohesion: 0.21
-Nodes (8): AdminSettings, AdminUser, getDefaultAdminSettings(), loadAdminSettings(), saveAdminSettings(), AdminSettingsPage(), notificationCopy, SettingsCard()
+### Community 829 - "AdminIntegrated.stories.tsx"
+Cohesion: 0.04
+Nodes (55): Page(), Page(), Page(), Page(), args, stageArg, unknown, AdminBlogEditor() (+47 more)
 
-### Community 830 - "required"
-Cohesion: 0.14
-Nodes (14): description, items, minItems, type, required, acceptanceCriteria, tasks, testing (+6 more)
+### Community 830 - "tasks"
+Cohesion: 0.50
+Nodes (4): tasks, description, items, type
 
 ### Community 831 - "Pull Request"
 Cohesion: 0.15
@@ -4978,12 +4897,12 @@ Cohesion: 0.15
 Nodes (12): {agent-id}, Archetype Selection, COMPLETE AGENT DEFINITION FOLLOWS - NO EXTERNAL FILES NEEDED, Greeting Templates, OUTPUT STANDARDIZATION, PERSONALITY CONFIGURATION GUIDE, Personality Injection Points, Required Structure (FIXED POSITIONS) (+4 more)
 
 ### Community 833 - "statusline-script.js"
-Cohesion: 0.24
-Nodes (12): buildStatusLine(), countMessages(), { execSync }, fmtTokens(), formatModel(), fs, getGitInfo(), os (+4 more)
+Cohesion: 0.10
+Nodes (25): analyzeMissingSections(), colors, fs, main(), migrateTask(), path, sectionTemplates, buildStatusLine() (+17 more)
 
-### Community 834 - "agents"
-Cohesion: 0.15
-Nodes (13): description, items, maxItems, minItems, type, $ref, agents, tasks (+5 more)
+### Community 834 - "Épica 22 — pacote de sign-off humano"
+Cohesion: 0.14
+Nodes (14): A. Identidade e superfícies, B. Acessibilidade manual, C. Performance de campo, D. Fechamento formal, Decisão solicitada, Efeito da aprovação, Evidência atual e persistente, Galeria — administração (+6 more)
 
 ### Community 835 - "Section Templates"
 Cohesion: 0.15
@@ -5026,8 +4945,8 @@ Cohesion: 0.15
 Nodes (13): Agent Matrix — Complete Command Reference, @aios-master (Orion) — Framework Orchestrator, @analyst (Atlas) — Business Analyst / Decoder, @architect (Aria) — Technical Architect / Visionary, @data-engineer (Dara) — Database Specialist, @dev (Dex) — Full Stack Developer / Builder, @devops (Gage) — GitHub Repository Manager / Operator, @pm (Morgan) — Product Manager / Strategist (+5 more)
 
 ### Community 845 - "README.md"
-Cohesion: 0.16
-Nodes (4): API — RH Cursos, Convenções gerais, Fonte de verdade, Índice de endpoints
+Cohesion: 0.12
+Nodes (11): Autoridade, Endpoint canônico, Logout, Renovação, Rotas removidas, Segurança, Sessão SSR — RH Cursos, API — RH Cursos (+3 more)
 
 ### Community 846 - "Story 8.1 — Phase A: Critical UX & Accessibility Fixes (Weeks 1-2)"
 Cohesion: 0.15
@@ -5042,60 +4961,64 @@ Cohesion: 0.14
 Nodes (13): Artefatos de Referência, 📎 Attachments, Change Log, 🔄 **CHECKPOINT — Phase 1 & 2 Complete (50% of story)**, 🤖 CodeRabbit Integration, 📚 Context, ✅ Definition of Done, 📊 Metrics (+5 more)
 
 ### Community 849 - ".mcp.json"
-Cohesion: 0.18
-Nodes (12): CLICKUP_API_KEY, CLICKUP_TEAM_ID, GEMINI_API_KEY, npx, 21st-dev, clickup, context7, nano-banana-pro (+4 more)
+Cohesion: 0.13
+Nodes (15): engines, node, npm, CLICKUP_API_KEY, CLICKUP_TEAM_ID, GEMINI_API_KEY, npx, 21st-dev (+7 more)
 
 ### Community 850 - "check-bundle-size.mjs"
-Cohesion: 0.15
-Nodes (9): CHUNK_BUDGET_KB, chunksDir, files, largest, largestKb, root, TOTAL_BUDGET_KB, totalKb (+1 more)
+Cohesion: 0.08
+Nodes (18): CHUNK_BUDGET_KB, chunksDir, files, largest, largestKb, root, TOTAL_BUDGET_KB, totalKb (+10 more)
 
-### Community 851 - "validate-design-system.mjs"
-Cohesion: 0.33
-Nodes (12): auditArbitraryStyles(), COLORS, __dirname, log(), PROJECT_ROOT, readJsonIfExists(), validate(), validateBorderRadius() (+4 more)
+### Community 851 - "Story 22.1 — Fundação isolada de tema, fontes e portais"
+Cohesion: 0.14
+Nodes (14): Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Definition of Done, Dependências e fontes, Dev Notes, Executor Assignment, Project Structure Notes (+6 more)
 
-### Community 852 - "loading-blocks.stories.tsx"
-Cohesion: 0.19
-Nodes (9): LoadingBlocks(), Default, Grid, Single, Story, Skeleton(), CardPlaceholder, Line (+1 more)
+### Community 852 - "LP Raio-X do eSocial — integração brownfield"
+Cohesion: 0.14
+Nodes (13): Critérios de aceite, Definição de pronto, Dev Agent Record, Escopo e contexto, File List, História e valor, LP Raio-X do eSocial — integração brownfield, QA Results (+5 more)
 
 ### Community 853 - "design-tokens.stories.tsx"
-Cohesion: 0.18
-Nodes (9): tokens, colorGroups, Colors, ComponentExamples, meta, Shadows, SpacingAndShape, Typography (+1 more)
+Cohesion: 0.14
+Nodes (11): tailwindcss, rhV3ThemeSelector, tokens, colorGroups, Colors, ComponentExamples, meta, Shadows (+3 more)
 
-### Community 854 - "cors.ts"
-Cohesion: 0.07
-Nodes (30): Acceptance Criteria, Agent Model Used, Change Log, Como o "sem cache" é garantido e provado, Completion Notes, Contexto e valor, Criado, Debug Log / Verificação (+22 more)
+### Community 854 - "requireServerRole"
+Cohesion: 0.03
+Nodes (105): 1. O que foi construído (infraestrutura de resolução de papel sem cache), 2. Como o "sem cache / papel da fonte" é garantido e provado, 3. O que foi deliberadamente NÃO feito (nenhuma rota real migrada — ativação futura), 4. Por que isso é seguro (nada em produção muda de comportamento), 5. Limitação honesta da decomposição da épica, 6. Verificação (saída fresca), 7. Estado da autoridade e sequência a jusante, Relatório REC-203 — Autorização administrativa resolvida no servidor (papel fresco, sem cache assinado) (+97 more)
 
 ### Community 855 - "auth.ts"
 Cohesion: 0.07
-Nodes (27): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes List, Contexto e diagnóstico confirmado, Criado nesta preparação, Debug Log References (+19 more)
+Nodes (26): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Contexto e diagnóstico confirmado, Criado nesta preparação, Debug Log References, Dependências (+18 more)
 
-### Community 856 - "update-imports.js"
-Cohesion: 0.09
-Nodes (30): analyzeMigrationPlan(), categorizeFile(), detectV2Structure(), formatSize(), fs, { getAllFiles }, MODULE_MAPPING, path (+22 more)
+### Community 856 - "migrate/validate.js"
+Cohesion: 0.21
+Nodes (12): countFiles(), walk(), fs, generateSummary(), { MODULE_MAPPING }, path, runFullValidation(), runLintCheck() (+4 more)
 
 ### Community 857 - "validate.js"
 Cohesion: 0.20
 Nodes (9): ADR-015 — Campos dinâmicos no formulário admin de cursos, Consequências, Contexto, Decisão, Fase 1 — Fonte única de verdade para enums (sem migration), Fase 2 — Categorias dinâmicas do banco, Fase 3 — Múltiplas modalidades reais (com migration), Problemas identificados (+1 more)
 
 ### Community 858 - "index.js"
-Cohesion: 0.26
+Cohesion: 0.23
 Nodes (11): chalk, { Command }, createValidateCommand(), ExitCode, fs, ora, path, runRepair() (+3 more)
 
 ### Community 859 - "getRegistry"
-Cohesion: 0.12
-Nodes (17): Acceptance Criteria, Contexto e valor, Contrato (No Invention — Article IV), Criados, Decisão arquitetural (primeira ativação real de REC-203), Escopo, Executor Assignment, File List (+9 more)
+Cohesion: 0.15
+Nodes (13): Acceptance Criteria, Contexto e valor, Criados, Decisão arquitetural (primeira ativação real de REC-203), Executor Assignment, File List, Limitação de integração CONHECIDA e ACEITÁVEL (decisão consciente, não bug), Modificados (+5 more)
 
-### Community 860 - "metadata"
+### Community 860 - "MailSource"
+Cohesion: 0.15
+Nodes (3): CandidateQuery, MailSource, FakeSource
+
+### Community 861 - "HealthCheck"
 Cohesion: 0.17
-Nodes (12): description, type, additionalProperties, description, properties, required, type, description (+4 more)
+Nodes (5): CheckRegistry, HealerManager, HealthCheck, HealthCheckEngine, ReporterManager
 
-### Community 863 - "manifest-generator.js"
-Cohesion: 0.07
-Nodes (27): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e evidência atual, Criado nesta preparação, Debug Log / Verificação (+19 more)
+### Community 863 - "security-headers.ts"
+Cohesion: 0.04
+Nodes (54): 1.3 Redaction central no logger (Task 3 / AC5), Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e evidência atual, Criado nesta preparação (+46 more)
 
 ### Community 864 - "PermissionMode"
-Cohesion: 0.09
-Nodes (9): OperationGuard, { PermissionMode }, path, PermissionMode, yaml, { OperationGuard }, os, path (+1 more)
+Cohesion: 0.08
+Nodes (18): checkOperation(), createGuard(), cycleMode(), enforcePermission(), getModeBadge(), { OperationGuard }, { PermissionMode }, setMode() (+10 more)
 
 ### Community 865 - "ClickUp Integration Workflow"
 Cohesion: 0.17
@@ -5118,24 +5041,28 @@ Cohesion: 0.17
 Nodes (11): Agent Collaboration, Common Pitfalls, COMPLETE AGENT DEFINITION FOLLOWS - NO EXTERNAL FILES NEEDED, Prerequisites, Quick Commands, Related Agents, squad-creator, 🏗️ Squad Creator Guide (\*guide command) (+3 more)
 
 ### Community 870 - "audit-agent-config.js"
-Cohesion: 0.24
+Cohesion: 0.23
 Nodes (10): AGENTS, ALWAYS_LOADED_SECTIONS, analyzeConfigNeeds(), auditAllAgents(), calculateSavings(), estimateConfigSize(), extractAgentDependencies(), LAZY_LOADABLE_SECTIONS (+2 more)
 
-### Community 872 - "rollback-handler.js"
-Cohesion: 0.17
-Nodes (10): chalk, inquirer, ModificationValidator, path, TransactionManager, chalk, ComponentMetadata, crypto (+2 more)
+### Community 872 - "compilerOptions"
+Cohesion: 0.14
+Nodes (13): compilerOptions, allowImportingTsExtensions, baseUrl, esModuleInterop, module, moduleResolution, noEmit, paths (+5 more)
 
-### Community 874 - "story-manager.js"
+### Community 873 - "SquadMigrator"
 Cohesion: 0.21
-Nodes (8): createStoryInClickUp(), getClickUpTool(), path, saveStoryFile(), { syncStoryToClickUp, detectChanges }, updateFrontmatter(), updateFrontmatterTimestamp(), yaml
+Nodes (5): MigratorErrorCodes, path, SquadMigrator, SquadMigratorError, yaml
+
+### Community 874 - "rollback.js"
+Cohesion: 0.24
+Nodes (12): calculateChecksum(), findLatestBackup(), verifyBackup(), clearMigrationState(), canRollback(), { clearMigrationState }, executeRollback(), { findLatestBackup, verifyBackup, copyFileWithMetadata } (+4 more)
 
 ### Community 875 - "Block: Agent Prompt Template"
 Cohesion: 0.17
 Nodes (11): Block: Agent Prompt Template, Core Template, Error Handling, Files Accessed, Include in Skill File, Input, Notes, Output (+3 more)
 
 ### Community 876 - "Block: Context Loading"
-Cohesion: 0.17
-Nodes (11): Block: Context Loading, Error Handling, Execution Steps, Files Accessed, Include in Task File, Input, Notes, Output (+3 more)
+Cohesion: 0.18
+Nodes (10): Block: Context Loading, Error Handling, Execution Steps, Files Accessed, Include in Task File, Notes, Output, Programmatic Usage (+2 more)
 
 ### Community 877 - "Task: Build (Autonomous)"
 Cohesion: 0.17
@@ -5146,8 +5073,8 @@ Cohesion: 0.17
 Nodes (11): Auto-fix, check-docs-links, CI Integration, Description, Exit Codes, Metadata, Output Example, Related (+3 more)
 
 ### Community 879 - "Task: List Gotchas"
-Cohesion: 0.17
-Nodes (11): Categories, Default List, Integration, Options, Output Example, Purpose, Related Commands, Task: List Gotchas (+3 more)
+Cohesion: 0.18
+Nodes (10): Categories, Default List, Options, Output Example, Purpose, Related Commands, Task: List Gotchas, Usage (+2 more)
 
 ### Community 880 - "Task: IDS Governor Commands"
 Cohesion: 0.17
@@ -5162,16 +5089,20 @@ Cohesion: 0.17
 Nodes (11): Description, Error Handling, Execution Steps, Metadata, Output, Prerequisites, Step 1: Parse Arguments, Step 2: Execute Sync (+3 more)
 
 ### Community 883 - "yolo-toggle"
-Cohesion: 0.17
-Nodes (11): Error Handling, Implementation, Metadata, Process, Purpose, Step 1: Load Current Mode, Step 2: Cycle to Next Mode, Step 3: Save New Mode (+3 more)
+Cohesion: 0.18
+Nodes (10): Error Handling, Implementation, Metadata, Process, Purpose, Step 1: Load Current Mode, Step 2: Cycle to Next Mode, Step 4: Display Confirmation (+2 more)
 
 ### Community 884 - "query-logging-middleware.ts"
-Cohesion: 0.19
-Nodes (6): clearQueryMetrics(), getQueryMetrics(), QueryLogConfig, QueryMetrics, wrapSupabaseWithQueryLogging(), initializeQueryLogging()
+Cohesion: 0.14
+Nodes (15): 1.4 Telemetria de query saneada (Task 4 / AC6), captureMessage(), captureFailedQuery(), captureSlowQuery(), clearQueryMetrics(), getQueryMetrics(), logQueryToConsole(), QueryLogConfig (+7 more)
 
-### Community 886 - "properties"
-Cohesion: 0.17
-Nodes (12): type, type, type, canFixRequest, canReview, maxIterations, qa, reviewPhases (+4 more)
+### Community 886 - "supabase"
+Cohesion: 0.15
+Nodes (13): Input, Step 1: Install Supabase CLI, Step 2: Initialize Supabase Project, Step 3: Create Standard Directories, Step 5: Create Starter Seed Data, Step 6: Start Local Development, Type: Supabase, API.md (+5 more)
+
+### Community 887 - "BranchManager"
+Cohesion: 0.12
+Nodes (8): BranchManager, chalk, GitWrapper, inquirer, path, chalk, { execa }, path
 
 ### Community 888 - "validate.js"
 Cohesion: 0.26
@@ -5182,8 +5113,8 @@ Cohesion: 0.20
 Nodes (8): collectMarkers(), detectInstallationMode(), fs, InstallationMode, isAioxCoreRepository(), LegacyProjectType, ModeDescriptions, path
 
 ### Community 891 - "pm-adapter-factory.js"
-Cohesion: 0.18
-Nodes (9): { ClickUpAdapter }, fs, getPMToolType(), { GitHubProjectsAdapter }, isPMToolConfigured(), { JiraAdapter }, { LocalAdapter }, path (+1 more)
+Cohesion: 0.11
+Nodes (14): pullStoryFromPM(), syncStoryToPM(), LocalAdapter, PM Integration, { ClickUpAdapter }, fs, getPMAdapter(), getPMToolType() (+6 more)
 
 ### Community 892 - "story-worktree-hooks.js"
 Cohesion: 0.36
@@ -5209,9 +5140,9 @@ Nodes (11): Anti-Patterns (Files NOT Allowed at Root), Configuration Files, Dire
 Cohesion: 0.17
 Nodes (11): Buttons, Colors, Forms, METRICS VALIDATION, NEXT STEPS DECISION, OUTPUT VALIDATION, Pattern Audit Checklist, PATTERN DETECTION (+3 more)
 
-### Community 898 - "Design Token Best Practices"
-Cohesion: 0.17
-Nodes (11): Brad says:, Design Token Best Practices, Multi-Format Exports, Naming Conventions, Semantic > Descriptive, Token Categories, Token Organization, Token Usage (+3 more)
+### Community 898 - "DomainDetail.jsx"
+Cohesion: 0.26
+Nodes (6): App(), Header(), DOMAIN_DESCRIPTIONS, DOMAIN_LABELS, DomainDetail(), react-router-dom
 
 ### Community 899 - "Artifact Analysis Report #{{ARTIFACT_ID}}"
 Cohesion: 0.17
@@ -5229,29 +5160,37 @@ Nodes (11): Component Mapping (Old → New), Emergency Rollback (Full System), E
 Cohesion: 0.17
 Nodes (12): 3.1 Form Pattern Consolidation, 3.2 Modal/Dialog Consolidation, 3.3 Navigation Consolidation, 3.4 Remaining Patterns, Goal, Long-Tail Targets, Phase 3: Long-Tail Cleanup, Prerequisites (+4 more)
 
-### Community 903 - "properties"
-Cohesion: 0.17
-Nodes (12): description, type, type, description, properties, type, archetype, communication (+4 more)
+### Community 903 - "Decisões de marca e equivalência — Identidade RH Cursos"
+Cohesion: 0.15
+Nodes (13): 10. Gate G0 e aceite do mesmo conjunto, 11. Critérios de verificação deste registro, 1. Precedência e versão, 2.1 Paleta e linguagem visual, 2. Pacote de marca decidido, 5. Matriz controle → contrato, 6.1 Públicas e autenticação — 16, 6.2 Administração — 13 entrypoints, 11 módulos (+5 more)
 
-### Community 904 - "properties"
-Cohesion: 0.17
-Nodes (12): description, properties, type, description, format, type, autoClaude, migratedAt (+4 more)
+### Community 904 - "Admin RH Cursos — análise UX para protótipo"
+Cohesion: 0.15
+Nodes (12): Admin RH Cursos — análise UX para protótipo, Amostra e navegação de demonstração, Conteúdo, Cursos, Dashboard, Direção operacional, Estrutura comprovada no projeto, Leads (+4 more)
 
-### Community 905 - "squad-design-schema.json"
-Cohesion: 0.17
-Nodes (11): definitions, taskRecommendation, description, examples, $id, required, $schema, required (+3 more)
+### Community 905 - "Release de produção — 27/10/2026"
+Cohesion: 0.15
+Nodes (13): Banco e Edge Functions, Cloudflare Workers, Estado, Estado remoto verificado, G4, G5 e limites, Gates executados, Identidade imutável, Percentuais separados (+5 more)
 
-### Community 906 - "properties"
+### Community 906 - "configure-e2e-supabase.mjs"
 Cohesion: 0.17
-Nodes (12): description, type, description, required, type, properties, analysis, metadata (+4 more)
+Nodes (8): Fontes verificadas, baseEnvPath, configured, keyResult, targetEnvPath, targetRef, upsert(), values
 
-### Community 907 - "type"
-Cohesion: 0.39
-Nodes (12): items, items, items, items, items, maxLength, minLength, pattern (+4 more)
+### Community 907 - "email-imap-collector/src/types.ts"
+Cohesion: 0.23
+Nodes (8): envSchema, parseCollectorSecret(), secretSchema, client, loadCollectorSecret(), CollectorConfig, CollectorSecret, CollectorSummary
 
-### Community 908 - "aiox"
-Cohesion: 0.17
-Nodes (12): description, properties, type, description, pattern, type, aiox, minVersion (+4 more)
+### Community 908 - "update-imports.js"
+Cohesion: 0.27
+Nodes (11): buildPathTransformMap(), fs, getJsFiles(), IMPORT_PATTERNS, { MODULE_MAPPING, categorizeFile }, path, scanFileImports(), transformImportPath() (+3 more)
+
+### Community 909 - "ConfidenceScorer"
+Cohesion: 0.18
+Nodes (5): ConfidenceScorer, createConfidenceScorer(), SCORING_WEIGHTS, getDefaultScorer(), {
+  ConfidenceScorer,
+  createConfidenceScorer,
+  SCORING_WEIGHTS,
+}
 
 ### Community 910 - "output-formatter.js"
 Cohesion: 0.33
@@ -5318,16 +5257,16 @@ Cohesion: 0.17
 Nodes (12): 2.1 Index Effectiveness, 2.2 Query Pattern Analysis, 2.3 Denormalization Validation, 2.4 Query Performance Metrics, 2. Performance Review, Common High-Volume Patterns, Critical Path Queries, Denormalization Summary (+4 more)
 
 ### Community 926 - "Enums"
-Cohesion: 0.17
-Nodes (12): Class Status, Course Level, Course Modality, Course Status, Enrollment Status, Enums, Instructor Status, Lead Status (+4 more)
+Cohesion: 0.06
+Nodes (34): 10. rate_limit_store — Global Rate Limiting, 1. aluno — Students, 2. profiles — User Roles, 3. instrutor — Instructors, 4. curso — Courses, 5. curso_instrutor — Course-Instructor Relationship, 6. turma — Classes/Sections, 7. inscricao — Enrollments (+26 more)
 
-### Community 927 - "Épica 1 — Fundação Visual & Baseline A11y"
+### Community 927 - "source_prototype_sha256"
 Cohesion: 0.17
-Nodes (11): Critérios de aceite da épica, Decisões aplicadas, Gates, Objetivo, Por que primeiro, Stories propostas (para @sm *draft), Story 1.1 — Baseline visual e gates de a11y, Story 1.2 — Tokens semânticos de cor e superfície (+3 more)
+Nodes (11): client_date, files, purpose, source_prototype_sha256, admin.css, admin.html, admin.js, app.js (+3 more)
 
-### Community 928 - "Stories propostas (para @sm *draft)"
+### Community 928 - "UX e arquitetura de informação — protótipo RH Cursos"
 Cohesion: 0.17
-Nodes (11): Critérios de aceite da épica, Estado real (importante), Gates, Objetivo, Stories propostas (para @sm *draft), Story 2.1 — Componente `FormField` reutilizável, Story 2.2 — Aplicar `FormField` a Input, Textarea, Select (público), Story 2.3 — Estados padronizados de Button (+3 more)
+Nodes (11): Catálogo pesquisável e filtrável, Detalhe de curso, Direção, Evidências da experiência atual, Homepage, In company, Interações que demonstram a proposta, Limitações (+3 more)
 
 ### Community 929 - "Stories propostas (para @sm *draft)"
 Cohesion: 0.17
@@ -5350,8 +5289,8 @@ Cohesion: 0.17
 Nodes (11): Acceptance Criteria, Change Log, Contexto, Dev Notes, File List, IN SCOPE, OUT OF SCOPE, Scope (+3 more)
 
 ### Community 934 - "Story EP-9.1: AppStore Refactoring — Courses"
-Cohesion: 0.17
-Nodes (11): Acceptance Criteria, Change Log, Contexto, Dev Notes, File List, IN SCOPE, OUT OF SCOPE, Scope (+3 more)
+Cohesion: 0.15
+Nodes (12): Acceptance Criteria, Change Log, Contexto, Dev Notes, File List, IN SCOPE, OUT OF SCOPE, Scope (+4 more)
 
 ### Community 935 - "Story EP-9.2: AppStore Refactoring — Students & Enrollments"
 Cohesion: 0.17
@@ -5361,45 +5300,45 @@ Nodes (11): Acceptance Criteria, Change Log, Contexto, Dev Notes, File List, IN 
 Cohesion: 0.17
 Nodes (11): Acceptance Criteria, Change Log, Contexto, Dev Notes, File List, IN SCOPE, OUT OF SCOPE, Scope (+3 more)
 
-### Community 937 - "Story: DevOps Local Execution Command"
-Cohesion: 0.17
-Nodes (11): Acceptance Criteria, Contexto, Dev Agent Record, File List, In Scope, Out of Scope, QA Results, Scope (+3 more)
+### Community 937 - "test"
+Cohesion: 0.08
+Nodes (24): test(), Phase 1: Repository Analysis & Validation (2 min), Phase 2: CodeRabbit Free Setup (2 min) 🆓, Phase 3: GitHub Actions Workflow Creation (5 min), Phase 4: Branch Protection Rules (3 min), Phase 5: Documentation & Testing (3 min), Process, Best Practices (+16 more)
 
 ### Community 938 - "Story EP-10.1: Admin Dashboard Optimization"
 Cohesion: 0.17
 Nodes (11): Acceptance Criteria, Change Log, Contexto, Dev Notes, File List, IN SCOPE, OUT OF SCOPE, Scope (+3 more)
 
-### Community 939 - "Story 14.0.3: ADR — Arquitetura do Redesign Trust Keith"
-Cohesion: 0.18
-Nodes (11): 10. rate_limit_store — Global Rate Limiting, 1. aluno — Students, 2. profiles — User Roles, 3. instrutor — Instructors, 4. curso — Courses, 5. curso_instrutor — Course-Instructor Relationship, 6. turma — Classes/Sections, 7. inscricao — Enrollments (+3 more)
+### Community 939 - "Prontidão de permissão e legítimo interesse — reativação comercial"
+Cohesion: 0.17
+Nodes (12): 1. Finalidade, 2. Necessidade, 3. Balanceamento e salvaguardas, Controles existentes que funcionam como salvaguardas, Desqualificadores obrigatórios, Escopo exato da análise, Estado produtivo observado, Evidência mínima para um evento `APPROVED` (+4 more)
 
 ### Community 940 - "verify-workers-deploy.js"
-Cohesion: 0.23
-Nodes (10): apex, canonical, DEFAULT_ATTEMPTS, DEFAULT_DELAY_MS, expectHeader(), fetchWithRetry(), getHeader(), main() (+2 more)
+Cohesion: 0.24
+Nodes (11): apex, canonical, DEFAULT_ATTEMPTS, DEFAULT_DELAY_MS, expectHeader(), fetchWithRetry(), getHeader(), main() (+3 more)
 
 ### Community 941 - "Agent Creation Guide — Complete Schema & Template"
 Cohesion: 0.18
 Nodes (10): Agent Creation Guide — Complete Schema & Template, Complete YAML Schema, Core Agent, Minimal Template (Copy & Fill), Naming Conventions, Registration Steps, Squad Agent, Squad Agent Template (Simplified) (+2 more)
 
 ### Community 942 - "Task Creation Guide — Complete Schema & Template"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (10): Complete Task Schema, Core Task, Minimal Template (Copy & Fill), Naming Conventions, Path Resolution Rules, Registration Steps, Squad Task, Task Creation Guide — Complete Schema & Template (+2 more)
 
 ### Community 943 - "Workflow Creation Guide — Complete Schema & Template"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (11): Complete YAML Schema, Core Workflow, Minimal Template (Copy & Fill), Naming Conventions, Registration Steps, Squad Workflow, Step Types Reference, Template Variable Interpolation (+3 more)
 
 ### Community 944 - "analyze.js"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (4): EventEmitter, _path, { spawn }, SubagentDispatcher
 
-### Community 945 - "execute.js"
-Cohesion: 0.06
-Nodes (31): AAL2 fail-closed — como o "fail-closed" é garantido, Acceptance Criteria, Agent Model Used, Change Log, Completion Notes, Contexto e valor, Criado, D2 — tokens fora do alcance de scripts (+23 more)
+### Community 945 - "session.ts"
+Cohesion: 0.04
+Nodes (73): 1. O que foi implementado, `app/api/auth/ssr-session/route.ts` (novo, aditivo), `src/lib/supabase/session.ts` (novo), `src/__tests__/lib/supabase-ssr-session.test.ts` (novo), `src/lib/supabase/authorize.ts` (novo), 4.1 Arquivos de auth HMAC de produção — INTOCADOS, 4.3 REC-202 — apenas importado/lido, 4.4 Edge Function Deno — fora do escopo (+65 more)
 
-### Community 946 - "properties"
-Cohesion: 0.18
-Nodes (11): type, properties, type, type, additionalProperties, properties, type, async (+3 more)
+### Community 946 - "Auditoria das lacunas para 100% — 27/10/2026"
+Cohesion: 0.17
+Nodes (12): 1. Épica 17 — coerência de dados e conteúdo, 2. Conteúdo de consultoria no admin, 3. Recursos avançados do portal do aluno, 4. Operações do portal do instrutor, Auditoria das lacunas para 100% — 27/10/2026, Estado objetivo, Fechamento técnico reconciliado, Fila de decisões de produto (+4 more)
 
 ### Community 947 - "properties"
 Cohesion: 0.06
@@ -5417,17 +5356,17 @@ Nodes (10): Adaptability Scores, Current Stats, Examples, IDS: Entity Registry F
 Cohesion: 0.20
 Nodes (9): 📋 Acceptance Criteria (AC) da Épica, 📂 Escopo, IN SCOPE (Story 16.1), 🎯 Objetivo, OUT OF SCOPE (não faz parte desta épica), 🔗 Related Documents, 🎬 Stories da Épica, Story 16.1: Remover fallback de dados mock em produção e revisar SSG do catálogo (+1 more)
 
-### Community 952 - "registry-schema.json"
-Cohesion: 0.18
-Nodes (10): definitions, worker, description, $id, required, $schema, title, type (+2 more)
+### Community 952 - "Hotfix: validar limites de texto nas mutações administrativas"
+Cohesion: 0.17
+Nodes (11): Acceptance Criteria, Completion Notes, Contexto, Debug Log, Dev Agent Record, Executor Assignment, File List, Hotfix: validar limites de texto nas mutações administrativas (+3 more)
 
-### Community 953 - "properties"
-Cohesion: 0.18
-Nodes (11): description, pattern, type, description, type, description, type, properties (+3 more)
+### Community 953 - "Story: Fábrica de conteúdo para o blog da RH Cursos"
+Cohesion: 0.17
+Nodes (11): Agent Model Used, Change Log, Completion Notes List, Critérios de aceite, Dev Agent Record, Dev Notes, File List, Status (+3 more)
 
-### Community 954 - "quality-collector.js"
-Cohesion: 0.27
-Nodes (10): BRACKET_ACTIVE_LAYERS, collectQualityMetrics(), _getGrade(), _getGradeLabel(), HOOK_RUBRIC, path, { safeReadJson }, _scoreHook() (+2 more)
+### Community 954 - "Dev Agent Record"
+Cohesion: 0.17
+Nodes (11): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes List, Debug Log References, Dev Agent Record, File List, Status (+3 more)
 
 ### Community 955 - "Tech Presets"
 Cohesion: 0.18
@@ -5466,24 +5405,24 @@ Cohesion: 0.18
 Nodes (10): Agent Collaboration, Common Pitfalls, COMPLETE AGENT DEFINITION FOLLOWS - NO EXTERNAL FILES NEEDED, Prerequisites, Quick Commands, Related Agents, Typical Workflow, ux-design-expert (+2 more)
 
 ### Community 964 - "activation-runtime.js"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (6): activateAgent(), ActivationRuntime, { UnifiedActivationPipeline }, { ActivationRuntime }, generateFallbackGreeting(), generateGreeting()
 
 ### Community 965 - "git-wrapper.js"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (9): chalk, GitWrapper, inquirer, path, chalk, { exec }, execAsync, _path (+1 more)
 
 ### Community 967 - "story-update-hook.js"
-Cohesion: 0.29
-Nodes (9): detectChanges(), extractFileList(), extractSection(), extractStatus(), extractTasks(), generateChangelog(), hasChanges(), { updateTaskDescription, updateStoryStatus, addTaskComment } (+1 more)
+Cohesion: 0.15
+Nodes (17): createStoryInClickUp(), getClickUpTool(), path, saveStoryFile(), { syncStoryToClickUp, detectChanges }, updateFrontmatter(), updateFrontmatterTimestamp(), yaml (+9 more)
 
 ### Community 968 - "Task: Add Gotcha"
 Cohesion: 0.18
 Nodes (10): Arguments, Examples, Integration, Options, Output Example, Purpose, Related Commands, Task: Add Gotcha (+2 more)
 
 ### Community 969 - "ids-query.md"
-Cohesion: 0.18
-Nodes (10): CLI Usage, Decision Interpretation, Metadata, Output Structure, Pre-Conditions, Programmatic Usage (Agent Context), Purpose, Related Commands (+2 more)
+Cohesion: 0.20
+Nodes (9): CLI Usage, Decision Interpretation, Metadata, Output Structure, Pre-Conditions, Programmatic Usage (Agent Context), Purpose, Related Commands (+1 more)
 
 ### Community 970 - "Task: Update AIOX Framework"
 Cohesion: 0.18
@@ -5493,21 +5432,21 @@ Nodes (10): Changelog, Error Handling, How It Works, Protected Files (NEVER over
 Cohesion: 0.18
 Nodes (10): AI Providers, Architecture, Basic Usage, Check Provider Status, Configuration, Direct Provider Access, Epic Reference, Provider Comparison (+2 more)
 
-### Community 972 - "worktree"
-Cohesion: 0.18
-Nodes (11): type, format, type, type, branch, createdAt, path, worktree (+3 more)
+### Community 972 - "public-edge-security.test.ts"
+Cohesion: 0.21
+Nodes (6): clientIp(), load(), loadEnrollmentHandler(), mocks, read(), root
 
-### Community 973 - "properties"
-Cohesion: 0.18
-Nodes (11): properties, type, type, enum, type, errorHandling, escalateTo, onFailure (+3 more)
+### Community 973 - "execute.js"
+Cohesion: 0.25
+Nodes (9): copyFileWithMetadata(), { copyFileWithMetadata }, createModuleDirectories(), executeMigration(), fs, migrateModule(), { MODULE_MAPPING }, path (+1 more)
 
 ### Community 975 - "brownfield-analyzer.js"
 Cohesion: 0.29
 Nodes (9): analyzeCodeStandards(), analyzeDirectoryStructure(), analyzeProject(), analyzeTechStack(), analyzeWorkflows(), fs, generateRecommendations(), generateSummary() (+1 more)
 
 ### Community 976 - "project-status-loader.js"
-Cohesion: 0.10
-Nodes (10): ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState, Default, MultipleErrorBoundaries, Story, WithCustomFallback, WithError (+2 more)
+Cohesion: 0.08
+Nodes (21): Error(), ErrorFallback(), ErrorFallbackProps, Custom, Default, meta, Story, WithReset (+13 more)
 
 ### Community 978 - "properties"
 Cohesion: 0.18
@@ -5533,13 +5472,13 @@ Nodes (11): 1.1 Token System Deployment, 1.2 Existing CSS Token Migration (Autom
 Cohesion: 0.18
 Nodes (11): 4.1 CI/CD Pattern Validation, 4.2 Legacy Component Deprecation, 4.3 Documentation & Training, 4.4 Monitoring & Metrics, Goal, Phase 4: Enforcement, Prerequisites, Risk Assessment (+3 more)
 
-### Community 984 - "properties"
-Cohesion: 0.18
-Nodes (11): items, type, items, type, properties, type, allowed_operations, blocked_operations (+3 more)
+### Community 984 - "ide-sync/validator.js"
+Cohesion: 0.25
+Nodes (9): getRedirectFilenames(), crypto, fs, { getRedirectFilenames }, hashContent(), path, readFileIfExists(), validateAllIdes() (+1 more)
 
-### Community 985 - "properties"
-Cohesion: 0.18
-Nodes (11): properties, type, dependencies, python, squads, description, items, type (+3 more)
+### Community 985 - "improvement-validator.js"
+Cohesion: 0.20
+Nodes (7): chalk, crypto, DependencyManager, path, SecurityChecker, path, yaml
 
 ### Community 986 - "Instalação e Configuração Inicial"
 Cohesion: 0.18
@@ -5614,7 +5553,7 @@ Cohesion: 0.18
 Nodes (10): hooks, PostToolUse, PreToolUse, SessionStart, language, permissions, additionalDirectories, allow (+2 more)
 
 ### Community 1004 - "Agent Creation Guide — Complete Schema & Template"
-Cohesion: 0.18
+Cohesion: 0.12
 Nodes (10): Agent Creation Guide — Complete Schema & Template, Complete YAML Schema, Core Agent, Minimal Template (Copy & Fill), Naming Conventions, Registration Steps, Squad Agent, Squad Agent Template (Simplified) (+2 more)
 
 ### Community 1005 - "Task Creation Guide — Complete Schema & Template"
@@ -5666,48 +5605,48 @@ Cohesion: 0.18
 Nodes (11): 3.1 Public Pages Refactoring (5 dias), 3.2 Admin Pages Refactoring (2 dias), 4.1 Unit & Integration Tests, 4.2 Type Safety, 4.3 Code Quality, 4.4 Visual Review (Desktop / Tablet / Mobile), 4.5 Accessibility Audit, 4.6 Performance Check (+3 more)
 
 ### Community 1018 - "package.json"
-Cohesion: 0.18
-Nodes (10): engines, node, name, overrides, js-yaml, tmp, uuid, private (+2 more)
+Cohesion: 0.03
+Nodes (72): eslintConfig, engines, node, eslint, react, react-dom, recharts, @supabase/supabase-js (+64 more)
 
-### Community 1019 - "check-css-budget.mjs"
-Cohesion: 0.18
-Nodes (7): chunksDir, files, largest, rawBudget, rawKb, root, totalKb
+### Community 1019 - ".review"
+Cohesion: 0.24
+Nodes (6): AIReviewer, Arquitetura editorial do blog, Conteúdo e histórico, Fluxo de publicação, Segurança, Testar localmente
 
 ### Community 1020 - "purge-gate.mjs"
-Cohesion: 0.22
+Cohesion: 0.18
 Nodes (10): blockers, CODE_EXT, files, pkg, ROOT, SCAN_DIRS, SKIP_DIRS, walk() (+2 more)
 
-### Community 1021 - "visual-test-design-system.js"
-Cohesion: 0.20
-Nodes (10): ACTUAL_DIR, BASELINES_DIR, DESIGN_TOKENS, DIFF_DIR, __dirname, ensureDirectories(), __filename, REPORT_DIR (+2 more)
+### Community 1021 - "components/index.js"
+Cohesion: 0.29
+Nodes (5): TIER_LABELS, SEVERITY_CONFIG, STATUS_CONFIG, StatusBadge(), TechDebtList()
 
 ### Community 1023 - "Synkra AIOX Development Rules for Codex"
 Cohesion: 0.20
 Nodes (9): AIOX Framework Structure, Code Intelligence, Comandos, Constitution, Core Framework Understanding, Framework vs Project Boundary, Graph Dashboard, Rules System (+1 more)
 
-### Community 1024 - "search-semantic.js"
-Cohesion: 0.16
-Nodes (7): chalk, execa, path, WorktreeManager, os, path, WorktreeManager
-
-### Community 1025 - "validation"
-Cohesion: 0.20
-Nodes (10): type, type, fail_on_drift, fail_on_orphaned, strict_mode, validation, type, additionalProperties (+2 more)
+### Community 1025 - "Gate de decisão para conclusão formal em 100% — 28/10/2026"
+Cohesion: 0.18
+Nodes (10): Conteúdo público de consultoria, Estado verificável antes da decisão, Gate de decisão para conclusão formal em 100% — 28/10/2026, Pacote recomendado de decisões de produto, Pacote recomendado de sign-off da Épica 22, Portal do aluno, Portal do instrutor, Resposta mínima que libera o trabalho (+2 more)
 
 ### Community 1026 - "stats-renderer.js"
-Cohesion: 0.12
-Nodes (17): Acceptance Criteria, Contexto e valor, Escopo, Executor Assignment, Ferramenta de auditoria, File List, Fora do escopo, Incluído (+9 more)
+Cohesion: 0.08
+Nodes (22): 1. Objetivo, 2. Método, 4. Alterações de código, 5. Verificação, 6. Confirmação de escopo (auth intocado), 7. Pendências / limitações, Relatório REC-308 — Corrigir acessibilidade crítica, Acceptance Criteria (+14 more)
 
-### Community 1027 - "ManifestValidator"
-Cohesion: 0.21
-Nodes (4): ManifestValidator, parseCSV(), parseCSVContent(), path
+### Community 1027 - "LP Raio-X — contraste e legibilidade"
+Cohesion: 0.18
+Nodes (10): Critérios de aceite, Dev Agent Record, Escopo e origem, File List, História, LP Raio-X — contraste e legibilidade, QA Results, Riscos e reversão (+2 more)
 
 ### Community 1028 - "DataLifecycleManager"
-Cohesion: 0.18
-Nodes (10): 📋 Acceptance Criteria (AC) da Épica, 📂 Escopo, IN SCOPE (Fase 1 / Story 15.1), 🎯 Objetivo, OUT OF SCOPE (fases futuras — 15.2+), 🔗 Related Documents, 🎬 Stories da Épica, Stories em execução (+2 more)
+Cohesion: 0.20
+Nodes (9): 📋 Acceptance Criteria (AC) da Épica, 📂 Escopo, 🎯 Objetivo, OUT OF SCOPE (fases futuras — 15.2+), 🔗 Related Documents, Stories concluídas, 🎬 Stories da Épica, Story 15.1: Admin Dashboard — Fidelidade Total (Trust Keith) (+1 more)
 
 ### Community 1029 - "executor-assignment.js"
 Cohesion: 0.24
 Nodes (5): assignExecutor(), assignExecutorFromContent(), DEFAULT_ASSIGNMENT, detectStoryType(), EXECUTOR_ASSIGNMENT_TABLE
+
+### Community 1030 - "Epic4Executor"
+Cohesion: 0.18
+Nodes (4): Epic4Executor, EpicExecutor, fs, path
 
 ### Community 1031 - "ContextDetector"
 Cohesion: 0.14
@@ -5750,8 +5689,12 @@ Cohesion: 0.24
 Nodes (9): AGENT_MAPPINGS, _AGENTS_DIR, determineAgent(), fs, GENERIC_TASK_MAPPINGS, main(), path, processTaskFile() (+1 more)
 
 ### Community 1041 - "issue-triage.js"
-Cohesion: 0.33
-Nodes (9): applyLabels(), args, { execSync }, generateReport(), gh(), listUntriaged(), VALID_AREAS, VALID_PRIORITIES (+1 more)
+Cohesion: 0.14
+Nodes (15): applyLabels(), args, { execSync }, generateReport(), gh(), listUntriaged(), VALID_AREAS, VALID_PRIORITIES (+7 more)
+
+### Community 1042 - "compilerOptions"
+Cohesion: 0.18
+Nodes (10): compilerOptions, esModuleInterop, module, moduleResolution, noEmit, skipLibCheck, strict, target (+2 more)
 
 ### Community 1043 - "story-index-generator.js"
 Cohesion: 0.31
@@ -5769,45 +5712,49 @@ Nodes (9): Category 1: Setup, Category 2: Implementation, Category 3: Validation
 Cohesion: 0.20
 Nodes (9): Agent YAML Extraction, Hybrid Resolution Order, Notes, Path Resolution by Context, Resolution Rules, Subagent Step Prompt Template, Task Content Extraction, Template (+1 more)
 
-### Community 1047 - "CloudRunAdapter"
-Cohesion: 0.24
-Nodes (3): CloudRunAdapter, EventEmitter, { execSync, execFileSync }
+### Community 1047 - "gemini-extensions/index.js"
+Cohesion: 0.09
+Nodes (13): CloudRunAdapter, EventEmitter, { execSync, execFileSync }, { CloudRunAdapter }, getExtensionStatus(), { SecurityAdapter, Severity }, { SupabaseAdapter }, { WorkspaceAdapter } (+5 more)
 
 ### Community 1048 - "WorkspaceAdapter"
 Cohesion: 0.06
-Nodes (36): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado na implementação, Criado nesta preparação (+28 more)
+Nodes (32): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Contexto e valor, Criado na implementação, Criado nesta preparação, Dependências, Dev Notes (+24 more)
 
-### Community 1049 - "properties"
+### Community 1049 - "quality-gate-manager.js"
 Cohesion: 0.20
-Nodes (10): type, type, type, description, properties, type, canCaptureInsights, canDocumentGotchas (+2 more)
+Nodes (8): path, { HumanReviewOrchestrator }, { Layer1PreCommit }, { Layer2PRAutomation }, { Layer3HumanReview }, { NotificationManager }, path, yaml
 
-### Community 1050 - "worktree"
-Cohesion: 0.20
-Nodes (10): type, type, type, canCleanup, canCreate, canMerge, worktree, description (+2 more)
+### Community 1050 - "formatReport"
+Cohesion: 0.38
+Nodes (9): _bracketNeedsMemory(), _collectGaps(), _extractAgentId(), _formatConsistencySection(), _formatOutputSection(), _formatQualitySection(), _formatRelevanceSection(), formatReport() (+1 more)
 
 ### Community 1051 - "atomic-layer-classifier.js"
 Cohesion: 0.24
 Nodes (8): ATOMIC_CLASSIFICATIONS, CLASSIFICATION_MAP, classifyTask(), fs, main(), path, processTaskFile(), TASKS_DIR
 
 ### Community 1052 - "transaction-manager.js"
-Cohesion: 0.15
-Nodes (12): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Contexto observado, Dev Notes, Executor Assignment, Referências relevantes, Status (+4 more)
+Cohesion: 0.18
+Nodes (10): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Dev Notes, Executor Assignment, Referências relevantes, Status, Story (+2 more)
 
 ### Community 1053 - "performance-and-error-resolver.js"
 Cohesion: 0.27
 Nodes (9): determineErrorStrategy(), ERROR_STRATEGIES, extractAtomicLayer(), fs, main(), path, PERFORMANCE_BY_LAYER, processTaskFile() (+1 more)
+
+### Community 1054 - "TemplateValidator"
+Cohesion: 0.19
+Nodes (5): fs, path, TemplateEngine, TemplateValidator, yaml
 
 ### Community 1055 - "validate-codex-integration.js"
 Cohesion: 0.33
 Nodes (9): countMarkdownFiles(), countSkillFiles(), formatHumanReport(), fs, getDefaultOptions(), main(), parseArgs(), path (+1 more)
 
 ### Community 1056 - "validate-gemini-integration.js"
-Cohesion: 0.31
-Nodes (9): countMarkdownFiles(), formatHumanReport(), fs, getDefaultOptions(), main(), parseArgs(), path, validateGeminiIntegration() (+1 more)
+Cohesion: 0.36
+Nodes (8): countMarkdownFiles(), formatHumanReport(), fs, getDefaultOptions(), main(), parseArgs(), path, validateGeminiIntegration()
 
-### Community 1057 - "validate-user-profile.js"
-Cohesion: 0.25
-Nodes (6): { CloudRunAdapter }, { SecurityAdapter, Severity }, { SupabaseAdapter }, { WorkspaceAdapter }, { execSync }, Severity
+### Community 1057 - "decision-recorder.js"
+Cohesion: 0.20
+Nodes (8): { DecisionContext }, { generateDecisionLog }, _path, recordDecision(), trackFile(), trackTest(), updateMetrics(), yaml
 
 ### Community 1058 - "The Five Levels"
 Cohesion: 0.20
@@ -5834,19 +5781,15 @@ Cohesion: 0.20
 Nodes (10): items, type, items, type, inScope, outOfScope, scope, description (+2 more)
 
 ### Community 1064 - "items"
-Cohesion: 0.20
-Nodes (10): description, items, type, required, files, steps, items, description (+2 more)
+Cohesion: 0.22
+Nodes (9): description, items, type, required, files, steps, description, items (+1 more)
 
 ### Community 1065 - "Synkra AIOX Development Rules for Claude Code"
 Cohesion: 0.20
 Nodes (9): AIOX Framework Structure, Code Intelligence, Comandos, Constitution, Core Framework Understanding, Framework vs Project Boundary, Graph Dashboard, Rules System (+1 more)
 
-### Community 1066 - "command-execution-hook.js"
-Cohesion: 0.29
-Nodes (8): determineSessionType(), getCurrentSession(), loadSession(), path, saveSession(), SESSION_DIR, SESSION_FILE, updateSessionAfterCommand()
-
 ### Community 1067 - "wave-analyzer.js"
-Cohesion: 0.31
+Cohesion: 0.36
 Nodes (5): analyzeWaves(), CircularDependencyError, createWaveAnalyzer(), DEFAULT_TASK_DURATIONS, {
   WaveAnalyzer,
   CircularDependencyError,
@@ -5863,9 +5806,9 @@ Nodes (9): Dimension 1: Copywriting, Dimension 2: Visuals, Dimension 3: Color, D
 Cohesion: 0.20
 Nodes (9): AIOX Framework Structure, Code Intelligence, Comandos, Constitution, Core Framework Understanding, Framework vs Project Boundary, Graph Dashboard, Rules System (+1 more)
 
-### Community 1071 - "intel.md"
+### Community 1071 - "Épica 21 — Valor Pós-Inscrição: Quick Wins (Onda A)"
 Cohesion: 0.20
-Nodes (9): Anti-Patterns, Step 0 -- Banner, Step 1 -- Config Gate, Step 2 -- Parse Argument, Step 2a -- Query, Step 2b -- Status, Step 2c -- Diff, Step 3 -- Refresh (Agent Spawn) (+1 more)
+Nodes (10): 📋 Acceptance Criteria (AC) da Épica, 🔗 Decisões e Bloqueios Registrados (respostas às perguntas do §8 do brainstorm), 📂 Escopo, IN SCOPE, 📈 Métricas de Sucesso, 🎯 Objetivo, OUT OF SCOPE, 📝 Referências (+2 more)
 
 ### Community 1072 - "git-integration.md"
 Cohesion: 0.20
@@ -5916,12 +5859,12 @@ Cohesion: 0.20
 Nodes (9): 🎯 5-Lane Parallel Execution, 📈 Expected Impact, Global Gate, 📊 Lane Assignments (10 Roadmap Items), 🚀 Launch Status, Next Step: Launch 5 Agents in Parallel, Per Agent, Roadmap Execution — Executive Summary (+1 more)
 
 ### Community 1084 - "RH Cursos Brownfield Enhancement PRD"
-Cohesion: 0.20
-Nodes (10): Compatibility Requirements, Epic and Story Structure, Epic Approach, Estado real do portfólio e rastreabilidade canônica (2026-07-19), Functional, Non Functional, Requirements, RH Cursos Brownfield Enhancement PRD (+2 more)
+Cohesion: 0.25
+Nodes (7): Epic and Story Structure, Epic Approach, Estado real do portfólio e rastreabilidade canônica (2026-08-12), RH Cursos Brownfield Enhancement PRD, Risk Assessment and Mitigation, Technical Constraints and Integration Requirements, Validação da implementação — 2026-08-12
 
 ### Community 1085 - "Epic 1: RH Cursos Platform Repositioning and Role-Based Experience Activation"
-Cohesion: 0.11
-Nodes (19): Acceptance Criteria, Acceptance Criteria, Acceptance Criteria, Acceptance Criteria, Acceptance Criteria, Acceptance Criteria, Epic 1: RH Cursos Platform Repositioning and Role-Based Experience Activation, Integration Verification (+11 more)
+Cohesion: 0.20
+Nodes (10): Acceptance Criteria, Acceptance Criteria, Acceptance Criteria, Epic 1: RH Cursos Platform Repositioning and Role-Based Experience Activation, Integration Verification, Integration Verification, Integration Verification, Story 1.1 Public Positioning and Journey Clarity (+2 more)
 
 ### Community 1086 - "Critique — Épico 7 "Executive Precision" (Spec Pipeline, Fase 5)"
 Cohesion: 0.20
@@ -5939,24 +5882,28 @@ Nodes (9): Best Practices, File Naming Convention, File Size & Repository Growth
 Cohesion: 0.14
 Nodes (13): Acceptance Criteria, Change Log, Change Log (execucao), Complexity Estimate, Dependencies, Epic, Executor Assignment, File List (+5 more)
 
-### Community 1091 - "squads"
-Cohesion: 0.22
-Nodes (9): type, auto_load, squads, template_location, additionalProperties, description, properties, type (+1 more)
+### Community 1091 - "Linha do tempo de interações de e-mail — runbook"
+Cohesion: 0.20
+Nodes (9): Amazon SES, Coletor AWS, Descadastro, Escopo desta entrega, Estado operacional em 17 de setembro de 2026, Linha do tempo de interações de e-mail — runbook, Locaweb IMAP, Ordem de entrega ao DevOps (+1 more)
+
+### Community 1093 - "Story REC-412: Isolar E2E com escrita no CI"
+Cohesion: 0.20
+Nodes (9): Acceptance Criteria, Arquivos alterados, Contexto, Escopo e segurança, Reconciliação remota — 27/10/2026, Status, Story REC-412: Isolar E2E com escrita no CI, Tasks (+1 more)
 
 ### Community 1094 - "environment-vars.js"
 Cohesion: 0.18
 Nodes (7): AGENT_PRIORITIES, generateReport(), getStatistics(), path, PERFORMANCE_TARGETS, performanceData, savePerformanceData()
 
-### Community 1096 - "G4DevContextGate"
-Cohesion: 0.25
-Nodes (3): G4DevContextGate, path, { VerificationGate }
+### Community 1096 - "Dev Agent Record"
+Cohesion: 0.20
+Nodes (9): Change Log, Completion Notes, Contexto, Critérios de aceite, Debug Log, Dev Agent Record, File List, Hotfix — busca pública e datas de turmas (+1 more)
 
 ### Community 1099 - "relevance-matrix.js"
 Cohesion: 0.21
 Nodes (4): fs, path, SubagentPromptBuilder, yaml
 
 ### Community 1100 - "l7-star-command.js"
-Cohesion: 0.28
+Cohesion: 0.31
 Nodes (4): L7StarCommandProcessor, LayerProcessor, { loadDomainFile }, path
 
 ### Community 1101 - "generate-constitution.js"
@@ -5983,9 +5930,9 @@ Nodes (8): Active Patterns, Archived, Git Rules, Key Patterns, Project Structure
 Cohesion: 0.22
 Nodes (8): Active Patterns, Archived, Design Conventions, Git Rules, Key Patterns, Project Structure, Promotion Candidates, UX Design Expert Agent Memory (Uma)
 
-### Community 1107 - "commit-message-generator.js"
-Cohesion: 0.22
-Nodes (7): { _createHash }, DiffGenerator, ModificationValidator, yaml, chalk, diffLib, yaml
+### Community 1107 - "development/scripts/conflict-resolver.js"
+Cohesion: 0.12
+Nodes (13): { _createHash }, DiffGenerator, ModificationValidator, yaml, chalk, _diffLib, GitWrapper, inquirer (+5 more)
 
 ### Community 1108 - "validate-task-v2.js"
 Cohesion: 0.33
@@ -5997,43 +5944,47 @@ Nodes (9): 1. Confirm Rollback, 2. Pre-Rollback Safety Checks, 3. Validate Rollb
 
 ### Community 1110 - "[Project Name] Brownfield Architecture Document"
 Cohesion: 0.22
-Nodes (9): Build and Deployment Process, Critical Technical Debt, Development and Deployment, Local Development Setup, Notes, [Project Name] Brownfield Architecture Document, Success Criteria, Technical Debt and Known Issues (+1 more)
+Nodes (9): Build and Deployment Process, Current Test Coverage, Development and Deployment, Local Development Setup, Notes, [Project Name] Brownfield Architecture Document, Running Tests, Success Criteria (+1 more)
+
+### Community 1111 - "Story: Dados estruturados de eventos na agenda pública"
+Cohesion: 0.20
+Nodes (10): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes List, Dev Agent Record, File List, Status, Story (+2 more)
 
 ### Community 1112 - "PolicySync"
 Cohesion: 0.25
 Nodes (3): fs, path, PolicySync
 
-### Community 1113 - "SecurityAdapter"
-Cohesion: 0.06
-Nodes (36): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução, Criado nesta preparação (+28 more)
+### Community 1113 - "authenticated"
+Cohesion: 0.02
+Nodes (114): 1. `set_updated_at()` — Update Timestamp Trigger, 2. `handle_new_user()` — Auto-create Profile, 3. `is_admin()` — Check Admin Role, 4. `registrar_inscricao_publica()` — Public Enrollment, 5. `sync_turma_status()` — Auto-update Class Status, 6. `validate_avaliacao_turma()` — Consistency Check, 7. `sync_curso_rating()` — Recalculate Course Rating, 8. `sync_curso_total_alunos()` — Maintain Student Counter (+106 more)
 
 ### Community 1114 - "properties"
 Cohesion: 0.04
 Nodes (45): Acceptance Criteria, Agent Model Used, Alinhamento de estrutura, Arquitetura e ferramentas confirmadas, Autoridade e separação de responsabilidades, Banco local, Change Log, Code Quality Assessment (+37 more)
 
-### Community 1115 - "properties"
-Cohesion: 0.22
-Nodes (9): description, properties, type, plan, totalPhases, totalSubtasks, type, minimum (+1 more)
+### Community 1115 - "Story: Expandir conteúdo SEO de cursos e corrigir títulos públicos"
+Cohesion: 0.20
+Nodes (10): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes List, Dev Agent Record, File List, Status, Story (+2 more)
 
-### Community 1116 - "artifacts"
-Cohesion: 0.22
-Nodes (9): description, items, type, properties, artifacts, tasks, description, items (+1 more)
+### Community 1116 - "Retirada do consentimento de métricas vale na hora"
+Cohesion: 0.20
+Nodes (9): Critérios de aceite, File List, História, Observações, Origem, Resultados, Retirada do consentimento de métricas vale na hora, Revisão (+1 more)
 
-### Community 1117 - "validation"
-Cohesion: 0.22
-Nodes (9): rules, schema, validation, items, type, type, description, properties (+1 more)
+### Community 1117 - "image-size/index.js"
+Cohesion: 0.47
+Nodes (9): dimensions(), imageSize(), jpegDimensions(), readInt32LE(), readUInt32BE(), readUInt32LE(), svgDimensions(), toBytes() (+1 more)
 
-### Community 1118 - "install-llm-routing.js"
-Cohesion: 0.31
-Nodes (7): fs, getInstallDir(), installLLMRouting(), isLLMRoutingInstalled(), os, path, updateClaudeConfig()
+### Community 1118 - "decision-log-generator.js"
+Cohesion: 0.39
+Nodes (8): calculateDuration(), formatDuration(), generateDecisionLog(), generateDecisionsList(), generateFilesList(), generateRollbackFilesList(), generateTestsList(), path
 
 ### Community 1119 - "peerDependenciesMeta"
 Cohesion: 0.22
 Nodes (9): optional, optional, optional, optional, peerDependenciesMeta, @aiox-fullstack/memory, @aiox-fullstack/performance, @aiox-fullstack/security (+1 more)
 
 ### Community 1120 - "exports"
-Cohesion: 0.22
-Nodes (9): exports, ./docs, ./elicitation, ./tasks, ./templates, ./utils, import, require (+1 more)
+Cohesion: 0.33
+Nodes (6): exports, ./docs, ./elicitation, ./tasks, ./templates, ./utils
 
 ### Community 1121 - "Story Draft Checklist"
 Cohesion: 0.22
@@ -6055,25 +6006,25 @@ Nodes (9): Goal, High-Impact Targets, Metrics to Track, Pattern Priority List, P
 Cohesion: 0.22
 Nodes (8): AIOX Health Dashboard, Data Source, Features, Integration, Project Structure, Quick Start, Related, Styling
 
-### Community 1126 - "O Agente @github-devops"
+### Community 1126 - "infrastructure/scripts/code-quality-improver.js"
 Cohesion: 0.22
-Nodes (9): Configuração do GitHub Actions, Criando Pull Requests, Design Repository-Agnostic, Git Hook Enforcement, O Agente @github-devops, Por Que Isso Importa, Repository Integrity e GitHub DevOps Agent, Usando @github-devops (+1 more)
+Nodes (5): chalk, { ESLint }, jscodeshift, path, prettier
 
 ### Community 1127 - "workflow-registry.js"
-Cohesion: 0.25
+Cohesion: 0.22
 Nodes (7): createWorkflowRegistry(), DEFAULT_PATTERNS_PATH, fs, path, yaml, path, {
   WorkflowRegistry,
   createWorkflowRegistry,
   DEFAULT_CACHE_TTL,
 }
 
-### Community 1128 - "debug.md"
+### Community 1128 - "GSD Command Reference"
 Cohesion: 0.22
-Nodes (8): 0. Initialize Context, 1a. LIST subcommand, 1b. STATUS subcommand, 1c. CONTINUE subcommand, 1d. Check Active Sessions (SUBCMD=debug), 2. Gather Symptoms (if new issue, SUBCMD=debug), 3. Initial Session Setup (new session), 4. Session Management (delegated to gsd-debug-session-manager)
+Nodes (8): Common Workflows, Files & Structure, Getting Help, GSD Command Reference, Planning Configuration, Quick Start, Staying Updated, Workflow Modes
 
 ### Community 1129 - "graphify.md"
-Cohesion: 0.22
-Nodes (8): Anti-Patterns, Step 0 -- Banner, Step 1 -- Config Gate, Step 2 -- Parse Argument, Step 2a -- Query, Step 2b -- Status, Step 2c -- Diff, Step 3 -- Build (Agent Spawn)
+Cohesion: 0.40
+Nodes (4): Anti-Patterns, Step 0 -- Banner, Step 1 -- Config Gate, Step 3 -- Build (Agent Spawn)
 
 ### Community 1130 - "Gate Types"
 Cohesion: 0.22
@@ -6139,25 +6090,25 @@ Nodes (9): 5a: Build, 5b: Bundle Size Check, 5c: Lighthouse CI, Lane 1: Static C
 Cohesion: 0.22
 Nodes (8): Artefatos de Referência (custom-1.1 COMPLETE), Change Log, 📚 Context, ✅ Definition of Done, 🎯 Objetivo, Pages to Refactor, 📋 Story Statement, 📅 Timeline & Story Points
 
-### Community 1146 - "📋 Story Backlog"
-Cohesion: 0.22
-Nodes (8): [1.1-F1] Registrar estimativa de complexidade (sizing) da Story 1.1, [1.2-F1] Admin CRUD para conteúdo da página de consultoria (FR9 diferido), ✅ DONE, 🔴 HIGH Priority, 🟢 LOW Priority, 🟡 MEDIUM Priority, Statistics, 📋 Story Backlog
+### Community 1146 - "Story Backlog"
+Cohesion: 0.13
+Nodes (15): Estatísticas do fechamento histórico de agosto, [FIDELITY-T1] Restaurar referência de canvas quebrada (F-CANVAS-05), [FIDELITY-T2] Escrever specs públicas para registrar intenção (F-SPEC-01), [FIDELITY-T3] Exportar canvas isolado e escrever specs admin (F-SPEC-04), [FIDELITY-T4] Implementar contrato de auth no harness de captura (F-AUTH-03), [FIDELITY-T5] Fixture de slug real com guarda anti-mock (F-CAP-02), [FIDELITY-T6] Resolver drift de tokens legados (F-TK-01), [FIDELITY-T7] Formalizar critério de PASS por sign-off manual por rota (+7 more)
 
 ### Community 1147 - "security-headers.ts"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (14): 10. Conclusão, 1. Objetivo, 2. `npm audit` — antes (2026-07-16), 3. Advisories encontrados e classificação, 4.1 Cadeia `elliptic` (advisories 1–6, 6× low), 4.2 Cadeia `postcss`/`next` (advisores 7–8, 2× moderate), 4.3 `npm audit fix --force` (avaliado e descartado), 4. Investigação por advisory (+6 more)
 
 ### Community 1148 - "check-build-time.mjs"
+Cohesion: 0.20
+Nodes (8): Refactoring Performed, COMPILE_BUDGET_S, match, parseBudget(), result, start, violations, WALL_BUDGET_S
+
+### Community 1149 - "Brainstorm — Valor ao Cliente/Lead: Pós-Inscrição & Conta Corporativa"
 Cohesion: 0.22
-Nodes (6): COMPILE_BUDGET_S, match, result, start, violations, WALL_BUDGET_S
+Nodes (6): 1. Objetivo da Sessão, 3. Modelo Mental — o funil completo, 7. Insights da Sessão, 8. Questões em Aberto (para o @pm), 9. Handoff para @pm (Morgan), Brainstorm — Valor ao Cliente/Lead: Pós-Inscrição & Conta Corporativa
 
-### Community 1149 - "backup.js"
-Cohesion: 0.06
-Nodes (34): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução, Debug Log References (+26 more)
-
-### Community 1150 - "search-filters.js"
-Cohesion: 0.14
-Nodes (13): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Contexto observado, Dev Notes, Executor Assignment, File List, Referências relevantes (+5 more)
+### Community 1150 - "status"
+Cohesion: 0.05
+Nodes (35): status(), Output Parser, Process, Regex Fallback Pattern, 0. Initialize Context, 1a. LIST subcommand, 1b. STATUS subcommand, 1c. CONTINUE subcommand (+27 more)
 
 ### Community 1151 - "hook-runtime.js"
 Cohesion: 0.14
@@ -6167,29 +6118,41 @@ Nodes (13): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Contex
 Cohesion: 0.06
 Nodes (34): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução, Debug Log References (+26 more)
 
-### Community 1156 - "npm-install.js"
-Cohesion: 0.23
-Nodes (8): { DashboardEventType }, fs, getDashboardEmitter(), path, { randomUUID }, { DashboardEmitter, getDashboardEmitter }, { DashboardEventType }, DashboardEventType
+### Community 1156 - "Épica 22 — Identidade RH: público, admin e portais"
+Cohesion: 0.22
+Nodes (9): Backlog e ordem de implementação, Critérios de aceite da épica, Escopo e fronteiras, Fontes de referência, Objetivo e autorização, Resultado da implementação local, Riscos e decisões de produto, Validação e estados de entrega (+1 more)
+
+### Community 1157 - "Gate do baseline de integração — 26/10/2026"
+Cohesion: 0.22
+Nodes (8): Defeitos corrigidos durante o gate, Gate do baseline de integração — 26/10/2026, Identificação, Limites do veredito, Mudanças de teste justificadas, Próximo gate, Resultado dos gates, Rollback
+
+### Community 1159 - "Story 20.6 — Logo institucional e correção cromática da navegação lateral"
+Cohesion: 0.22
+Nodes (8): Acceptance Criteria, Arquivos esperados, Epic, Evidência de implementação, Evidência de referência, História, Status, Story 20.6 — Logo institucional e correção cromática da navegação lateral
 
 ### Community 1160 - "claude-code.js"
 Cohesion: 0.14
 Nodes (13): 1. Sidebar (`.adm-side`), 2. Cabeçalho da página (dentro de `<main>`), 3. KPIs (grid de 4 cards, `.adm-kpi`), 4. Bloco principal esquerdo — Card "Leads recentes" (`.adm-card`), 5. Bloco lateral direito, 5a. Card "Próximas turmas", 5b. Card "Leads por origem" (`sc-if value="{{ showBreakdown }}"`, condicional), 6. Contrato de dados (seções dinâmicas `sc-for` / `{{ }}`) (+5 more)
 
-### Community 1161 - "gemini-cli.js"
-Cohesion: 0.14
-Nodes (14): type, type, location, prioritization, pv_mind_context, story_backlog, additionalProperties, description (+6 more)
+### Community 1161 - "Remediação dedicada do baseline remoto"
+Cohesion: 0.22
+Nodes (8): Arquivos, Contexto, Critérios de aceite, Evidências, Notas de segurança, Remediação dedicada do baseline remoto, Status, Tarefas
+
+### Community 1162 - "LP Raio-X — correções do QA em produção"
+Cohesion: 0.22
+Nodes (8): Critérios de aceite, File List, História, LP Raio-X — correções do QA em produção, Origem, Resultados, Revisão, Tarefas
 
 ### Community 1163 - "validate-registry.js"
-Cohesion: 0.32
-Nodes (7): addFormats, Ajv, main(), path, runSmokeTests(), SMOKE_TESTS, validateFields()
+Cohesion: 0.24
+Nodes (9): getAjvInstance(), addFormats, Ajv, main(), path, runSmokeTests(), SMOKE_TESTS, validateFields() (+1 more)
 
 ### Community 1164 - "Core Configuration (core-config.yaml)"
 Cohesion: 0.25
 Nodes (8): Architecture Configuration, Common Configurations, Core Configuration (core-config.yaml), Developer Files, Key Configuration Areas, PRD Configuration, What is core-config.yaml?, Why It Matters
 
-### Community 1165 - "tok3-token-comparison.js"
-Cohesion: 0.25
-Nodes (7): avgReduction, fs, path, results, totalBatch, totalDirect, workflows
+### Community 1165 - "ref_path"
+Cohesion: 0.02
+Nodes (71): LargeFilesCheck, fs, path, avgReduction, fs, path, results, totalBatch (+63 more)
 
 ### Community 1166 - "tool-search-validation.js"
 Cohesion: 0.32
@@ -6200,16 +6163,16 @@ Cohesion: 0.25
 Nodes (7): Classification, Community, Issue Triage Checklist, Per-Issue Checklist, Quality, Session Checklist, Status Resolution
 
 ### Community 1168 - "agent-exit-hooks.js"
-Cohesion: 0.11
-Nodes (16): { atomicWriteSync }, fs, path, SESSION_STATE_PATH, ContextDetector, fs, path, SESSION_STATE_PATH (+8 more)
+Cohesion: 0.36
+Nodes (7): ContextDetector, detectWorkflowState(), _fs, onCommandComplete(), path, registerHook(), SESSION_STATE_PATH
 
 ### Community 1169 - "apply-inline-greeting-all-agents.js"
 Cohesion: 0.29
 Nodes (7): AGENTS, AGENTS_DIR, CLAUDE_AGENTS_DIR, fs, main(), path, updateAgent()
 
-### Community 1170 - "migrate-task-to-v2.js"
-Cohesion: 0.32
-Nodes (7): analyzeMissingSections(), colors, fs, main(), migrateTask(), path, sectionTemplates
+### Community 1170 - "Orquestrador de reativação comercial"
+Cohesion: 0.22
+Nodes (8): CLI, Estado seguro inicial, Implantação e ativação, Orquestrador de reativação comercial, Permissão do implantador, Rollback e kill switch, Segredo exigido, Verificação local
 
 ### Community 1171 - "task-identifier-resolver.js"
 Cohesion: 0.36
@@ -6247,17 +6210,25 @@ Nodes (7): Contributing, Documentation, Features, Installation, License, {{Squad
 Cohesion: 0.25
 Nodes (8): AIOX Framework - Livro de Ouro v4.2 (Complete), 📖 Como Usar Este Livro, Competitive Positioning, 📣 IMPORTANTE: Sobre Este Documento, O Que Mudou de v2.0 para v4.0.4, O Sistema Operacional Definitivo para Orquestração de Agentes IA, 📜 Open Source vs. Serviço - Business Model v4.2, Repositório Multi-Repo Structure
 
-### Community 1180 - "Layer 1: Pre-commit"
-Cohesion: 0.04
-Nodes (52): baseRoutes, AlertDialog(), AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogContext, AlertDialogContextType, AlertDialogDescription() (+44 more)
+### Community 1180 - "useAppStore"
+Cohesion: 0.07
+Nodes (63): 7. Re-Render Checklist for @dev, 1. Investigação (read-only), Defeitos confirmados, Current State Observed by @sm, Dev Agent Record, Contexto e valor, Pendências explícitas (não sérias — documentadas, não corrigidas nesta story), Violações encontradas × correções (+55 more)
 
 ### Community 1181 - "SupabaseAdapter"
 Cohesion: 0.09
 Nodes (23): Acceptance Criteria, Change Log, Contexto e valor, Criado nesta execução, Criado nesta preparação, Decisões de julgamento tomadas (documentadas), Dependências, Dev Notes (+15 more)
 
-### Community 1184 - "build-state.schema.json"
-Cohesion: 0.25
-Nodes (7): additionalProperties, description, $id, required, $schema, title, type
+### Community 1182 - "tool-resolver.js"
+Cohesion: 0.18
+Nodes (9): ClickUpAdapter, fg, fs, path, resolveTool(), toolResolverInstance, yaml, yamlBasedResolveTool (+1 more)
+
+### Community 1183 - "operational-gates.test.ts"
+Cohesion: 0.39
+Nodes (8): asRecord(), asSteps(), findStep(), isRecord(), jobRuns(), readJob(), readWorkflow(), repoRoot
+
+### Community 1184 - "search-filters.js"
+Cohesion: 0.46
+Nodes (7): applyMultipleFilters(), filterByAnyTag(), filterByCategory(), filterByExecutorType(), filterBySubcategory(), filterByTags(), filterByTaskFormat()
 
 ### Community 1185 - "test-utilities-fast.js"
 Cohesion: 0.29
@@ -6284,19 +6255,15 @@ Cohesion: 0.25
 Nodes (7): Checklists (`checklists/`), Contents, Data (`data/`), Migration, Product Module, Templates (`templates/`), Usage
 
 ### Community 1191 - "elicitation"
-Cohesion: 0.25
-Nodes (8): description, properties, type, type, elicitation, enabled, questions, type
+Cohesion: 0.22
+Nodes (9): description, properties, type, type, elicitation, enabled, questions, items (+1 more)
 
-### Community 1192 - "squad-schema.json"
+### Community 1192 - "Layer 1: Pre-commit"
 Cohesion: 0.25
-Nodes (7): additionalProperties, description, $id, required, $schema, title, type
-
-### Community 1193 - "node"
-Cohesion: 0.25
-Nodes (8): description, items, type, node, requires, description, properties, type
+Nodes (8): Checks, Configuration, Expected Results, .husky/pre-commit, Layer 1: Pre-commit, .lintstagedrc.json, package.json scripts, Purpose
 
 ### Community 1194 - "suggestion-engine.js"
-Cohesion: 0.29
+Cohesion: 0.22
 Nodes (6): createSuggestionEngine(), fs, path, fs, path, {
   SuggestionEngine,
   createSuggestionEngine,
@@ -6308,13 +6275,13 @@ Nodes (6): createSuggestionEngine(), fs, path, fs, path, {
 Cohesion: 0.10
 Nodes (20): adminViewport, height, width, baseUrl, generatedAt, outputDir, publicViewport, height (+12 more)
 
-### Community 1196 - "- before_write"
-Cohesion: 0.25
-Nodes (7): 3-Tier Verification, - before_write, hooks:, Intelligent Fix Application, Partial Failure Semantics, Robust REVIEW.md Parsing, Safe Per-Finding Rollback
+### Community 1196 - ".fix"
+Cohesion: 0.07
+Nodes (24): regenerate(), Phase 1: Pre-Submission Validation (3 min), Phase 2: Quality Pre-Check (5 min), Phase 3: Branch & Commit Preparation (2 min), Phase 4: PR Creation (2 min), Phase 5: Post-Submission (1 min), Process, Code Review Guidelines (+16 more)
 
-### Community 1197 - "gsd-executor.md"
+### Community 1197 - "Optional Fields"
 Cohesion: 0.25
-Nodes (7): command: "npx eslint --fix $FILE 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", Plan-Level TDD Gate Enforcement (type: tdd plans), PostToolUse:, - type: command
+Nodes (8): Agent Permissions, Behavior Flags, Content Control, Content Guidance, Optional Fields, Required Fields, Section Properties, Structure
 
 ### Community 1198 - "research-phase.md"
 Cohesion: 0.25
@@ -6364,21 +6331,21 @@ Nodes (7): 0. Initialize, 1. Detect Input State, 2. Gather Context Paths, 3. Spa
 Cohesion: 0.25
 Nodes (7): 0. Initialize, 1. Detect Input State, 2. Gather Context Paths, 3. Spawn gsd-ui-auditor, 4. Handle Return, 5. Commit (if configured), Automated UI Verification (when Playwright-MCP is available)
 
-### Community 1210 - "gsd-check-update-worker.js"
+### Community 1210 - "CRM — arquitetura da operação comercial"
 Cohesion: 0.25
-Nodes (6): { execFileSync }, fs, MANAGED_HOOKS, path, result, staleHooks
+Nodes (8): 1. Referências e tradução para RH Cursos, 2. Fronteiras e stack, 3. Contrato de dados, 4. APIs e persistência, 5. Modelos comerciais e UI, 6. Verificação e rollout, 7. Backlog futuro, CRM — arquitetura da operação comercial
 
-### Community 1211 - "gsd-statusline.js"
-Cohesion: 0.36
-Nodes (7): formatGsdState(), fs, os, parseStateMd(), path, readGsdState(), runStatusline()
-
-### Community 1212 - "gsd-check-update-worker.js"
+### Community 1211 - "Spec de fidelidade — /admin/alunos"
 Cohesion: 0.25
-Nodes (6): { execFileSync }, fs, MANAGED_HOOKS, path, result, staleHooks
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/alunos
 
-### Community 1213 - "gsd-statusline.js"
-Cohesion: 0.36
-Nodes (7): formatGsdState(), fs, os, parseStateMd(), path, readGsdState(), runStatusline()
+### Community 1212 - "Spec de fidelidade — /admin/blog"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/blog
+
+### Community 1213 - "Spec de fidelidade — /admin/configuracoes"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/configuracoes
 
 ### Community 1214 - "Category 2: FRONTEND ARCHITECTURE DEBT"
 Cohesion: 0.25
@@ -6420,25 +6387,25 @@ Nodes (8): 1.1 Refatorar tokens.tailwind.js, 1.2 Atualizar tailwind.config.ts, 1
 Cohesion: 0.36
 Nodes (7): auditFocusRings(), COLORS, getContrastRatio(), getLuminance(), hexToRgb(), pass, WCAG_LEVELS
 
-### Community 1224 - "build-api-docs.mjs"
+### Community 1224 - "production-workflow.test.ts"
+Cohesion: 0.08
+Nodes (20): escapeHtml(), outputPath, pathSummaries, root, specJson, specPath, allowedMethods, assert() (+12 more)
+
+### Community 1225 - "Spec de fidelidade — /admin/cursos"
 Cohesion: 0.25
-Nodes (5): outputPath, pathSummaries, root, specJson, specPath
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/cursos
 
-### Community 1225 - "lint-openapi.mjs"
-Cohesion: 0.32
-Nodes (7): allowedMethods, assert(), fail(), readSpec(), root, spec, specPath
+### Community 1226 - "test-db.mjs"
+Cohesion: 0.10
+Nodes (20): choosePort(), deterministicPublicSpecRequested, env, extraArgs, isPortFree(), main(), onceExit(), waitForServer() (+12 more)
 
-### Community 1226 - "run-playwright.mjs"
-Cohesion: 0.33
-Nodes (8): choosePort(), deterministicPublicSpecRequested, env, extraArgs, isPortFree(), main(), onceExit(), waitForServer()
+### Community 1227 - "Spec de fidelidade — /admin"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin
 
-### Community 1227 - "section-title.stories.tsx"
-Cohesion: 0.29
-Nodes (6): SectionTitle(), SectionTitleProps, Centered, Left, Story, WithAccentBar
-
-### Community 1228 - "motion-provider.stories.tsx"
-Cohesion: 0.32
-Nodes (4): MotionProvider(), Default, Story, preview
+### Community 1228 - "Spec de fidelidade — /admin/instrutores"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/instrutores
 
 ### Community 1229 - "keyboard-navigation.ts"
 Cohesion: 0.39
@@ -6452,18 +6419,13 @@ Nodes (7): Codex Specific Configuration, Documentation, Error Recovery, Performa
 Cohesion: 0.06
 Nodes (35): 2026-07-14 — Re-gate final do commit `32ebdb5`, 2026-07-14 — Triagem inicial, Acceptance Criteria, Agent Model Used, Cenários mínimos, Change Log, 🤖 CodeRabbit Integration, Completion Notes (+27 more)
 
-### Community 1232 - "commit-history.js"
-Cohesion: 0.50
-Nodes (3): enrollmentErrorMatchers, EnrollmentRpcErrorLike, getEnrollmentErrorMessage()
+### Community 1232 - "Spec de fidelidade — /admin/leads"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/leads
 
-### Community 1233 - "G3StoryValidationGate"
-Cohesion: 0.18
-Nodes (10): {
-  computeChecksum,
-  extractKeywords,
-  REPO_ROOT,
-  REGISTRY_PATH,
-}, crypto, fs, HEALING_BACKUP_DIR, HEALING_LOG_PATH, HEALING_RULES, path, { RegistryLoader } (+2 more)
+### Community 1233 - "Spec de fidelidade — /admin/inscricoes"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/inscricoes
 
 ### Community 1235 - "L5SquadProcessor"
 Cohesion: 0.14
@@ -6478,8 +6440,8 @@ Cohesion: 0.33
 Nodes (6): check(), fs, path, PROJECT_ROOT, RESULTS, run()
 
 ### Community 1238 - "decision-log-indexer.js"
-Cohesion: 0.57
-Nodes (6): addToIndex(), generateIndexContent(), loadConfig(), parseLogMetadata(), path, rebuildIndex()
+Cohesion: 0.42
+Nodes (8): addToIndex(), generateIndexContent(), loadConfig(), parseLogMetadata(), path, rebuildIndex(), completeDecisionLogging(), Decision Log Format (ADR Compliant)
 
 ### Community 1239 - "list-mcps"
 Cohesion: 0.29
@@ -6517,41 +6479,45 @@ Nodes (6): Code Intelligence Context, Collaboration, Commands, {{COMPONENTNAME}}
 Cohesion: 0.14
 Nodes (13): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes List, Debug Log References, Dev Agent Record, Dev Notes, Epic (+5 more)
 
-### Community 1248 - "PM Adapters"
-Cohesion: 0.29
-Nodes (6): Adapter Interface, Adding New Adapters, Available Adapters, Configuration, PM Adapters, Usage
+### Community 1248 - "Spec de fidelidade — /admin/paginas"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/paginas
 
-### Community 1249 - "task-v3-schema.json"
-Cohesion: 0.29
-Nodes (6): description, $id, required, $schema, title, type
+### Community 1249 - "Spec de fidelidade — /admin/turmas"
+Cohesion: 0.25
+Nodes (7): Adaptações deliberadas, Contrato de dados e auth, Critérios de aceite, Divergências herdadas, Intenção, Regiões visuais e componentes, Spec de fidelidade — /admin/turmas
 
-### Community 1250 - "outputs"
-Cohesion: 0.29
-Nodes (7): items, type, description, properties, type, files, outputs
+### Community 1250 - "Inventário de primitivas e padrões — RH UI v3"
+Cohesion: 0.25
+Nodes (7): Composições das stories de superfície, Consumidores autorizados por componente, Estados e conteúdo extremo, Inventário de primitivas e padrões — RH UI v3, Limites, Padrões, Primitivas
 
 ### Community 1251 - "index.js"
 Cohesion: 0.29
 Nodes (6): brownfieldAnalyzer, configGenerator, deploymentConfigLoader, docGenerator, gitignoreGenerator, modeDetector
 
 ### Community 1252 - "documentation-synchronizer.js"
-Cohesion: 0.29
-Nodes (6): { EventEmitter }, marked, parser, path, t, yaml
+Cohesion: 0.08
+Nodes (19): chalk, fs, { parse }, path, { EventEmitter }, marked, parser, path (+11 more)
 
 ### Community 1253 - "claude-free.sh"
-Cohesion: 0.29
-Nodes (5): ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL, ANTHROPIC_MODEL, API_TIMEOUT_MS, claude-free.sh script
+Cohesion: 0.33
+Nodes (6): ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL, ANTHROPIC_MODEL, API_TIMEOUT_MS, find_env(), claude-free.sh script
 
 ### Community 1254 - "claude-free-tracked.sh"
-Cohesion: 0.33
-Nodes (5): ANTHROPIC_API_KEY, ANTHROPIC_MODEL, API_TIMEOUT_MS, check_proxy(), claude-free-tracked.sh script
+Cohesion: 0.38
+Nodes (6): ANTHROPIC_API_KEY, ANTHROPIC_MODEL, API_TIMEOUT_MS, check_proxy(), find_env(), claude-free-tracked.sh script
 
 ### Community 1255 - "spot-check-validator.js"
 Cohesion: 0.33
 Nodes (6): fs, fsModule, main(), path, TASKS_DIR, validateTask()
 
+### Community 1256 - "RH Cursos — leitura da identidade impressa para o protótipo web"
+Cohesion: 0.25
+Nodes (7): Direção recomendada, Divergências que precisam de decisão antes de implementação definitiva, Evidências visuais, Limites do protótipo, RH Cursos — leitura da identidade impressa para o protótipo web, Tipografia, Tokens cromáticos sugeridos
+
 ### Community 1257 - "OutputPatternValidator"
-Cohesion: 0.31
-Nodes (9): handleStats(), asciichart, _generateSparkline(), _renderCachePerformance(), _renderEntityTable(), _renderLatencyChart(), renderStats(), SPARKLINE_CHARS (+1 more)
+Cohesion: 0.17
+Nodes (10): handleStats(), MetricsSource, asciichart, _generateSparkline(), _renderCachePerformance(), _renderEntityTable(), _renderLatencyChart(), renderStats() (+2 more)
 
 ### Community 1258 - "scripts"
 Cohesion: 0.29
@@ -6586,7 +6552,7 @@ Cohesion: 0.48
 Nodes (6): classifyContent(), extractMainContent(), extractTitle(), runWorkflow(), summarize(), WORKFLOW_META
 
 ### Community 1266 - "agent-v3-schema.json"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (14): Acceptance Criteria, Change Log, Contexto e valor, Dependências, Executor Assignment, Observabilidade, Roll-forward / Rollback, Security Notes (+6 more)
 
 ### Community 1267 - "Trabalhando com Agentes de Planejamento"
@@ -6594,36 +6560,16 @@ Cohesion: 0.29
 Nodes (7): 1. analyst - Analista de Negócios, 2. pm - Product Manager, 3. architect - Arquiteto de Sistema, 4. ux-expert - Especialista em UX (Opcional), Documentos Criados na Fase de Planejamento, O Fluxo de Planejamento (Interface Web), Trabalhando com Agentes de Planejamento
 
 ### Community 1268 - "pattern-store.js"
-Cohesion: 0.14
-Nodes (11): 0. Resumo executivo, 1.1 Requisitos Funcionais (FR1–FR16), 1.2 Requisitos Não Funcionais (NFR1–NFR10), 1.3 Requisitos de Compatibilidade (CR1–CR4), 1. Matriz FR/NFR/CR → épica → story → código → teste/gate, 2. Rastreabilidade das Épicas 1–17, 3. Mapeamento formal das Stories 1.2–1.6 (PRD brownfield), 4. Fontes ausentes e referências quebradas (+3 more)
+Cohesion: 0.18
+Nodes (11): 0. Resumo executivo, 1.1 Requisitos Funcionais (FR1–FR16), 1.2 Requisitos Não Funcionais (NFR1–NFR10), 1.3 Requisitos de Compatibilidade (CR1–CR4), 1. Matriz FR/NFR/CR → épica → story → código → teste/gate, 2. Rastreabilidade das Épicas 1–17, 4. Fontes ausentes e referências quebradas, 5. Supersessão do redesign (Executive Precision → Trust Keith) (+3 more)
 
-### Community 1269 - "gsd-ai-researcher.md"
-Cohesion: 0.29
-Nodes (6): command: "echo 'AI-SPEC written' 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
+### Community 1271 - "Candidato local de release — 26/10/2026"
+Cohesion: 0.25
+Nodes (7): Candidato local de release — 26/10/2026, Disposição das stories, Exclusões deliberadas do checkout original, Gate de fechamento pós-commit, Identidade e escopo, Incrementos reconciliados, Rollback e operação
 
-### Community 1270 - "gsd-doc-classifier.md"
-Cohesion: 0.29
-Nodes (6): command: "true", hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
-
-### Community 1271 - "gsd-doc-synthesizer.md"
-Cohesion: 0.29
-Nodes (6): command: "true", hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
-
-### Community 1272 - "gsd-doc-verifier.md"
-Cohesion: 0.29
-Nodes (6): command: "npx eslint --fix $FILE 2>/dev/null || true", hooks:, hooks:, - matcher: "Write", PostToolUse:, - type: command
-
-### Community 1273 - "gsd-domain-researcher.md"
-Cohesion: 0.29
-Nodes (6): command: "echo 'AI-SPEC domain section written' 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
-
-### Community 1274 - "gsd-eval-auditor.md"
-Cohesion: 0.29
-Nodes (6): command: "echo 'EVAL-REVIEW written' 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
-
-### Community 1275 - "gsd-eval-planner.md"
-Cohesion: 0.29
-Nodes (6): command: "echo 'AI-SPEC eval sections written' 2>/dev/null || true", hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
+### Community 1272 - "Story 20.2 — Paginação, detalhes e ações das páginas de recursos"
+Cohesion: 0.25
+Nodes (7): Acceptance Criteria, Arquivos esperados, Epic, Evidência, História, Status, Story 20.2 — Paginação, detalhes e ações das páginas de recursos
 
 ### Community 1276 - "Claude Code Specific Configuration"
 Cohesion: 0.29
@@ -6689,25 +6635,25 @@ Nodes (6): Step 0: Resolve Model Profile, Step 1: Normalize and Validate Phase, 
 Cohesion: 0.29
 Nodes (6): Focus-to-Document Mapping, Step 1: Parse arguments and resolve focus, Step 2: Check for existing documents, Step 3: Create output directory, Step 4: Spawn mapper agent, Step 5: Report
 
-### Community 1292 - "gsd-read-injection-scanner.js"
-Cohesion: 0.29
-Nodes (5): ALL_PATTERNS, INJECTION_PATTERNS, path, stdinTimeout, SUMMARISATION_PATTERNS
+### Community 1292 - "Story: Tornar o nome do curso navegável no catálogo público"
+Cohesion: 0.25
+Nodes (7): Acceptance Criteria, Executor Assignment, File List, Status, Story, Story: Tornar o nome do curso navegável no catálogo público, Tasks / Subtasks
 
-### Community 1293 - "gsd-read-injection-scanner.js"
-Cohesion: 0.29
-Nodes (5): ALL_PATTERNS, INJECTION_PATTERNS, path, stdinTimeout, SUMMARISATION_PATTERNS
+### Community 1293 - "lease.ts"
+Cohesion: 0.39
+Nodes (3): LeaseRunResult, LeaseStore, runWithLease()
 
 ### Community 1294 - "Critical Risks (Must Address)"
 Cohesion: 0.29
 Nodes (7): Critical Risks (Must Address), Risk 1: Error Boundaries Missing 🔴, Risk 2: Accessibility Failures 🔴, Risk 3: Demo Auth in Production 🟠, Risk 4: No Error Tracking 🟠, Risk 5: Context Re-renders 🟡, Risk Assessment & Mitigation
 
-### Community 1295 - "Phase Breakdown"
-Cohesion: 0.05
-Nodes (36): checkOperation(), createGuard(), enforcePermission(), { OperationGuard }, { PermissionMode }, ContextDetector, fs, GitConfigDetector (+28 more)
+### Community 1295 - "greeting-builder.js"
+Cohesion: 0.09
+Nodes (25): ContextDetector, fs, GitConfigDetector, GreetingPreferenceManager, { loadProjectStatus }, path, { PermissionMode }, { resolveConfig } (+17 more)
 
-### Community 1296 - "Checklist UI & A11y Review"
-Cohesion: 0.29
-Nodes (6): Acessibilidade, Checklist UI & A11y Review, Contrato visual, Executive Precision (Épico 7), Formulários e busca, Gates obrigatórios
+### Community 1296 - "tsconfig.epic22.json"
+Cohesion: 0.25
+Nodes (7): ./tsconfig.json, compilerOptions, incremental, plugins, exclude, extends, include
 
 ### Community 1297 - "Critical Risks (Must Address)"
 Cohesion: 0.29
@@ -6721,53 +6667,57 @@ Nodes (6): 1. Telas de referência (IDs), 2. Requisitos funcionais, 3. Requisito
 Cohesion: 0.29
 Nodes (7): 4.1 Unit & Integration Tests, 4.2 Type Safety, 4.3 Code Quality, 4.4 Visual Review (Desktop / Tablet / Mobile), 4.5 Accessibility Audit, 4.6 Performance Check, Fase 4: Quality Gates & Testing (3 dias)
 
-### Community 1300 - "next.config.mjs"
-Cohesion: 0.29
-Nodes (6): baseConfig, isSentryEnabled, nextConfig, rootDir, sentryOptions, withBundleAnalyzer
+### Community 1300 - "@sentry/nextjs"
+Cohesion: 0.09
+Nodes (12): onRouterTransitionStart, onRequestError, register(), baseConfig, isSentryEnabled, nextConfig, rootDir, sentryOptions (+4 more)
 
 ### Community 1301 - "capture-epic14-fidelity.mjs"
-Cohesion: 0.18
-Nodes (18): ADR-0014, ADMIN_VIEWPORT, auditTargets, captureCanvas(), captureRoute(), choosePort(), cleanupStaleArtifacts(), computeVerdict() (+10 more)
+Cohesion: 0.09
+Nodes (33): ADR-0014, Dependências que impedem apagar referências e snapshots agora, ADMIN_DIR, adminSpec(), adminSpecs, main(), PUBLIC_DIR, publicSpec() (+25 more)
 
-### Community 1302 - "test-db-concurrency.mjs"
-Cohesion: 0.62
-Nodes (6): assert(), cleanup(), enrollmentSql(), main(), runPsql(), scalar()
+### Community 1302 - "ref_node_child_process"
+Cohesion: 0.06
+Nodes (33): child, main(), onceExit(), child, address, child, contentTypes, root (+25 more)
 
 ### Community 1303 - "monitoring.ts"
-Cohesion: 0.57
+Cohesion: 0.46
 Nodes (6): getMonitoringStatus(), initializeMonitoringDiagnostics(), isQueryLoggingConfigured(), isSentryConfigured(), printMonitoringStatus(), testSentryConnection()
 
-### Community 1304 - "sanitize.ts"
-Cohesion: 0.27
-Nodes (6): isExcluded(), matchKeywords(), L6KeywordProcessor, LayerProcessor, { loadDomainFile, matchKeywords, isExcluded }, path
+### Community 1304 - "approve-sales-prospecting-cohort.mjs"
+Cohesion: 0.50
+Nodes (6): aggregateReport(), APPLY_CONFIRMATION, executeProspectingCohort(), main(), parseProspectingCohortArgs(), rpc()
 
 ### Community 1305 - "ui-governance.spec.ts"
 Cohesion: 0.04
 Nodes (46): Acceptance Criteria, Agent Model Used, Change Log, Code Quality Assessment, 🤖 CodeRabbit Integration, Completion Notes, Compliance Check, Contexto e diagnóstico confirmado (+38 more)
 
-### Community 1307 - "DiskSpaceCheck"
-Cohesion: 0.13
-Nodes (22): annotateCanonicalDoc(), assertSafeWritableIntegrationEnv(), AuthRole, CANONICAL_DOCS, CheckoutTarget, cleanupEnrollmentArtifacts(), createPublishableClient(), createServiceRoleClient() (+14 more)
+### Community 1306 - "check-workers-required-secrets.mjs"
+Cohesion: 0.50
+Nodes (6): findMissingSecrets(), listWorkerSecretNames(), main(), parseSecretNames(), REQUIRED_WORKER_SECRETS, resolveWranglerCommand()
+
+### Community 1307 - "integration-env.ts"
+Cohesion: 0.04
+Nodes (64): buildUniqueEmail(), deleteBlogPostById(), deleteCourseById(), deleteInstructorById(), deleteLeadById(), deleteRowByName(), deleteStudentById(), deleteSyntheticCoursesByTitle() (+56 more)
 
 ### Community 1308 - "ReporterManager"
 Cohesion: 0.04
-Nodes (45): 10. Evidências obrigatórias, 11. Riscos do programa, 12. Definition of Done do programa, 13. Próxima ação formal, 14. Referências locais iniciais, 15. Validação formal de `@po` (Pax) — 2026-07-14, 16. Change Log, 1. Propósito (+37 more)
+Nodes (46): 10. Evidências obrigatórias, 11. Riscos do programa, 12. Definition of Done do programa, 13. Próxima ação formal, 14. Referências locais iniciais, 15. Validação formal de `@po` (Pax) — 2026-07-14, 16. Change Log, 1. Propósito (+38 more)
 
-### Community 1309 - "g1-epic-creation.js"
-Cohesion: 0.07
-Nodes (30): Acceptance Criteria, Agent Model Used, Change Log, Completion Notes, Contexto e valor, Criado, Debug Log / Verificação, Decisão de design: composição de chave, não autorização (+22 more)
+### Community 1309 - "api/enrollments/route.ts"
+Cohesion: 0.05
+Nodes (50): getSsrCookieAdapter(), POST(), readRateLimitUserIdentity(), resolveEnrollmentConfirmationCode(), toTipoAluno(), 1. Objetivo e escopo entregue, 2. Mudanças de código, 3. Verificação executada (+42 more)
 
-### Community 1310 - "g2-story-creation.js"
-Cohesion: 0.04
-Nodes (59): Checkbox, CheckboxProps, Checked, Disabled, Indeterminate, Interactive, Story, Unchecked (+51 more)
+### Community 1310 - "ref_vitest"
+Cohesion: 0.03
+Nodes (74): @testing-library/react, @testing-library/user-event, Checkbox, CheckboxProps, Checked, ControlledCheckbox(), Disabled, Indeterminate (+66 more)
 
-### Community 1311 - "Epic3Executor"
-Cohesion: 0.24
-Nodes (5): Epic3Executor, EpicExecutor, fs, path, SPEC_PHASES
+### Community 1311 - "body"
+Cohesion: 0.29
+Nodes (7): Verification Types Supported, 8. Exclusão protegida, Acceptance Criteria, Dev Notes, Project Structure Notes, Regras técnicas extraídas das fontes, body()
 
-### Community 1312 - "workers"
-Cohesion: 0.33
-Nodes (6): $ref, workers, description, items, minItems, type
+### Community 1312 - "cmdVerifySchemaDrift"
+Cohesion: 0.43
+Nodes (5): checkSchemaDrift(), detectSchemaFiles(), ORM_INFO, SCHEMA_PATTERNS, cmdVerifySchemaDrift()
 
 ### Community 1313 - "hook-runtime.js"
 Cohesion: 0.40
@@ -6781,13 +6731,13 @@ Nodes (6): Available Squads, Creating Custom Squads, Squads, Using Squads, What 
 Cohesion: 0.33
 Nodes (6): Environment Selection Guide, Getting Started, IDE-Only Workflow Considerations, Option 1: Web UI, Option 2: IDE Integration, Quick Start Options
 
-### Community 1316 - "batch-update-agents-session-context.js"
-Cohesion: 0.40
-Nodes (5): AGENTS_DIR, AGENTS_TO_UPDATE, main(), path, updateAgent()
+### Community 1316 - ".claude/hooks/precompact-session-digest.cjs"
+Cohesion: 0.43
+Nodes (6): main(), path, PROJECT_ROOT, readStdin(), resolveRunnerPath(), run()
 
-### Community 1317 - "conflict-resolver.js"
-Cohesion: 0.33
-Nodes (5): chalk, _diffLib, GitWrapper, inquirer, path
+### Community 1317 - "ADR-016 — Autoridade única de identidade (Supabase Auth) e limites do BFF"
+Cohesion: 0.29
+Nodes (7): ADR-016 — Autoridade única de identidade (Supabase Auth) e limites do BFF, Alternativas rejeitadas, Consequências, Contexto, Contexto de stack, Evidência técnica (código verificado, 2026-07-16), Sequência de execução
 
 ### Community 1318 - "Optimization Workflow"
 Cohesion: 0.33
@@ -6805,17 +6755,17 @@ Nodes (6): Blocking Conditions (All Modes), Common Workflow (All Modes), Complet
 Cohesion: 0.33
 Nodes (6): 1. Initial Project Analysis, 2. Deep Codebase Analysis, 3. Core Documentation Generation, Document an Existing Project, Purpose, Task Instructions
 
-### Community 1322 - "performance-optimizer.js"
-Cohesion: 0.33
-Nodes (5): { EventEmitter }, parser, path, { performance }, t
+### Community 1322 - "Phase Breakdown"
+Cohesion: 0.29
+Nodes (7): INVESTMENT SUMMARY: THE 44-DAY ROADMAP, Phase A (Weeks 1-2): Critical User Experience & Security Fixes, Phase B (Weeks 3-4): Quality & Security Hardening, Phase Breakdown, Phase C (Weeks 5-6): Continuous Improvement, Phase D (Ongoing): Housekeeping, Total Effort: 44 Days of Focused Work
 
 ### Community 1323 - "7. IMPLEMENTATION GUIDANCE"
 Cohesion: 0.33
 Nodes (6): 7.1 Coding Standards & Practices, 7.2 Testing Strategy, 7.3 Frontend Testing [[FRONTEND ONLY]], 7.4 Development Environment, 7.5 Technical Documentation, 7. IMPLEMENTATION GUIDANCE
 
-### Community 1324 - "index.js"
-Cohesion: 0.33
-Nodes (5): path, { TemplateLoader }, { TemplateRenderer }, { TemplateValidator }, { VariableElicitation }
+### Community 1324 - "4. Ideias Geradas (23)"
+Cohesion: 0.29
+Nodes (7): 4.1 Descoberta — atrair e qualificar, 4.2 Consideração — reduzir risco percebido, 4.3 Decisão — converter, 4.4 Pós-inscrição — a maior lacuna, 4.5 Conta corporativa — diferencial B2B/B2G, 4.6 Wild cards, 4. Ideias Geradas (23)
 
 ### Community 1325 - "adr.schema.json"
 Cohesion: 0.33
@@ -6826,32 +6776,32 @@ Cohesion: 0.33
 Nodes (5): description, required, $schema, title, type
 
 ### Community 1327 - "epic.schema.json"
-Cohesion: 0.33
-Nodes (5): description, required, $schema, title, type
+Cohesion: 0.25
+Nodes (7): description, description, type, required, $schema, title, type
 
 ### Community 1328 - "pmdr.schema.json"
-Cohesion: 0.33
-Nodes (5): description, required, $schema, title, type
+Cohesion: 0.25
+Nodes (7): description, description, type, required, $schema, title, type
 
 ### Community 1329 - "prd.schema.json"
 Cohesion: 0.33
 Nodes (5): description, required, $schema, title, type
 
 ### Community 1330 - "story.schema.json"
-Cohesion: 0.33
-Nodes (5): description, required, $schema, title, type
+Cohesion: 0.25
+Nodes (7): description, description, type, required, $schema, title, type
 
 ### Community 1331 - "task.schema.json"
-Cohesion: 0.33
-Nodes (5): description, required, $schema, title, type
+Cohesion: 0.25
+Nodes (7): description, description, type, required, $schema, title, type
 
 ### Community 1332 - "name"
 Cohesion: 0.08
-Nodes (25): AC1 — Turmas "Em breve" aparecem na página (Decisão de produto: exibir), AC2 — Turma elegível com 0 vagas não some silenciosamente, AC3 — Instrutor do curso é inferido de forma determinística (Decisão de produto: inferido das turmas), AC4 — Nível do curso é exibido, AC5 — Carga horária com fonte única de verdade, AC6 — Rating removido da página (Decisão de produto: remover incondicionalmente — sobrescreve Story 17.2), AC7 — Qualidade, Acceptance Criteria (+17 more)
+Nodes (23): AC2 — Turma elegível com 0 vagas não some silenciosamente, AC3 — Instrutor do curso é inferido de forma determinística (Decisão de produto: inferido das turmas), AC4 — Nível do curso é exibido, AC5 — Carga horária com fonte única de verdade, AC6 — Rating removido da página (Decisão de produto: remover incondicionalmente — sobrescreve Story 17.2), AC7 — Qualidade, Acceptance Criteria, Change Log (+15 more)
 
-### Community 1333 - "Fluxo de Trabalho Completo: Do Conceito à Produção"
-Cohesion: 0.33
-Nodes (6): 1. Ideação e Planejamento (Interface Web), 2. Preparação para Desenvolvimento (IDE), 3. Desenvolvimento Iterativo (IDE), 4. Gestão de Backlog (Contínua), 5. Release e Deployment, Fluxo de Trabalho Completo: Do Conceito à Produção
+### Community 1333 - "Fábrica de conteúdo da RH Cursos"
+Cohesion: 0.29
+Nodes (5): Calendário editorial inicial, Cadência, Fábrica de conteúdo da RH Cursos, Métrica por artigo, Regra de produção
 
 ### Community 1334 - "Trabalhando com Agentes de Desenvolvimento"
 Cohesion: 0.33
@@ -6865,13 +6815,13 @@ Nodes (6): Comparação de Modos, Escolhendo o Modo Certo, Modo 1: YOLO Mode �
 Cohesion: 0.11
 Nodes (18): Alternativa formal (decisão do Incident Commander, não de @qa), Caminho para fechar (owner, não executor), Onde falha, QA Results, Recommended Status, Recommended Status (atualizado), Recommended Status (final), Review Date: 2026-07-15 (+10 more)
 
-### Community 1337 - "gsd-debugger.md"
-Cohesion: 0.33
-Nodes (5): hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
+### Community 1337 - "Spec de fidelidade — /sobre"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /sobre
 
-### Community 1338 - "gsd-planner.md"
-Cohesion: 0.33
-Nodes (5): hooks:, hooks:, - matcher: "Write|Edit", PostToolUse:, - type: command
+### Community 1338 - "Spec de fidelidade — /agenda"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /agenda
 
 ### Community 1339 - "Context Budget Rules"
 Cohesion: 0.33
@@ -6901,13 +6851,13 @@ Nodes (5): Continuation, Placeholders, Planner Subagent Prompt Template, Templat
 Cohesion: 0.33
 Nodes (5): File Template, Good Example, Guidelines, or, Research Template
 
-### Community 1346 - "gsd-context-monitor.js"
-Cohesion: 0.33
-Nodes (5): fs, os, path, { spawn }, stdinTimeout
+### Community 1346 - "Spec de fidelidade — /blog"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /blog
 
-### Community 1347 - "gsd-context-monitor.js"
-Cohesion: 0.33
-Nodes (5): fs, os, path, { spawn }, stdinTimeout
+### Community 1347 - "Spec de fidelidade — /cursos/[slug]/checkout"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /cursos/[slug]/checkout
 
 ### Community 1348 - "1. Test Coverage Analysis"
 Cohesion: 0.33
@@ -6973,45 +6923,57 @@ Nodes (5): Collaboration, Commands, Core Principles, 🌊 River Agent (@sm), Sty
 Cohesion: 0.33
 Nodes (5): Collaboration, Commands, Core Principles, 🏗️ Craft Agent (@squad-creator), Style
 
-### Community 1365 - "check-production-env.mjs"
-Cohesion: 0.40
-Nodes (4): isPlaceholder(), issues, PLACEHOLDER_PATTERNS, REQUIRED_VARS
+### Community 1364 - "Spec de fidelidade — /cursos/[slug]"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /cursos/[slug]
 
-### Community 1366 - "runtime-errors.ts"
-Cohesion: 0.15
-Nodes (12): 1. Problema (FND-08), 2. Decisão de escopo (menor e sólido), 3. Solução implementada, 4. Autorização (herdada de REC-303), 5. Limitação de integração com o login HMAC (decisão consciente, NÃO bug), 6. HMAC de produção intocado, 7. Testes, 8. Verificação (evidência fresca) (+4 more)
+### Community 1365 - "check-production-env.mjs"
+Cohesion: 0.28
+Nodes (6): isHttpsOrigin(), isProductionAppOrigin(), issues, parseOrigin(), PLACEHOLDER_PATTERNS, REQUIRED_VARS
+
+### Community 1366 - "Spec de fidelidade — /cursos"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /cursos
 
 ### Community 1368 - "3. Data File Creation"
 Cohesion: 0.40
 Nodes (5): 3. Data File Creation, Heuristics Format, Registry Format, Where to Save, Workflow Patterns/Chains Format
 
-### Community 1369 - "3. Spec Pipeline — PRE-IMPLEMENTATION"
-Cohesion: 0.40
-Nodes (5): 3. Spec Pipeline — PRE-IMPLEMENTATION, Complexity Scoring, Critique Verdicts, Phase Routing by Complexity, Phases
+### Community 1369 - "Spec de fidelidade — /"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /
 
-### Community 1370 - "claude-md.js"
-Cohesion: 0.40
-Nodes (4): fs, path, REQUIRED_SECTIONS, run()
+### Community 1370 - "Spec de fidelidade — /in-company"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /in-company
 
-### Community 1371 - "commands-count.js"
-Cohesion: 0.50
-Nodes (4): countMdFiles(), fs, path, run()
+### Community 1371 - "Spec de fidelidade — /login"
+Cohesion: 0.29
+Nodes (6): Adaptações deliberadas, Contrato de dados, Critérios de aceite, Divergências herdadas, Intenção, Spec de fidelidade — /login
 
-### Community 1372 - "core-config.js"
-Cohesion: 0.40
-Nodes (3): fs, path, REQUIRED_SECTIONS
+### Community 1372 - "4. Adaptações das superfícies não prototipadas"
+Cohesion: 0.29
+Nodes (7): 4.1 Login, recuperação e confirmação, 4.2 Checkout e confirmação de pré-inscrição, 4.3 Portal do aluno, 4.4 Portal do instrutor, 4.5 Editores administrativos, 4.6 Responsividade e estados, 4. Adaptações das superfícies não prototipadas
 
-### Community 1373 - "git-hooks.js"
-Cohesion: 0.50
-Nodes (4): EXPECTED_HOOKS, fs, path, run()
+### Community 1373 - "Revisão do protótipo RH Cursos"
+Cohesion: 0.29
+Nodes (6): Acessibilidade, Evidências, Interações aprovadas, Responsividade e apresentação, Resultado, Revisão do protótipo RH Cursos
 
-### Community 1374 - "settings-json.js"
-Cohesion: 0.50
-Nodes (4): checkBoundaryAlignment(), fs, path, run()
+### Community 1374 - "10. Stories propostas para sharding pelo `@sm`"
+Cohesion: 0.29
+Nodes (7): 10. Stories propostas para sharding pelo `@sm`, Story 19.1 — Conter controles administrativos sem persistência, Story 19.2 — Estabelecer contratos canônicos de mutação admin, Story 19.3 — Implementar inscrição administrativa transacional, Story 19.4 — Corrigir fonte de verdade e integridade de alunos, Story 19.5 — Alinhar catálogo, instrutores, leads e turmas, Story 19.6 — Provar persistência campo a campo e fechar a épica
 
-### Community 1376 - "LargeFilesCheck"
-Cohesion: 0.12
-Nodes (16): description, items, type, description, required, type, description, items (+8 more)
+### Community 1375 - "Evidência sanitizada — hotfix de pré-inscrições"
+Cohesion: 0.29
+Nodes (6): Escopo, Evidência read-only anterior ao deploy, Evidência sanitizada — hotfix de pré-inscrições, Limites, Ponto de rollback Cloudflare anterior ao deploy, Rastreabilidade do candidato
+
+### Community 1376 - "Story 20.1 — Baseline e primitivas do Admin v2"
+Cohesion: 0.29
+Nodes (6): Acceptance Criteria, Epic, Evidência, História, Status, Story 20.1 — Baseline e primitivas do Admin v2
+
+### Community 1377 - "Story 20.3 — Ações do dashboard operacional"
+Cohesion: 0.29
+Nodes (6): Acceptance Criteria, Epic, Evidência, História, Status, Story 20.3 — Ações do dashboard operacional
 
 ### Community 1378 - "Agent System"
 Cohesion: 0.40
@@ -7037,17 +6999,21 @@ Nodes (5): 4. Document Delivery, 5. Quality Assurance, Appendix - Useful Command
 Cohesion: 0.40
 Nodes (4): Details, Next Steps, Overview, {{title}}
 
-### Community 1385 - "execution_mode"
-Cohesion: 0.40
-Nodes (5): default, description, enum, type, execution_mode
+### Community 1385 - "Story: Corrigir SEO técnico e presença digital do site público"
+Cohesion: 0.29
+Nodes (6): Acceptance Criteria, File List, Status, Story, Story: Corrigir SEO técnico e presença digital do site público, Tasks / Subtasks
 
-### Community 1386 - "post-commit.js"
-Cohesion: 0.50
-Nodes (4): clearProjectStatusCache(), findProjectRoot(), fs, path
+### Community 1386 - "Blog: separar acervo e editor"
+Cohesion: 0.29
+Nodes (6): Blog: separar acervo e editor, Critérios de aceite, File List, Reconciliação pós-publicação — 27/10/2026, Solicitação, Validação
 
-### Community 1388 - "repository-detector.js"
-Cohesion: 0.40
-Nodes (3): { execSync }, fs, path
+### Community 1387 - "Correções de confiabilidade da administração"
+Cohesion: 0.29
+Nodes (6): Arquivos alterados, Correções de confiabilidade da administração, Critérios de aceite, Objetivo, Status, Validação
+
+### Community 1388 - "Reconciliação local da fábrica de conteúdo"
+Cohesion: 0.29
+Nodes (6): Evidência local, Limites e decisões humanas, Reconciliação local da fábrica de conteúdo, Resultado, Rollback, Status
 
 ### Community 1389 - "peerDependencies"
 Cohesion: 0.40
@@ -7109,13 +7075,13 @@ Nodes (5): description, items, minItems, type, positiveConsequences
 Cohesion: 0.40
 Nodes (5): title, description, maxLength, minLength, type
 
-### Community 1404 - "title"
-Cohesion: 0.50
-Nodes (4): slashPrefix, description, pattern, type
+### Community 1404 - "Reconciliação local da linha do tempo de e-mails"
+Cohesion: 0.29
+Nodes (6): Evidência atual, Gates externos formalmente diferidos, Reconciliação local da linha do tempo de e-mails, Resultado, Rollback, Status
 
-### Community 1405 - "title"
-Cohesion: 0.40
-Nodes (5): title, description, maxLength, minLength, type
+### Community 1405 - "image-size/package.json"
+Cohesion: 0.29
+Nodes (6): description, license, main, name, types, version
 
 ### Community 1406 - "decision"
 Cohesion: 0.40
@@ -7137,17 +7103,17 @@ Nodes (5): title, description, maxLength, minLength, type
 Cohesion: 0.50
 Nodes (4): relatedDBDRs, description, items, type
 
-### Community 1411 - "version"
-Cohesion: 0.50
-Nodes (4): user_stories, description, items, type
+### Community 1411 - "Operation Playbooks"
+Cohesion: 0.33
+Nodes (6): Bug Fix (Fast Track), New Feature (End-to-End), Operation Playbooks, Recovery from Failed Build, Research → Architecture → Build, Sprint Execution (Epic)
 
 ### Community 1412 - "points"
 Cohesion: 0.40
 Nodes (5): description, maximum, minimum, type, points
 
-### Community 1413 - "title"
-Cohesion: 0.40
-Nodes (5): title, description, maxLength, minLength, type
+### Community 1413 - "Process"
+Cohesion: 0.33
+Nodes (6): 1. Confirm Snapshot Details, 2. Create Snapshots Directory, 3. Generate Snapshot, 4. Verify Snapshot, 5. Create Snapshot Metadata, Process
 
 ### Community 1414 - "name"
 Cohesion: 0.40
@@ -7159,27 +7125,23 @@ Nodes (5): 2.1 Component Replacement - {{TOP_PATTERN_1}}, 2.2 Component Replacem
 
 ### Community 1416 - "items"
 Cohesion: 0.04
-Nodes (48): Acceptance Criteria, Agent Model Used, Aplicação das fixes do gate CONCERNS (2026-07-15, `*apply-qa-fixes`), As 3 falhas de smoke são do ambiente, não da story, Change Log, Code Quality Assessment, 🤖 CodeRabbit Integration, Completion Notes List (+40 more)
+Nodes (44): Acceptance Criteria, Agent Model Used, Aplicação das fixes do gate CONCERNS (2026-07-15, `*apply-qa-fixes`), As 3 falhas de smoke são do ambiente, não da story, 🤖 CodeRabbit Integration, Compliance Check, Compliance Check (atualização), Contexto e escopo (+36 more)
 
-### Community 1417 - "role"
-Cohesion: 0.24
-Nodes (4): { BaseCheck, CheckSeverity, CheckDomain }, DiskSpaceCheck, { execSync }, os
+### Community 1418 - "Title Format Examples"
+Cohesion: 0.33
+Nodes (6): Step 5.1: Enrich PR Description with Impact Analysis (Code Intelligence — Advisory), Step 5: Generate PR Description, Step 6: Determine Base Branch, Step 7: Create PR via GitHub CLI, Step 8: Assign Reviewers (Optional), Title Format Examples
 
-### Community 1418 - "license"
-Cohesion: 0.40
-Nodes (5): default, description, enum, type, license
+### Community 1419 - "rollback-manager.js"
+Cohesion: 0.33
+Nodes (4): CONFIG, fs, path, readline
 
-### Community 1419 - "Capacidades do Test Architect (QA Agent)"
-Cohesion: 0.40
-Nodes (5): 1. Perfil de Risco e Priorização, 2. Geração Automática de Testes, 3. Estratégias de Teste, 4. Cobertura e Métricas, Capacidades do Test Architect (QA Agent)
+### Community 1420 - "DomainCard.jsx"
+Cohesion: 0.47
+Nodes (4): DOMAIN_ICONS, DOMAIN_LABELS, getScoreStatus(), HealthScore()
 
-### Community 1420 - "Solução de Problemas"
-Cohesion: 0.40
-Nodes (5): Agente não está seguindo instruções, Conflito entre PRD e Arquitetura, Mudança de requisitos, Solução de Problemas, Stories muito grandes
-
-### Community 1421 - "Checklist de Workflow"
-Cohesion: 0.40
-Nodes (5): Antes do Release, Checklist de Workflow, Fase de Desenvolvimento (IDE), Fase de Planejamento (Web UI), Para Cada Story
+### Community 1421 - "Logo"
+Cohesion: 0.33
+Nodes (6): D8 — Estrutura de componentes (NOVA), Logo(), Agent Model Used, Completion Notes List, Debug Log References, Dev Agent Record
 
 ### Community 1422 - "Troubleshooting"
 Cohesion: 0.09
@@ -7233,17 +7195,17 @@ Nodes (4): Arquivos com maior concentracao de hex literals, Epic 14 Fase 2 Token
 Cohesion: 0.40
 Nodes (4): full_maturity, minimal_decisive, standard, Tool Priority
 
-### Community 1435 - "- before_write"
-Cohesion: 0.40
-Nodes (4): - before_write, hooks:, Issues to Detect, Three Review Modes
+### Community 1435 - "13. Stack tecnológico em três versões"
+Cohesion: 0.33
+Nodes (6): 13. Stack tecnológico em três versões, Low-code/no-code vs. implementação própria, Métrica econômica, Versão A — MVP econômico, Versão B — arquitetura intermediária, Versão C — arquitetura avançada
 
-### Community 1436 - "Interface Context for Executors"
-Cohesion: 0.40
-Nodes (5): For plans that CREATE new interfaces:, For plans that USE existing code:, Interface Context for Executors, When to include interfaces:, When to skip:
+### Community 1436 - "Revisão de interface — identidade RH Cursos"
+Cohesion: 0.33
+Nodes (6): Contratos e jornadas, Escopo e referência, Evidência, Interação e acessibilidade, Marca e legibilidade, Revisão de interface — identidade RH Cursos
 
-### Community 1437 - "quick.md"
-Cohesion: 0.40
-Nodes (4): LIST subcommand, RESUME subcommand, RUN subcommand (default), STATUS subcommand
+### Community 1437 - "Briefs SEO dos rascunhos aprofundados"
+Cohesion: 0.33
+Nodes (5): Briefs SEO dos rascunhos aprofundados, Departamento Pessoal e obrigações, eSocial, Folha de pagamento, Regras de publicação e linkagem
 
 ### Community 1438 - "Dev Context Profile"
 Cohesion: 0.40
@@ -7273,21 +7235,25 @@ Nodes (4): Example, File Template, Guidelines, Verification Report Template
 Cohesion: 0.40
 Nodes (4): 1. Decisions, 2. Lessons, 3. Patterns, 4. Surprises
 
-### Community 1445 - "gsd-prompt-guard.js"
-Cohesion: 0.40
-Nodes (4): fs, INJECTION_PATTERNS, path, stdinTimeout
+### Community 1445 - "Triagem editorial inicial"
+Cohesion: 0.33
+Nodes (5): Ajustes aplicados, Aprofundamento de 14/09/2026, Aprofundamento SEO de 15/09/2026, Padrões encontrados, Triagem editorial inicial
 
-### Community 1447 - "3. Data File Creation"
-Cohesion: 0.40
-Nodes (5): 3. Data File Creation, Heuristics Format, Registry Format, Where to Save, Workflow Patterns/Chains Format
+### Community 1446 - "QA — Protótipo do admin RH Cursos"
+Cohesion: 0.33
+Nodes (5): Acessibilidade e correções revalidadas, Capturas e limites, Dados e rede, Escopo e resultados, QA — Protótipo do admin RH Cursos
 
-### Community 1448 - "3. Spec Pipeline — PRE-IMPLEMENTATION"
-Cohesion: 0.40
-Nodes (5): 3. Spec Pipeline — PRE-IMPLEMENTATION, Complexity Scoring, Critique Verdicts, Phase Routing by Complexity, Phases
+### Community 1447 - "Registro documental do frontend — revisão de 08/10/2026"
+Cohesion: 0.33
+Nodes (6): Exclusões executadas, Fontes ativas, Fontes preservadas com classificação, Registro documental do frontend — revisão de 08/10/2026, Validação da revisão, Zona de remoção intencional
 
-### Community 1449 - "gsd-prompt-guard.js"
-Cohesion: 0.40
-Nodes (4): fs, INJECTION_PATTERNS, path, stdinTimeout
+### Community 1448 - "Desenvolvimento do frontend RH Cursos"
+Cohesion: 0.33
+Nodes (6): Desenvolvimento do frontend RH Cursos, Fluxo de manutenção do novo layout, Onde alterar, Problemas comuns, Setup local, Verificação
+
+### Community 1449 - "Gate: CONCERNS ⚠️ — @qa (Quinn), 2026-07-16"
+Cohesion: 0.33
+Nodes (6): Acceptance Criteria, Findings que sustentam o CONCERNS, Gate: CONCERNS ⚠️ — @qa (Quinn), 2026-07-16, QA Results, Residuais aceitos (low), Veredito
 
 ### Community 1450 - "Category 1: DATA LAYER DEBT"
 Cohesion: 0.40
@@ -7341,9 +7307,13 @@ Nodes (4): Collaboration, Core Principles, Style, 🎨 Uma Agent (@ux-design-exp
 Cohesion: 0.60
 Nodes (4): fail(), findUserId(), main(), supabase
 
-### Community 1463 - "seed-admin.js"
-Cohesion: 0.60
-Nodes (4): fail(), findUserByEmail(), main(), supabase
+### Community 1463 - "Story REC-409 — Recuperação segura de senha"
+Cohesion: 0.33
+Nodes (5): Arquivos, Critérios de aceitação, Objetivo, Status, Story REC-409 — Recuperação segura de senha
+
+### Community 1464 - "Story 20.4 — Fidelidade, responsividade e acessibilidade do Admin v2"
+Cohesion: 0.33
+Nodes (5): Acceptance Criteria, Epic, Evidência, Status, Story 20.4 — Fidelidade, responsividade e acessibilidade do Admin v2
 
 ### Community 1465 - "supabase-channel-mock.ts"
 Cohesion: 0.50
@@ -7370,40 +7340,64 @@ Cohesion: 0.50
 Nodes (3): Command Template, Join the GSD Discord, source-command-gsd-join-discord
 
 ### Community 1471 - "template-overrides.js"
-Cohesion: 0.83
+Cohesion: 0.67
 Nodes (3): getTemplateOverrides(), isSectionOptional(), KNOWN_STORY_SECTIONS
 
-### Community 1479 - "category"
-Cohesion: 0.50
-Nodes (4): description, enum, type, category
+### Community 1472 - "Story 20.5 — Gate final e readiness para deploy"
+Cohesion: 0.33
+Nodes (5): Acceptance Criteria, Epic, Evidência, Status, Story 20.5 — Gate final e readiness para deploy
 
-### Community 1480 - "inputs"
-Cohesion: 0.50
-Nodes (4): description, items, type, inputs
+### Community 1473 - "Story: SEO automático e editável no blog"
+Cohesion: 0.33
+Nodes (5): Arquivos, Objetivo e critérios de aceite, Status, Story: SEO automático e editável no blog, Verificação e limites
 
-### Community 1481 - "name"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, name
+### Community 1474 - "Correção: informações completas nos detalhes de leads"
+Cohesion: 0.33
+Nodes (5): Arquivos, Correção: informações completas nos detalhes de leads, Solicitação e critérios de aceite, Tarefas, Validação
 
-### Community 1482 - "outputs"
-Cohesion: 0.50
-Nodes (4): description, items, type, outputs
+### Community 1475 - "dependencies"
+Cohesion: 0.33
+Nodes (6): dependencies, @aws-sdk/client-dynamodb, @aws-sdk/client-secrets-manager, @aws-sdk/lib-dynamodb, imapflow, zod
 
-### Community 1483 - "path"
-Cohesion: 0.50
-Nodes (4): description, pattern, type, path
+### Community 1476 - "Coletor IMAP de respostas"
+Cohesion: 0.33
+Nodes (5): Coletor IMAP de respostas, Deploy seguro, Operação, Segredo exigido, Verificação local
 
-### Community 1484 - "tags"
+### Community 1477 - "TrustKeithHeroCard.tsx"
+Cohesion: 0.33
+Nodes (4): primaryButtonStyle, secondaryButtonStyle, shellStyle, TrustKeithHeroCardProps
+
+### Community 1479 - "version"
+Cohesion: 0.40
+Nodes (5): version, default, description, pattern, type
+
+### Community 1480 - "devDependencies"
+Cohesion: 0.40
+Nodes (5): devDependencies, eslint, eslint-plugin-react, vite, @vitejs/plugin-react
+
+### Community 1481 - "scripts"
+Cohesion: 0.40
+Nodes (5): scripts, build, dev, lint, preview
+
+### Community 1482 - "Chart.jsx"
 Cohesion: 0.50
-Nodes (4): tags, description, items, type
+Nodes (3): getScoreColor(), STATUS_COLORS, TrendChart()
+
+### Community 1483 - "15. Roadmap de 30, 60, 90 e 180 dias"
+Cohesion: 0.40
+Nodes (5): 15. Roadmap de 30, 60, 90 e 180 dias, Dias 0–30 — Fundação e copiloto, Dias 31–60 — Automação supervisionada, Dias 61–90 — Time multiagente lógico, Dias 91–180 — Otimização controlada
+
+### Community 1484 - "6. Observabilidade e modelo de dados"
+Cohesion: 0.40
+Nodes (5): 6. Observabilidade e modelo de dados, Entidades mínimas, Envelope padrão de evento, Princípio de registro, Reconstrução da jornada
 
 ### Community 1485 - "Core Philosophy"
 Cohesion: 0.50
 Nodes (4): Core Philosophy, Core Principles, Key Workflow Principles, Vibe CEO'ing
 
-### Community 1486 - "Usage Patterns and Best Practices"
-Cohesion: 0.18
-Nodes (10): 1.1 CSP — fonte canônica única (Tasks 1 / AC1, AC2), 1.2 Cache `no-store` uniforme (Task 2 / AC3, AC4, AC7), 1.3 Redaction central no logger (Task 3 / AC5), 1.4 Telemetria de query saneada (Task 4 / AC6), 1. Resumo por área, 2. Gates executados (evidência fresca), 3. Verificação de Acceptance Criteria, 4. Notas para @architect e @qa (+2 more)
+### Community 1486 - "7. Sales Analyst: análise de performance"
+Cohesion: 0.40
+Nodes (5): 7. Sales Analyst: análise de performance, Amostras pequenas, Correlação não é causalidade, Perguntas e métodos, Rotina analítica
 
 ### Community 1487 - "Process"
 Cohesion: 0.50
@@ -7453,9 +7447,9 @@ Nodes (4): Example 1: YOLO Mode, Example 2: Interactive Mode (Default), Example 
 Cohesion: 0.50
 Nodes (4): Missing Story File Handling, Mode Selection Implementation, User Cancellation Handling, Validation
 
-### Community 1499 - "Execution Modes"
-Cohesion: 0.50
-Nodes (4): 1. YOLO Mode - Fast, Autonomous (0-1 prompts), 2. Interactive Mode - Balanced, Educational (5-10 prompts) **[DEFAULT]**, 3. Pre-Flight Planning - Comprehensive Upfront Planning, Execution Modes
+### Community 1499 - "5. Convergência — Scoring Formal"
+Cohesion: 0.40
+Nodes (5): 5.1 Critérios, 5.2 Tabela completa (23 ideias, ordenadas por ROI), 5.3 Ressalvas do modelo — ler antes de priorizar por ROI puro, 5.4 Duas listas de leitura, 5. Convergência — Scoring Formal
 
 ### Community 1500 - "High Level Architecture"
 Cohesion: 0.50
@@ -7465,25 +7459,25 @@ Nodes (4): Actual Tech Stack (from package.json/requirements.txt), High Level Ar
 Cohesion: 0.50
 Nodes (4): Files That Will Need Modification, If Enhancement PRD Provided - Impact Analysis, Integration Considerations, New Files/Modules Needed
 
-### Community 1502 - "abandoned"
-Cohesion: 0.50
-Nodes (4): default, description, type, abandoned
+### Community 1502 - "Frontend RH Cursos — documentação canônica"
+Cohesion: 0.40
+Nodes (5): Atualização, Documentação anterior, Frontend RH Cursos — documentação canônica, Ordem de leitura, Responsabilidade de cada fonte
 
-### Community 1503 - "abandonedAt"
-Cohesion: 0.50
-Nodes (4): description, format, type, abandonedAt
+### Community 1503 - "E2E com Supabase isolado no GitHub Actions"
+Cohesion: 0.40
+Nodes (5): Configuração única no GitHub, E2E com Supabase isolado no GitHub Actions, Operação e diagnóstico, Propósito, Validação local
 
 ### Community 1504 - "lastCheckpoint"
-Cohesion: 0.05
-Nodes (39): Acceptance Criteria, Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução (+31 more)
+Cohesion: 0.07
+Nodes (30): Acceptance Criteria, Agent Model Used, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado nesta execução, Criado nesta preparação, Debug Log References (+22 more)
 
-### Community 1505 - "schemaVersion"
-Cohesion: 0.50
-Nodes (4): schemaVersion, default, description, type
+### Community 1505 - "Sign-off de fidelidade visual"
+Cohesion: 0.40
+Nodes (4): Critério de aprovação, Rotas com canvas — revisão técnica concluída, Rotas sem canvas dedicado, Sign-off de fidelidade visual
 
-### Community 1506 - "framework-analyzer.js"
-Cohesion: 0.06
-Nodes (32): Acceptance Criteria, Arquivos de referência (autoridade legada, confirmados por busca no código), Change Log, Contexto e valor, Decisão humana registrada (CON-08), Dependências, Dev Notes, Escopo (+24 more)
+### Community 1506 - "Relatório consolidado de segurança — DP do Zero"
+Cohesion: 0.40
+Nodes (4): Evidências, Limites operacionais, Relatório consolidado de segurança — DP do Zero, Resultado
 
 ### Community 1507 - "1. REQUIREMENTS ALIGNMENT"
 Cohesion: 0.50
@@ -7525,45 +7519,45 @@ Nodes (4): description, enum, type, dbType
 Cohesion: 0.50
 Nodes (4): description, items, type, migrationPhases
 
-### Community 1517 - "number"
-Cohesion: 0.18
-Nodes (10): 🔴 FIX-1 (Bloqueante) — Commit não é auto-consistente / não compila isolado, 🟡 FIX-2 (Concern) — Lead público reporta sucesso sobre falha do servidor, 🟡 FIX-3 (Concern) — `createEnrollmentAdmin` descarta o `id` real do servidor, 🟢 FIX-4 (Menor) — Lacunas de cobertura na rota proxy, 🟠 FIX-5 (Concern novo) — Login envia headers de IP usados no rate-limit de auth, 🟡 FIX-6 (Concern novo) — Proxy de functions depende de env server-side no Worker, 🟢 FIX-7 (Menores — polimento), QA Fix Request — `fix: stabilize admin resource saves and proxy auth` (+2 more)
+### Community 1517 - "[name]/route.ts"
+Cohesion: 0.09
+Nodes (26): AdminResourcesAuthorization, ALLOWED_FUNCTIONS, authorizeAdminResources(), DELETE(), FORWARDED_HEADERS, GET(), getCookieAdapter(), getServerFunctionsBaseUrl() (+18 more)
 
-### Community 1518 - "owner"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, owner
+### Community 1518 - "Dev Agent Record"
+Cohesion: 0.40
+Nodes (5): Agent Model Used, Completion Notes, Debug Log References, Dev Agent Record, File List
 
 ### Community 1519 - "relatedADRs"
-Cohesion: 0.11
-Nodes (18): 1. Destino pós-login — JÁ deriva do papel server-side (verificado, sem alteração de código), 2. Recovery — controle enganoso (falso sucesso), corrigido por remoção, Acceptance Criteria, Change Log, Contexto e valor, Criados, Decisão sobre recovery (No Invention — Article IV / FR-10), Escopo (+10 more)
+Cohesion: 0.17
+Nodes (12): 1. Destino pós-login — JÁ deriva do papel server-side (verificado, sem alteração de código), 2. Recovery — controle enganoso (falso sucesso), corrigido por remoção, Change Log, Contexto e valor, Criados, Decisão sobre recovery (No Invention — Article IV / FR-10), File List, Modificados (+4 more)
 
-### Community 1520 - "relatedDBDRs"
-Cohesion: 0.31
-Nodes (8): { Command }, { createInfoCommand }, { createListCommand }, { createSearchCommand }, createWorkersCommand(), createInfoCommand(), createListCommand(), createSearchCommand()
+### Community 1520 - "Dev Agent Record"
+Cohesion: 0.40
+Nodes (5): Agent Model Used, Completion Notes, Debug Log References, Dev Agent Record, File List
 
 ### Community 1521 - "rollbackPlan"
 Cohesion: 0.50
 Nodes (4): rollbackPlan, description, minLength, type
 
-### Community 1522 - "rollbackTriggers"
-Cohesion: 0.33
-Nodes (6): description, maxLength, minLength, pattern, type, name
+### Community 1522 - "LP Raio-X — marca institucional"
+Cohesion: 0.40
+Nodes (4): Arquivos, Critérios de aceite, Evidências locais, LP Raio-X — marca institucional
 
 ### Community 1523 - "status"
-Cohesion: 0.10
-Nodes (21): 1. Linha do tempo do incidente e da recuperação, 2. Impacto real (rastreável às stories, sem estimativa inventada), 3. G0–G4 — evidência consolidada, 4. Ações preventivas (owner e prazo), 5. Waiver formal de REC-005, 6. Veredito G5, Acceptance Criteria, Change Log (+13 more)
-
-### Community 1524 - "items"
-Cohesion: 0.33
-Nodes (3): G3StoryValidationGate, path, { VerificationGate }
+Cohesion: 0.13
+Nodes (14): 1. Linha do tempo do incidente e da recuperação, 2. Impacto real (rastreável às stories, sem estimativa inventada), 5. Waiver formal de REC-005, 6. Veredito G5, Acceptance Criteria, Change Log, Escopo, Executor Assignment (+6 more)
 
 ### Community 1525 - "id"
 Cohesion: 0.50
 Nodes (4): description, pattern, type, id
 
+### Community 1527 - "technicalRequirements"
+Cohesion: 0.24
+Nodes (5): fs, L5SquadProcessor, LayerProcessor, { parseManifest, loadDomainFile }, path
+
 ### Community 1528 - "items"
-Cohesion: 0.50
-Nodes (4): description, items, type, approvals
+Cohesion: 0.67
+Nodes (3): description, type, approvals
 
 ### Community 1529 - "businessImpact"
 Cohesion: 0.50
@@ -7573,45 +7567,41 @@ Nodes (4): description, minLength, type, businessImpact
 Cohesion: 0.50
 Nodes (4): description, minLength, type, context
 
-### Community 1531 - "dependencies"
-Cohesion: 0.50
-Nodes (4): description, items, type, dependencies
-
 ### Community 1532 - "number"
 Cohesion: 0.50
 Nodes (4): description, minimum, type, number
 
-### Community 1533 - "risks"
+### Community 1533 - "CreatorOS Integration"
 Cohesion: 0.50
-Nodes (4): risks, description, items, type
+Nodes (4): Components Generated, CreatorOS Integration, Use Case: Course Platform UIs, ProgressBar()
 
 ### Community 1534 - "items"
 Cohesion: 0.20
-Nodes (10): items, required, description, items, type, milestones, success_metrics, description (+2 more)
+Nodes (10): items, required, success_metrics, user_stories, description, items, type, description (+2 more)
 
-### Community 1535 - "non_goals"
-Cohesion: 0.18
-Nodes (11): type, additionalProperties, description, properties, type, cli_required, github_integration, semantic_release (+3 more)
+### Community 1535 - "decision"
+Cohesion: 0.50
+Nodes (4): description, minLength, type, decision
 
-### Community 1536 - "stakeholders"
-Cohesion: 0.38
-Nodes (6): resolveCourseId(), resolveInstructorId(), AdminResourceError, isAdminResourceError(), normalizeSearchText(), resolveUniqueId()
+### Community 1536 - "number"
+Cohesion: 0.50
+Nodes (4): description, minimum, type, number
 
 ### Community 1537 - "status"
-Cohesion: 0.15
-Nodes (13): 1.1 Recovery: falso sucesso (o defeito real), 1.2 Destino pós-login: já correto server-side (verificado, não era bug), 1. O que exatamente estava quebrado, 2. Correção aplicada, 3. Testes — antes/depois, 4. HMAC preservado, 5. Arquivos, 6. Pendências / follow-up (+5 more)
+Cohesion: 0.18
+Nodes (11): 1.1 Recovery: falso sucesso (o defeito real), 1.2 Destino pós-login: já correto server-side (verificado, não era bug), 1. O que exatamente estava quebrado, 2. Correção aplicada, 3. Testes — antes/depois, 5. Arquivos, 6. Pendências / follow-up, Criados (+3 more)
 
-### Community 1538 - "git-repo.js"
-Cohesion: 0.22
-Nodes (9): additionalProperties, properties, type, format, path, targets, additionalProperties, description (+1 more)
+### Community 1538 - "relatedADRs"
+Cohesion: 0.50
+Nodes (4): relatedADRs, description, items, type
 
 ### Community 1539 - "actor"
 Cohesion: 0.08
-Nodes (23): Decisões de produto pendentes (elicitação prévia — bloqueiam as stories indicadas), Fase 1 — Correções de coerência (o que engana o usuário hoje), Fase 2 — Admin para conteúdo público hoje inacessível, Fase 3 — Campos mortos ou enganosos no admin, Fase 4 — Copy dinâmica nas páginas institucionais, Gate — 2026-07-14 (Quinn / @qa), Gates de qualidade (todas as stories), QA Results (+15 more)
+Nodes (25): Decisões de produto e disposição atual, Fase 1 — Correções de coerência (o que engana o usuário hoje), Fase 2 — Admin para conteúdo público hoje inacessível, Fase 3 — Campos mortos ou enganosos no admin, Fase 4 — Copy dinâmica nas páginas institucionais, File List — Story 17.11, File List — Story 17.6, File List — Story 17.9 (incremento de categorias) (+17 more)
 
-### Community 1540 - "changeType"
-Cohesion: 0.15
-Nodes (12): 1. Investigação (read-only), 2. Decisão por controle (FR-10 / Article IV), 3. Implementação, 4. Testes — `src/__tests__/features/admin-shell/admin-mobile-navigation.test.tsx` (+10), 5. Verificação, 6. Não-invasão de autenticação, 7. Pendências / follow-up, Criado — `src/features/admin-shell/components/admin-mobile-drawer.tsx` (+4 more)
+### Community 1540 - "rollbackTriggers"
+Cohesion: 0.50
+Nodes (4): rollbackTriggers, description, items, type
 
 ### Community 1541 - "category"
 Cohesion: 0.18
@@ -7619,23 +7609,23 @@ Nodes (10): 1. Identificação do incidente, 2. Comando do incidente e responsá
 
 ### Community 1542 - "criteria"
 Cohesion: 0.15
-Nodes (13): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Contexto e diagnóstico confirmado, Dependências, Executor Assignment, Roll-forward / Rollback, Status (+5 more)
+Nodes (12): Acceptance Criteria, 🤖 CodeRabbit Integration, Contexto e diagnóstico confirmado, Dependências, Executor Assignment, Roll-forward / Rollback, Status, Story (+4 more)
 
-### Community 1543 - "test-greeting-system.js"
-Cohesion: 0.33
-Nodes (3): G1EpicCreationGate, path, { VerificationGate }
+### Community 1543 - "risks"
+Cohesion: 0.50
+Nodes (4): risks, description, items, type
 
 ### Community 1544 - "goals"
-Cohesion: 0.11
-Nodes (19): description, items, type, description, items, minItems, type, description (+11 more)
+Cohesion: 0.10
+Nodes (20): description, items, type, description, items, minItems, type, description (+12 more)
 
 ### Community 1545 - "status"
-Cohesion: 0.13
-Nodes (7): { createHash }, DiffGenerator, ModificationValidator, yaml, DiffGenerator, { execSync }, path
+Cohesion: 0.20
+Nodes (3): DiffGenerator, { execSync }, path
 
-### Community 1546 - "integrationPoints"
-Cohesion: 0.33
-Nodes (3): G2StoryCreationGate, path, { VerificationGate }
+### Community 1546 - "successCriteria"
+Cohesion: 0.50
+Nodes (4): successCriteria, description, items, type
 
 ### Community 1548 - "milestones"
 Cohesion: 0.17
@@ -7649,37 +7639,33 @@ Nodes (4): description, minLength, type, mitigation
 Cohesion: 0.50
 Nodes (4): description, enum, type, priority
 
-### Community 1551 - "probability"
-Cohesion: 0.25
-Nodes (5): AIOX_VARS, { BaseCheck, CheckSeverity, CheckDomain }, EnvironmentVarsCheck, RECOMMENDED_VARS, REQUIRED_VARS
-
 ### Community 1552 - "problemStatement"
-Cohesion: 0.17
-Nodes (11): Acceptance Criteria, Change Log, Completion Notes List, Dev Agent Record, Dev Notes, Epic, File List, Status (+3 more)
-
-### Community 1553 - "actor"
 Cohesion: 0.20
-Nodes (10): 1. `set_updated_at()` — Update Timestamp Trigger, 2. `handle_new_user()` — Auto-create Profile, 3. `is_admin()` — Check Admin Role, 4. `registrar_inscricao_publica()` — Public Enrollment, 5. `sync_turma_status()` — Auto-update Class Status, 6. `validate_avaliacao_turma()` — Consistency Check, 7. `sync_curso_rating()` — Recalculate Course Rating, 8. `sync_curso_total_alunos()` — Maintain Student Counter (+2 more)
+Nodes (9): Acceptance Criteria, Change Log, Dev Notes, Epic, File List, Status, Story, Story 15.3: Turmas — Fidelidade Total Trust Keith (+1 more)
 
-### Community 1554 - "priority"
-Cohesion: 0.15
-Nodes (12): 1. Objetivo, 2. Método, 3. Resultado por jornada, 4. Alterações de código, 5. Verificação, 6. Confirmação de escopo (auth intocado), 7. Pendências / limitações, Jornada 1 — Login (`src/views/public/Login.tsx`) (+4 more)
+### Community 1553 - "items"
+Cohesion: 0.50
+Nodes (4): description, items, type, implementationPhases
 
-### Community 1555 - "checklists"
-Cohesion: 0.06
-Nodes (35): Acceptance Criteria, Agent Model Used, Change Log, 🤖 CodeRabbit Integration, Completion Notes, Contexto e valor, Criado/alterado na implementação, Criado nesta preparação (+27 more)
+### Community 1554 - "successMetrics"
+Cohesion: 0.50
+Nodes (4): successMetrics, description, minItems, type
+
+### Community 1555 - "items"
+Cohesion: 0.50
+Nodes (4): description, items, type, milestones
 
 ### Community 1556 - "title"
 Cohesion: 0.50
 Nodes (4): title, description, minLength, type
 
 ### Community 1557 - "userFlows"
-Cohesion: 0.18
-Nodes (11): 1. Objetivo e fronteira, 2. Mapeamento da investigação (read-only), 3. O que foi consolidado (diff), 4. Restrições respeitadas (proibições da story), 5. Fora do escopo (deferido, documentado), 6. Verificação (saída fresca), 7. Resumo, Relatório de Evidência — REC-206: Consolidar BFF canônico (+3 more)
+Cohesion: 0.25
+Nodes (8): 1. Objetivo e fronteira, 3. O que foi consolidado (diff), 6. Verificação (saída fresca), 7. Resumo, Relatório de Evidência — REC-206: Consolidar BFF canônico, `src/lib/app-store.tsx`, `src/lib/supabase/rh-cursos-api.ts`, `src/__tests__/lib/app-store.test.ts`
 
-### Community 1558 - "sprint"
+### Community 1558 - "status"
 Cohesion: 0.50
-Nodes (4): AdminSession, DashboardRole, requireTrustedSsrAdmin(), timingSafeEqual()
+Nodes (4): status, description, enum, type
 
 ### Community 1559 - "completedAt"
 Cohesion: 0.50
@@ -7689,17 +7675,17 @@ Nodes (4): description, format, type, completedAt
 Cohesion: 0.50
 Nodes (4): description, minLength, type, description
 
-### Community 1561 - "inputs"
+### Community 1561 - "benefit"
 Cohesion: 0.50
-Nodes (4): description, items, type, inputs
+Nodes (4): description, minLength, type, benefit
 
 ### Community 1562 - "outputs"
 Cohesion: 0.50
 Nodes (4): description, items, type, outputs
 
-### Community 1563 - "functionalRequirements"
-Cohesion: 0.04
-Nodes (108): StudentLayout(), GET(), getCookieAdapter(), handleGet(), ADR-0016, clearLegacySessionCookie(), DELETE(), GET() (+100 more)
+### Community 1563 - "auth/session/route.ts"
+Cohesion: 0.06
+Nodes (60): getCookieAdapter(), handlePost(), POST(), getCookieAdapter(), handlePost(), POST(), getCookieAdapter(), handlePost() (+52 more)
 
 ### Community 1564 - "AIOX-Specific Patterns"
 Cohesion: 0.50
@@ -7721,29 +7707,33 @@ Nodes (4): Debugging, Enable Debug Mode, Trace Workflow Execution, View Agent Lo
 Cohesion: 0.50
 Nodes (4): A. Team Roles & Responsibilities, Appendix, B. Tools & Resources, C. Contact & Support
 
-### Community 1569 - "canCreateContext"
-Cohesion: 0.17
-Nodes (11): Acceptance Criteria, Change Log, 🤖 CodeRabbit Integration, Dev Notes, Executor Assignment, Relevant Source Tree, Status, Story (+3 more)
+### Community 1569 - "project-completion-gap-audit-2026-10-27.md"
+Cohesion: 0.04
+Nodes (50): Amostra não pessoal para revisão de preço, Conclusão, Proteções aplicadas, Resultado agregado, Épica 17 — auditoria somente leitura dos dados de produção, Banco e Edge Functions, Cloudflare Workers, Estado remoto verificado (+42 more)
 
-### Community 1570 - "canWrite"
-Cohesion: 0.15
-Nodes (13): 1. Objetivo e escopo entregue, 2. Mudanças de código, 3. Verificação executada, 4.1 Arquivos de auth HMAC de produção — INTOCADOS, 4.2 REC-203 (autorização server-side) — NÃO CONSUMIDA, 4.3 REC-202 — apenas importado/lido, 4.4 Edge Function Deno — fora do escopo, 4. Verificação independente de segurança (git/grep) (+5 more)
-
-### Community 1571 - "integration"
+### Community 1570 - "date"
 Cohesion: 0.50
-Nodes (4): additionalProperties, description, type, integration
+Nodes (4): description, minLength, type, date
 
-### Community 1572 - "short-title"
-Cohesion: 0.28
-Nodes (8): AGENT_OVERRIDES, collectRelevanceMatrix(), DEFAULT_RELEVANCE, _getComponentStatus(), _getRelevanceForAgent(), IMPORTANCE, path, { safeReadJson }
+### Community 1571 - "metric"
+Cohesion: 0.50
+Nodes (4): description, minLength, type, metric
 
-### Community 1573 - "slashPrefix"
-Cohesion: 0.32
-Nodes (11): CorsConfig, corsHeaders(), getAllowedOrigins(), getCorsConfigFromEnv(), getEnvValue(), handleOptions(), isLoopbackOrigin(), isOriginAllowed() (+3 more)
+### Community 1572 - "projectName"
+Cohesion: 0.50
+Nodes (4): description, minLength, type, projectName
+
+### Community 1573 - "risk"
+Cohesion: 0.50
+Nodes (4): risk, description, minLength, type
+
+### Community 1574 - "userFlows"
+Cohesion: 0.50
+Nodes (4): userFlows, description, items, type
 
 ### Community 1575 - "id"
-Cohesion: 0.25
-Nodes (6): _fs, GreetingBuilder, mockDevAgent, mockPoAgent, _path, _yaml
+Cohesion: 0.29
+Nodes (7): _fs, GreetingBuilder, mockDevAgent, mockPoAgent, _path, testGreetings(), _yaml
 
 ### Community 1576 - "Executive Summary"
 Cohesion: 0.40
@@ -7753,21 +7743,21 @@ Nodes (5): description, items, minItems, type, functionalRequirements
 Cohesion: 0.83
 Nodes (3): execute(), print_section(), migrate-framework-docs.sh script
 
-### Community 1578 - "Trabalhando em Projetos Brownfield"
+### Community 1578 - "status"
 Cohesion: 0.50
-Nodes (4): 1. Análise Inicial, 2. Documentação Retroativa, 3. Planejamento Incremental, Trabalhando em Projetos Brownfield
+Nodes (4): status, description, enum, type
 
-### Community 1579 - "criteria"
-Cohesion: 0.20
-Nodes (10): 1. O que foi construído (infraestrutura de resolução de papel sem cache), 2. Como o "sem cache / papel da fonte" é garantido e provado, 3. O que foi deliberadamente NÃO feito (nenhuma rota real migrada — ativação futura), 4. Por que isso é seguro (nada em produção muda de comportamento), 5. Limitação honesta da decomposição da épica, 6. Verificação (saída fresca), 7. Estado da autoridade e sequência a jusante, Relatório REC-203 — Autorização administrativa resolvida no servidor (papel fresco, sem cache assinado) (+2 more)
-
-### Community 1580 - "Boas Práticas e Dicas"
+### Community 1579 - "type"
 Cohesion: 0.50
-Nodes (4): Boas Práticas e Dicas, Comunicação Entre Agentes, Para Fase de Desenvolvimento, Para Fase de Planejamento
+Nodes (4): type, description, enum, type
 
-### Community 1581 - "Expansão e Customização"
+### Community 1580 - "dependencies"
 Cohesion: 0.50
-Nodes (4): Criar Seus Próprios Agentes, Criar Templates Customizados, Expansão e Customização, Squads
+Nodes (4): description, items, type, dependencies
+
+### Community 1581 - "status"
+Cohesion: 0.50
+Nodes (4): status, description, enum, type
 
 ### Community 1582 - "Dara (@data-engineer)"
 Cohesion: 0.50
@@ -7813,25 +7803,25 @@ Nodes (3): Discussion Log Template, Format, Rules
 Cohesion: 0.50
 Nodes (3): Initial Roadmap (v1.0 Greenfield), Milestone-Grouped Roadmap (After v1.0 Ships), Roadmap Template
 
-### Community 1593 - "gsd-read-guard.js"
+### Community 1593 - "type"
 Cohesion: 0.50
-Nodes (3): fs, path, stdinTimeout
+Nodes (4): type, description, enum, type
 
-### Community 1594 - "gsd-workflow-guard.js"
+### Community 1594 - "10. Sales Manager / Supervisor"
 Cohesion: 0.50
-Nodes (3): fs, path, stdinTimeout
+Nodes (4): 10. Sales Manager / Supervisor, Exige aprovação humana, Kill switches, Pode alterar automaticamente
 
-### Community 1595 - "gsd-read-guard.js"
+### Community 1595 - "12. Human-in-the-loop, segurança e governança"
 Cohesion: 0.50
-Nodes (3): fs, path, stdinTimeout
+Nodes (4): 12. Human-in-the-loop, segurança e governança, Controles mínimos, Matriz de decisão, Privacidade e compliance
 
-### Community 1596 - "gsd-workflow-guard.js"
+### Community 1596 - "5. Sistema de metas e performance"
 Cohesion: 0.50
-Nodes (3): fs, path, stdinTimeout
+Nodes (4): 5. Sistema de metas e performance, Conversão reversa da meta, Meta empresarial → meta do agente, Árvore de métricas
 
-### Community 1597 - "projectName"
-Cohesion: 0.14
-Nodes (13): 1. Resumo executivo, 2. Decisão de arquitetura: `adminClient()` em vez de `grant execute`, 3. Least privilege dentro do endpoint, 4. Itens de endurecimento da Épica 17, 5. Arquivos alterados, 6.1 `npm run test:db` (Docker, banco local), 6.2 `npm run lint`, 6.3 `npm run typecheck` (+5 more)
+### Community 1597 - "8. Ciclo de aprendizagem e melhoria controlada"
+Cohesion: 0.50
+Nodes (4): 8. Ciclo de aprendizagem e melhoria controlada, Gates de promoção, O que pode ser otimizado, Registro de versão
 
 ### Community 1598 - "Category 6: SECURITY DEBT"
 Cohesion: 0.50
@@ -7841,9 +7831,9 @@ Nodes (4): Category 6: SECURITY DEBT, D-6.1 🟠 HIGH: Incomplete Security Heade
 Cohesion: 0.50
 Nodes (4): 9.1 Accessibility (WCAG 2.1 AA), 9.2 Security Standards, 9.3 Performance Standards, 9. Compliance & Standards
 
-### Community 1600 - "risk"
-Cohesion: 0.17
-Nodes (11): 1. Resumo do estado final, 2. Arquivos alterados/criados, 3. Achado durante a implementação: ACL de coluna não restringe um grant de tabela inteira, 4.1 Suíte pgTAP completa (`npm run test:db`), 4.2 Asserções de `rec-103-public-projections.test.sql`, 4.3 Typecheck, lint e testes unitários, 4. Validação — executada contra banco real (ambiente de teste local, Docker), 5. Confirmação de que nenhum componente público renderiza os campos removidos (+3 more)
+### Community 1600 - "4. Ideias Geradas (por pilar)"
+Cohesion: 0.50
+Nodes (4): 4. Ideias Geradas (por pilar), 🔎 P1 — Descoberta, 💰 P2 — Conversão, 🌐 P3 — Visibilidade
 
 ### Community 1601 - "7. Recommendations Summary"
 Cohesion: 0.50
@@ -7864,6 +7854,10 @@ Nodes (4): Enhancement Description, Enhancement Scope Definition, Enhancement Ty
 ### Community 1605 - "Recommendations"
 Cohesion: 0.50
 Nodes (4): Long-Term (Post-Deployment), Medium-Term (Wave 2 Considerations), Recommendations, Short-Term (Before Wave 3 QA Gate)
+
+### Community 1606 - "7. Roadmap Proposto — 3 Ondas (3-6 meses)"
+Cohesion: 0.50
+Nodes (4): 7. Roadmap Proposto — 3 Ondas (3-6 meses), 🌊 Onda 1 — Fundação & Medição (mês 1-2), 🌊 Onda 2 — Descoberta & Conversão (mês 3-4), 🌊 Onda 3 — Otimização & GEO Avançado (mês 5-6)
 
 ### Community 1607 - "Agent System"
 Cohesion: 0.67
@@ -7889,6 +7883,10 @@ Nodes (3): Configuration Files, Environment Setup, Required Tools
 Cohesion: 0.67
 Nodes (3): Interactive Workflows, Task Execution Pattern, Workflow Execution
 
+### Community 1613 - "planningDir"
+Cohesion: 0.09
+Nodes (63): Command Template, source-command-gsd-from-gsd2, cmdCommit(), cmdScaffold(), extractCurrentMilestone(), findPhaseInternal(), generateSlugInternal(), getMilestoneInfo() (+55 more)
+
 ### Community 1615 - "Performance Targets"
 Cohesion: 0.67
 Nodes (3): Cache Hit Ratio, Performance Targets, Response Time Goals
@@ -7897,9 +7895,9 @@ Nodes (3): Cache Hit Ratio, Performance Targets, Response Time Goals
 Cohesion: 0.67
 Nodes (3): Best Practices, DO, DON'T
 
-### Community 1617 - "Constitutional Gates"
-Cohesion: 0.67
-Nodes (3): Constitutional Gates, Gate 1: Story-Driven Development (Article III), Gate 2: CLI First (Article I)
+### Community 1617 - "2. Estado Atual Verificado (auditoria de código 2026-08-12)"
+Cohesion: 0.50
+Nodes (4): 2.2 A lacuna que originou esta sessão, 2.3 Ativos de dados já existentes (reduzem esforço de várias ideias), 2.4 Confirmadamente ausentes, 2. Estado Atual Verificado (auditoria de código 2026-08-12)
 
 ### Community 1618 - "Data Models and APIs"
 Cohesion: 0.67
@@ -7913,9 +7911,9 @@ Nodes (3): Change Log, Document Scope, Introduction
 Cohesion: 0.67
 Nodes (3): Critical Files for Understanding the System, If PRD Provided - Enhancement Impact Areas, Quick Reference - Key Files and Entry Points
 
-### Community 1621 - "Testing Reality"
-Cohesion: 0.67
-Nodes (3): Current Test Coverage, Running Tests, Testing Reality
+### Community 1621 - "6. Sequenciamento Recomendado"
+Cohesion: 0.50
+Nodes (4): 6. Sequenciamento Recomendado, 🌊 Onda A — Quick wins de baixo risco (1 sprint), 🌊 Onda B — Ciclo de reputação (2 sprints), 🌊 Onda C — Reposicionamento B2B (decisão estratégica, 1+ trimestre)
 
 ### Community 1622 - "Integration Points and External Dependencies"
 Cohesion: 0.67
@@ -7933,17 +7931,21 @@ Nodes (4): target, description, minLength, type
 Cohesion: 0.50
 Nodes (4): risks, description, items, type
 
-### Community 1627 - "engines"
-Cohesion: 0.67
-Nodes (3): engines, node, npm
+### Community 1626 - "Referência aprovada — identidade RH Cursos, 08/10/2026"
+Cohesion: 0.50
+Nodes (4): Análises e evidências datadas, Referência aprovada — identidade RH Cursos, 08/10/2026, Telas representativas, Uso na implementação
 
-### Community 1628 - "publishConfig"
-Cohesion: 0.67
-Nodes (3): publishConfig, access, registry
+### Community 1627 - "🎬 Stories da Épica"
+Cohesion: 0.50
+Nodes (4): 🎬 Stories da Épica, Story EP-21.1: Badge de vagas restantes na agenda e no catálogo, Story EP-21.2: Exportação `.ics` por turma, Story EP-21.3: Ementa em PDF com captura de e-mail
 
-### Community 1629 - "repository"
-Cohesion: 0.67
-Nodes (3): repository, type, url
+### Community 1628 - "Requirements"
+Cohesion: 0.50
+Nodes (4): Compatibility Requirements, Functional, Non Functional, Requirements
+
+### Community 1629 - "File List inicial"
+Cohesion: 0.50
+Nodes (4): Alvos previstos para a implementação da story, Criado nesta preparação, File List inicial, Fora do File List e proibido
 
 ### Community 1630 - "cons"
 Cohesion: 0.67
@@ -7965,12 +7967,12 @@ Nodes (3): whyNot, description, type
 Cohesion: 0.18
 Nodes (10): Acceptance Criteria, Change Log, Dev Agent Record, Dev Notes, Epic, File List, Status, Story (+2 more)
 
-### Community 1635 - "tags"
+### Community 1635 - "Reconciliação do guia Processo da RH"
 Cohesion: 0.50
-Nodes (4): tags, description, items, type
+Nodes (3): Escopo confirmado, Limites, Reconciliação do guia Processo da RH
 
 ### Community 1636 - "Dev Agent Record"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (11): 1. Achado de investigação (transparência antes da correção), 2. Correção aplicada, 3. Teste sequencial (pgTAP) — lógica, não concorrência real, 4. Teste de concorrência REAL — abordagem e achado, 5.1. Suíte pgTAP completa, 5.2. Scripts de concorrência real, 5.3. Limitação honesta: `npm run test:db` como comando único orquestrado, 5. Validação — executada contra banco real (ambiente de teste local, Docker) (+3 more)
 
 ### Community 1637 - "timeline"
@@ -7981,13 +7983,13 @@ Nodes (3): timeline, description, type
 Cohesion: 0.50
 Nodes (4): description, enum, type, impact
 
-### Community 1639 - "includeUIUX"
-Cohesion: 0.22
-Nodes (9): type, type, properties, type, archetype, communication, persona_profile, zodiac (+1 more)
+### Community 1639 - "Redirecionamentos de cursos antigos"
+Cohesion: 0.50
+Nodes (3): Arquivos, Critérios, Redirecionamentos de cursos antigos
 
-### Community 1640 - "notes"
-Cohesion: 0.67
-Nodes (3): description, type, notes
+### Community 1640 - "Stories Index"
+Cohesion: 0.50
+Nodes (4): All Stories, Deferred or unresolved stories, Stories Index, Summary
 
 ### Community 1641 - "Agent System"
 Cohesion: 0.67
@@ -8017,9 +8019,9 @@ Nodes (3): Interactive Workflows, Task Execution Pattern, Workflow Execution
 Cohesion: 0.67
 Nodes (3): Communication Plan, Stakeholder Updates, Team Communication
 
-### Community 1648 - "method"
-Cohesion: 0.18
-Nodes (10): 1. Resumo do estado final, 2. Arquivos criados/modificados, 3. Achado durante a implementação: grants ausentes mascarados por `service_role`, 4.1 Teste de banco (`rec-104-anon-client.test.sql`, 14 asserções, `set local role anon`), 4.2 Teste de aplicação (`rh-cursos-api-server-client.test.ts`, 5 asserções Vitest, mockado), 4.3 Suíte agregada, 4. Validação, 5. AC → evidência (+2 more)
+### Community 1648 - "contact-import-plan.d.mts"
+Cohesion: 0.50
+Nodes (3): ContactImportCandidate, ContactImportPlan, ContactImportSource
 
 ### Community 1650 - "Agent System"
 Cohesion: 0.67
@@ -8057,29 +8059,17 @@ Nodes (3): 6. QA Gate Decision, ✅ **APPROVED TO PROCEED** → Phases 9-10, Cri
 Cohesion: 0.67
 Nodes (3): 8.1 Test Results (Most Recent Run), 8.2 Known Test Quirks, 8. Test Execution Summary
 
-### Community 1673 - "Story 1.5 Instructor MVP Portal Activation"
-Cohesion: 0.67
-Nodes (3): Acceptance Criteria, Integration Verification, Story 1.5 Instructor MVP Portal Activation
-
-### Community 1674 - "Story 1.6 Regression, Access Control, and Compatibility Hardening"
-Cohesion: 0.67
-Nodes (3): Acceptance Criteria, Integration Verification, Story 1.6 Regression, Access Control, and Compatibility Hardening
-
 ### Community 1675 - "Story 1.2 Consulting Offer and Conversion Flow"
 Cohesion: 0.67
 Nodes (3): Acceptance Criteria, Integration Verification, Story 1.2 Consulting Offer and Conversion Flow
 
-### Community 1676 - "productName"
-Cohesion: 0.43
-Nodes (3): attachRuntimeErrorProbe(), IGNORED_CONSOLE_ERRORS, shouldIgnoreConsoleError()
+### Community 1676 - "@playwright/test"
+Cohesion: 0.05
+Nodes (29): @axe-core/playwright, @playwright/test, publicRoutes, wcagTags, publicRoutes, wcagTags, ContrastFinding, routes (+21 more)
 
-### Community 1677 - "requirement"
-Cohesion: 0.18
-Nodes (10): 1. Problema (FND-08), 2. Solução implementada, 3. Primeira ativação real de REC-203, 4. Limitação de integração com o login HMAC (decisão consciente, NÃO bug), 5. HMAC de produção intocado, 6. Testes, 7. Verificação (evidência fresca), 8. Follow-ups (+2 more)
-
-### Community 1678 - "relatedPMDRs"
-Cohesion: 0.36
-Nodes (5): docs, edgeHeaders(), edgeRequest(), loginAsAdminEdge(), createUniqueIp()
+### Community 1677 - "admin-read-models.ts"
+Cohesion: 0.07
+Nodes (47): GET(), handleGet(), GET(), handleGet(), 1. Problema (FND-08), 2. Solução implementada, 3. Primeira ativação real de REC-203, 4. Limitação de integração com o login HMAC (decisão consciente, NÃO bug) (+39 more)
 
 ### Community 1679 - "Goals and Background Context"
 Cohesion: 0.38
@@ -8093,25 +8083,53 @@ Nodes (3): For CI/CD Pipeline (Task #9 — Status Verification), For @dev (Task 
 Cohesion: 0.67
 Nodes (3): Performance Metrics, Quality Coverage, Workflow Efficiency
 
+### Community 1682 - "Technical Debt and Known Issues"
+Cohesion: 0.67
+Nodes (3): Critical Technical Debt, Technical Debt and Known Issues, Workarounds and Gotchas
+
+### Community 1683 - "problemStatement"
+Cohesion: 0.67
+Nodes (3): description, type, problemStatement
+
+### Community 1684 - "Executive Summary"
+Cohesion: 0.67
+Nodes (3): Executive Summary, Overall Grade: ✅ **A+** (Production-Ready), Validation Results
+
+### Community 1685 - "Story 1.3 Lead Classification and Admin Visibility"
+Cohesion: 0.67
+Nodes (3): Acceptance Criteria, Integration Verification, Story 1.3 Lead Classification and Admin Visibility
+
+### Community 1686 - "Story 1.4 Student MVP Portal Activation"
+Cohesion: 0.67
+Nodes (3): Acceptance Criteria, Integration Verification, Story 1.4 Student MVP Portal Activation
+
+### Community 1687 - "Story 1.2 Consulting Offer and Conversion Flow"
+Cohesion: 0.67
+Nodes (3): Acceptance Criteria, Integration Verification, Story 1.2 Consulting Offer and Conversion Flow
+
+### Community 1688 - "Story 1.4 Student MVP Portal Activation"
+Cohesion: 0.67
+Nodes (3): Acceptance Criteria, Integration Verification, Story 1.4 Student MVP Portal Activation
+
+### Community 1689 - "Story 1.6 Regression, Access Control, and Compatibility Hardening"
+Cohesion: 0.67
+Nodes (3): Acceptance Criteria, Integration Verification, Story 1.6 Regression, Access Control, and Compatibility Hardening
+
 ### Community 1691 - "visual.baseline.spec.ts"
 Cohesion: 0.40
 Nodes (5): Alinhamento de estrutura, Contrato real confirmado, Dev Notes, Limites de autoridade, Restrições de segurança e privacidade
+
+### Community 1839 - "extractFrontmatter"
+Cohesion: 0.09
+Nodes (39): auditOpenArtifacts(), { extractFrontmatter }, formatAuditReport(), fs, path, { planningDir, toPosixPath }, { requireSafePath, sanitizeForDisplay }, scanContextQuestions() (+31 more)
 
 ### Community 1880 - "id"
 Cohesion: 0.40
 Nodes (5): Cenários negativos, Cenários positivos, Gates finais, Test-first obrigatório, Testing
 
-### Community 1881 - "canCreateContext"
-Cohesion: 0.29
-Nodes (9): fs, getUserProfile(), isAdvancedMode(), isBobMode(), loadAndValidateUserProfile(), path, VALID_USER_PROFILES, validateUserProfile() (+1 more)
-
 ### Community 1882 - "canWrite"
 Cohesion: 0.40
 Nodes (5): Criado, Criado nesta preparação, File List, Modificado, Referências somente leitura
-
-### Community 1883 - "BuildConfigCheck"
-Cohesion: 0.29
-Nodes (6): description, $id, required, $schema, title, type
 
 ### Community 1884 - "priority"
 Cohesion: 0.67
@@ -8121,40 +8139,28 @@ Nodes (3): enum, type, priority
 Cohesion: 0.53
 Nodes (3): assertSafeWritableIntegrationEnv(), isLocalSupabaseUrl(), isPlaceholderValue()
 
-### Community 1888 - "saida"
-Cohesion: 0.14
-Nodes (14): Addendum D4-A — Fronteira executável BFF → Edge no rollout de REC-204. RATIFICADA, ADR-016 — Autoridade única de identidade (Supabase Auth) e limites do BFF, Alternativas rejeitadas, Consequências, Contexto, Contexto de stack, D1 — Supabase Auth é a única autoridade de identidade (browser e servidor). RATIFICADA, D2 — Sessão via cookies SSR `httpOnly`/`secure`, não `localStorage`. RATIFICADA (+6 more)
+### Community 1887 - "userFlows"
+Cohesion: 0.21
+Nodes (7): createDataLifecycleManager(), DataLifecycleManager, fsSync, LockManager, path, runStartupCleanup(), yaml
 
-### Community 1889 - "tasks"
-Cohesion: 0.22
-Nodes (5): migrations, production, readScopeScript(), runScopeDetection(), workflowsDirectory
-
-### Community 1890 - "workflows"
-Cohesion: 0.18
-Nodes (11): additionalProperties, description, properties, type, ide_sync_system, redirects, source, additionalProperties (+3 more)
-
-### Community 1892 - "6. Operational Readiness"
+### Community 1888 - "Decisão"
 Cohesion: 0.29
-Nodes (6): description, $id, required, $schema, title, type
+Nodes (7): Addendum D4-A — Fronteira executável BFF → Edge no rollout de REC-204. RATIFICADA, D1 — Supabase Auth é a única autoridade de identidade (browser e servidor). RATIFICADA, D2 — Sessão via cookies SSR `httpOnly`/`secure`, não `localStorage`. RATIFICADA, D3 — Login exige AAL2 quando a conta tem MFA ativo. RATIFICADA, D4 — Limites do BFF: operações privilegiadas resolvem no servidor; browser chama same-origin. RATIFICADA (princípio), D5 — Migração incremental (strangler), forward-only. RATIFICADA (sequência), Decisão
 
-### Community 1893 - "DeploymentReadinessCheck"
-Cohesion: 0.20
-Nodes (8): chalk, fs, path, chalk, ComponentMetadata, crypto, fs, path
+### Community 1889 - "ref_node_fs"
+Cohesion: 0.04
+Nodes (26): template, template, migrations, production, readScopeScript(), runScopeDetection(), workflowsDirectory, repoRoot (+18 more)
 
-### Community 1894 - "id"
-Cohesion: 0.50
-Nodes (4): description, format, type, lastCheckpoint
+### Community 1893 - "component-generator.js"
+Cohesion: 0.12
+Nodes (17): chalk, ComponentMetadata, ElicitationEngine, fs, path, SecurityChecker, TemplateEngine, TemplateValidator (+9 more)
 
-### Community 1896 - "conflicts.js"
-Cohesion: 0.08
-Nodes (5): Active Stories (status ≠ Done), All Stories, By Epic, Stories Index, Summary
-
-### Community 1897 - "lockfile-integrity.js"
-Cohesion: 0.40
-Nodes (4): Estado, Evidência automatizada, REC-204 — Relatório sanitizado da Fase A, Validação operacional concluída (2026-07-18)
+### Community 1896 - "epic-17-recuperacao-sev0-seguranca-integridade.md"
+Cohesion: 0.05
+Nodes (23): 1. Objetivo, 2. Inventário de ocorrências (antes da sanitização), 3. Confirmação de rotação prévia (AC3), 4. Ação executada (AC1, AC2, AC4, AC5), 5. Verificação pós-sanitização, 6. Escopo não coberto por esta story, 7. Conclusão, Relatório REC-004 — Sanear configuração versionada (+15 more)
 
 ### Community 1898 - "Layer 1: Pre-commit"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (12): Inventário sanitizado de exposição — REC-001, Observações, 1. Resumo do estado final, 2. Task 1 — Consumidores confirmados, 3. Task 2 — CRED-02 (token GitHub CLI), 4. Task 3 — CRED-03 (Supabase), 5. Task 4 — CRED-04 (Cloudflare), 6. Task 5 — SESS-01 (`AUTH_SESSION_SECRET`) (+4 more)
 
 ### Community 1899 - "Story 14.0.6: QA Gate — Fundação Trust Keith (Fase 0)"
@@ -8162,36 +8168,20 @@ Cohesion: 0.50
 Nodes (4): description, enum, type, changeType
 
 ### Community 1900 - "api-contract.spec.ts"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (9): 1. Contrato do sinal de lockdown (AC 1, 4), 2. Autoridade de ativação/desativação (Task 3, AC 4, 5), 3. Pontos de entrada guardados (Task 2, AC 2, 3, 6), 4.1 Teste automatizado, 4.2 Verificação estática, 4. Testes e evidência (Task 4, AC 2, 3, 5, 6), 5. Lacunas explícitas, 6. Resumo do estado final (+1 more)
 
-### Community 1901 - "pattern-store.js"
-Cohesion: 0.20
-Nodes (9): 1. Resumo do estado final, 2. Arquivos criados, 3. Validação — executada contra banco real (ambiente de teste local, Docker), 4. Ajuste de teste por interação com REC-102 (transparência), 5. Validação HTTP real — gap explícito, 6. Impacto aceito no endpoint controlado (AC5), 7. AC → evidência, 8. Lint / typecheck (+1 more)
-
-### Community 1902 - "5. Estratégia de execução por ondas"
-Cohesion: 0.20
-Nodes (9): Conclusão, Decisão de segurança, Escopo, Fora do escopo, Incluído, Nota de processo, O que foi implementado, Relatório de Evidência — REC-307: Corrigir exportação CSV (neutralizar fórmulas) (+1 more)
-
-### Community 1903 - "8. Quality gates e critérios de reabertura"
-Cohesion: 0.50
-Nodes (4): technicalRequirements, description, items, type
-
-### Community 1904 - "Story Checklist"
-Cohesion: 0.18
-Nodes (11): 1. O que foi implementado, 2. Contrato AAL2 fail-closed (D3 / SEC-104) — como funciona, 3. O que foi deliberadamente NÃO removido/alterado, 4. Por que é seguro fazer merge sem causar lockout, 5. Riscos e limitações (honestos), 6. Verificação (saída fresca), 7. Sequência a jusante (não implementada aqui), `app/api/auth/ssr-session/route.ts` (novo, aditivo) (+3 more)
-
 ### Community 1905 - "sanitize.ts"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (9): 1. Problema (FND-15), 2. Mudança aplicada, 3. Baseline real medido (2026-07-16), 4. Decisão sobre threshold / ratchet, 5. Verificação de não regressão, 6. Conclusão, Mecanismo de ratchet implementado, Recomendação de follow-up (não implementada nesta story) (+1 more)
 
-### Community 1906 - "3. Requisitos do programa"
-Cohesion: 0.14
-Nodes (13): 1. Resumo do estado final, 2. Arquivos alterados/criados, 3.1 Suíte pgTAP completa (`npm run test:db`), 3.2 Idempotência da migration, 3.3 Teste negativo real via PostgREST — chave `anon` (AC1), 3.4 Teste negativo real — chave `authenticated` (AC2), 3.5 Teste positivo real — endpoint ajustado (AC3, AC4), 3.6 Escopo da revogação (AC6) (+5 more)
+### Community 1906 - "3. Validação — executada contra banco real (ambiente de teste local, Docker)"
+Cohesion: 0.29
+Nodes (7): 3.1 Suíte pgTAP completa (`npm run test:db`), 3.2 Idempotência da migration, 3.3 Teste negativo real via PostgREST — chave `anon` (AC1), 3.4 Teste negativo real — chave `authenticated` (AC2), 3.5 Teste positivo real — endpoint ajustado (AC3, AC4), 3.6 Escopo da revogação (AC6), 3. Validação — executada contra banco real (ambiente de teste local, Docker)
 
 ### Community 1907 - "7. Acceptance Criteria da épica"
-Cohesion: 0.57
-Nodes (7): assert(), cleanup(), enrollmentSql(), main(), runPsql(), scalar(), setup()
+Cohesion: 0.40
+Nodes (8): Forensic Integrity Audit, assert(), cleanup(), enrollmentSql(), main(), runPsql(), scalar(), setup()
 
 ### Community 1908 - "Dev Notes"
 Cohesion: 0.50
@@ -8201,53 +8191,29 @@ Nodes (4): description, items, type, non_functional_requirements
 Cohesion: 0.50
 Nodes (4): description, minLength, type, problemStatement
 
-### Community 1911 - "safe-writable-env.ts"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, problem_statement
-
 ### Community 1912 - "PO Validation"
 Cohesion: 0.20
 Nodes (10): 2.1 Routing Layer (`/app`), 2.2 Feature-First Organization (`/src/features`), 2.3 Shared Components (`/src/components`), 2.4 Cross-Cutting Infrastructure (`/src/lib`), 2.5 Data Layer (`/src/data`), 2.6 Custom Hooks (`/src/hooks`), 2.7 Styling Architecture (`/src/styles`), 2.8 Type System (`/src/types`) (+2 more)
 
-### Community 1913 - "setup-local-supabase-e2e.mjs"
-Cohesion: 0.60
-Nodes (4): functionsEnvPath, main(), readValue(), upsertValue()
+### Community 1913 - "ref_node_crypto"
+Cohesion: 0.19
+Nodes (10): functionsEnvPath, main(), readValue(), upsertValue(), args, cleanup(), databaseUrl, deal (+2 more)
 
 ### Community 1914 - "route-auth.spec.ts"
 Cohesion: 0.50
 Nodes (4): description, enum, type, priority
 
-### Community 1915 - "runtime-errors.ts"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, objective
-
 ### Community 1916 - "lastCheckpoint"
 Cohesion: 0.22
 Nodes (8): 1. Resumo executivo, 2. Resultado dos gates (AC 8), 3. Amostra de auditoria de risco (AC 5), 4. Contratos funcionais preservados (AC 7), 5. Findings (AC 6) — nenhuma remediação executada, 6. Conformidade com as proibições da story, Relatório de auditoria — Fidelidade, responsividade e acessibilidade (Story 18.2), Verdicts do harness (AC 3/AC 4)
-
-### Community 1917 - "items"
-Cohesion: 0.50
-Nodes (4): description, items, type, documentation
-
-### Community 1918 - "Troubleshooting"
-Cohesion: 0.22
-Nodes (8): 1. Objetivo, 2. Inventário de ocorrências (antes da sanitização), 3. Confirmação de rotação prévia (AC3), 4. Ação executada (AC1, AC2, AC4, AC5), 5. Verificação pós-sanitização, 6. Escopo não coberto por esta story, 7. Conclusão, Relatório REC-004 — Sanear configuração versionada
 
 ### Community 1919 - "checklists"
 Cohesion: 0.50
 Nodes (4): stakeholders, description, items, type
 
-### Community 1920 - "tools"
-Cohesion: 0.18
-Nodes (11): default, type, description, items, type, additionalProperties, properties, type (+3 more)
-
 ### Community 1921 - "Dev Agent Record"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (8): 1. Achado de investigação, 2. Investigação do schema — decisão de abordagem, 3. Correção aplicada, 4. Teste pgTAP, 5. Validação — suíte completa, 6. AC → evidência, 7. Impacto aceito / dependências, Relatório — REC-106: Proteger PII de aluno existente
-
-### Community 1922 - "BuildConfigCheck"
-Cohesion: 0.32
-Nodes (6): escapeXml(), formatAsXml(), getProvider(), path, { RegistryProvider }, resolveCodeIntel()
 
 ### Community 1923 - "EnvFileCheck"
 Cohesion: 0.25
@@ -8265,109 +8231,33 @@ Nodes (4): Agent Model Used, Completion Notes, Debug Log References, Dev Agent R
 Cohesion: 0.25
 Nodes (7): Change Log, Epic, Executor Assignment, Gate File, Status, Story 14.1.6: QA Gate — Remoção Mantine Fase 1, Veredito da Fase 1
 
-### Community 1930 - "rec-002-rotacao-credenciais-2026-07-15.md"
-Cohesion: 0.25
-Nodes (7): AllVariants, Danger, Default, Muted, Story, Success, Warning
-
 ### Community 1931 - "File List"
 Cohesion: 0.29
 Nodes (7): CLI Commands Added in v2.2, Complete Project Structure, Docker Compose Services (v2.2), Key Changes from v4.0.4 → v2.2, Performance Comparison, 📁 SOURCE TREE v2.2 (With Memory Layer + Agent Lightning), Storage Requirements Comparison
 
-### Community 1932 - "templates"
-Cohesion: 0.29
-Nodes (7): Checks, Configuration, Expected Results, .github/coderabbit.yaml, .github/workflows/quality-gates-pr.yml, Layer 2: PR Automation, Purpose
-
-### Community 1933 - "Dev Agent Record"
-Cohesion: 0.29
-Nodes (6): 1. Estado real encontrado, 2. Mudança aplicada, 3. Validação, 4. Nota de processo, 5. AC → evidência, Relatório — REC-405: Separar comparação visual da atualização
-
 ### Community 1934 - "File List"
 Cohesion: 0.29
 Nodes (7): Category Results, Checklist, Notes, Review Date: 2026-07-05, Reviewed By: River (Scrum Master), Story Checklist, Validation Result
-
-### Community 1935 - "Dev Notes"
-Cohesion: 0.29
-Nodes (6): Danger, Neutral, Spectrum, Story, Success, Warning
-
-### Community 1936 - "Dev Agent Record"
-Cohesion: 0.62
-Nodes (5): isSafeUrl(), sanitizeHtml(), sanitizeServerHtml(), sanitizeText(), SERVER_ALLOWED_TAGS
-
-### Community 1937 - "Dev Notes"
-Cohesion: 0.48
-Nodes (5): resolveCourseIdOrThrow(), resolveEnrollmentClassId(), EnrollmentClassRef, isEnrollmentClassOpen(), resolveEnrollmentClassIdOrThrow()
-
-### Community 1938 - "Testing"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, name
-
-### Community 1939 - "🤖 CodeRabbit Integration"
-Cohesion: 0.38
-Nodes (5): a11yRoutes, gotoStable(), waitForMotionSettle(), waitForStableUi(), wcagTags
 
 ### Community 1940 - "Escopo"
 Cohesion: 0.33
 Nodes (5): 1. Rotas públicas — Épica 14, 2. Rotas administrativas — Épica 15, 3. Resumo de cobertura, 4. Findings referenciados, Matriz rota × canvas × spec — Épicas 14 (público) e 15 (admin)
 
 ### Community 1941 - "🤖 CodeRabbit Integration"
-Cohesion: 0.33
-Nodes (6): Current State Observed by @sm, Dev Notes, Fidelity Details to Preserve, Project Structure Notes, Sources, Technical Constraints
-
-### Community 1944 - "QA Results"
 Cohesion: 0.40
-Nodes (5): title, description, maxLength, minLength, type
-
-### Community 1945 - "File List"
-Cohesion: 0.67
-Nodes (3): description, type, currentSubtask
-
-### Community 1946 - "title"
-Cohesion: 0.67
-Nodes (3): type, enum, type
-
-### Community 1947 - "default"
-Cohesion: 0.40
-Nodes (5): risks, description, items, minItems, type
+Nodes (5): Dev Notes, Fidelity Details to Preserve, Project Structure Notes, Sources, Technical Constraints
 
 ### Community 1949 - "subagent-dispatcher.js"
 Cohesion: 0.40
 Nodes (5): userStories, description, items, minItems, type
 
-### Community 1950 - "open_questions"
-Cohesion: 0.40
-Nodes (5): role, description, maxLength, minLength, type
-
-### Community 1951 - "changelog-generator.js"
-Cohesion: 0.50
-Nodes (4): Documentação, Exemplos, Recursos Adicionais, Suporte
-
 ### Community 1952 - "decision"
 Cohesion: 0.50
 Nodes (4): sprint, description, minimum, type
 
-### Community 1953 - "category"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, category
-
-### Community 1954 - "name"
-Cohesion: 0.50
-Nodes (4): default, description, type, canCreateContext
-
-### Community 1955 - "migrationStrategy"
-Cohesion: 0.50
-Nodes (4): default, description, type, canWrite
-
 ### Community 1956 - "items"
 Cohesion: 0.40
 Nodes (5): Notes, PO Validation, Review Date: 2026-07-05, Reviewed By: Pax (Product Owner), Validation Result
-
-### Community 1957 - "milestones"
-Cohesion: 0.67
-Nodes (3): description, type, costImplications
-
-### Community 1959 - "userFlows"
-Cohesion: 0.67
-Nodes (3): Configuração para Claude Code, Configuração para Cursor, Integração com IDE
 
 ### Community 1961 - "tools"
 Cohesion: 0.50
@@ -8381,10 +8271,6 @@ Nodes (4): Criado nesta execução, Criado nesta preparação, File List, Refer�
 Cohesion: 0.50
 Nodes (4): Dev Notes, Ferramentas e execução segura, Fontes verificadas, Project Structure Notes
 
-### Community 1964 - "objective"
-Cohesion: 0.40
-Nodes (5): description, items, type, required, commands
-
 ### Community 1965 - "technicalRequirements"
 Cohesion: 0.50
 Nodes (4): Environment-Specific Usage, Performance Optimization, Quality Assurance, Usage Patterns and Best Practices
@@ -8393,21 +8279,9 @@ Nodes (4): Environment-Specific Usage, Performance Optimization, Quality Assuran
 Cohesion: 0.67
 Nodes (3): 🤖 CodeRabbit Integration, Manual review focus, Story Type Analysis
 
-### Community 1969 - "customerImpact"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, migrationStrategy
-
 ### Community 1970 - "estimate"
 Cohesion: 0.67
 Nodes (3): Escopo, Fora do escopo, Incluído
-
-### Community 1971 - "Story 1.4 Student MVP Portal Activation"
-Cohesion: 0.50
-Nodes (4): description, items, type, performanceMetrics
-
-### Community 1972 - "11. Technical Debt & Risks"
-Cohesion: 0.29
-Nodes (6): crypto, DEFAULT_STORAGE_PATH, fs, path, PATTERN_STATUS, yaml
 
 ### Community 1973 - "Escopo"
 Cohesion: 0.50
@@ -8417,45 +8291,17 @@ Nodes (4): status, description, enum, type
 Cohesion: 0.67
 Nodes (3): Escopo, Fora do escopo, Incluído
 
-### Community 1978 - "Story 1.2 Consulting Offer and Conversion Flow"
-Cohesion: 0.50
-Nodes (4): schemaChanges, description, items, type
-
-### Community 1979 - "author"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, author
-
 ### Community 1980 - "description"
 Cohesion: 0.67
 Nodes (3): description, type, description
 
-### Community 1981 - "description"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, description
-
-### Community 1982 - "framework-analyzer.js"
-Cohesion: 0.50
-Nodes (3): chalk, path, yaml
-
-### Community 1983 - "includeUIUX"
-Cohesion: 0.50
-Nodes (4): default, description, type, includeUIUX
-
-### Community 1984 - "changelog-generator.js"
-Cohesion: 0.50
-Nodes (3): { execSync }, fs, path
+### Community 1982 - "chalk"
+Cohesion: 0.05
+Nodes (27): chalk, chalk, path, chalk, path, chalk, path, chalk (+19 more)
 
 ### Community 1985 - "date"
 Cohesion: 0.50
 Nodes (4): description, minLength, type, method
-
-### Community 1986 - "short-title"
-Cohesion: 0.50
-Nodes (4): short-title, description, maxLength, type
-
-### Community 1987 - "tools"
-Cohesion: 0.50
-Nodes (4): tools, description, items, type
 
 ### Community 1988 - "probability"
 Cohesion: 0.50
@@ -8465,65 +8311,33 @@ Nodes (4): description, enum, type, probability
 Cohesion: 0.50
 Nodes (4): description, minLength, type, actor
 
-### Community 1990 - "productName"
-Cohesion: 0.50
-Nodes (4): description, minLength, type, productName
-
-### Community 1991 - "saida"
-Cohesion: 0.50
-Nodes (4): requirement, description, minLength, type
-
-### Community 1992 - "Executive Summary"
-Cohesion: 0.50
-Nodes (4): default, enum, type, onFailure
-
-### Community 1994 - "1. Contexto e Driver"
-Cohesion: 0.50
-Nodes (4): 1.1 Por que agora, 1.2 Dependência de produto, 1.3 Fontes (Article IV — No Invention), 1. Contexto e Driver
-
-### Community 1995 - "6. Operational Readiness"
-Cohesion: 0.50
-Nodes (4): 6.1 Monitoring Readiness, 6.2 Backup & Recovery, 6.3 Migration Readiness, 6. Operational Readiness
-
 ### Community 1996 - "Dev Agent Record"
-Cohesion: 0.50
-Nodes (4): Change Log, Completion Notes, Debug Log References, Dev Agent Record
-
-### Community 1998 - "id"
 Cohesion: 0.67
-Nodes (3): description, type, id
-
-### Community 1999 - "Story 1.2 Consulting Offer and Conversion Flow"
-Cohesion: 0.67
-Nodes (3): relatedPMDRs, description, type
+Nodes (3): Change Log, Debug Log References, Dev Agent Record
 
 ### Community 2000 - "Category 5: INFRASTRUCTURE DEBT"
 Cohesion: 0.50
 Nodes (4): Category 5: INFRASTRUCTURE DEBT, D-5.1 🟠 HIGH: No Monitoring/Logging, D-5.2 🟡 MEDIUM: No Environment Management Best Practices, D-5.3 🟡 MEDIUM: Incomplete CI/CD Pipeline
 
-### Community 2001 - "estimate"
-Cohesion: 0.67
-Nodes (3): description, type, estimate
-
 ## Knowledge Gaps
-- **17629 isolated node(s):** `{ Command }`, `path`, `fs`, `yaml`, `configResolverPath` (+17624 more)
-  These have ≤1 connection - possible missing edges or undocumented components.
-- **218 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **110 isolated node(s):** `ADR-0011`, `ADR-0011`, `ADR-0007`, `ADR-0005`, `jest` (+105 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 20100 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **312 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `delay()` connect `WorkflowOrchestrator` to `.resolve`, `error-boundary.stories.tsx`, `App Store (State Management)`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Why does `precomputeEmbeddings()` connect `Goals and Background Context` to `.resolve`, `info.js`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
-- **Why does `getRegistry()` connect `info.js` to `list.js`, `Admin Resource Page (CRUD)`, `Goals and Background Context`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
-- **What connects `{ Command }`, `path`, `fs` to the rest of the system?**
-  _17642 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `status()` connect `status` to `Execute Epic Plan Task`, `App Store (State Management)`, `claude-code.js`, `l6-keyword.js`, `Épica 19 — Integridade dos Contratos dos Formulários Administrativos`, `gsd-debug-session-manager.md`, `collaborative-edit`, `.fix`, `CodebaseMapper`, `Operação do time autônomo de reativação e prospecção inicial`, `mappers.ts`, `Auth Session Route Tests`, `run-workflow.md`, `auth.ts`, `command: "npx eslint --fix $FILE 2>/dev/null || true"`, `mcp-discipline.js`, `Story: Orquestrador seguro de reativação por e-mail e alertas Telegram`, `7. Acceptance Criteria da épica`, `BuildOrchestrator`, `query-logging-middleware.ts`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Are the 8 inferred relationships involving `cn()` (e.g. with `Deliverables` and `Description`) actually correct?**
+  _`cn()` has 8 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `ADR-0011`, `ADR-0011`, `ADR-0007` to the rest of the system?**
+  _110 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `admin-dashboard-page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.06298701298701298 - nodes in this community are weakly interconnected._
+- **Why does `test()` connect `test` to `GSD Intel Updater`, `.fix`, `git-integration.md`, `[Unreleased]`, `Épica 6 — Governança de Design`, `active-modules.verify.js`, `gemini-extensions/index.js`, `security-headers.ts`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `Admin Shell & Toaster` be split into smaller, more focused modules?**
-  _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Should `Calendar & Class Cards` be split into smaller, more focused modules?**
-  _Cohesion score 0.07407407407407407 - nodes in this community are weakly interconnected._
-- **Should `Course Cards & Quote Modal` be split into smaller, more focused modules?**
-  _Cohesion score 0.1476923076923077 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
+- **Why does `js-yaml` connect `js-yaml` to `workflow-orchestrator.js`, `Testimonials & Feature Cards`, `SurfaceChecker`, `Card Component`, `quality-gate-manager.js`, `TemplateValidator`, `App Store Tests`, `decision-recorder.js`, `id`, `search.js`, `Dashboard Metrics Builder`, `Blog Card`, `ElicitationSessionManager`, `Security Headers`, `greeting-preference-manager.js`, `Usage Guidelines Stories`, `clickup-adapter.js`, `TestGenerator`, `config-generator.js`, `index.js`, `PersonalizedOutputFormatter`, `relevance-matrix.js`, `ids/index.js`, `validate-v3-schema.js`, `development/scripts/conflict-resolver.js`, `ElicitationEngine`, `populate-entity-registry.js`, `section`, `WorkflowNavigator`, `workflow-registry.js`, `config-loader.js`, `config-resolver.js`, `master-orchestrator.js`, `aiox-validator.js`, `tool-resolver.js`, `capture-hook.js`, `core/index.esm.js`, `migrate-config.js`, `SkillValidator`, `SquadExtender`, `PlanTracker`, `generate-settings-json.js`, `package.json`, `decision-log-indexer.js`, `project-status-loader.js`, `semantic-merge-engine.js`, `unified-activation-pipeline.js`, `documentation-synchronizer.js`, `PersonalizedOutputFormatter`, `DevContextLoader`, `ManifestPreview`, `TemplateEngine`, `deployment-config-loader.js`, `migrate-agent.js`, `greeting-builder.js`, `agent-parser.js`, `ChecklistRunner`, `hook-runtime.js`, `YAMLValidator`, `SquadAnalyzer`, `info.js`, `TemplateLoader`, `PMAdapter`, `index.js`, `RegistryHealer`, `userFlows`, `PermissionMode`, `WorkflowStateManager`, `audit-agent-config.js`, `SquadMigrator`, `BuildOrchestrator`, `AgentConfigLoader`, `pm-adapter-factory.js`, `story-worktree-hooks.js`, `infrastructure/scripts/modification-validator.js`, `generate-optimization-report.js`, `AgentInvoker`, `index.js`, `chalk`, `validate-agents.js`, `validate-parity.js`, `story-update-hook.js`, `asset-inventory.js`, `improvement-validator.js`, `list.js`, `registry-syncer.js`, `AutonomousBuildLoop`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
