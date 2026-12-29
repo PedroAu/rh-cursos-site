@@ -122,13 +122,13 @@ describe("turmas da formação", () => {
 
   const cards = () => screen.getAllByRole("link", { name: /tenho interesse/i });
 
-  it("mostra três turmas e abre as doze", async () => {
+  it("mostra três turmas e abre as treze", async () => {
     const user = userEvent.setup();
     render(<DepartmentPersonnelZeroLandingPage />);
 
     expect(cards()).toHaveLength(3);
     await user.click(screen.getByRole("button", { name: "Ver todas as datas" }));
-    expect(cards()).toHaveLength(12);
+    expect(cards()).toHaveLength(13);
     await user.click(screen.getByRole("button", { name: "Ver menos datas" }));
     expect(cards()).toHaveLength(3);
   });
@@ -138,11 +138,11 @@ describe("turmas da formação", () => {
     render(<DepartmentPersonnelZeroLandingPage />);
 
     await user.click(within(screen.getByRole("group", { name: "Filtrar turmas" })).getByRole("button", { name: "Presencial" }));
-    expect(screen.getByText("Mostrando 3 de 6 turmas")).toBeInTheDocument();
+    expect(screen.getByText("Mostrando 3 de 7 turmas")).toBeInTheDocument();
     cards().forEach((card) => expect(card).toHaveAccessibleName(/presencial/));
 
     await user.click(screen.getByRole("link", { name: "Ver todas as datas de 2027" }));
-    expect(screen.getByText("Mostrando 12 de 12 turmas")).toBeInTheDocument();
+    expect(screen.getByText("Mostrando 13 de 13 turmas")).toBeInTheDocument();
   });
 
   it("leva cada turma ao WhatsApp com a data na mensagem", async () => {
@@ -163,13 +163,26 @@ describe("turmas da formação", () => {
     vi.setSystemTime(new Date("2027-02-16T12:00:00Z"));
     render(<DepartmentPersonnelZeroLandingPage />);
 
-    expect(screen.getByText("Mostrando 3 de 10 turmas")).toBeInTheDocument();
+    expect(screen.getByText("Mostrando 3 de 11 turmas")).toBeInTheDocument();
     expect(cards()[0]).toHaveAccessibleName(/9 de março/);
   });
 
+  it("mostra carga, horário e valor próprios na turma de 24 horas", async () => {
+    vi.setSystemTime(new Date("2027-08-21T12:00:00Z"));
+    render(<DepartmentPersonnelZeroLandingPage />);
+
+    const card = within(cards()[0].closest("li") as HTMLElement);
+    expect(cards()[0]).toHaveAccessibleName(/23 de agosto/);
+    for (const text of ["23, 24 e 25 de agosto", "24 horas", "8h30 às 17h30", "R$ 1.449,90", "Brasília/DF"]) {
+      expect(card.getByText(text)).toBeInTheDocument();
+    }
+    expect(within(cards()[1].closest("li") as HTMLElement).queryByText("Carga")).not.toBeInTheDocument();
+  });
+
   it("mantém o calendário aprovado", () => {
-    expect(dpZeroClasses).toHaveLength(12);
-    dpZeroClasses.forEach((item, index) => {
+    const regular = dpZeroClasses.filter((item) => !item.special);
+    expect(regular).toHaveLength(12);
+    regular.forEach((item, index) => {
       const online = index % 2 === 0;
       expect(item.mode).toBe(online ? "online" : "presencial");
       expect(item.meetings).toHaveLength(online ? 4 : 10);

@@ -533,8 +533,13 @@ export function CourseDetailPage({
                       Conteúdo programático
                     </h2>
                     <p className="mt-2 font-tk-serif text-[1.05rem] font-normal leading-[1.45] text-tk-ink-muted">
-                      {course.modules.length} módulo{course.modules.length === 1 ? "" : "s"} · {resolveDurationLabel(course, selectedClass)}
+                      {course.modules.length} módulo{course.modules.length === 1 ? "" : "s"} · {campaignPath ? course.durationLabel : resolveDurationLabel(course, selectedClass)}
                     </p>
+                    {campaignPath && selectedClass?.durationHours ? (
+                      <p className="mt-2 text-sm font-semibold leading-6 text-tk-ink">
+                        Este é o programa da formação completa. Na turma de {selectedClass.durationHours}h, confirme o programa e o certificado com a equipe.
+                      </p>
+                    ) : null}
                   </div>
 
                   <Accordion type="multiple" className="grid gap-3">

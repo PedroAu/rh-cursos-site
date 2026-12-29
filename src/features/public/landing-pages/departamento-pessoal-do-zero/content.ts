@@ -86,7 +86,7 @@ export const departmentPersonnelZeroContent = {
     },
     {
       question: "Qual é a diferença entre online e presencial?",
-      answer: "O conteúdo e as 40 horas são os mesmos. No online, você participa de quatro oficinas ao vivo, das 19h30 às 21h30, e faz o restante em estudo guiado e no projeto final. No presencial, são dez noites em Brasília, das 18h30 às 22h30."
+      answer: "O conteúdo e as 40 horas são os mesmos. No online, você participa de quatro oficinas ao vivo, das 19h30 às 21h30, e faz o restante em estudo guiado e no projeto final. No presencial, são dez noites em Brasília, das 18h30 às 22h30. A exceção é a turma diurna de 23 a 25 de agosto, com 24 horas em três dias: confirme o programa e o certificado com a equipe."
     },
     {
       question: "Este curso ensina todas as áreas do RH?",
@@ -110,7 +110,7 @@ export const departmentPersonnelZeroContent = {
     },
     {
       question: "Vou receber certificado?",
-      answer: "Sim. Para receber o certificado de 40 horas, você precisa entregar o miniportfólio completo, com as sete peças do projeto final."
+      answer: "Sim. Para receber o certificado de 40 horas, você precisa entregar o miniportfólio completo, com as sete peças do projeto final. Na turma de 24 horas de agosto, confirme o certificado com a equipe."
     },
     {
       question: "As datas podem mudar?",
