@@ -157,7 +157,7 @@ export function ModulesBuilder({
               />
 
               <FormFieldText
-                label="Duracao"
+                label="Duracao (opcional, nao aparece no site)"
                 placeholder="Ex.: 8 horas"
                 value={module.duration}
                 onChange={(event) => updateModule(index, { ...module, duration: event.currentTarget.value })}

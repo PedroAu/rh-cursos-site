@@ -225,6 +225,7 @@ type Store = ReturnType<AppStoreModule["useAppStore"]>;
 type AppStoreModule = typeof import("@/lib/app-store");
 
 let AppStoreProvider: AppStoreModule["AppStoreProvider"];
+let buildResourceConfig: typeof import("@/lib/admin-resource-configs")["buildResourceConfig"];
 let useAppStore: AppStoreModule["useAppStore"];
 let useCourseBySlug: AppStoreModule["useCourseBySlug"];
 let useDashboardCharts: AppStoreModule["useDashboardCharts"];
@@ -382,6 +383,7 @@ describe("AppStoreProvider and hooks", () => {
     const appStore = await import("@/lib/app-store");
 
     AppStoreProvider = appStore.AppStoreProvider;
+    ({ buildResourceConfig } = await import("@/lib/admin-resource-configs"));
     useAppStore = appStore.useAppStore;
     useCourseBySlug = appStore.useCourseBySlug;
     useDashboardCharts = appStore.useDashboardCharts;
@@ -1408,6 +1410,177 @@ describe("AppStoreProvider and hooks", () => {
       keepalive: true,
     });
     await waitFor(() => expect(harness.store.enrollments).toHaveLength(0));
+  });
+
+  it("keeps the class seat counter in step with the server after enrollment changes", async () => {
+    mocks.functionsConfigured = true;
+    mocks.invokeFunction.mockImplementation(async () =>
+      new Response(JSON.stringify({ ok: true, data: { id: "enrollment-db-1" } }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    const harness = renderStore(
+      { role: "admin", email: "admin@example.com", name: "Admin" },
+      {
+        classes: [{ ...mockClasses[0]!, manualFilledSeats: 0, filledSeats: 0, availableSeats: 30 }],
+        enrollments: [{ ...mocks.data.mockEnrollments[0]!, status: "Pendente" }],
+      } as Parameters<typeof AppStoreProvider>[0]["initialData"],
+      false,
+    );
+    const enrollmentId = harness.store.enrollments[0]!.id;
+    // O formulário da turma regrava manualFilledSeats: ele precisa ser o total do banco.
+    const seats = () => {
+      const item = harness.store.classes.find((entry) => entry.id === mockClasses[0]!.id)!;
+      return [item.manualFilledSeats, item.filledSeats, item.availableSeats];
+    };
+    const changeStatus = (status: Enrollment["status"]) =>
+      act(async () => {
+        await harness.store.updateEnrollmentStatus(enrollmentId, status);
+      });
+
+    await changeStatus("Confirmada");
+    expect(seats()).toEqual([1, 1, 29]);
+    await changeStatus("Concluída");
+    expect(seats()).toEqual([1, 1, 29]);
+    await changeStatus("Cancelada");
+    expect(seats()).toEqual([0, 0, 30]);
+
+    const payload = buildEnrollmentPayload(harness.store);
+    await act(async () => {
+      await harness.store.createEnrollmentAdmin({ ...payload, classId: mockClasses[0]!.id, paymentMethod: "Pix" });
+    });
+    expect(seats()).toEqual([1, 1, 29]);
+    await act(async () => {
+      await harness.store.deleteEnrollment("enrollment-db-1");
+    });
+    expect(seats()).toEqual([0, 0, 30]);
+
+    await changeStatus("Confirmada");
+    mocks.invokeFunction.mockImplementation(async () =>
+      new Response(JSON.stringify({ error: "Falhou" }), { status: 500, headers: { "Content-Type": "application/json" } }),
+    );
+    await act(async () => {
+      await expect(harness.store.deleteEnrollment(enrollmentId)).rejects.toThrow();
+    });
+    expect(seats()).toEqual([1, 1, 29]);
+  });
+
+  describe("class form and the seat counter", () => {
+    // Corpo de cada gravação de turma enviada à Edge Function.
+    const classRequests = () =>
+      mocks.invokeFunction.mock.calls
+        .map(([, options]) => (options as { body: Record<string, unknown> }).body)
+        .filter((body) => body.resource === "classes");
+
+    function renderAdminClasses(serverRow: Record<string, unknown>) {
+      mocks.functionsConfigured = true;
+      mocks.invokeFunction.mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, data: serverRow }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+      const harness = renderStore(
+        { role: "admin", email: "admin@example.com", name: "Admin" },
+        {
+          courses: mockCourses,
+          classes: [{ ...mockClasses[0]! }],
+          enrollments: [],
+        } as unknown as Parameters<typeof AppStoreProvider>[0]["initialData"],
+        false,
+      );
+      let form: Record<string, unknown> = {};
+      let editingId: string | null = null;
+      const config = () =>
+        buildResourceConfig("classes", harness.store, {
+          search: "",
+          editingId,
+          form,
+          setForm: (next) => { form = typeof next === "function" ? next(form) : next; },
+          setEditingId: (next) => { editingId = next; },
+          setValidationErrors: () => undefined,
+          setOpen: () => undefined,
+        });
+
+      return {
+        harness,
+        open: (id: string) => act(async () => {
+          config().onEdit!(harness.store.classes.find((item) => item.id === id) as never);
+        }),
+        fill: (values: Record<string, unknown>) => { form = { ...form, ...values }; },
+        save: () => act(async () => { await config().onSave(); }),
+        seats: (id: string) => {
+          const item = harness.store.classes.find((entry) => entry.id === id)!;
+          return [item.manualFilledSeats, item.filledSeats, item.availableSeats];
+        },
+      };
+    }
+
+    it("does not write the counter when only another field of an edited class changes", async () => {
+      // O banco já tem 8: houve reservas depois que a tela carregou com 5.
+      const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 8 });
+
+      await admin.open("class-1");
+      admin.fill({ time: "14:00 às 18:00" });
+      await admin.save();
+
+      expect(classRequests()).toEqual([
+        expect.objectContaining({ keepFilledSeats: true }),
+      ]);
+      // A versão anterior da função grava 0 sem o número: ele continua no payload.
+      expect(classRequests()[0]!.payload).toMatchObject({ time: "14:00 às 18:00", manualFilledSeats: 5 });
+      expect(admin.seats("class-1")).toEqual([8, 8, 22]);
+    });
+
+    it("does not zero the counter when the admin clears the field of an edited class", async () => {
+      const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 8 });
+
+      await admin.open("class-1");
+      admin.fill({ manualFilledSeats: "" });
+      await admin.save();
+
+      expect(classRequests()).toEqual([expect.objectContaining({ keepFilledSeats: true })]);
+      expect(admin.seats("class-1")).toEqual([8, 8, 22]);
+    });
+
+    it("writes the counter when the admin changes it on an edited class", async () => {
+      const admin = renderAdminClasses({ id: "class-1", vagas_preenchidas: 12 });
+
+      await admin.open("class-1");
+      admin.fill({ manualFilledSeats: "12" });
+      await admin.save();
+
+      expect(classRequests()[0]).not.toHaveProperty("keepFilledSeats");
+      expect(classRequests()[0]!.payload).toMatchObject({ manualFilledSeats: 12 });
+      expect(admin.seats("class-1")).toEqual([12, 12, 18]);
+    });
+
+    it("writes the typed counter for a new class and keeps it untouched on the next save", async () => {
+      const admin = renderAdminClasses({ id: "class-new", vagas_preenchidas: 3 });
+
+      admin.fill({
+        courseId: "course-1",
+        startDate: "2026-08-01",
+        endDate: "2026-08-02",
+        time: "09:00 às 17:00",
+        modality: "Ao vivo online",
+        status: "Inscrições abertas",
+        totalSeats: "30",
+        manualFilledSeats: "3",
+      });
+      await admin.save();
+
+      expect(classRequests()[0]).not.toHaveProperty("keepFilledSeats");
+      expect(classRequests()[0]!.payload).toMatchObject({ manualFilledSeats: 3 });
+      expect(admin.seats("class-new")).toEqual([3, 3, 27]);
+
+      await admin.open("class-new");
+      admin.fill({ time: "14:00 às 18:00" });
+      await admin.save();
+
+      expect(classRequests()[1]).toMatchObject({ keepFilledSeats: true });
+    });
   });
 
   it("upserts, duplicates, and deletes courses through exported store actions", async () => {

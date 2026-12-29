@@ -18,7 +18,7 @@ import type {
 export type StudentStoreValue = {
   students: Student[];
   enrollments: Enrollment[];
-  createEnrollment: (payload: EnrollmentPayload) => Promise<EnrollmentReceipt>;
+  createEnrollment: (payload: EnrollmentPayload, turnstileToken?: string) => Promise<EnrollmentReceipt>;
   createEnrollmentAdmin: (payload: AdminEnrollmentPayload) => Promise<void>;
   createStudent: (payload: StudentPayload) => Promise<void>;
   updateStudent: (student: Partial<Student> & { id: string }) => Promise<void>;

@@ -151,8 +151,8 @@ async function main() {
       `Esperava 1 inscrição ativa após corrida concorrente; obtidas ${enrollmentCount}.`
     );
     assert(
-      afterSlots === beforeSlots + 1,
-      `Esperava vagas_preenchidas=${beforeSlots + 1}; obtido ${afterSlots}.`
+      afterSlots === beforeSlots,
+      `Pré-inscrição não ocupa vaga: esperava vagas_preenchidas=${beforeSlots}; obtido ${afterSlots}.`
     );
 
     console.log("✅ Concurrency DB test passou.");

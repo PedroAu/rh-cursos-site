@@ -27,6 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     name: Build and Deploy Frontend
     environment: production
+    env:
+      # Chave pública do Turnstile, embutida no build. Vazia: verificação desligada.
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
 
     steps:
       - name: Checkout code

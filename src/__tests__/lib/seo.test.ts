@@ -76,6 +76,11 @@ describe("SEO de cursos", () => {
     expect(getPublicCourseName("DP na Prática (CLT)")).toBe("Curso de Departamento Pessoal na Prática (CLT)");
   });
 
+  it("mantém completo o nome da Formação em RH", () => {
+    expect(getPublicCourseName("Formação em RH: Departamento Pessoal")).toBe("Formação em RH: Departamento Pessoal");
+    expect(getPublicCourseName("Formação eSocial")).toBe("Curso de Formação eSocial");
+  });
+
   it("não duplica o prefixo quando o título já está padronizado", () => {
     expect(getPublicCourseName("Curso de Folha de Pagamento")).toBe("Curso de Folha de Pagamento");
   });

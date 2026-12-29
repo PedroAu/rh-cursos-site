@@ -106,6 +106,11 @@ function formatHeroMode(modality: string, location: string) {
 
   if (modality === "Gravado") return "Gravado";
 
+  if (modality === "Híbrido") {
+    const city = location.split(" - ")[0];
+    return city ? `Presencial e online · ${city}` : "Presencial e online";
+  }
+
   if (/Bras[ií]lia/i.test(location)) {
     return "Presencial · Brasília";
   }

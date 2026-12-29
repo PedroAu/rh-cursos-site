@@ -61,7 +61,7 @@ const BLOG_ADMIN_SELECT = "id,titulo,slug,resumo,conteudo,categoria,tags,autor,p
 type AdminMutation =
   | { resource: ResourceKey; action: "list" }
   | { resource: ResourceKey; action: "create"; payload: Record<string, unknown> }
-  | { resource: ResourceKey; action: "upsert"; payload: Record<string, unknown> }
+  | { resource: ResourceKey; action: "upsert"; payload: Record<string, unknown>; keepFilledSeats?: boolean }
   | { resource: "blog"; action: "save-draft"; payload: Record<string, unknown> }
   | { resource: "blog"; action: "save-content"; payload: Record<string, unknown> }
   | { resource: "blog"; action: "submit-review" | "schedule" | "publish" | "archive" | "restore"; id: string; scheduledAt?: string }
@@ -222,7 +222,14 @@ function validateMutation(mutation: AdminMutation): string | null {
 
     const p = mutation.payload;
     if (mutation.resource === "courses") mutation.payload = courseSchema.parse(p);
-    else if (mutation.resource === "classes") mutation.payload = classSchema.parse(p);
+    else if (mutation.resource === "classes") {
+      mutation.payload = classSchema.parse(p);
+      // A tela manda o contador mesmo sem alteração, porque a versão anterior
+      // desta função grava 0 quando ele falta. Aqui ele é descartado.
+      if ("keepFilledSeats" in mutation && mutation.keepFilledSeats === true && mutation.payload.id) {
+        delete mutation.payload.manualFilledSeats;
+      }
+    }
     else if (mutation.resource === "coursePublicContent") mutation.payload = coursePublicContentSchema.parse(p);
     else if (mutation.resource === "students") mutation.payload = studentSchema.parse(p);
     else if (mutation.resource === "leads") mutation.payload = leadSchema.parse(p);
@@ -509,11 +516,21 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
       if (error) throw error;
     }
     if (mutation.resource === "enrollments") {
-      const { error } = await supabase
-        .from("inscricao")
-        .update({ status_inscricao: toDbEnrollmentStatus(mutation.status) })
-        .eq("id", mutation.id);
-      if (error) throw error;
+      // A RPC ajusta as vagas da turma na mesma transação da troca de status.
+      const { error } = await supabase.rpc("admin_alterar_status_inscricao", {
+        p_inscricao_id: mutation.id,
+        p_status: toDbEnrollmentStatus(mutation.status),
+      });
+      if (error) {
+        if (error.code === "RH404") {
+          throw new AdminResourceError("Inscrição não encontrada.", 404);
+        }
+        // P0003: teto de reservas pendentes do checkout, aplicado por gatilho.
+        if (error.code === "RH409" || error.code === "P0003") {
+          throw new AdminResourceError(error.message, 409);
+        }
+        throw error;
+      }
     }
     return { skipped: false };
   }
@@ -538,6 +555,13 @@ async function applyMutation(mutation: AdminMutation, actorId?: string): Promise
         instructorId: resolvedInstructorId ?? null,
       })
     ).select("*").single();
+    if (error?.code === "23514" && error.message.includes("turma_vagas_chk")) {
+      // O contador do banco pode ser maior que o da tela, que pode estar velha.
+      throw new AdminResourceError(
+        "O total de vagas é menor que o número de vagas preenchidas. Recarregue a página para ver o número atual.",
+        409
+      );
+    }
     if (error) throw error;
     return { skipped: false, data };
   } else if (mutation.resource === "coursePublicContent") {

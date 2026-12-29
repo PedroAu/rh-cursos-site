@@ -3,11 +3,13 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CreditCard, LoaderCircle, LockKeyhole, QrCode } from "lucide-react";
 
+import { TURNSTILE_PENDING_MESSAGE, useTurnstile } from "@/components/common/turnstile-widget";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { DP_ZERO_SLUG } from "@/features/public/landing-pages/departamento-pessoal-do-zero/content";
 import { trackEvent } from "@/lib/analytics";
+import { TURNSTILE_TOKEN_HEADER } from "@edge/_shared/turnstile";
 
 type CheckoutField = "name" | "email" | "cpf" | "phone";
 type CheckoutFieldErrors = Partial<Record<CheckoutField, string>>;
@@ -72,6 +74,7 @@ export function DepartmentPersonnelZeroCheckout({
   const [fieldErrors, setFieldErrors] = useState<CheckoutFieldErrors>({});
   const [cpf, setCpf] = useState("");
   const [phone, setPhone] = useState("");
+  const challenge = useTurnstile("checkout");
 
   function clearFieldError(field: CheckoutField) {
     setFieldErrors((current) => {
@@ -101,13 +104,20 @@ export function DepartmentPersonnelZeroCheckout({
       document.getElementById(`checkout-${firstInvalidField}`)?.focus();
       return;
     }
+    if (challenge.pending) {
+      setError(TURNSTILE_PENDING_MESSAGE);
+      return;
+    }
 
     setSubmitting(true);
     idempotencyKey.current ??= crypto.randomUUID();
     try {
       const response = await fetch("/api/payments/asaas/checkout", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(challenge.token ? { [TURNSTILE_TOKEN_HEADER]: challenge.token } : {}),
+        },
         body: JSON.stringify({
             productSlug: DP_ZERO_SLUG,
             idempotencyKey: idempotencyKey.current,
@@ -139,6 +149,7 @@ export function DepartmentPersonnelZeroCheckout({
           ? caught.message
           : "Não foi possível abrir o pagamento. Confira os dados e tente novamente.",
       );
+      challenge.reset();
       setSubmitting(false);
     }
   }
@@ -221,6 +232,8 @@ export function DepartmentPersonnelZeroCheckout({
             <p className="rounded-tk-md border border-tk-line bg-tk-surface-2 p-4 text-xs leading-5 text-tk-ink-muted">
               Seus dados registram a inscrição. No ambiente seguro do Asaas, você confirmará seus dados, informará o endereço e escolherá Pix ou cartão. Isso não autoriza comunicações de marketing; os dados do cartão não são recebidos nem armazenados por esta página.
             </p>
+
+            {challenge.widget}
 
             {error ? (
               <p role="alert" className="rounded-tk-md bg-red-50 p-4 text-sm text-tk-error">

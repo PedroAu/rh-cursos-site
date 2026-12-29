@@ -1,6 +1,7 @@
 "use client";
 
-import { Send, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Send, ShieldCheck, Users } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -44,6 +45,11 @@ const consultoriaHighlights = [
   "Análise da demanda e das exigências aplicáveis",
   "Escopo definido conforme a necessidade da organização",
   "Definição de próximos passos após a análise da solicitação"
+] as const;
+
+const raioXPaths = [
+  { href: "/consultoria/compliance-esocial/setor-publico", title: "Prefeituras e autarquias", description: "Raio-X do eSocial para a administração pública." },
+  { href: "/consultoria/compliance-esocial/empresas", title: "Empresas privadas", description: "Raio-X do eSocial para empresas com Departamento Pessoal interno." }
 ] as const;
 
 type SpecialistContactPageProps = {
@@ -169,6 +175,37 @@ export function SpecialistContactPage({ leadOrigin = "Especialista" }: Specialis
           </div>
         </div>
       </section>
+
+      {isConsultoriaJourney ? (
+        <section className="page-section pb-0" aria-labelledby="raio-x-consultoria">
+          <div className="ea-container space-y-6">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-label font-bold uppercase tracking-[0.08em] text-tk-brand">Compliance eSocial com Dra. Ester Lima</p>
+              <h2 id="raio-x-consultoria" className="font-tk-display text-display-large font-bold leading-tight tracking-[var(--tk-tracking-display)] text-tk-ink">
+                Tem uma divergência entre a folha e o eSocial?
+              </h2>
+              <p className="font-tk-serif text-subheading leading-relaxed text-tk-ink-muted">
+                Comece pelo Raio-X do eSocial, o diagnóstico com escopo delimitado, na versão do seu tipo de organização.
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {raioXPaths.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="flex items-center justify-between gap-4 rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-card hover:border-tk-brand"
+                >
+                  <span className="space-y-1">
+                    <span className="block font-tk-display text-xl font-bold text-tk-ink">{item.title}</span>
+                    <span className="block text-sm leading-6 text-tk-ink-muted">{item.description}</span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-tk-brand" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="page-section">
         <div className="ea-container grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">

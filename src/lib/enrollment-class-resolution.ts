@@ -174,3 +174,11 @@ export function resolveOpenEnrollmentClassId({
     ""
   );
 }
+
+/** Carga horária exibida: a da turma, quando informada, ou a do curso. */
+export function resolveDurationLabel(
+  course: { durationLabel: string },
+  trainingClass?: { durationHours?: number } | null
+) {
+  return trainingClass?.durationHours ? `${trainingClass.durationHours}h` : course.durationLabel;
+}

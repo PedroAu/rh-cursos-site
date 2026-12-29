@@ -53,7 +53,7 @@ select lives_ok($$select pg_temp.f07_admin_enroll('f07-running@example.test', 'f
 select lives_ok($$select pg_temp.f07_enroll('f07-continuous@example.test', 'f07-continuous')$$, 'pré-inscrição mantém gravado contínuo');
 select throws_ok($$select pg_temp.f07_enroll('f07-today@example.test', 'f07-today')$$,
   'P0004', 'Aluno já possui inscrição ativa nesta turma.', 'duplicata mantém contrato anterior');
-select is((select vagas_preenchidas from public.turma where id = 'f07-today'), 1, 'reserva de duplicata é revertida');
+select is((select vagas_preenchidas from public.turma where id = 'f07-today'), 0, 'pré-inscrição e duplicata não ocupam vaga');
 
 -- Produto Asaas: isola as turmas dentro desta transação, sem alterar seed persistido.
 insert into public.curso (id, titulo, slug, status)

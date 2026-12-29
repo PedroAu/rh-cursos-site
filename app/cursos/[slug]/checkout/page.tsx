@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { CourseCheckoutClient } from "@/components/page-clients/course-checkout-client";
 import {
   fetchPublicCatalogServerState,
   fetchPublicTestimonialsFromSupabaseServer,
 } from "@/lib/supabase/rh-cursos-api";
+import { getCampaignClassesPath } from "@/lib/course-campaigns";
 import { getPublicCourseName, SITE_URL } from "@/lib/seo";
 
 // Renderização dinâmica: mesmo racional de app/cursos/[slug]/page.tsx
@@ -60,6 +61,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
+  const campaignPath = getCampaignClassesPath(slug);
+  if (campaignPath) redirect(campaignPath);
+
   const [catalogState, testimonials] = await Promise.all([
     fetchPublicCatalogServerState(),
     fetchPublicTestimonialsFromSupabaseServer().catch(() => []),

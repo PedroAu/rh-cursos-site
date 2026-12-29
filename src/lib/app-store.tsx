@@ -20,6 +20,7 @@ import { slugify } from "@/lib/utils";
 import { company } from "@/lib/company";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import { invokeFunction, isFunctionsConfigured } from "@/lib/supabase/functions-client";
+import { TURNSTILE_TOKEN_HEADER } from "@edge/_shared/turnstile";
 import { SESSION_REFRESH_THRESHOLD_MS } from "@/lib/auth-session";
 import * as rhCursosApi from "@/lib/supabase/rh-cursos-api";
 import {
@@ -83,6 +84,8 @@ type AdminMutation =
       resource: "courses" | "classes" | "students" | "instructors" | "coursePublicContent" | "blog" | "leads" | "enrollments";
       action: "upsert";
       payload: unknown;
+      /** Turmas: o banco mantém `vagas_preenchidas`. */
+      keepFilledSeats?: boolean;
     }
   | { resource: "blog"; action: "save-draft"; payload: unknown }
   | { resource: "blog"; action: "save-content"; payload: unknown }
@@ -193,12 +196,12 @@ function clearLegacyStoredState() {
   window.localStorage.removeItem(STORAGE_KEY);
 }
 
+function occupiesSeat(status: Enrollment["status"]) {
+  return status === "Confirmada" || status === "Aguardando pagamento" || status === "Concluída";
+}
+
 function countConfirmedEnrollments(enrollments: Enrollment[], classId: string) {
-  return enrollments.filter(
-    (item) =>
-      item.classId === classId &&
-      (item.status === "Confirmada" || item.status === "Aguardando pagamento" || item.status === "Concluída")
-  ).length;
+  return enrollments.filter((item) => item.classId === classId && occupiesSeat(item.status)).length;
 }
 
 function deriveClassCapacity(trainingClass: TrainingClass, enrollments: Enrollment[]) {
@@ -214,6 +217,18 @@ function deriveClassCapacity(trainingClass: TrainingClass, enrollments: Enrollme
     filledSeats,
     availableSeats: Math.max(0, trainingClass.totalSeats - filledSeats),
   };
+}
+
+// Com o Supabase, manualFilledSeats é o total gravado na turma, e salvar a
+// turma o regrava. Ele precisa acompanhar o ajuste que o servidor acabou de fazer.
+function shiftServerSeats(classes: TrainingClass[], classId: string, delta: number) {
+  if (delta === 0) return classes;
+  return classes.map((item) => {
+    if (item.id !== classId) return item;
+    const current = item.manualFilledSeats ?? item.filledSeats;
+    const filledSeats = Math.min(item.totalSeats, Math.max(0, current + delta));
+    return { ...item, manualFilledSeats: filledSeats, filledSeats, availableSeats: item.totalSeats - filledSeats };
+  });
 }
 
 function createRealtimeSubscription(
@@ -377,7 +392,7 @@ function buildEnrollmentRecord(
 function persistAdminMutation(
   mutation: AdminMutation,
   successMessage?: string
-): Promise<{ id?: string; updated_at?: string } | undefined> {
+): Promise<{ id?: string; updated_at?: string; vagas_preenchidas?: number } | undefined> {
   if (!isFunctionsConfigured) {
     if (successMessage) toast.success(successMessage);
     return Promise.resolve(undefined);
@@ -1114,17 +1129,20 @@ export function AppStoreProvider({
     setState((current) => ({ ...current, currentSession: null }));
   }, []);
 
-  const createEnrollment = useCallback<AppStoreValue["createEnrollment"]>(async (payload) => {
+  const createEnrollment = useCallback<AppStoreValue["createEnrollment"]>(async (payload, turnstileToken) => {
     let response: Response;
+    const challengeHeaders: Record<string, string> = turnstileToken
+      ? { [TURNSTILE_TOKEN_HEADER]: turnstileToken }
+      : {};
 
     if (shouldUseLocalEnrollmentProxy()) {
       response = await fetch("/api/enrollments", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...challengeHeaders },
         body: JSON.stringify(payload),
       });
     } else if (isFunctionsConfigured) {
-      response = await invokeFunction("enrollments", { body: payload });
+      response = await invokeFunction("enrollments", { body: payload, headers: challengeHeaders });
     } else {
       throw new Error("Pré-inscrição indisponível no momento.");
     }
@@ -1247,19 +1265,19 @@ export function AppStoreProvider({
       const enrollment = buildEnrollmentRecord(payload, result?.id, "Aguardando pagamento");
       const nextEnrollments = [enrollment, ...current.enrollments];
 
+      const classes = isFunctionsConfigured
+        ? shiftServerSeats(current.classes, payload.classId, 1)
+        : current.classes.map((item) =>
+            item.id === payload.classId ? { ...item, ...deriveClassCapacity(item, nextEnrollments) } : item
+          );
+
       return {
         ...current,
         enrollments: nextEnrollments,
         students: [student, ...current.students],
-        classes: current.classes.map((item) => {
-          if (item.id !== payload.classId) return item;
-          const capacity = deriveClassCapacity(item, nextEnrollments);
-          return {
-            ...item,
-            ...capacity,
-            status: capacity.availableSeats <= 5 ? "Poucas vagas" : item.status,
-          };
-        }),
+        classes: classes.map((item) =>
+          item.id === payload.classId && item.availableSeats <= 5 ? { ...item, status: "Poucas vagas" as const } : item
+        ),
       };
     });
 
@@ -1275,20 +1293,20 @@ export function AppStoreProvider({
       const enrollment = current.enrollments.find((item) => item.id === id);
       const nextEnrollments = current.enrollments.filter((item) => item.id !== id);
 
+      if (!enrollment) return { ...current, enrollments: nextEnrollments };
+
+      const classes = isFunctionsConfigured
+        ? shiftServerSeats(current.classes, enrollment.classId, -Number(occupiesSeat(enrollment.status)))
+        : current.classes.map((item) =>
+            item.id === enrollment.classId ? { ...item, ...deriveClassCapacity(item, nextEnrollments) } : item
+          );
+
       return {
         ...current,
         enrollments: nextEnrollments,
-        classes: enrollment
-          ? current.classes.map((item) => {
-              if (item.id !== enrollment.classId) return item;
-              const capacity = deriveClassCapacity(item, nextEnrollments);
-              return {
-                ...item,
-                ...capacity,
-                status: capacity.availableSeats <= 5 ? "Poucas vagas" : item.status,
-              };
-            })
-          : current.classes,
+        classes: classes.map((item) =>
+          item.id === enrollment.classId && item.availableSeats <= 5 ? { ...item, status: "Poucas vagas" as const } : item
+        ),
       };
     });
 
@@ -1296,14 +1314,16 @@ export function AppStoreProvider({
       await persistAdminMutation({ resource: "enrollments", action: "delete", id }, undefined);
     } catch (error) {
       if (removedItem) {
-        setState((current) => ({
-          ...current,
-          enrollments: restoreDeletedItem(current.enrollments, removedItem, removedIndex),
-          classes: current.classes.map((item) => ({
-            ...item,
-            ...deriveClassCapacity(item, restoreDeletedItem(current.enrollments, removedItem, removedIndex)),
-          })),
-        }));
+        setState((current) => {
+          const enrollments = restoreDeletedItem(current.enrollments, removedItem, removedIndex);
+          return {
+            ...current,
+            enrollments,
+            classes: isFunctionsConfigured
+              ? shiftServerSeats(current.classes, removedItem.classId, Number(occupiesSeat(removedItem.status)))
+              : current.classes.map((item) => ({ ...item, ...deriveClassCapacity(item, enrollments) })),
+          };
+        });
       }
       throw error;
     }
@@ -1642,9 +1662,11 @@ export function AppStoreProvider({
       ...baseClass,
       ...deriveClassCapacity(baseClass, snapshot.enrollments)
     };
+    // Quem chama só informa o contador quando ele foi alterado.
+    const keepFilledSeats = Boolean(trainingClass.id) && trainingClass.manualFilledSeats === undefined;
 
     const persisted = await persistAdminMutation(
-      { resource: "classes", action: "upsert", payload: {
+      { resource: "classes", action: "upsert", ...(keepFilledSeats ? { keepFilledSeats } : {}), payload: {
         id: trainingClass.id,
         courseId: nextClass.courseId,
         startDate: nextClass.startDate,
@@ -1660,9 +1682,19 @@ export function AppStoreProvider({
       } },
       trainingClass.id ? "Turma editada." : "Turma criada."
     );
-    const canonicalClass = typeof persisted?.id === "string" && persisted.id.trim()
-      ? { ...nextClass, id: persisted.id.trim() }
+    // O contador da linha gravada vale mais que o da tela.
+    const storedSeats = persisted?.vagas_preenchidas;
+    const savedClass = typeof storedSeats === "number"
+      ? {
+          ...nextClass,
+          manualFilledSeats: storedSeats,
+          filledSeats: storedSeats,
+          availableSeats: Math.max(0, nextClass.totalSeats - storedSeats),
+        }
       : nextClass;
+    const canonicalClass = typeof persisted?.id === "string" && persisted.id.trim()
+      ? { ...savedClass, id: persisted.id.trim() }
+      : savedClass;
     setState((current) => ({
       ...current,
       classes: upsertCollection(current.classes, Boolean(exists), canonicalClass)
@@ -1779,6 +1811,8 @@ export function AppStoreProvider({
   }, []);
 
   const updateEnrollmentStatus = useCallback<AppStoreValue["updateEnrollmentStatus"]>(async (id, status) => {
+    // Lido antes do envio: o refetch do realtime pode trazer o status novo antes da resposta.
+    const previous = stateRef.current.enrollments.find((item) => item.id === id);
     await persistAdminMutation(
       { resource: "enrollments", action: "update-status", id, status },
       "Status da inscrição atualizado."
@@ -1789,10 +1823,14 @@ export function AppStoreProvider({
       return {
         ...current,
         enrollments,
-        classes: current.classes.map((item) => ({
-          ...item,
-          ...deriveClassCapacity(item, enrollments)
-        }))
+        classes: isFunctionsConfigured
+          ? previous
+            ? shiftServerSeats(current.classes, previous.classId, Number(occupiesSeat(status)) - Number(occupiesSeat(previous.status)))
+            : current.classes
+          : current.classes.map((item) => ({
+              ...item,
+              ...deriveClassCapacity(item, enrollments)
+            }))
       };
     });
   }, []);

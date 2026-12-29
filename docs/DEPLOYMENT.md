@@ -252,6 +252,59 @@ Configure em **Supabase Dashboard** → **Project Settings** → **Secrets**:
 - `AUTH_SESSION_SECRET`
 - `NEXT_PUBLIC_APP_URL`
 
+## Turnstile (verificação anti-robô)
+
+O checkout pago e a pré-inscrição aceitam o
+[Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/). Ele começa
+desligado e liga por configuração.
+
+| Valor | Onde cadastrar |
+|-------|----------------|
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (pública) | GitHub → Settings → Secrets and variables → Actions → **Variables** |
+| `TURNSTILE_SECRET_KEY` (secreta) | Secret do Worker `site-rh-cursos` **e** secret das Edge Functions do Supabase |
+
+Ative nesta ordem, para que nenhum envio seja recusado no meio do caminho:
+
+1. No painel da Cloudflare, crie o widget (modo *Managed*) com os domínios
+   `rhcursos.com.br` e `www.rhcursos.com.br`.
+2. Publique o código rodando o **Production Pipeline** manualmente com escopo
+   `full`. O escopo `frontend-only` não atualiza a Edge Function `enrollments`.
+3. Cadastre a variável `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e publique o frontend de
+   novo. O widget aparece e o formulário espera a verificação terminar. Se o
+   widget falhar ao carregar, o envio segue sem token e o servidor aceita, porque
+   ainda não há segredo.
+4. Logo depois dessa publicação, envie uma pré-inscrição de teste no celular e no
+   computador. O checkout pago está desativado no código
+   (`DP_ZERO_SELF_CHECKOUT_ENABLED`); confira o widget dele quando for reativado.
+   Com a pré-inscrição funcionando, cadastre o segredo:
+
+```bash
+npx wrangler secret put TURNSTILE_SECRET_KEY
+```
+
+```bash
+supabase secrets set TURNSTILE_SECRET_KEY=valor-da-chave --project-ref "$SUPABASE_PROJECT_REF"
+```
+
+Comportamento com o segredo cadastrado:
+
+- Envio sem token, com token usado, vencido ou de outro formulário é recusado
+  (HTTP 403).
+- Se o `siteverify` não responder, ou recusar o nosso segredo, o envio passa e
+  o registro de log `turnstile_unavailable` é emitido. Os limites de tentativas
+  continuam valendo.
+- Se o widget não carregar no navegador do visitante, não há token e o servidor
+  recusa o envio. A tela oferece tentar de novo.
+- Cada recusa gera o log `turnstile_rejected` com o motivo, sem dados pessoais.
+
+Para desligar:
+
+1. Remova o segredo nos dois lugares (`npx wrangler secret delete
+   TURNSTILE_SECRET_KEY` e `supabase secrets unset TURNSTILE_SECRET_KEY`). O
+   servidor para de recusar na hora, sem publicar de novo.
+2. Apague a variável `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e publique o frontend. Até
+   essa publicação, o widget continua na tela e o formulário espera por ele.
+
 ## Monitoramento
 
 Após deploy:

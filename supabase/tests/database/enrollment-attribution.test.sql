@@ -59,7 +59,7 @@ select is((select origem_campanha from public.inscricao where codigo_confirmacao
 select is((select status_inscricao::text from public.inscricao where codigo_confirmacao = (select reference from attr_context)),
   'Pendente', 'atribuição preserva status inicial de pré-inscrição');
 select is((select vagas_preenchidas from public.turma where id = 'attr-class'),
-  1, 'a chamada com origem consome exatamente uma vaga');
+  0, 'a chamada com origem não ocupa vaga');
 
 update public.inscricao set status_inscricao = 'Confirmada'
 where codigo_confirmacao = (select reference from attr_context);

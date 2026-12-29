@@ -47,7 +47,7 @@ export const coursePublicContentSchema = z.object({
   heroSubtitle: z.string().trim().max(COURSE_PUBLIC_CONTENT_LIMITS.heroSubtitle, "Subtítulo não pode ter mais de 2000 caracteres").nullable().optional(),
   highlights: z.array(z.object({
     title: z.string().trim().min(1, "Título do destaque é obrigatório").max(COURSE_PUBLIC_CONTENT_LIMITS.highlightTitle),
-    description: z.string().trim().min(1, "Descrição do destaque é obrigatória").max(COURSE_PUBLIC_CONTENT_LIMITS.highlightDescription),
+    description: z.string().trim().max(COURSE_PUBLIC_CONTENT_LIMITS.highlightDescription),
   }).strict()).max(COURSE_PUBLIC_CONTENT_LIMITS.highlights, "Use no máximo 8 destaques"),
   faqItems: z.array(z.object({
     question: z.string().trim().min(1, "Pergunta é obrigatória").max(COURSE_PUBLIC_CONTENT_LIMITS.faqQuestion),
@@ -133,7 +133,8 @@ export const courseSchema = z.object({
       z.object({
         title: z.string().min(1, "Título do módulo é obrigatório"),
         description: z.string().min(1, "Descrição do módulo é obrigatória"),
-        duration: z.string().min(1, "Duração do módulo é obrigatória"),
+        // Opcional: o site não mostra horas por módulo.
+        duration: z.string().default(""),
         topics: z.array(z.string()).min(1, "Módulo deve ter pelo menos um tópico"),
       })
     )

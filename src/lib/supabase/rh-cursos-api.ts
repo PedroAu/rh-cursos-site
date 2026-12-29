@@ -259,11 +259,11 @@ async function fetchCatalog(
           visibility === "public"
             ? client
                 .from("turma_publica")
-                .select("id,curso_id,instrutor_id,data_inicio,data_fim,horario,local,vagas_total,vagas_preenchidas,vagas_restantes,preco_turma,modalidade,status")
+                .select("id,curso_id,instrutor_id,data_inicio,data_fim,horario,local,vagas_total,vagas_preenchidas,vagas_restantes,preco_turma,modalidade,status,carga_horaria")
                 .order("data_inicio")
             : client
                 .from("turma")
-                .select("id,curso_id,instrutor_id,data_inicio,data_fim,horario,local,vagas_total,vagas_preenchidas,vagas_restantes,preco_turma,modalidade,status,observacoes")
+                .select("id,curso_id,instrutor_id,data_inicio,data_fim,horario,local,vagas_total,vagas_preenchidas,vagas_restantes,preco_turma,modalidade,status,carga_horaria,observacoes")
                 .is("deleted_at", null)
                 .order("data_inicio"),
         { label: "fetchPublicCatalog:turma" }
@@ -378,9 +378,13 @@ async function fetchCatalog(
   }, {});
 
   return {
-    courses: visibleRows.courses.map((course) =>
-      mapCourse(course, visibleRows.courseInstructors, visibleRows.classes)
-    ),
+    courses: visibleRows.courses.map((row) => {
+      const course = mapCourse(row, visibleRows.courseInstructors, visibleRows.classes);
+      // O site não informa horas por módulo; o dado fica só no admin.
+      return visibility === "public"
+        ? { ...course, modules: course.modules.map((module) => ({ ...module, duration: "" })) }
+        : course;
+    }),
     classes: visibleRows.classes.map(mapClass),
     instructors: visibleRows.instructors.map((instructor) =>
       mapInstructor(instructor, visibleRows.courseInstructors)
@@ -405,7 +409,7 @@ export async function fetchPublicClassesFromSupabase() {
     () =>
       client
         .from("turma_publica")
-        .select("id,curso_id,instrutor_id,data_inicio,data_fim,horario,local,vagas_total,vagas_preenchidas,vagas_restantes,preco_turma,modalidade,status")
+        .select("id,curso_id,instrutor_id,data_inicio,data_fim,horario,local,vagas_total,vagas_preenchidas,vagas_restantes,preco_turma,modalidade,status,carga_horaria")
         .order("data_inicio"),
     { label: "fetchPublicClasses:turma" }
   );

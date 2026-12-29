@@ -8,12 +8,20 @@ import {
   createAsaasCheckout,
 } from "@/lib/payments/asaas/client";
 import { AsaasConfigError, getAsaasConfig } from "@/lib/payments/asaas/config";
-import { asaasCheckoutInputSchema } from "@/lib/payments/asaas/contracts";
+import {
+  DP_ZERO_SELF_CHECKOUT_ENABLED,
+  asaasCheckoutInputSchema,
+} from "@/lib/payments/asaas/contracts";
 import { isAllowedAsaasCheckoutUrl } from "@/lib/payments/asaas/url-policy";
 import { buildRateLimitKey, checkRateLimit, clientIp, rateLimitConfigs } from "@/lib/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { applyApiSecurityHeaders } from "@/lib/security-headers";
 import { readLimitedBody } from "@/lib/http/read-limited-body";
+import {
+  TURNSTILE_REJECTED_MESSAGE,
+  TURNSTILE_TOKEN_HEADER,
+  verifyTurnstile,
+} from "@edge/_shared/turnstile";
 
 const MAX_BODY_BYTES = 4 * 1024;
 
@@ -70,6 +78,10 @@ async function markDeterministicFailure(admin: AdminClient, paymentId: string) {
 }
 
 export async function POST(request: Request) {
+  if (!DP_ZERO_SELF_CHECKOUT_ENABLED) {
+    return json({ error: "Este formulário foi encerrado. Fale com a RH Cursos pelo WhatsApp." }, { status: 410 });
+  }
+
   let config;
   try {
     config = getAsaasConfig();
@@ -81,8 +93,6 @@ export async function POST(request: Request) {
   if (!(request.headers.get("content-type")?.toLowerCase() ?? "").startsWith("application/json")) {
     return json({ error: "Content-Type deve ser application/json." }, { status: 415 });
   }
-  const globalRate = await checkRateLimit("asaas-checkout:global", rateLimitConfigs.checkoutGlobal);
-  if (!globalRate.allowed) return json({ error: "Muitas inscrições em andamento. Aguarde um momento." }, { status: 429, headers: { "Retry-After": String(globalRate.retryAfter) } });
   const rate = await checkRateLimit(
     buildRateLimitKey("asaas-checkout", clientIp(request)),
     rateLimitConfigs.checkout,
@@ -116,9 +126,25 @@ export async function POST(request: Request) {
     return json({ error: "Revise os dados informados." }, { status: 400 });
   }
 
+  const turnstile = await verifyTurnstile({
+    secret: process.env.TURNSTILE_SECRET_KEY,
+    token: request.headers.get(TURNSTILE_TOKEN_HEADER) ?? undefined,
+    action: "checkout",
+    remoteIp: clientIp(request),
+  });
+  if (turnstile.status === "unavailable") logger.warn("asaas.checkout.turnstile_unavailable", { reason: turnstile.reason });
+  if (!turnstile.allowed) {
+    logger.warn("asaas.checkout.turnstile_rejected", { reason: turnstile.reason });
+    return json({ error: TURNSTILE_REJECTED_MESSAGE }, { status: 403 });
+  }
+
   const identityRate = await checkRateLimit(identityKey("email", input.data.email), rateLimitConfigs.checkoutIdentity);
   const cpfRate = await checkRateLimit(identityKey("cpf", input.data.cpf), rateLimitConfigs.checkoutIdentity);
   if (!identityRate.allowed || !cpfRate.allowed) return json({ error: "Muitas tentativas para estes dados. Aguarde alguns minutos." }, { status: 429, headers: { "Retry-After": String(Math.max(identityRate.retryAfter, cpfRate.retryAfter)) } });
+
+  // A cota global é compartilhada: só consome quem passou pelos filtros acima.
+  const globalRate = await checkRateLimit("asaas-checkout:global", rateLimitConfigs.checkoutGlobal);
+  if (!globalRate.allowed) return json({ error: "Muitas inscrições em andamento. Aguarde um momento." }, { status: 429, headers: { "Retry-After": String(globalRate.retryAfter) } });
 
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return json({ error: "Pagamento temporariamente indisponível." }, { status: 503 });

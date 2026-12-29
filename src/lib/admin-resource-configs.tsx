@@ -608,7 +608,7 @@ export function buildResourceConfig(
             label: "Módulos",
             type: "modules",
             required: false,
-            hint: "Cada módulo precisa de título, descrição, duração e tópicos.",
+            hint: "Cada módulo precisa de título, descrição e tópicos. O site não mostra horas por módulo.",
           },
         ] as FieldConfig[],
       };
@@ -624,8 +624,12 @@ export function buildResourceConfig(
       });
       const courseOptions = store.courses.map((c) => ({ value: c.id, label: c.title }));
       const selectedCourse = store.courses.find((c) => c.id === form.courseId);
-      const getCourseModalities = (course: Course) =>
-        course.modalities?.length ? course.modalities : [course.modality];
+      // Curso presencial e online também pode ter turma híbrida.
+      const getCourseModalities = (course: Course) => {
+        const modalities = course.modalities?.length ? course.modalities : [course.modality];
+        const acceptsHybrid = modalities.includes("Presencial") && modalities.includes("Ao vivo online");
+        return acceptsHybrid && !modalities.includes("Híbrido") ? [...modalities, "Híbrido" as const] : modalities;
+      };
       const modalityOptions = selectedCourse
         ? getCourseModalities(selectedCourse).map((value) => ({ value, label: value }))
         : courseOptions.length
@@ -732,6 +736,7 @@ export function buildResourceConfig(
               item.classId === row.id &&
               (item.status === "Confirmada" || item.status === "Aguardando pagamento" || item.status === "Concluída")
           ).length;
+          const loadedFilledSeats = String(row.manualFilledSeats ?? Math.max(row.filledSeats - rowConfirmedEnrollments, 0));
           setEditingId(row.id);
           setForm({
             courseId: row.courseId,
@@ -743,7 +748,8 @@ export function buildResourceConfig(
             location: row.location,
             instructorId: row.instructorId || "",
             totalSeats: String(row.totalSeats),
-            manualFilledSeats: String(row.manualFilledSeats ?? Math.max(row.filledSeats - rowConfirmedEnrollments, 0)),
+            manualFilledSeats: loadedFilledSeats,
+            loadedFilledSeats,
             price: row.price > 0 ? String(row.price) : "",
           });
           setValidationErrors([]);
@@ -756,6 +762,11 @@ export function buildResourceConfig(
           try {
             const totalSeats = Number(form.totalSeats || 0);
             const manualFilledSeats = Number(form.manualFilledSeats || 0);
+            // Numa edição, o número do formulário pode estar velho: só segue se a pessoa
+            // digitou outro. Campo limpo não é zero, é "sem alteração".
+            const filledSeatsChanged =
+              !editingId ||
+              (str(form.manualFilledSeats).trim() !== "" && manualFilledSeats !== Number(form.loadedFilledSeats));
             await store.upsertClass({
               id: editingId ?? undefined,
               courseId: str(form.courseId),
@@ -767,7 +778,7 @@ export function buildResourceConfig(
               location: str(form.location),
               instructorId: optStr(form.instructorId),
               totalSeats,
-              manualFilledSeats,
+              ...(filledSeatsChanged ? { manualFilledSeats } : {}),
               price: numOrUndef(form.price) ?? 0,
             });
             setOpen(false);

@@ -104,6 +104,25 @@ describe("app/api/functions/[name] route", () => {
     expect(response.headers.has("cf-connecting-ip")).toBe(false);
   });
 
+  it("forwards the Turnstile token to the function", async () => {
+    process.env.SUPABASE_FUNCTIONS_URL = "https://server-functions.example.com/functions/v1";
+    const fetchMock = vi.fn().mockImplementation(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { POST } = await import("../../../../app/api/functions/[name]/route");
+    await POST(
+      new Request("http://localhost/api/functions/enrollments", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-turnstile-token": "token-1" },
+        body: JSON.stringify({ studentName: "Test" }),
+      }),
+      { params: Promise.resolve({ name: "enrollments" }) },
+    );
+
+    const headers = fetchMock.mock.calls[0]?.[1]?.headers as Headers;
+    expect(headers.get("x-turnstile-token")).toBe("token-1");
+  });
+
   it("forwards only a valid Cloudflare edge IP in production", async () => {
     vi.stubEnv("NODE_ENV", "production");
     process.env.SUPABASE_FUNCTIONS_URL = "https://server-functions.example.com/functions/v1";

@@ -49,6 +49,8 @@ vi.mock("@/lib/router-compat", () => ({
 
 vi.mock("@/lib/app-store", () => ({ useAppStore: () => store }));
 
+const originalClasses = store.classes;
+
 describe("AgendaPage", () => {
   beforeEach(() => {
     // As turmas da fixture são de novembro/2026. Fixe o relógio antes delas
@@ -59,7 +61,10 @@ describe("AgendaPage", () => {
     mocks.setSearchParams.mockReset();
   });
 
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    store.classes = originalClasses;
+    vi.useRealTimers();
+  });
 
   it("faz busca sem acento e anuncia a contagem", () => {
     mocks.params = new URLSearchParams("q=licitacoes");
@@ -94,5 +99,30 @@ describe("AgendaPage", () => {
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "/cursos/licitacoes-praticas?classId=class-1");
     expect(screen.getByRole("button", { name: "Calendário" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("mostra a turma híbrida nos filtros Presencial e Online", () => {
+    store.classes = [{ ...classFixture, modality: "Híbrido", location: "Rio de Janeiro - RJ" }];
+
+    for (const mode of ["Presencial", "Online"]) {
+      mocks.params = new URLSearchParams(`mode=${mode}`);
+      const { unmount } = render(<AgendaPage />);
+
+      expect(screen.getByText(/1 turma encontrada/i)).toBeInTheDocument();
+      expect(screen.getAllByText("Presencial e online").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Rio de Janeiro · RJ").length).toBeGreaterThan(0);
+      unmount();
+    }
+  });
+
+  it("usa a carga da turma e, na falta dela, a do curso", () => {
+    store.classes = [
+      { ...classFixture, durationHours: 12 } as typeof classFixture,
+      { ...classFixture, id: "class-2", time: "19:00 às 22:00" }
+    ];
+    render(<AgendaPage />);
+
+    expect(screen.getByText("09:00 às 18:00 · 12h")).toBeInTheDocument();
+    expect(screen.getByText("19:00 às 22:00 · 16h")).toBeInTheDocument();
   });
 });

@@ -1,3 +1,4 @@
+import { isEnrollmentClassOpen, resolveDurationLabel } from "@/lib/enrollment-class-resolution";
 import type { Course, CoursePublicContent, TrainingClass } from "@/types";
 
 export const SITE_URL = "https://www.rhcursos.com.br";
@@ -41,6 +42,11 @@ export function getPublicCourseName(title: string) {
     .replace(/^Curso de Completo\b/i, "Curso Completo");
 
   if (/^curso\s+de\b/i.test(expanded)) {
+    return expanded;
+  }
+
+  // Nome próprio aprovado: deve aparecer sempre completo e sem prefixo.
+  if (/^formação em RH:/i.test(expanded)) {
     return expanded;
   }
 
@@ -116,8 +122,8 @@ const courseSeoBySlug: Readonly<Record<string, { title: string; description: str
     description: "Aprofunde dashboards, relatórios e gestão orçamentária no Tesouro Gerencial. Confira conteúdo, carga horária e turmas."
   },
   "departamento-pessoal-do-zero": {
-    title: "Curso de Departamento Pessoal do Zero | RH Cursos",
-    description: "Inicie sua formação em Departamento Pessoal. Conheça conteúdo, atividades, carga horária e condições do curso."
+    title: "Formação em RH: Departamento Pessoal | RH Cursos",
+    description: "Curso de 40 horas para começar em Departamento Pessoal, com prática simulada e miniportfólio. Turmas online e presenciais em Brasília em 2027."
   }
 };
 
@@ -177,6 +183,11 @@ function courseMode(modality: TrainingClass["modality"]) {
   return "Blended";
 }
 
+// "Local a confirmar" é aviso para o leitor, não um endereço.
+function hasDefinedLocation(trainingClass: TrainingClass) {
+  return Boolean(trainingClass.location) && !/a confirmar/i.test(trainingClass.location);
+}
+
 function courseInstanceJsonLd(trainingClass: TrainingClass) {
   const instance: Record<string, unknown> = {
     "@type": "CourseInstance",
@@ -185,7 +196,7 @@ function courseInstanceJsonLd(trainingClass: TrainingClass) {
     endDate: trainingClass.endDate
   };
 
-  if (trainingClass.modality === "Presencial" && trainingClass.location) {
+  if (trainingClass.modality === "Presencial" && hasDefinedLocation(trainingClass)) {
     instance.location = {
       "@type": "Place",
       name: trainingClass.location,
@@ -210,7 +221,7 @@ function eventLocationJsonLd(course: Course, trainingClass: TrainingClass) {
     };
   }
 
-  const physicalLocation = trainingClass.location
+  const physicalLocation = hasDefinedLocation(trainingClass)
     ? {
         "@type": "Place",
         name: trainingClass.location,
@@ -309,7 +320,7 @@ export function getCourseFaqItems(course: Course, content?: CoursePublicContent,
     },
     {
       question: "Recebo certificado?",
-      answer: `Sim. O ${getPublicCourseName(course.title)} tem carga de ${course.durationLabel} e certificado incluso conforme o fluxo de inscrição.`
+      answer: `Sim. O ${getPublicCourseName(course.title)} tem carga de ${resolveDurationLabel(course, trainingClass)} e certificado incluso conforme o fluxo de inscrição.`
     },
     {
       question: "Órgãos públicos podem contratar?",
@@ -324,7 +335,11 @@ export function buildCourseJsonLd(
   content?: CoursePublicContent
 ) {
   const courseClasses = classes.filter((trainingClass) => trainingClass.courseId === course.id);
-  const faqItems = getCourseFaqItems(course, content, courseClasses[0]);
+  const faqItems = getCourseFaqItems(
+    course,
+    content,
+    courseClasses.find(isEnrollmentClassOpen) ?? courseClasses[0]
+  );
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Course",

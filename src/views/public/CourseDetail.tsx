@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { checkoutQuery, type EnrollmentAttribution } from "@edge/_shared/enrollment-attribution";
+import { getCampaignClassesPath } from "@/lib/course-campaigns";
 import { getPublicCourseName } from "@/lib/seo";
 import { useAppStore } from "@/lib/app-store";
 import {
@@ -28,6 +29,7 @@ import {
   isEnrollmentClassOpen,
   isTrainingClassSoldOut,
   resolveDisplayPrice,
+  resolveDurationLabel
 } from "@/lib/enrollment-class-resolution";
 import { Link, useNavigate, useParams } from "@/lib/router-compat";
 import { cn, currency, parseDate } from "@/lib/utils";
@@ -61,7 +63,9 @@ function formatDateRange(trainingClass: TrainingClass) {
   // `data_fim` é opcional no catálogo. Uma turma de um único dia continua
   // sendo útil ao visitante e deve mostrar sua data de início sem derrubar a
   // página ao formatar uma data ausente.
-  if (!isValidDate(end)) return formatDateShort(trainingClass.startDate);
+  if (!isValidDate(end) || trainingClass.endDate === trainingClass.startDate) {
+    return formatDateShort(trainingClass.startDate);
+  }
 
   const sameMonth = start.getMonth() === end.getMonth();
   const sameYear = start.getFullYear() === end.getFullYear();
@@ -89,7 +93,7 @@ function formatModalityLabel(value: Course["modality"], location?: string) {
   }
 
   if (value === "Híbrido") {
-    return "Híbrido";
+    return location ? `Presencial e online · ${location}` : "Presencial e online";
   }
 
   return "Gravado";
@@ -264,7 +268,8 @@ export function CourseDetailPage({
   const { slug } = useParams();
   const navigate = useNavigate();
   const { courses, classes, instructors, coursePublicContents, testimonials } = useAppStore();
-  const [selectedClassId, setSelectedClassId] = useState(initialClassId);
+  const [chosenClassId, setChosenClassId] = useState<string>();
+  const [shownClassId, setShownClassId] = useState("");
 
   const slugParam = Array.isArray(slug) ? slug[0] : slug;
   const course = courses.find((item) => item.slug === (slugParam || initialQuerySlug));
@@ -278,16 +283,21 @@ export function CourseDetailPage({
     return getDisplayableEnrollmentClasses(classes, course.id);
   }, [classes, course]);
 
-  const instructor = instructors.find((item) => item.id === course?.instructorId);
   const courseContent = course ? coursePublicContents.find((item) => item.courseId === course.id && item.published) : undefined;
-  const requestedClass = courseClasses.find((item) => item.id === selectedClassId);
   const firstOpenClass = courseClasses.find(isEnrollmentClassOpen);
-  const selectedClass =
-    (requestedClass && isEnrollmentClassOpen(requestedClass) ? requestedClass : undefined) ??
+  const preferredClass =
+    courseClasses.find((item) => item.id === course?.nextClassId && isEnrollmentClassOpen(item)) ??
     firstOpenClass ??
-    requestedClass ??
+    courseClasses.find((item) => item.id === course?.nextClassId) ??
     courseClasses[0];
+  const findSelectable = (id: string) =>
+    courseClasses.find((item) => item.id === id && (!firstOpenClass || isEnrollmentClassOpen(item)));
+  // Ordem: clique no card ou ?classId= (que pode chegar depois da montagem);
+  // senão a turma já exibida, para uma atualização do catálogo não trocá-la.
+  const selectedClass =
+    findSelectable(chosenClassId ?? initialClassId) ?? findSelectable(shownClassId) ?? preferredClass;
   const resolvedSelectedClassId = selectedClass?.id ?? "";
+  const instructor = instructors.find((item) => item.id === (selectedClass?.instructorId || course?.instructorId));
   const nextClass = firstOpenClass ?? courseClasses[0];
   const openClassesCount = courseClasses.filter(isEnrollmentClassOpen).length;
   const displayPrice = course ? resolveDisplayPrice(selectedClass?.price, course.price) : null;
@@ -295,28 +305,7 @@ export function CourseDetailPage({
   const faqItems = course ? buildFaqItems(course, selectedClass, courseContent) : [];
   const testimonial = course ? buildTestimonial(course, testimonials, courseContent) : null;
 
-  useEffect(() => {
-    if (!courseClasses.length) {
-      setSelectedClassId("");
-      return;
-    }
-
-    const preferredClassId =
-      courseClasses.find((item) => item.id === course?.nextClassId && isEnrollmentClassOpen(item))?.id ??
-      courseClasses.find(isEnrollmentClassOpen)?.id ??
-      courseClasses.find((item) => item.id === course?.nextClassId)?.id ??
-      courseClasses[0]?.id ??
-      "";
-
-    setSelectedClassId((current) => {
-      const currentClass = courseClasses.find((item) => item.id === current);
-      if (currentClass && (!firstOpenClass || isEnrollmentClassOpen(currentClass))) {
-        return current;
-      }
-
-      return preferredClassId;
-    });
-  }, [course?.nextClassId, courseClasses, firstOpenClass]);
+  useEffect(() => setShownClassId(resolvedSelectedClassId), [resolvedSelectedClassId]);
 
   const checkoutParams = checkoutQuery(selectedClass?.id, attribution).toString();
   const startCheckoutHref = `/cursos/${course?.slug}/checkout${checkoutParams ? `?${checkoutParams}` : ""}`;
@@ -395,9 +384,10 @@ export function CourseDetailPage({
     secondaryLabel: courseContent?.corporateCta?.secondaryLabel ?? "Solicitar proposta",
     secondaryHref: courseContent?.corporateCta?.secondaryHref ?? "/in-company#quote-form"
   };
-  const canStartEnrollment = Boolean(selectedClass && isEnrollmentClassOpen(selectedClass));
-  const primaryCtaLabel = canStartEnrollment ? "Enviar pré-inscrição →" : "Manifestar interesse →";
-  const primaryCtaHref = canStartEnrollment ? startCheckoutHref : "/falar-com-especialista";
+  const campaignPath = getCampaignClassesPath(course.slug);
+  const canStartEnrollment = !campaignPath && Boolean(selectedClass && isEnrollmentClassOpen(selectedClass));
+  const primaryCtaLabel = campaignPath ? "Escolher turma →" : canStartEnrollment ? "Enviar pré-inscrição →" : "Manifestar interesse →";
+  const primaryCtaHref = campaignPath ?? (canStartEnrollment ? startCheckoutHref : "/falar-com-especialista");
 
   const handleClassOptionKeyDown = (event: KeyboardEvent<HTMLButtonElement>, classId: string) => {
     if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(event.key)) {
@@ -421,7 +411,7 @@ export function CourseDetailPage({
 
     const nextClassId = selectableClasses[nextIndex]?.id;
     if (!nextClassId) return;
-    setSelectedClassId(nextClassId);
+    setChosenClassId(nextClassId);
     requestAnimationFrame(() => {
       [...document.querySelectorAll<HTMLButtonElement>("[data-class-option]")]
         .find((option) => option.dataset.classOption === nextClassId)
@@ -472,7 +462,7 @@ export function CourseDetailPage({
                   <div className="mt-8 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <Clock3 aria-hidden="true" className="h-4 w-4 text-tk-accent" />
-                      {course.durationLabel}
+                      {resolveDurationLabel(course, selectedClass)}
                     </span>
                     <span className="inline-flex items-center gap-2 rounded-tk-pill border border-[var(--tk-border)] bg-tk-surface px-4 py-2 text-sm font-medium text-tk-ink">
                       <CalendarDays aria-hidden="true" className="h-4 w-4 text-tk-accent" />
@@ -505,7 +495,9 @@ export function CourseDetailPage({
                         </span>
                         <div>
                           <div className="font-medium text-tk-ink">{item.title}</div>
-                          <div className="mt-1 text-sm leading-6 text-tk-ink-muted">{item.description}</div>
+                          {item.description ? (
+                            <div className="mt-1 text-sm leading-6 text-tk-ink-muted">{item.description}</div>
+                          ) : null}
                         </div>
                       </div>
                     ))}
@@ -541,8 +533,13 @@ export function CourseDetailPage({
                       Conteúdo programático
                     </h2>
                     <p className="mt-2 font-tk-serif text-[1.05rem] font-normal leading-[1.45] text-tk-ink-muted">
-                      {course.modules.length} módulo{course.modules.length === 1 ? "" : "s"} · {course.durationLabel}
+                      {course.modules.length} módulo{course.modules.length === 1 ? "" : "s"} · {campaignPath ? course.durationLabel : resolveDurationLabel(course, selectedClass)}
                     </p>
+                    {campaignPath && selectedClass?.durationHours ? (
+                      <p className="mt-2 text-sm font-semibold leading-6 text-tk-ink">
+                        Este é o programa da formação completa. Na turma de {selectedClass.durationHours}h, confirme o programa e o certificado com a equipe.
+                      </p>
+                    ) : null}
                   </div>
 
                   <Accordion type="multiple" className="grid gap-3">
@@ -557,12 +554,7 @@ export function CourseDetailPage({
                             <span className="inline-flex h-9 w-9 items-center justify-center rounded-tk-icon bg-[var(--tk-accent-soft)] font-tk-display text-sm font-bold text-tk-brand">
                               {String(index + 1).padStart(2, "0")}
                             </span>
-                            <span>
-                              <span className="block text-base font-semibold text-tk-ink">{module.title}</span>
-                              <span className="mt-1 block text-xs font-medium uppercase tracking-[0.12em] text-tk-ink-muted">
-                                {module.duration}
-                              </span>
-                            </span>
+                            <span className="text-base font-semibold text-tk-ink">{module.title}</span>
                           </span>
                         </AccordionTrigger>
                         <AccordionContent className="px-5 pb-5 pt-0">
@@ -740,7 +732,9 @@ export function CourseDetailPage({
                       {sidebarCopy.nextClassesLabel}
                     </div>
                     <div className="mt-1 text-caption text-tk-ink-muted">
-                      {openClassesCount} {openClassesCount === 1 ? "turma aberta" : "turmas abertas"} no calendário
+                      {openClassesCount === 0 && courseClasses.length > 0
+                        ? `${courseClasses.length} ${courseClasses.length === 1 ? "turma prevista" : "turmas previstas"} no calendário`
+                        : `${openClassesCount} ${openClassesCount === 1 ? "turma aberta" : "turmas abertas"} no calendário`}
                     </div>
                     <div className="mt-3 grid gap-2" role="radiogroup" aria-label="Escolha a turma">
                       {courseClasses.length ? (
@@ -760,7 +754,7 @@ export function CourseDetailPage({
                               disabled={!selectable}
                               onKeyDown={(event) => handleClassOptionKeyDown(event, trainingClass.id)}
                               onClick={() => {
-                                if (selectable) setSelectedClassId(trainingClass.id);
+                                if (selectable) setChosenClassId(trainingClass.id);
                               }}
                               className={cn(
                                 "flex w-full items-center gap-3 rounded-tk-field-lg border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -819,7 +813,7 @@ export function CourseDetailPage({
                       </Button>
                     ) : (
                       <Button asChild size="lg" className="mt-5 w-full bg-tk-brand text-white hover:bg-tk-brand-hover hover:text-white">
-                        <Link to={primaryCtaHref} aria-label="Manifestar interesse">
+                        <Link to={primaryCtaHref} aria-label={campaignPath ? "Escolher turma" : "Manifestar interesse"}>
                           {primaryCtaLabel}
                         </Link>
                       </Button>
@@ -841,7 +835,7 @@ export function CourseDetailPage({
                           <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
                             <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
                           </span>
-                          <span>A pré-inscrição será analisada antes de qualquer confirmação de vaga.</span>
+                          <span>{campaignPath ? "A inscrição é feita pelo WhatsApp da RH Cursos." : "A pré-inscrição será analisada antes de qualquer confirmação de vaga."}</span>
                         </div>
                         <div className="flex items-start gap-3">
                           <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
@@ -853,7 +847,7 @@ export function CourseDetailPage({
                           <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--tk-accent-soft)] text-tk-brand">
                             <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
                           </span>
-                          <span>Escolha da turma preservada no envio da pré-inscrição.</span>
+                          <span>{campaignPath ? "A vaga só é confirmada pela equipe." : "Escolha da turma preservada no envio da pré-inscrição."}</span>
                         </div>
                       </div>
                     </div>

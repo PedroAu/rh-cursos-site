@@ -5,6 +5,7 @@ import { CheckCircle2, ClipboardCheck, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/common/empty-state";
+import { TURNSTILE_PENDING_MESSAGE, useTurnstile } from "@/components/common/turnstile-widget";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -135,6 +136,7 @@ export function CourseCheckoutPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const challenge = useTurnstile("pre_inscricao");
   const [catalogClasses, setCatalogClasses] = useState<TrainingClass[] | null>(null);
 
   const courseSlug = Array.isArray(slug) ? slug[0] : slug;
@@ -291,6 +293,10 @@ export function CourseCheckoutPage() {
 
   const submit = async () => {
     if (!validate() || !course || !effectiveClassId) return;
+    if (challenge.pending) {
+      setSubmitError(TURNSTILE_PENDING_MESSAGE);
+      return;
+    }
 
     setIsSaving(true);
     setSubmitError(null);
@@ -322,7 +328,7 @@ export function CourseCheckoutPage() {
         classId: enrollmentClassId,
         ...(attribution?.classId === enrollmentClassId ? { attribution } : {}),
         notes: "Pré-inscrição enviada pela rota pública.",
-      });
+      }, challenge.token ?? undefined);
       const receiptState = {
         enrollmentId: receipt.enrollmentId,
         courseId: course.id,
@@ -344,6 +350,7 @@ export function CourseCheckoutPage() {
         error instanceof Error ? error.message : "Não foi possível enviar a pré-inscrição.";
       setSubmitError(message);
       toast.error(message);
+      challenge.reset();
     } finally {
       setIsSaving(false);
     }
@@ -573,6 +580,8 @@ export function CourseCheckoutPage() {
                     </div>
                   ) : null}
                 </div>
+
+                {challenge.widget ? <div className="mt-4">{challenge.widget}</div> : null}
 
                 {submitError ? (
                   <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-tk-error" role="alert">

@@ -69,6 +69,8 @@ export const publicClassSchema = z.object({
   preco_turma: dbNumber,
   modalidade: modalidadeEnum,
   status: z.enum(["Aberta", "PoucasVagas", "Encerrada", "Cancelada", "Realizada", "EmBreve"]),
+  // Nula quando a turma segue a carga do curso.
+  carga_horaria: dbNumber.nullable().optional(),
   // Opcional (REC-103): ausente quando a linha vem da projeção pública
   // `turma_publica`, que não seleciona a observação interna de operação.
   observacoes: z.string().nullable().optional()

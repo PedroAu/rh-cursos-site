@@ -217,7 +217,7 @@ test("AdminResourcePage configs cover all 7 resource field contracts", () => {
       hint: "Liste os ganhos concretos que o participante terá.",
     },
     modules: {
-      hint: "Cada módulo precisa de título, descrição, duração e tópicos.",
+      hint: "Cada módulo precisa de título, descrição e tópicos. O site não mostra horas por módulo.",
     },
   });
 
@@ -520,6 +520,7 @@ test("class form narrows modality options to the selected course modalities", ()
   expect(modalityField?.options).toEqual([
     { value: "Presencial", label: "Presencial" },
     { value: "Ao vivo online", label: "Ao vivo online" },
+    { value: "Híbrido", label: "Híbrido" },
   ]);
 });
 

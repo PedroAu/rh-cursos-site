@@ -105,7 +105,15 @@ test.describe("epica 4 — jornadas publicas", () => {
     }
 
     try {
+      // O catálogo é paginado e lista primeiro os cursos com turma aberta;
+      // a busca pela caixa leva ao curso sem depender da página em que ele cai.
       await page.goto("/cursos");
+      const searchBox = page.getByTestId("ui-courses-filters").getByRole("searchbox");
+      await expect(async () => {
+        await searchBox.fill("");
+        await searchBox.fill(title);
+        await expect(page).toHaveURL(/[?&]q=/, { timeout: 2_000 });
+      }).toPass({ timeout: 15_000 });
       const detailsLink = page
         .locator(`a[href="/cursos/${slug}"]`)
         .filter({ hasText: "Ver detalhes →" });

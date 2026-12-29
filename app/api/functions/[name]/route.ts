@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 
 import { readLimitedBody } from "@/lib/http/read-limited-body";
 import { logger } from "@/lib/logger";
+import { TURNSTILE_TOKEN_HEADER } from "@edge/_shared/turnstile";
 import { applyNoStore } from "@/lib/security-headers";
 import { requireServerRole } from "@/lib/supabase/authorize";
 import {
@@ -173,6 +174,8 @@ async function proxyRequest(request: Request, context: RouteContext) {
   const headers = new Headers();
   const contentType = request.headers.get("content-type");
   if (contentType) headers.set("content-type", contentType);
+  const turnstileToken = request.headers.get(TURNSTILE_TOKEN_HEADER);
+  if (turnstileToken) headers.set(TURNSTILE_TOKEN_HEADER, turnstileToken);
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) {
     return new Response(JSON.stringify({ ok: false, error: "Canal interno indisponível." }), {

@@ -190,7 +190,9 @@ export function classToUpsert(p: AnyPayload): AnyPayload {
     horario: p.time,
     local: p.location,
     vagas_total: p.totalSeats ?? 30,
-    vagas_preenchidas: p.manualFilledSeats ?? 0,
+    // Numa turma existente, sem o número a coluna fica fora do upsert e o banco
+    // mantém o contador, que o checkout também altera.
+    ...(p.id && p.manualFilledSeats === undefined ? {} : { vagas_preenchidas: p.manualFilledSeats ?? 0 }),
     preco_turma: p.price ?? 0,
     modalidade: toDbModality(p.modality ?? "Ao vivo online"),
     status: toDbClassStatus(p.status ?? "Inscrições abertas"),

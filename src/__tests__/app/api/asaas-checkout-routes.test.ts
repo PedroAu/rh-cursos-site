@@ -1,6 +1,7 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  selfCheckout: { enabled: true },
   checkRateLimit: vi.fn(),
   rpc: vi.fn(),
   createCheckout: vi.fn(),
@@ -13,7 +14,11 @@ vi.mock("@/lib/rate-limit", () => ({
   checkRateLimit: (...args: unknown[]) => mocks.checkRateLimit(...args),
   clientIp: () => "203.0.113.8",
   buildRateLimitKey: (scope: string, ip: string) => `${scope}:${ip}`,
-  rateLimitConfigs: { checkout: { windowMs: 60_000, maxRequests: 5 } },
+  rateLimitConfigs: {
+    checkout: { windowMs: 60_000, maxRequests: 5 },
+    checkoutIdentity: { windowMs: 600_000, maxRequests: 3 },
+    checkoutGlobal: { windowMs: 60_000, maxRequests: 60 },
+  },
 }));
 
 vi.mock("@/lib/payments/asaas/config", () => ({
@@ -44,6 +49,13 @@ vi.mock("@/lib/payments/asaas/url-policy", () => ({
   isAllowedAsaasCheckoutUrl: (...args: unknown[]) => mocks.allowedUrl(...args),
 }));
 
+vi.mock("@/lib/payments/asaas/contracts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/payments/asaas/contracts")>()),
+  get DP_ZERO_SELF_CHECKOUT_ENABLED() {
+    return mocks.selfCheckout.enabled;
+  },
+}));
+
 vi.mock("@/lib/payments/asaas/webhook-auth", () => ({
   isValidAsaasWebhookToken: (...args: unknown[]) => mocks.validWebhookToken(...args),
 }));
@@ -67,6 +79,29 @@ function validCheckoutRequest() {
   });
 }
 
+const GLOBAL_KEY = "asaas-checkout:global";
+const IP_KEY = "asaas-checkout:203.0.113.8";
+
+function rateLimitKeys(): string[] {
+  return mocks.checkRateLimit.mock.calls.map(([key]) => key as string);
+}
+
+function blockRateLimit(matches: (key: string) => boolean) {
+  mocks.checkRateLimit.mockImplementation(async (key: string) =>
+    matches(key)
+      ? { allowed: false, remaining: 0, retryAfter: 30 }
+      : { allowed: true, remaining: 4, retryAfter: 0 },
+  );
+}
+
+function checkoutRequestWithBody(body: string) {
+  return new Request("http://localhost/api/payments/asaas/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+  });
+}
+
 function startResponse() {
   return {
     aluno_id: "aluno-1",
@@ -81,6 +116,7 @@ function startResponse() {
 describe("Asaas checkout and webhook routes", () => {
   beforeEach(() => {
     process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role-test";
+    mocks.selfCheckout.enabled = true;
     mocks.checkRateLimit.mockReset();
     mocks.checkRateLimit.mockResolvedValue({ allowed: true, remaining: 4, retryAfter: 0 });
     mocks.rpc.mockReset();
@@ -95,6 +131,88 @@ describe("Asaas checkout and webhook routes", () => {
     mocks.allowedUrl.mockReturnValue(true);
     mocks.validWebhookToken.mockReset();
     mocks.validWebhookToken.mockReturnValue(true);
+  });
+
+  it("recusa novas cobranças com o formulário fechado, sem tocar no banco nem no Asaas", async () => {
+    mocks.selfCheckout.enabled = false;
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(410);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.createCheckout).not.toHaveBeenCalled();
+  });
+
+  describe("verificação Turnstile", () => {
+    const siteverify = vi.fn();
+
+    function requestWithToken(token: string) {
+      const request = validCheckoutRequest();
+      request.headers.set("x-turnstile-token", token);
+      return request;
+    }
+
+    beforeEach(() => {
+      process.env.TURNSTILE_SECRET_KEY = "test-secret";
+      siteverify.mockReset();
+      siteverify.mockImplementation(async () => Response.json({ success: true, action: "checkout" }));
+      vi.stubGlobal("fetch", siteverify);
+      mocks.rpc.mockImplementation((name: string) =>
+        name === "iniciar_checkout_asaas_dp_zero"
+          ? { data: [startResponse()], error: null }
+          : { data: "ACTIVE", error: null },
+      );
+    });
+
+    afterEach(() => {
+      delete process.env.TURNSTILE_SECRET_KEY;
+      vi.unstubAllGlobals();
+    });
+
+    it("refuses a request without a token before the shared quotas and the database", async () => {
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(validCheckoutRequest());
+
+      expect(response.status).toBe(403);
+      expect(rateLimitKeys()).toEqual([IP_KEY]);
+      expect(mocks.rpc).not.toHaveBeenCalled();
+      expect(mocks.createCheckout).not.toHaveBeenCalled();
+    });
+
+    it("refuses a token that Cloudflare rejects", async () => {
+      siteverify.mockImplementation(async () =>
+        Response.json({ success: false, "error-codes": ["timeout-or-duplicate"] }),
+      );
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(requestWithToken("used-token"));
+
+      expect(response.status).toBe(403);
+      expect(rateLimitKeys()).toEqual([IP_KEY]);
+      expect(mocks.rpc).not.toHaveBeenCalled();
+    });
+
+    it("creates the checkout with a verified token and the visitor IP", async () => {
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(requestWithToken("good-token"));
+
+      expect(response.status).toBe(201);
+      expect(JSON.parse(siteverify.mock.calls[0][1].body)).toEqual({
+        secret: "test-secret",
+        response: "good-token",
+        remoteip: "203.0.113.8",
+      });
+      expect(rateLimitKeys()).toContain(GLOBAL_KEY);
+    });
+
+    it("keeps selling when siteverify does not answer", async () => {
+      siteverify.mockImplementation(async () => {
+        throw new TypeError("offline");
+      });
+      const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+      const response = await POST(requestWithToken("unchecked-token"));
+
+      expect(response.status).toBe(201);
+    });
   });
 
   it("executes start → Asaas POST → URL validation → bind before returning the URL", async () => {
@@ -209,5 +327,51 @@ describe("Asaas checkout and webhook routes", () => {
 
     expect(response.status).toBe(400);
     expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("counts the IP limit first and leaves the global quota alone when the IP is blocked", async () => {
+    blockRateLimit((key) => key === IP_KEY);
+
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("30");
+    expect(rateLimitKeys()).toEqual([IP_KEY]);
+  });
+
+  it.each([
+    ["malformed JSON", "{", 400],
+    ["a body that fails validation", JSON.stringify({ name: "x" }), 400],
+    ["an oversized body", "x".repeat(5 * 1024), 413],
+  ])("does not count %s against the global quota", async (_label, body, status) => {
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(checkoutRequestWithBody(body));
+
+    expect(response.status).toBe(status);
+    expect(rateLimitKeys()).toEqual([IP_KEY]);
+  });
+
+  it("does not count a request blocked by the identity limit against the global quota", async () => {
+    blockRateLimit((key) => key !== IP_KEY && key !== GLOBAL_KEY);
+
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(429);
+    expect(rateLimitKeys()).not.toContain(GLOBAL_KEY);
+  });
+
+  it("applies the global limit to a valid request before touching the database", async () => {
+    blockRateLimit((key) => key === GLOBAL_KEY);
+
+    const { POST } = await import("../../../../app/api/payments/asaas/checkout/route");
+    const response = await POST(validCheckoutRequest());
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("30");
+    expect(rateLimitKeys().at(-1)).toBe(GLOBAL_KEY);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.createCheckout).not.toHaveBeenCalled();
   });
 });

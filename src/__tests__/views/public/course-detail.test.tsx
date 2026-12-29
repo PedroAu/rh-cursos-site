@@ -5,6 +5,7 @@ import { render, screen, waitFor } from "@/__tests__/utils";
 import { CourseDetailPage } from "@/views/public/CourseDetail";
 
 const mocks = vi.hoisted(() => ({
+  pathSlug: "curso-teste",
   params: new URLSearchParams("checkout=1"),
   setSearchParams: vi.fn(),
   navigate: vi.fn(),
@@ -88,7 +89,7 @@ vi.mock("@/lib/router-compat", () => ({
   Link: ({ to, children }: { to: string; children: React.ReactNode }) => <a href={to}>{children}</a>,
   useLocation: () => ({ pathname: "/cursos/curso-teste", search: "?checkout=1", state: null }),
   useNavigate: () => mocks.navigate,
-  useParams: () => ({ slug: "curso-teste" }),
+  useParams: () => ({ slug: mocks.pathSlug }),
   useSearchParams: () => [mocks.params, mocks.setSearchParams]
 }));
 
@@ -250,6 +251,16 @@ describe("CourseDetailPage", () => {
     expect(screen.getAllByText("12 Ago 2099")).not.toHaveLength(0);
   });
 
+  it("mostra uma única data quando a turma começa e termina no mesmo dia", () => {
+    mockStore.classes = [{ ...mockStore.classes[0], endDate: mockStore.classes[0]!.startDate }];
+    mocks.params = new URLSearchParams("");
+
+    render(<CourseDetailPage />);
+
+    expect(screen.getAllByText("12 Ago 2099")).not.toHaveLength(0);
+    expect(screen.queryByText(/12–12/)).not.toBeInTheDocument();
+  });
+
   it("mostra CTA de interesse quando não há turma aberta", async () => {
     mockStore.classes = [];
     mocks.params = new URLSearchParams("");
@@ -346,5 +357,77 @@ describe("CourseDetailPage", () => {
     // A descrição nunca deve ser um objetivo de índice descasado — usa o resumo do curso.
     expect(screen.queryByText("Objetivo 1")).not.toBeInTheDocument();
     expect(screen.queryByText("Objetivo 2")).not.toBeInTheDocument();
+  });
+
+  it("leva cursos com página de vendas própria às turmas, sem pré-inscrição", () => {
+    mocks.params = new URLSearchParams();
+    const original = mockStore.courses[0];
+    mockStore.courses[0] = { ...original, slug: "departamento-pessoal-do-zero" };
+    mocks.pathSlug = "departamento-pessoal-do-zero";
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getByRole("link", { name: /Escolher turma/ })).toHaveAttribute(
+        "href",
+        "/lp/departamento-pessoal-do-zero/#turmas"
+      );
+      expect(screen.queryByRole("button", { name: "Enviar pré-inscrição" })).not.toBeInTheDocument();
+    } finally {
+      mockStore.courses[0] = original;
+      mocks.pathSlug = "curso-teste";
+    }
+  });
+
+  it("não mostra horas por módulo e usa a carga da turma selecionada", () => {
+    mocks.params = new URLSearchParams();
+    const original = mockStore.classes[0];
+    mockStore.classes[0] = {
+      ...original,
+      modality: "Híbrido",
+      location: "Brasília - DF",
+      durationHours: 12
+    } as typeof original;
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getByText("Modulo 1")).toBeInTheDocument();
+      expect(screen.queryByText("8h")).not.toBeInTheDocument();
+      expect(screen.getByText("1 módulo · 12h")).toBeInTheDocument();
+      expect(screen.getAllByText(/Presencial e online · Brasília - DF/).length).toBeGreaterThan(0);
+    } finally {
+      mockStore.classes[0] = original;
+    }
+  });
+
+  it("na formação com página própria, avisa que o programa é o da carga completa", () => {
+    mocks.params = new URLSearchParams();
+    const originalCourse = mockStore.courses[0];
+    const originalClass = mockStore.classes[0];
+    mockStore.courses[0] = { ...originalCourse, slug: "departamento-pessoal-do-zero" };
+    mockStore.classes[0] = { ...originalClass, durationHours: 24 } as typeof originalClass;
+    mocks.pathSlug = "departamento-pessoal-do-zero";
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getByText(`1 módulo · ${originalCourse.durationLabel}`)).toBeInTheDocument();
+      expect(screen.getByText(/Na turma de 24h, confirme o programa e o certificado com a equipe/)).toBeInTheDocument();
+    } finally {
+      mockStore.courses[0] = originalCourse;
+      mockStore.classes[0] = originalClass;
+      mocks.pathSlug = "curso-teste";
+    }
+  });
+
+  it("mostra o instrutor da turma selecionada, não o de outra turma do curso", () => {
+    mocks.params = new URLSearchParams();
+    const original = mockStore.classes[0];
+    const instructor = mockStore.instructors[0];
+    mockStore.classes[0] = { ...original, instructorId: "inst-2" };
+    mockStore.instructors.push({ ...instructor, id: "inst-2", name: "Instrutor da Turma" });
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getAllByText("Instrutor da Turma").length).toBeGreaterThan(0);
+      expect(screen.queryByText("Instrutor Teste")).not.toBeInTheDocument();
+    } finally {
+      mockStore.classes[0] = original;
+      mockStore.instructors.pop();
+    }
   });
 });

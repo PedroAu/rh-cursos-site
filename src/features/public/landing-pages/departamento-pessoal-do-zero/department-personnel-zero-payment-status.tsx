@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
-  DP_ZERO_CHECKOUT_PATH,
+  DP_ZERO_CLASSES_PATH,
   DP_ZERO_LANDING_PATH,
 } from "@/features/public/landing-pages/departamento-pessoal-do-zero/content";
 
@@ -23,18 +23,18 @@ const statusContent = {
     eyebrow: "Pagamento cancelado",
     title: "Seu pagamento não foi concluído",
     description:
-      "Nenhuma confirmação foi feita por esta página. Se quiser continuar, inicie uma nova tentativa de pagamento.",
-    primary: "Tentar novamente",
-    primaryHref: DP_ZERO_CHECKOUT_PATH,
+      "Nenhuma confirmação foi feita por esta página. Se quiser continuar, escolha sua turma e fale com a RH Cursos.",
+    primary: "Escolher turma",
+    primaryHref: DP_ZERO_CLASSES_PATH,
   },
   expirado: {
     icon: Clock3,
     eyebrow: "Checkout expirado",
     title: "O tempo desta tentativa terminou",
     description:
-      "O pagamento não foi confirmado. Para sua segurança, volte ao formulário e gere um novo checkout.",
-    primary: "Gerar novo checkout",
-    primaryHref: DP_ZERO_CHECKOUT_PATH,
+      "O pagamento não foi confirmado. Escolha sua turma e fale com a RH Cursos para continuar.",
+    primary: "Escolher turma",
+    primaryHref: DP_ZERO_CLASSES_PATH,
   },
 } as const;
 

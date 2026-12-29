@@ -223,6 +223,7 @@ export type Database = {
           preco_turma: number;
           modalidade: "Presencial" | "Online" | "Hibrido" | "InCompany" | "Gravado";
           status: "Aberta" | "PoucasVagas" | "Encerrada" | "Cancelada" | "Realizada" | "EmBreve";
+          carga_horaria?: number | null;
           // Opcional (REC-103): ausente quando a linha vem da projeção
           // pública `turma_publica`, que não expõe a observação interna.
           observacoes?: string | null;
@@ -241,6 +242,7 @@ export type Database = {
           vagas_total?: number;
           vagas_preenchidas?: number;
           preco_turma?: number;
+          carga_horaria?: number | null;
           modalidade?: "Presencial" | "Online" | "Hibrido" | "InCompany" | "Gravado";
           status?: "Aberta" | "PoucasVagas" | "Encerrada" | "Cancelada" | "Realizada" | "EmBreve";
           observacoes?: string | null;
@@ -264,6 +266,7 @@ export type Database = {
           preco_turma: number;
           modalidade: "Presencial" | "Online" | "Hibrido" | "InCompany" | "Gravado";
           status: "Aberta" | "PoucasVagas" | "Encerrada" | "Cancelada" | "Realizada" | "EmBreve";
+          carga_horaria?: number | null;
         };
         Insert: never;
         Update: never;

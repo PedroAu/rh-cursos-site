@@ -16,7 +16,9 @@ export const staticRoutes = [
   "/contato",
   "/falar-com-especialista"
   ,"/lp/departamento-pessoal-do-zero",
-  "/lp/raio-x-do-esocial"
+  "/lp/raio-x-do-esocial",
+  "/consultoria/compliance-esocial/setor-publico",
+  "/consultoria/compliance-esocial/empresas"
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
