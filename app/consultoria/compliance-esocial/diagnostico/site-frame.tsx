@@ -3,7 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-import { ANALYTICS_PREFERENCES_EVENT, GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { GA_MEASUREMENT_ID, openAnalyticsPreferences } from "@/lib/analytics";
 import { company } from "@/lib/company";
 
 import { BASE_PATH, empresas, offer, publico, RAIO_X_PATH } from "./content";
@@ -42,7 +42,7 @@ export function Footer() {
             <Link href={`${BASE_PATH}/privacidade`}>Política de privacidade</Link>
             <Link href={`${BASE_PATH}/termos`}>Termos de uso</Link>
             {GA_MEASUREMENT_ID ? (
-              <button type="button" onClick={() => window.dispatchEvent(new Event(ANALYTICS_PREFERENCES_EVENT))}>Preferências de métricas</button>
+              <button type="button" onClick={(event) => openAnalyticsPreferences(event.currentTarget)}>Preferências de métricas</button>
             ) : null}
           </div>
         </div>

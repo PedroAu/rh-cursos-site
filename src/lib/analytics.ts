@@ -16,6 +16,15 @@ export const ANALYTICS_CONSENT_STORAGE_KEY = "rhcursos_analytics_consent";
 /** Evento que reabre o aviso de métricas a partir de um controle da própria página. */
 export const ANALYTICS_PREFERENCES_EVENT = "rhcursos:analytics-preferences";
 
+/**
+ * Reabre o aviso a partir de um botão da página. O foco explícito é necessário
+ * porque o Safari não foca botões ao clicar, e o aviso devolve o foco à origem.
+ */
+export function openAnalyticsPreferences(control: HTMLElement): void {
+  control.focus();
+  window.dispatchEvent(new Event(ANALYTICS_PREFERENCES_EVENT));
+}
+
 /** GA4 está ativo apenas quando há um Measurement ID configurado. */
 export const isAnalyticsEnabled = GA_MEASUREMENT_ID.length > 0;
 

@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AnalyticsConsent } from "@/components/analytics-consent";
-import { ANALYTICS_CONSENT_STORAGE_KEY, ANALYTICS_PREFERENCES_EVENT } from "@/lib/analytics";
+import { ANALYTICS_CONSENT_STORAGE_KEY, ANALYTICS_PREFERENCES_EVENT, openAnalyticsPreferences } from "@/lib/analytics";
 
 const DISABLE_FLAG = "ga-disable-G-TEST000000" as const;
 
@@ -179,6 +179,18 @@ describe("AnalyticsConsent", () => {
       expect(document.activeElement).toBe(trigger);
     },
   );
+
+  it("devolve o foco ao botão da página mesmo quando o clique não o focou, como no Safari", () => {
+    store.set(ANALYTICS_CONSENT_STORAGE_KEY, "granted");
+    const trigger = document.body.appendChild(document.createElement("button"));
+    render(<AnalyticsConsent />);
+    expect(document.activeElement).toBe(document.body);
+
+    act(() => openAnalyticsPreferences(trigger));
+    expect(document.activeElement).toBe(notice());
+    click("Recusar");
+    expect(document.activeElement).toBe(trigger);
+  });
 
   it("atende ao pedido da página com o aviso da primeira visita ainda aberto", () => {
     const trigger = document.body.appendChild(document.createElement("button"));

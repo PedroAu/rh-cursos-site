@@ -33,7 +33,9 @@ Apontamento de LGPD na revisão independente do PR 73: ao mudar de "Aceitar mét
 ## File List
 
 - `src/components/analytics-consent.tsx`
-- `app/lp/raio-x-do-esocial/raio-x-page.tsx` (o botão do rodapé assume o foco antes do evento; o Safari não foca botões no clique)
+- `src/lib/analytics.ts` (`openAnalyticsPreferences`: o botão assume o foco antes do evento; o Safari não foca botões no clique)
+- `app/lp/raio-x-do-esocial/raio-x-page.tsx`
+- `app/consultoria/compliance-esocial/diagnostico/site-frame.tsx` (mesmo botão, criado depois desta story)
 - `src/__tests__/components/analytics-consent.test.tsx`
 - `tests/raio-x-landing.spec.ts`
 
@@ -46,6 +48,10 @@ Em 22/12/2026: lint e typecheck passaram; testes unitários, 1.428 de 1.428; E2E
 **WebKit**, perfis de iPhone e desktop: o foco vai ao aviso e volta ao botão de origem; na primeira visita não se move. Foi usado o WebKit já instalado, de versão diferente da esperada pelo Playwright do projeto.
 
 Não verificado: Safari/iOS em aparelho.
+
+Em 29/12/2026, depois de juntar a `main`: lint e typecheck passaram; testes unitários, 1.540 de 1.540; E2E da LP, 11 de 11. Com a tag real e os envios abortados, na home, na LP e em `/consultoria/compliance-esocial/empresas/`: nada antes do aceite, nada após a recusa na mesma aba nem após recarregar, cookies apagados e envio retomado ao aceitar de novo. O foco voltou à origem em Chromium e WebKit.
+
+**Limite conhecido:** se outra aba foi aberta poucos segundos antes da recusa, a visualização registrada nela enquanto o aceite valia ainda pode ser enviada (observado cerca de 2 s depois). Com a outra aba aberta há 12 s, nada foi enviado.
 
 ## Observações
 
