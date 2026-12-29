@@ -397,6 +397,24 @@ describe("CourseDetailPage", () => {
     }
   });
 
+  it("na formação com página própria, avisa que o programa é o da carga completa", () => {
+    mocks.params = new URLSearchParams();
+    const originalCourse = mockStore.courses[0];
+    const originalClass = mockStore.classes[0];
+    mockStore.courses[0] = { ...originalCourse, slug: "departamento-pessoal-do-zero" };
+    mockStore.classes[0] = { ...originalClass, durationHours: 24 } as typeof originalClass;
+    mocks.pathSlug = "departamento-pessoal-do-zero";
+    try {
+      render(<CourseDetailPage />);
+      expect(screen.getByText(`1 módulo · ${originalCourse.durationLabel}`)).toBeInTheDocument();
+      expect(screen.getByText(/Na turma de 24h, confirme o programa e o certificado com a equipe/)).toBeInTheDocument();
+    } finally {
+      mockStore.courses[0] = originalCourse;
+      mockStore.classes[0] = originalClass;
+      mocks.pathSlug = "curso-teste";
+    }
+  });
+
   it("mostra o instrutor da turma selecionada, não o de outra turma do curso", () => {
     mocks.params = new URLSearchParams();
     const original = mockStore.classes[0];

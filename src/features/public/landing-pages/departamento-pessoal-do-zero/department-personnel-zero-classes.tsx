@@ -70,7 +70,7 @@ export function DepartmentPersonnelZeroClasses() {
           Escolha sua data.
         </h2>
         <p className="mt-6 max-w-[52ch] text-lg font-bold leading-8">
-          Uma turma por mês, sempre à noite. Online nos meses ímpares e presencial em Brasília nos meses pares.
+          Uma turma por mês, à noite: online nos meses ímpares e presencial em Brasília nos meses pares. Em agosto, há também uma turma diurna de 24 horas em Brasília.
         </p>
 
         <div role="group" aria-label="Filtrar turmas" className="mt-8 flex flex-wrap gap-3">
@@ -101,9 +101,10 @@ export function DepartmentPersonnelZeroClasses() {
             const online = item.mode === "online";
             const details = [
               [online ? "Oficinas ao vivo" : "Aulas", formatMeetings(item.meetings)],
-              ["Horário", mode.schedule],
+              ...(item.special ? [["Carga", `${item.special.hours} horas`]] : []),
+              ["Horário", item.special?.schedule ?? mode.schedule],
               online ? ["Entrega do projeto", `até ${shortDate(item.endsOn, true)}`] : ["Local", "Brasília/DF"],
-              ["Valor", mode.price]
+              ["Valor", item.special?.price ?? mode.price]
             ];
 
             return (
@@ -117,7 +118,7 @@ export function DepartmentPersonnelZeroClasses() {
                     {mode.label}
                   </span>
                   <span>
-                    {today >= item.enrollmentOpensOn
+                    {!item.enrollmentOpensOn || today >= item.enrollmentOpensOn
                       ? "Consulte as vagas"
                       : `Matrículas a partir de ${shortDate(item.enrollmentOpensOn)}`}
                   </span>

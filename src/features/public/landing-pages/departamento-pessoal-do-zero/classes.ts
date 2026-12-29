@@ -5,14 +5,17 @@ export type DpZeroClassMode = "online" | "presencial";
 
 export type DpZeroClass = {
   mode: DpZeroClassMode;
-  /** Datas no formato AAAA-MM-DD. */
-  enrollmentOpensOn: string;
+  /** Datas no formato AAAA-MM-DD. Ausente quando não há data de abertura definida. */
+  enrollmentOpensOn?: string;
+  /** Só na turma que foge do padrão da modalidade. */
+  special?: { hours: number; price: string; schedule: string };
   /** No online, é o prazo de entrega do projeto final. */
   endsOn: string;
   meetings: readonly string[];
 };
 
 // Calendário aprovado em 21/12/2026: online nos meses ímpares, presencial nos pares.
+// A turma diurna de 24 horas, em agosto, foi incluída em 29/12/2026.
 export const dpZeroClasses: readonly DpZeroClass[] = [
   {
     mode: "online",
@@ -61,6 +64,12 @@ export const dpZeroClasses: readonly DpZeroClass[] = [
     enrollmentOpensOn: "2027-06-25",
     endsOn: "2027-08-20",
     meetings: ["2027-08-09", "2027-08-10", "2027-08-11", "2027-08-12", "2027-08-13", "2027-08-16", "2027-08-17", "2027-08-18", "2027-08-19", "2027-08-20"]
+  },
+  {
+    mode: "presencial",
+    endsOn: "2027-08-25",
+    meetings: ["2027-08-23", "2027-08-24", "2027-08-25"],
+    special: { hours: 24, price: "R$ 1.449,90", schedule: "8h30 às 17h30" }
   },
   {
     mode: "online",

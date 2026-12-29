@@ -314,6 +314,7 @@ export function DepartmentPersonnelZeroLandingPage() {
               <p className="text-sm font-black uppercase tracking-[0.08em]">Presencial em Brasília</p>
               <p className="mt-1 text-4xl font-black leading-tight tracking-[-0.06em] sm:text-5xl">{dpZeroModes.presencial.price}</p>
               <p className="mt-1 leading-6 text-[#314255]">Dez noites de aula, com até 20 alunos por turma.</p>
+              <p className="mt-1 leading-6 text-[#314255]">Turma diurna de 24 horas, em agosto: R$ 1.449,90.</p>
             </div>
             <p className="mt-4 leading-6 text-[#314255]">Valor por participante. Parcelamento conforme o meio de pagamento disponível.</p>
             <div className="mt-7 border-y-[3px] border-[#111820] py-5">
