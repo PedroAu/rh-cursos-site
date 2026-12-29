@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // REC-107: cobre o endurecimento do endpoint público de inscrição —
 // separação de cliente (leitura pública vs. RPC privilegiada), body limit
@@ -81,6 +81,47 @@ describe("app/api/enrollments POST", () => {
     mocks.publicFrom.mockImplementation(() => mockQueryChain([openClassRow()]));
     mocks.adminRpc.mockReset();
     mocks.adminRpc.mockResolvedValue({ data: "abcd1234abcd1234", error: null });
+  });
+
+  describe("verificação Turnstile", () => {
+    const siteverify = vi.fn();
+
+    function enrollmentRequest(token?: string) {
+      return new Request("http://localhost/api/enrollments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(token ? { "x-turnstile-token": token } : {}) },
+        body: JSON.stringify(validPayload()),
+      });
+    }
+
+    beforeEach(() => {
+      process.env.TURNSTILE_SECRET_KEY = "test-secret";
+      siteverify.mockReset();
+      siteverify.mockImplementation(async () => Response.json({ success: true, action: "pre_inscricao" }));
+      vi.stubGlobal("fetch", siteverify);
+    });
+
+    afterEach(() => {
+      delete process.env.TURNSTILE_SECRET_KEY;
+      vi.unstubAllGlobals();
+    });
+
+    it("refuses a request without a token before touching the database", async () => {
+      const { POST } = await import("../../../../app/api/enrollments/route");
+      const response = await POST(enrollmentRequest());
+
+      expect(response.status).toBe(403);
+      expect(mocks.publicFrom).not.toHaveBeenCalled();
+      expect(mocks.adminRpc).not.toHaveBeenCalled();
+    });
+
+    it("registers the pre-enrollment with a verified token", async () => {
+      const { POST } = await import("../../../../app/api/enrollments/route");
+      const response = await POST(enrollmentRequest("good-token"));
+
+      expect(response.status).toBe(201);
+      expect(JSON.parse(siteverify.mock.calls[0][1].body)).toMatchObject({ response: "good-token" });
+    });
   });
 
   it("rejects a body larger than the configured limit before parsing", async () => {

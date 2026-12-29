@@ -20,13 +20,16 @@ export interface SecurityHeadersConfig {
 // - static.cloudflareinsights.com / cloudflareinsights.com: beacon do Cloudflare
 //   Workers Analytics, injetado pela plataforma no runtime de produção.
 // - *.supabase.co / wss://*.supabase.co: cliente Supabase (dados + realtime).
+// - challenges.cloudflare.com (script e frame): Cloudflare Turnstile nos
+//   formulários públicos (`src/components/common/turnstile-widget.tsx`).
 // `unsafe-eval` NÃO aparece em produção. `cdn.jsdelivr.net` e `api.rhcursos.com.br`
 // foram removidos por não terem nenhum consumidor no repositório (AC2 — nenhuma
 // origem sem consumidor rastreável; `api.rhcursos.com.br` removido na revisão
 // @architect/@qa de 2026-07-19 pelo mesmo critério).
 const PRODUCTION_CSP_DIRECTIVES = [
     "default-src 'self'",
-    "script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
+    "script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+    "frame-src 'self' https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https: blob:",
     "font-src 'self' https:",
@@ -40,7 +43,8 @@ const PRODUCTION_CSP_DIRECTIVES = [
 
 const DEVELOPMENT_CSP_DIRECTIVES = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' ws://localhost:*",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' ws://localhost:* https://challenges.cloudflare.com",
+    "frame-src 'self' https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https: blob:",
     "font-src 'self' https: data:",

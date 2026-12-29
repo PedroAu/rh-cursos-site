@@ -28,6 +28,7 @@ type InvokeOptions = {
   method?: "POST" | "DELETE" | "GET";
   body?: unknown;
   keepalive?: boolean;
+  headers?: Record<string, string>;
 };
 
 /**
@@ -40,7 +41,7 @@ type InvokeOptions = {
  */
 export async function invokeFunction(
   name: string,
-  { method = "POST", body, keepalive = false }: InvokeOptions = {}
+  { method = "POST", body, keepalive = false, headers: extraHeaders }: InvokeOptions = {}
 ): Promise<Response> {
   const useProxy = typeof window !== "undefined";
   const base = useProxy ? "" : getFunctionsBaseUrl();
@@ -53,6 +54,7 @@ export async function invokeFunction(
     "Content-Type": "application/json",
     Authorization: `Bearer ${anonKey}`,
     apikey: anonKey,
+    ...extraHeaders,
   };
 
   // No proxy same-origin (`/api/functions/*`), a sessão admin SSR (cookie

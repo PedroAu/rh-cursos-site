@@ -48,4 +48,16 @@ describe("invokeFunction — browser trust boundary", () => {
     expect(getItem).not.toHaveBeenCalled();
     expect(setItem).not.toHaveBeenCalled();
   });
+
+  it("envia cabeçalhos extras sem perder os de autenticação", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { invokeFunction } = await loadConfiguredClient();
+
+    await invokeFunction("enrollments", { body: {}, headers: { "x-turnstile-token": "token-1" } });
+
+    const headers = new Headers((fetchMock.mock.calls[0]?.[1] as RequestInit).headers);
+    expect(headers.get("x-turnstile-token")).toBe("token-1");
+    expect(headers.get("apikey")).toBe("anon-key-for-test-only");
+  });
 });

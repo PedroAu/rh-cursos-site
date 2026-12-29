@@ -20,6 +20,7 @@ import { slugify } from "@/lib/utils";
 import { company } from "@/lib/company";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import { invokeFunction, isFunctionsConfigured } from "@/lib/supabase/functions-client";
+import { TURNSTILE_TOKEN_HEADER } from "@edge/_shared/turnstile";
 import { SESSION_REFRESH_THRESHOLD_MS } from "@/lib/auth-session";
 import * as rhCursosApi from "@/lib/supabase/rh-cursos-api";
 import {
@@ -1128,17 +1129,20 @@ export function AppStoreProvider({
     setState((current) => ({ ...current, currentSession: null }));
   }, []);
 
-  const createEnrollment = useCallback<AppStoreValue["createEnrollment"]>(async (payload) => {
+  const createEnrollment = useCallback<AppStoreValue["createEnrollment"]>(async (payload, turnstileToken) => {
     let response: Response;
+    const challengeHeaders: Record<string, string> = turnstileToken
+      ? { [TURNSTILE_TOKEN_HEADER]: turnstileToken }
+      : {};
 
     if (shouldUseLocalEnrollmentProxy()) {
       response = await fetch("/api/enrollments", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...challengeHeaders },
         body: JSON.stringify(payload),
       });
     } else if (isFunctionsConfigured) {
-      response = await invokeFunction("enrollments", { body: payload });
+      response = await invokeFunction("enrollments", { body: payload, headers: challengeHeaders });
     } else {
       throw new Error("Pré-inscrição indisponível no momento.");
     }
